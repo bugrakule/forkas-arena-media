@@ -1,29 +1,111 @@
 {
-  "hesap": {"instagram_windsor_account_id": "17841473778064797", "kullanici": "forkasarena"},
-  "gunluk_standart": {"post": 1, "hikaye": 2},
-  "seriler": {
-    "pazartesi": {"ad": "Haftanın Rakamları", "format": "carousel 4-6 kart (cover + stat kartları)",
-      "kaynaklar": ["tff.org", "superlig resmi sitesi", "aa.com.tr/tr/spor", "trtspor.com.tr"],
-      "icerik": "Hafta sonu Süper Lig maçlarından 4-5 çarpıcı, kaynakta açıkça geçen istatistik"},
-    "sali": {"ad": "Puan Durumu", "format": "carousel: cover + list kartı (ilk 5) + list kartı (son 5)",
-      "kaynaklar": ["tff.org puan durumu"],
-      "icerik": "Güncel puan tablosu ve haftanın değişimi"},
-    "carsamba": {"ad": "Spor Sözlüğü", "format": "carousel: cover + 3-4 text kartı",
-      "kaynaklar": ["kalıcı içerik; tanımlar için güvenilir kaynak adı"],
-      "icerik": "Bir taktik veya istatistik kavramı; daha önce yapılanları log/paylasilanlar.json'dan kontrol et"},
-    "persembe": {"ad": "Dünyadan Rakam", "format": "tek stat kartı veya kısa carousel",
-      "kaynaklar": ["nba.com", "formula1.com", "atptour.com", "wtatennis.com", "euroleaguebasketball.net", "uefa.com"],
-      "icerik": "Haftanın dünya sporlarındaki en dikkat çekici istatistiği"},
-    "cuma": {"ad": "Maç Önü", "format": "carousel: cover + stat/list kartları",
-      "kaynaklar": ["tff.org fikstür", "kulüplerin resmi siteleri", "aa.com.tr/tr/spor"],
-      "icerik": "Haftanın en büyük Süper Lig maçı: son 5 maç, aralarındaki son maçlar, form oyuncuları"},
-    "cumartesi": {"ad": "Tahmin Et", "format": "carousel: soru kartı + ipucu kartları + cevap kartı; hikâyede anket fikri",
-      "kaynaklar": ["transfermarkt.com.tr", "kulüplerin resmi siteleri"],
-      "icerik": "Kariyer veya kadro tahmini; tüm sporlardan"},
-    "pazar": {"ad": "Türkler Dünyada", "format": "carousel: cover + stat kartları",
-      "kaynaklar": ["aa.com.tr/tr/spor", "trtspor.com.tr", "kulüplerin resmi siteleri", "nba.com", "euroleaguebasketball.net"],
-      "icerik": "Yurt dışındaki Türk sporcuların hafta performansı"}
+  "hesap": {
+    "instagram_windsor_account_id": "17841473778064797",
+    "kullanici": "forkasarena"
   },
-  "hikaye_fikirleri": ["Günün postunu duyuran kart", "Tarihte Bugün (tüm sporlar, kaynaklı)", "Bu akşamki önemli maçlar/yarışlar", "Günün öne çıkan sonucu"],
-  "gundem_kaynaklari": ["aa.com.tr/tr/spor", "trtspor.com.tr", "tff.org", "uefa.com", "nba.com", "formula1.com"]
+  "gunluk_standart": {
+    "post": 1,
+    "hikaye": 2
+  },
+  "seriler": {
+    "pazartesi": {
+      "ad": "Haftanın Rakamları",
+      "format": "carousel 4-6 kart (cover + stat kartları)",
+      "kaynaklar": [
+        "tff.org",
+        "superlig resmi sitesi",
+        "aa.com.tr/tr/spor",
+        "trtspor.com.tr"
+      ],
+      "icerik": "Hafta sonu Süper Lig maçlarından 4-5 çarpıcı, kaynakta açıkça geçen istatistik"
+    },
+    "sali": {
+      "ad": "Puan Durumu",
+      "format": "carousel: cover + list kartı (ilk 5) + list kartı (son 5)",
+      "kaynaklar": [
+        "tff.org puan durumu"
+      ],
+      "icerik": "Güncel puan tablosu ve haftanın değişimi"
+    },
+    "carsamba": {
+      "ad": "Spor Sözlüğü",
+      "format": "carousel: cover + 3-4 text kartı",
+      "kaynaklar": [
+        "kalıcı içerik; tanımlar için güvenilir kaynak adı"
+      ],
+      "icerik": "Bir taktik veya istatistik kavramı; daha önce yapılanları log/paylasilanlar.json'dan kontrol et"
+    },
+    "persembe": {
+      "ad": "Dünyadan Rakam",
+      "format": "tek stat kartı veya kısa carousel",
+      "kaynaklar": [
+        "nba.com",
+        "formula1.com",
+        "atptour.com",
+        "wtatennis.com",
+        "euroleaguebasketball.net",
+        "uefa.com",
+        "ufc.com",
+        "tbf.org.tr",
+        "liquipedia.net",
+        "fide.com"
+      ],
+      "icerik": "Haftanın dünya sporlarındaki en dikkat çekici istatistiği; kapsamdaki tüm sporlar arasında dönüşümlü"
+    },
+    "cuma": {
+      "ad": "Maç Önü",
+      "format": "carousel: cover + stat/list kartları",
+      "kaynaklar": [
+        "tff.org fikstür",
+        "kulüplerin resmi siteleri",
+        "aa.com.tr/tr/spor"
+      ],
+      "icerik": "Haftanın en büyük Süper Lig maçı: son 5 maç, aralarındaki son maçlar, form oyuncuları"
+    },
+    "cumartesi": {
+      "ad": "Tahmin Et",
+      "format": "carousel: soru kartı + ipucu kartları + cevap kartı; hikâyede anket fikri",
+      "kaynaklar": [
+        "transfermarkt.com.tr",
+        "kulüplerin resmi siteleri"
+      ],
+      "icerik": "Kariyer veya kadro tahmini; tüm sporlardan"
+    },
+    "pazar": {
+      "ad": "Türkler Dünyada",
+      "format": "carousel: cover + stat kartları",
+      "kaynaklar": [
+        "aa.com.tr/tr/spor",
+        "trtspor.com.tr",
+        "kulüplerin resmi siteleri",
+        "nba.com",
+        "euroleaguebasketball.net"
+      ],
+      "icerik": "Yurt dışındaki Türk sporcuların hafta performansı"
+    }
+  },
+  "hikaye_fikirleri": [
+    "Günün postunu duyuran kart",
+    "Tarihte Bugün (tüm sporlar, kaynaklı)",
+    "Bu akşamki önemli maçlar/yarışlar",
+    "Günün öne çıkan sonucu"
+  ],
+  "gundem_kaynaklari": [
+    "aa.com.tr/tr/spor",
+    "trtspor.com.tr",
+    "tff.org",
+    "uefa.com",
+    "nba.com",
+    "formula1.com"
+  ],
+  "kapsam": [
+    "futbol",
+    "basketbol",
+    "Formula 1",
+    "tenis",
+    "voleybol",
+    "dövüş sporları",
+    "e-spor",
+    "satranç"
+  ]
 }
