@@ -35,6 +35,7 @@ Kart **3 saniyede anlaşılmalı** ve kaydırırken durdurmalı. Okur bağlamı 
 - Maç kartı: solda saat (Anton) + gün, kesikli ayraç, sağda turnuva etiketi (renk kodlu kare), karşılaşma, yer/aşama.
 - Bir kartta en fazla 4 maç kartı ya da 5-6 sıkı satır; fazlası yeni karta bölünür.
 - Alt bilgi: kaynak solda, "Kaydır →" ve kare ilerleme işaretleri sağda.
+- Arka plan çizimleri (render.py › arka_plan, kodla): "taktik" (tebeşirli saha + X/O + kesikli koşu okları), "defter" (kareli taktik defteri, spiral, kalem çizimi saha, kenardan görünen sarı/kırmızı kart), "tahta" (mıknatıslı taktik tahtası). Varsayılan "auto": slayt adına göre dönüşümlü. Çizimler düşük opaklıkta kalır, metnin okunmasını engellemez; fotoğraf kullanılmaz.
 
 ## 4. Yayına göndermeden önce kontrol listesi
 - [ ] Her kart bağlamsız okunduğunda anlaşılıyor mu?

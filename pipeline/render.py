@@ -43,6 +43,7 @@ CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
 body{width:%(W)spx;height:%(H)spx;overflow:hidden;font-family:Bitter,Georgia,serif;color:#1E3A8A;position:relative;background:#EFE6D2}
 body:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(30,58,138,.12) 1.4px,transparent 1.6px);background-size:9px 9px;mix-blend-mode:multiply}
+.bgart{position:absolute;inset:0}
 .stripes{position:absolute;left:0;right:0;height:%(SH)spx;background:repeating-linear-gradient(90deg,#1E3A8A 0 60px,#2ECC71 60px 120px,#EFE6D2 120px 140px)}
 .wrap{position:absolute;inset:0;padding:%(PT)spx 80px %(PB)spx;display:flex;flex-direction:column}
 .hd{display:flex;align-items:center;gap:14px}
@@ -107,6 +108,65 @@ h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:84px;line-heigh
 .dots i.on{width:44px;background:#1E3A8A;box-shadow:3px 3px 0 #2ECC71}
 .sw{font-family:'Archivo Black',Inter,sans-serif;letter-spacing:.06em;font-size:24px;color:#1E3A8A;white-space:nowrap}
 """
+
+
+# ---------------------------------------------------------------- arka plan çizimleri (kodla, fotoğraf yok)
+import random as _rnd
+BG_KINDS = ["taktik", "defter", "tahta"]
+BG_DEFAULT = "auto"   # slaytta "bg": "taktik" | "defter" | "tahta" | "yok"
+
+def _pitch(x, y, w, h, stroke, sw, op, dash=""):
+    """Dikey futbol sahası çizgileri."""
+    d = f' stroke-dasharray="{dash}"' if dash else ''
+    cx = x + w / 2; pb_w, pb_h = w * .58, h * .16; gb_w, gb_h = w * .27, h * .055
+    return (f'<g fill="none" stroke="{stroke}" stroke-width="{sw}" stroke-opacity="{op}" stroke-linecap="round"{d}>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}"/><line x1="{x}" y1="{y+h/2}" x2="{x+w}" y2="{y+h/2}"/>'
+            f'<circle cx="{cx}" cy="{y+h/2}" r="{w*.14}"/>'
+            f'<rect x="{cx-pb_w/2}" y="{y}" width="{pb_w}" height="{pb_h}"/><rect x="{cx-gb_w/2}" y="{y}" width="{gb_w}" height="{gb_h}"/>'
+            f'<rect x="{cx-pb_w/2}" y="{y+h-pb_h}" width="{pb_w}" height="{pb_h}"/><rect x="{cx-gb_w/2}" y="{y+h-gb_h}" width="{gb_w}" height="{gb_h}"/>'
+            f'<path d="M{cx-w*.11} {y+pb_h} A{w*.12} {w*.12} 0 0 0 {cx+w*.11} {y+pb_h}"/>'
+            f'<path d="M{cx-w*.11} {y+h-pb_h} A{w*.12} {w*.12} 0 0 1 {cx+w*.11} {y+h-pb_h}"/></g>')
+
+def _marks(r, x, y, w, h, n, col, op, sw):
+    out = []
+    for k in range(n):
+        px, py = x + r.uniform(.1, .9) * w, y + r.uniform(.08, .92) * h
+        if k % 2:
+            out.append(f'<circle cx="{px:.0f}" cy="{py:.0f}" r="18" fill="none" stroke="{col}" stroke-width="{sw}" stroke-opacity="{op}"/>')
+        else:
+            out.append(f'<path d="M{px-16:.0f} {py-16:.0f}L{px+16:.0f} {py+16:.0f}M{px+16:.0f} {py-16:.0f}L{px-16:.0f} {py+16:.0f}" stroke="{col}" stroke-width="{sw}" stroke-opacity="{op}" stroke-linecap="round"/>')
+    for k in range(4):  # kesikli koşu okları
+        x1, y1 = x + r.uniform(.15, .85) * w, y + r.uniform(.15, .85) * h
+        x2, y2 = x1 + r.uniform(-260, 260), y1 + r.uniform(-260, 260)
+        cxp, cyp = (x1 + x2) / 2 + r.uniform(-120, 120), (y1 + y2) / 2 + r.uniform(-120, 120)
+        out.append(f'<path d="M{x1:.0f} {y1:.0f} Q{cxp:.0f} {cyp:.0f} {x2:.0f} {y2:.0f}" fill="none" stroke="{col}" stroke-width="{sw}" stroke-opacity="{op}" stroke-dasharray="14 14" stroke-linecap="round" marker-end="url(#ok)"/>')
+    return "".join(out)
+
+def arka_plan(kind, W, H, seed):
+    r = _rnd.Random(seed)
+    arrow = ('<defs><marker id="ok" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">'
+             '<path d="M0 0L10 5L0 10z" fill="#1E3A8A" fill-opacity=".22"/></marker></defs>')
+    if kind == "taktik":   # tebeşirli taktik çizimi
+        body = _pitch(70, 60, W - 140, H - 120, "#1E3A8A", 4, .13) + _marks(r, 70, 60, W - 140, H - 120, 14, "#1E3A8A", .2, 5)
+    elif kind == "defter":  # taktik defteri: kareli kâğıt, spiral, kalem çizimi, hakem kartları
+        grid = (f'<defs><pattern id="kr" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#1E3A8A" stroke-opacity=".08" stroke-width="2"/></pattern></defs>'
+                f'<rect width="{W}" height="{H}" fill="url(#kr)"/><line x1="58" y1="0" x2="58" y2="{H}" stroke="#D7263D" stroke-opacity=".25" stroke-width="3"/>')
+        rings = "".join(f'<circle cx="26" cy="{y}" r="9" fill="#EFE6D2" stroke="#1E3A8A" stroke-opacity=".3" stroke-width="3"/>' for y in range(90, H - 60, 64))
+        sketch = _pitch(W * .42, H * .1, W * .5, H * .62, "#1E3A8A", 3, .16) + _marks(r, W * .42, H * .1, W * .5, H * .62, 10, "#1E3A8A", .22, 4)
+        cards = (f'<g transform="translate({W-58} {H*.40}) rotate(10)"><rect width="120" height="170" rx="12" fill="#F2C230" fill-opacity=".8"/></g>'
+                 f'<g transform="translate({W-44} {H*.40+150}) rotate(-6)"><rect width="120" height="170" rx="12" fill="#D7263D" fill-opacity=".75"/></g>')
+        body = grid + rings + sketch + cards
+    elif kind == "tahta":   # mıknatıslı taktik tahtası
+        pw, ph = W - 160, H - 160
+        board = f'<rect x="60" y="60" width="{W-120}" height="{H-120}" rx="26" fill="none" stroke="#1E3A8A" stroke-opacity=".18" stroke-width="10"/>'
+        turf = f'<rect x="80" y="80" width="{pw}" height="{ph}" fill="#2ECC71" fill-opacity=".10"/>' + "".join(
+            f'<rect x="80" y="{80+k*ph/10:.0f}" width="{pw}" height="{ph/20:.0f}" fill="#2ECC71" fill-opacity=".06"/>' for k in range(10))
+        pucks = "".join(f'<circle cx="{80+r.uniform(.1,.9)*pw:.0f}" cy="{80+r.uniform(.06,.94)*ph:.0f}" r="22" fill="{c}" fill-opacity=".2" stroke="#1E3A8A" stroke-opacity=".18" stroke-width="3"/>'
+                        for c in ["#1E3A8A"] * 6 + ["#2ECC71"] * 6)
+        body = board + turf + _pitch(80, 80, pw, ph, "#FFFFFF", 5, .6) + _pitch(80, 80, pw, ph, "#1E3A8A", 2, .12) + pucks
+    else:
+        return ""
+    return f'<svg class="bgart" width="{W}" height="{H}" viewBox="0 0 {W} {H}" aria-hidden="true">{arrow}{body}</svg>'
 
 def esc(s): return html.escape(str(s if s is not None else ""))
 
@@ -196,7 +256,9 @@ def slide_html(sl, i, page, total):
     src = f'Kaynak: {esc(sl["source"])}' if sl.get("source") else ''
     css = CSS % {"W": W, "H": H, "PT": 250 if story else 110, "PB": 250 if story else 100,
                  "IC": min(max(len(info), 1), 3), "SH": 70 if not story else 60, "DS": 420, "BF": 300}
-    stripes = (f'<div class="stripes" style="top:{150 if story else 0}px"></div>'
+    bgk = sl.get("bg", BG_DEFAULT)
+    if bgk == "auto": bgk = BG_KINDS[(sum(map(ord, sl.get("name") or str(i))) + i) % 3]
+    stripes = arka_plan(bgk, W, H, (sl.get("name") or "") + str(i)) + (f'<div class="stripes" style="top:{150 if story else 0}px"></div>'
                f'<div class="stripes" style="bottom:{150 if story else 0}px"></div>')
     doc = (f'<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>{css}</style></head><body>{stripes}'
            f'<div class="wrap{" st" if story else ""}"><div class="hd">{MARK.format(s=54, id=i)}<span class="brand">FORKAS ARENA</span>{tag}</div>'
