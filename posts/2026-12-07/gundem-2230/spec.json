@@ -1,0 +1,95 @@
+{
+ "slides": [
+  {
+   "name": "01-kasimpasa-goztepe",
+   "type": "story",
+   "tag": "Süper Lig",
+   "kicker": "14. hafta · Pazartesi 7 Aralık · 20.00",
+   "title": "Kasımpaşa 1-1 Göztepe",
+   "text": "Haftanın kapanış maçında Göztepe, 88. dakikada attığı golle 1 puanı aldı.",
+   "info": [
+    [
+     "Gol",
+     "Thiemoko Diarra · 55. dakika (Kasımpaşa)"
+    ],
+    [
+     "Gol",
+     "André Henrique · 88. dakika (Göztepe)"
+    ],
+    [
+     "Devre",
+     "0-0"
+    ]
+   ],
+   "source": "AA Spor, Akşam, Sporx"
+  },
+  {
+   "name": "02-besiktas-fuzul",
+   "type": "story",
+   "tag": "Basketbol",
+   "kicker": "Basketbol Süper Ligi · 10. hafta · Pazartesi 7 Aralık",
+   "title": "Beşiktaş, Bandırma'da kazandı",
+   "text": "Bandırma 80-87 Beşiktaş Fuzul. Devreyi 12 sayı geride kapatan Beşiktaş maçı çevirdi.",
+   "info": [
+    [
+     "Çeyrek",
+     "26-16 · 47-35 · 61-63 · 80-87"
+    ],
+    [
+     "Sayı",
+     "Wilbekin 25 sayı (Beşiktaş)"
+    ],
+    [
+     "Sayı",
+     "Peterson 25 sayı (Bandırma)"
+    ]
+   ],
+   "source": "AA (Haberler.com), Fotomaç"
+  },
+  {
+   "name": "03-kadin-hentbol",
+   "type": "story",
+   "tag": "Hentbol",
+   "kicker": "Kadınlar Avrupa Şampiyonası · Pazartesi 7 Aralık · 18.30",
+   "title": "Ev sahibi Türkiye ana turu kaçırdı",
+   "text": "A Milli Kadın Hentbol Takımı, C Grubu'ndaki son maçında İspanya'ya 40-12 yenildi.",
+   "info": [
+    [
+     "Yer",
+     "Antalya"
+    ],
+    [
+     "Devre",
+     "Türkiye 7 – İspanya 20"
+    ]
+   ],
+   "points": [
+    "Yunanistan'ı 24-22 yenen milliler, turnuva tarihindeki ilk galibiyetini almıştı."
+   ],
+   "source": "AA (SonDakika, Haberler.com)"
+  },
+  {
+   "name": "04-alperen",
+   "type": "story",
+   "tag": "NBA",
+   "kicker": "Houston Rockets · Pazar 6 Aralık (ABD)",
+   "title": "Alperen'den kariyer rekoru",
+   "text": "Alperen Şengün, Phoenix Suns karşısında ilk yarıda 23 sayı atarak kariyerinin en skorer ilk yarısını oynadı.",
+   "info": [
+    [
+     "Skor",
+     "Houston 121 – 110 Phoenix"
+    ],
+    [
+     "Maç",
+     "35 sayı · 12 ribaund · 8 asist"
+    ],
+    [
+     "Seri",
+     "Rockets'ın üst üste 6. galibiyeti"
+    ]
+   ],
+   "source": "AA (Ajansspor), 12punto"
+  }
+ ]
+}
