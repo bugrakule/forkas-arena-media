@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Forkas Arena kart üretici (v2 – PRENSIPLER.md'ye göre).
+"""Forkas Arena kart üretici (v4 – retro maç programı teması, PRENSIPLER.md'ye göre).
 
 Kullanım:  python3 render.py spec.json cikti_klasoru
 spec.json: {"slides": [ {...}, ... ]}  — her slayt bir görsel olur.
@@ -18,7 +18,7 @@ Hikâye (1080x1920): type "story"; title, number, text; isteğe bağlı home/awa
   ya da items (fixtures öğeleri).
 Çıktı: JPEG (Instagram) + PNG. Taşma ya da küçük yazı varsa UYARI basar.
 """
-import html, json, os, sys
+import html, json, os, re, sys
 
 GREEN = "#2ECC71"; BLUE = "#1E3A8A"; NAVY = "#0B1D2A"; WHITE = "#FFFFFF"
 COMP_COLORS = {
@@ -38,79 +38,74 @@ MARK = f'''<svg viewBox="0 0 1080 1080" width="{{s}}" height="{{s}}" aria-hidden
 <g transform="rotate(-20 540 540)"><circle cx="300" cy="540" r="56" fill="{GREEN}" stroke="#fff" stroke-width="12"/></g>
 </g></svg>'''
 
+PAPER = "#EFE6D2"; INK = "#2B2B2B"
 CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:%(W)spx;height:%(H)spx;overflow:hidden;font-family:Inter,'Helvetica Neue',Arial,sans-serif;color:#F4F7FF;position:relative;
- background:radial-gradient(900px 700px at 100%% -5%%,rgba(46,204,113,.30),transparent 60%%),
-            radial-gradient(1000px 900px at -10%% 105%%,rgba(46,98,255,.38),transparent 60%%),
-            linear-gradient(170deg,#0C1D44 0%%,#081430 55%%,#050B1A 100%%)}
-body:before{content:"";position:absolute;inset:0;opacity:.5;
- background-image:linear-gradient(rgba(255,255,255,.035) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.035) 1.5px,transparent 1.5px);
- background-size:90px 90px;-webkit-mask-image:linear-gradient(180deg,#000 0%%,transparent 70%%)}
-.wrap{position:absolute;inset:0;padding:%(PT)spx 84px %(PB)spx;display:flex;flex-direction:column}
-.hd{display:flex;align-items:center;gap:16px}
-.brand{font-family:'Inter Display',Inter;font-weight:800;font-size:24px;letter-spacing:.22em;color:#fff}
-.tag{margin-left:auto;border:2px solid rgba(46,204,113,.65);color:#5BE38F;font-weight:700;font-size:24px;letter-spacing:.12em;padding:10px 22px;border-radius:999px;text-transform:uppercase;white-space:nowrap;background:rgba(46,204,113,.08)}
-.kicker{margin-top:64px;display:flex;align-items:center;gap:16px;color:#5BE38F;font-weight:700;font-size:26px;letter-spacing:.16em;text-transform:uppercase}
-.kicker:before{content:"";width:44px;height:4px;border-radius:2px;background:#2ECC71}
-.main{flex:1;display:flex;flex-direction:column;margin-top:22px;min-height:0}
+body{width:%(W)spx;height:%(H)spx;overflow:hidden;font-family:Bitter,Georgia,serif;color:#1E3A8A;position:relative;background:#EFE6D2}
+body:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(30,58,138,.12) 1.4px,transparent 1.6px);background-size:9px 9px;mix-blend-mode:multiply}
+.stripes{position:absolute;left:0;right:0;height:%(SH)spx;background:repeating-linear-gradient(90deg,#1E3A8A 0 60px,#2ECC71 60px 120px,#EFE6D2 120px 140px)}
+.wrap{position:absolute;inset:0;padding:%(PT)spx 80px %(PB)spx;display:flex;flex-direction:column}
+.hd{display:flex;align-items:center;gap:14px}
+.brand{font-family:'Archivo Black',Inter,sans-serif;font-size:26px;letter-spacing:.12em;color:#1E3A8A}
+.tag{margin-left:auto;font-family:'Archivo Black',Inter,sans-serif;font-size:24px;letter-spacing:.12em;text-transform:uppercase;color:#1E3A8A;white-space:nowrap}
+.kicker{align-self:flex-start;margin-top:34px;background:#1E3A8A;color:#EFE6D2;font-family:'Archivo Black',Inter,sans-serif;font-size:26px;letter-spacing:.12em;text-transform:uppercase;padding:10px 22px;transform:rotate(-1.5deg);max-width:100%%;line-height:1.35}
+.main{flex:1;display:flex;flex-direction:column;margin-top:44px;min-height:0}
 .main.mid{justify-content:center}
-.st .hd,.st .kicker{zoom:1.3}
-.st .main{zoom:1.18}
-.st .ft{zoom:1.25}
+.st .hd,.st .kicker{zoom:1.25}
+.st .main{zoom:1.15}
+.st .ft{zoom:1.2}
 .st .info{grid-template-columns:1fr}
-.st .info div{display:flex;align-items:baseline;gap:20px;padding:18px 24px}
-.st .info small{width:110px;flex:none}
-.st .info b{margin-top:0}
-h1{font-family:'Inter Display',Inter;font-weight:900;font-size:104px;line-height:.98;letter-spacing:-.035em}
-h2{font-family:'Inter Display',Inter;font-weight:900;font-size:66px;line-height:1.04;letter-spacing:-.03em;margin-bottom:40px}
-.sub{font-size:36px;line-height:1.45;color:#AFC0E3;font-weight:500;margin-top:32px}
-.hl{margin-top:44px;display:flex;flex-direction:column;gap:16px}
-.hl div{display:flex;flex-direction:column;gap:8px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.10);border-radius:26px;padding:22px 30px}
-.hl b{font-size:26px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#5BE38F}
-.hl span{font-size:36px;font-weight:600;line-height:1.3}
-.day{font-size:26px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8FA6D4;margin:34px 0 14px}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:150px;line-height:.9;text-transform:uppercase;color:#1E3A8A;text-shadow:6px 6px 0 #2ECC71;letter-spacing:.005em}
+h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:84px;line-height:.95;text-transform:uppercase;color:#1E3A8A;text-shadow:4px 4px 0 #2ECC71;margin-bottom:30px}
+.sub{font-weight:600;font-size:36px;line-height:1.38;color:#2B2B2B;margin-top:36px}
+.hl{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-top:30px}
+.hl div{border:4px solid #1E3A8A;background:rgba(255,255,255,.35);padding:16px 22px}
+.hl b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:74px;line-height:1;color:#1E3A8A}
+.hl b small{font-size:36px;color:#2ECC71;margin-left:8px;-webkit-text-stroke:1px #1E3A8A;text-transform:uppercase}
+.hl span{display:block;font-weight:600;font-size:26px;line-height:1.3;color:#2B2B2B;margin-top:4px}
+.day{font-family:'Archivo Black',Inter,sans-serif;font-size:26px;letter-spacing:.12em;text-transform:uppercase;color:#1E3A8A;margin:30px 0 12px;border-bottom:3px solid #1E3A8A;padding-bottom:6px}
 .day:first-child{margin-top:0}
-.m{display:flex;gap:30px;align-items:center;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.10);border-radius:28px;padding:26px 32px;margin-bottom:18px}
-.m .when{width:150px;flex:none;display:flex;flex-direction:column;gap:6px;padding-right:26px;border-right:2px solid rgba(255,255,255,.10)}
-.m .when .tm{font-family:Anton,Impact,sans-serif;font-size:58px;line-height:1;color:#fff;letter-spacing:.01em}
-.m .when .dd{font-size:26px;font-weight:600;color:#8FA6D4;line-height:1.2}
+.m{display:flex;gap:26px;align-items:center;border:4px solid #1E3A8A;background:rgba(255,255,255,.35);padding:20px 24px;margin-bottom:16px}
+.m .when{width:150px;flex:none;display:flex;flex-direction:column;gap:4px;padding-right:22px;border-right:3px dashed #1E3A8A}
+.m .when .tm{font-family:Anton,Impact,sans-serif;font-size:60px;line-height:1;color:#1E3A8A}
+.m .when .dd{font-weight:700;font-size:24px;color:#2B2B2B;line-height:1.2}
 .m .what{flex:1;min-width:0}
-.lbl{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
-.lbl:before{content:"";width:14px;height:14px;border-radius:50%%;background:var(--c);box-shadow:0 0 18px var(--c)}
-.teams{font-family:'Inter Display',Inter;font-size:42px;font-weight:800;margin-top:10px;line-height:1.12;letter-spacing:-.01em}
-.note{font-size:26px;color:#9FB2D9;margin-top:8px;font-weight:500;line-height:1.35}
-.c{display:flex;align-items:center;gap:28px;padding:20px 28px;margin-bottom:12px;background:rgba(255,255,255,.045);border:1.5px solid rgba(255,255,255,.08);border-radius:22px}
-.c .t{width:110px;flex:none;font-family:Anton,Impact,sans-serif;font-size:44px;line-height:1;color:#5BE38F}
-.c .n{flex:1;font-family:'Inter Display',Inter;font-size:40px;font-weight:700}
-.c .x{font-size:24px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0B1D2A;background:#FFD166;padding:8px 14px;border-radius:12px}
-.chip{display:inline-flex;align-self:flex-start}
-.vs{display:flex;flex-direction:column;gap:10px;margin:26px 0 36px}
-.vs .tm{font-family:'Inter Display',Inter;font-size:92px;font-weight:900;line-height:.95;letter-spacing:-.035em}
-.vs .v{align-self:flex-start;font-size:26px;font-weight:800;color:#0B1D2A;background:#2ECC71;letter-spacing:.14em;padding:6px 16px;border-radius:10px}
+.lbl{display:flex;align-items:center;gap:12px;font-family:'Archivo Black',Inter,sans-serif;font-size:24px;letter-spacing:.1em;text-transform:uppercase;color:#1E3A8A}
+.lbl:before{content:"";width:18px;height:18px;background:var(--c);border:3px solid #1E3A8A;flex:none}
+.teams{font-family:Anton,Impact,sans-serif;font-size:48px;line-height:1.05;text-transform:uppercase;color:#1E3A8A;margin-top:8px}
+.note{font-weight:600;font-size:26px;color:#2B2B2B;margin-top:6px;line-height:1.3}
+.c{display:flex;align-items:center;gap:24px;padding:16px 0;border-bottom:3px dashed #1E3A8A}
+.c .t{width:120px;flex:none;font-family:Anton,Impact,sans-serif;font-size:50px;line-height:1;color:#1E3A8A;text-shadow:3px 3px 0 #2ECC71}
+.c .n{flex:1;font-weight:700;font-size:36px;color:#2B2B2B;line-height:1.25}
+.c .x{font-family:'Archivo Black',Inter,sans-serif;font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:#EFE6D2;background:#1E3A8A;padding:8px 12px}
+.vs{display:flex;flex-direction:column;gap:12px;margin:22px 0 30px}
+.vs .tm{font-family:Anton,Impact,sans-serif;font-size:110px;line-height:.92;text-transform:uppercase;color:#1E3A8A;text-shadow:5px 5px 0 #2ECC71}
+.vs .v{align-self:flex-start;width:84px;height:84px;border-radius:50%%;background:#2ECC71;border:4px solid #1E3A8A;color:#1E3A8A;font-family:'Archivo Black',Inter,sans-serif;font-size:30px;display:flex;align-items:center;justify-content:center}
 .info{display:grid;grid-template-columns:repeat(%(IC)s,1fr);gap:16px}
-.info div{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.10);border-radius:24px;padding:22px 24px}
-.info small{display:block;font-size:24px;color:#8FA6D4;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.info b{display:block;font-size:34px;font-weight:700;margin-top:10px;line-height:1.2}
-.pts{font-size:34px;margin-top:38px;display:flex;flex-direction:column;gap:20px}
-.pts div{display:flex;gap:20px;font-size:inherit;line-height:1.45;font-weight:500;color:#D5DEF2}
-.pts div:before{content:"";flex:none;width:12px;height:12px;border-radius:50%%;background:#2ECC71;margin-top:.62em}
-.bigw{display:flex;align-items:baseline;gap:24px}
-.unit{font-family:'Inter Display',Inter;font-weight:900;font-size:88px;color:#5BE38F;letter-spacing:-.02em}
-.big{font-family:Anton,Impact,sans-serif;font-size:380px;line-height:.9;letter-spacing:-.01em;background:linear-gradient(180deg,#7CF2AA 0%%,#2ECC71 60%%,#1FA85A 100%%);-webkit-background-clip:text;color:transparent}
-.label{font-family:'Inter Display',Inter;font-weight:800;font-size:54px;line-height:1.12;letter-spacing:-.02em;margin-top:28px}
-.p{font-size:36px;line-height:1.5;color:#D5DEF2;font-weight:500;margin-top:28px}
-.row{display:flex;align-items:center;gap:26px;padding:24px 0;border-bottom:1.5px solid rgba(255,255,255,.10);font-size:40px;font-weight:600}
-.row .r{min-width:70px;height:70px;padding:0 14px;border-radius:35px;background:#2ECC71;color:#0B1D2A;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px;flex:none}
-.row .n{flex:1}.row .v{font-weight:800;color:#5BE38F}
-.q{margin-top:auto;display:flex;align-items:center;gap:20px;background:#2ECC71;color:#06140C;font-family:'Inter Display',Inter;font-weight:800;font-size:36px;line-height:1.25;padding:28px 34px;border-radius:28px}
-.q:before{content:"?";flex:none;width:56px;height:56px;border-radius:50%%;background:#06140C;color:#2ECC71;display:flex;align-items:center;justify-content:center;font-size:34px}
-.ft{display:flex;align-items:center;gap:24px;padding-top:26px;margin-top:26px;font-size:24px;color:#8FA6D4;font-weight:500}
+.info div{border:4px solid #1E3A8A;background:rgba(255,255,255,.35);padding:16px 20px}
+.info small{display:block;font-family:'Archivo Black',Inter,sans-serif;font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:#1E3A8A}
+.info b{display:block;font-weight:700;font-size:32px;color:#2B2B2B;margin-top:6px;line-height:1.25}
+.pts{font-size:33px;margin-top:30px;display:flex;flex-direction:column}
+.pts div{font-weight:600;line-height:1.4;color:#2B2B2B;padding:14px 0;border-top:3px dashed #1E3A8A}
+.pts div:last-child{border-bottom:3px dashed #1E3A8A}
+.bigw{display:flex;align-items:center;gap:40px}
+.disc{flex:none;width:%(DS)spx;height:%(DS)spx;border-radius:50%%;background:#1E3A8A;box-shadow:14px 14px 0 #2ECC71;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.big{font-family:Anton,Impact,sans-serif;font-size:%(BF)spx;line-height:.92;color:#EFE6D2}
+.unit{font-family:'Archivo Black',Inter,sans-serif;font-size:34px;letter-spacing:.3em;padding-left:.3em;color:#2ECC71;text-transform:uppercase}
+.label{font-family:Anton,Impact,sans-serif;font-size:70px;line-height:1;text-transform:uppercase;color:#1E3A8A;flex:1}
+.p{font-weight:600;font-size:34px;line-height:1.42;color:#2B2B2B;margin-top:24px}
+.row{display:flex;align-items:center;gap:24px;padding:18px 0;border-bottom:3px dashed #1E3A8A}
+.row .r{min-width:70px;height:70px;padding:0 12px;border-radius:35px;background:#1E3A8A;color:#EFE6D2;display:flex;align-items:center;justify-content:center;font-family:'Archivo Black',Inter,sans-serif;font-size:28px;flex:none}
+.row .n{flex:1;font-weight:700;font-size:38px;color:#2B2B2B}
+.row .v{font-family:Anton,Impact,sans-serif;font-size:52px;color:#1E3A8A;text-shadow:3px 3px 0 #2ECC71}
+.q{margin-top:auto;display:flex;align-items:center;gap:20px;background:#1E3A8A;color:#EFE6D2;font-weight:700;font-size:34px;line-height:1.3;padding:24px 28px;box-shadow:10px 10px 0 #2ECC71}
+.q:before{content:"?";flex:none;width:60px;height:60px;border-radius:50%%;background:#2ECC71;color:#1E3A8A;font-family:Anton,Impact,sans-serif;display:flex;align-items:center;justify-content:center;font-size:40px}
+.ft{display:flex;align-items:center;gap:22px;padding-top:22px;margin-top:22px;font-size:24px;color:#3A3A3A;font-weight:600}
 .ft .src{flex:1;line-height:1.35}
 .dots{display:flex;gap:8px;align-items:center}
-.dots i{width:12px;height:12px;border-radius:6px;background:rgba(255,255,255,.25)}
-.dots i.on{width:40px;background:#2ECC71}
-.sw{font-weight:700;color:#fff;white-space:nowrap}
+.dots i{width:16px;height:16px;background:rgba(30,58,138,.25)}
+.dots i.on{width:44px;background:#1E3A8A;box-shadow:3px 3px 0 #2ECC71}
+.sw{font-family:'Archivo Black',Inter,sans-serif;letter-spacing:.06em;font-size:24px;color:#1E3A8A;white-space:nowrap}
 """
 
 def esc(s): return html.escape(str(s if s is not None else ""))
@@ -139,7 +134,11 @@ def slide_html(sl, i, page, total):
     W, H = 1080, (1920 if story else 1350)
     info = sl.get("info") or []
     if t == "cover":
-        hl = "".join(f'<div><b>{esc(a)}</b><span>{esc(b)}</span></div>' for a, b in sl.get("highlights", []))
+        def _hb(a):
+            a = str(a); k = a.split(" ", 1)
+            num = len(k) == 2 and re.fullmatch(r"[\d.,+%-]+", k[0]) and not k[0].endswith(".") and len(k[1]) <= 8
+            return f'{esc(k[0])}<small>{esc(k[1])}</small>' if num else esc(a)
+        hl = "".join(f'<div><b>{_hb(a)}</b><span>{esc(b)}</span></div>' for a, b in sl.get("highlights", []))
         body = f'<h1>{esc(sl.get("title"))}</h1><div class="sub">{esc(sl.get("subtitle"))}</div>' + (f'<div class="hl">{hl}</div>' if hl else '')
     elif t == "fixtures":
         g = "".join(fixture_item(it, gr.get("day")) for gr in sl["groups"] for it in gr["items"])
@@ -159,7 +158,7 @@ def slide_html(sl, i, page, total):
                 + info_grid(info) + points(sl.get("points")))
     elif t == "stat":
         unit = f'<span class="unit">{esc(sl["unit"])}</span>' if sl.get("unit") else ''
-        body = (f'<div class="bigw"><div class="big">{esc(sl.get("number"))}</div>{unit}</div><div class="label">{esc(sl.get("label"))}</div>'
+        body = (f'<div class="bigw"><div class="disc"><div class="big">{esc(sl.get("number"))}</div>{unit}</div><div class="label">{esc(sl.get("label"))}</div></div>'
                 + (f'<div class="p">{esc(sl.get("text"))}</div>' if sl.get("text") else '') + points(sl.get("points")))
     elif t == "list":
         rows = "".join(f'<div class="row"><div class="r">{esc(r[0])}</div><div class="n">{esc(r[1])}</div><div class="v">{esc(r[2])}</div></div>' for r in sl.get("rows", []))
@@ -167,14 +166,14 @@ def slide_html(sl, i, page, total):
     elif t == "text":
         body = f'<h2>{esc(sl.get("title"))}</h2><div class="p">{esc(sl.get("text"))}</div>'
     elif story:
-        parts = f'<h1 style="font-size:96px">{esc(sl.get("title"))}</h1>' if sl.get("title") else ''
+        parts = f'<h1 style="font-size:112px">{esc(sl.get("title"))}</h1>' if sl.get("title") else ''
         if sl.get("home"):
             parts += (f'<div class="lbl" style="--c:{col(sl.get("comp"))};margin-top:30px">{esc(sl.get("comp"))}</div>'
-                      f'<div class="vs"><div class="tm" style="font-size:110px">{esc(sl["home"])}</div><div class="v">VS</div><div class="tm" style="font-size:110px">{esc(sl["away"])}</div></div>')
+                      f'<div class="vs"><div class="tm" style="font-size:120px">{esc(sl["home"])}</div><div class="v">VS</div><div class="tm" style="font-size:120px">{esc(sl["away"])}</div></div>')
         if sl.get("number"):
-            parts += f'<div class="big" style="font-size:230px;margin-top:30px">{esc(sl["number"])}</div>'
+            parts += f'<div class="disc" style="width:380px;height:380px;margin-top:34px"><div class="big" style="font-size:250px">{esc(sl["number"])}</div></div>'
         if sl.get("text"):
-            parts += f'<div class="p" style="font-size:48px">{esc(sl["text"])}</div>'
+            parts += f'<div class="p" style="font-size:44px">{esc(sl["text"])}</div>'
         if sl.get("items"):
             parts += '<div style="margin-top:36px">' + "".join(fixture_item(it) for it in sl["items"]) + '</div>'
         if info:
@@ -195,10 +194,12 @@ def slide_html(sl, i, page, total):
         nxt = '<span class="sw">Kaydır →</span>' if page < total else ''
         pg = f'{nxt}<span class="dots">{dots}</span>'
     src = f'Kaynak: {esc(sl["source"])}' if sl.get("source") else ''
-    css = CSS % {"W": W, "H": H, "F": 32, "PT": 250 if story else 70, "PB": 250 if story else 60,
-                 "IC": min(max(len(info), 1), 3)}
-    doc = (f'<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>{css}</style></head><body>'
-           f'<div class="wrap{" st" if story else ""}"><div class="hd">{MARK.format(s=60, id=i)}<span class="brand">FORKAS ARENA</span>{tag}</div>'
+    css = CSS % {"W": W, "H": H, "PT": 250 if story else 110, "PB": 250 if story else 100,
+                 "IC": min(max(len(info), 1), 3), "SH": 70 if not story else 60, "DS": 420, "BF": 300}
+    stripes = (f'<div class="stripes" style="top:{150 if story else 0}px"></div>'
+               f'<div class="stripes" style="bottom:{150 if story else 0}px"></div>')
+    doc = (f'<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>{css}</style></head><body>{stripes}'
+           f'<div class="wrap{" st" if story else ""}"><div class="hd">{MARK.format(s=54, id=i)}<span class="brand">FORKAS ARENA</span>{tag}</div>'
            f'{kicker}<div class="main{" mid" if t in ("stat","story") else ""}">{body}</div>'
            f'<div class="ft"><span class="src">{src}</span>{pg}</div></div></body></html>')
     return W, H, doc

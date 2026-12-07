@@ -19,21 +19,22 @@ Kart **3 saniyede anlaşılmalı** ve kaydırırken durdurmalı. Okur bağlamı 
 ## 3. Tasarım prensipleri
 1. **Hiyerarşi:** üst bilgi (marka + seri etiketi) → bağlam satırı (tarih/kapsam) → başlık → içerik → alt bilgi (kaynak, sayfa no, "Kaydır").
 2. **İçerik yukarıdan başlar,** sayfayı dengeli doldurur. Dekor içerik alanını yemez; büyük dekoratif şekiller, metnin kaçmak zorunda kaldığı boş alanlar yok.
-3. **Okunabilirlik:** gövde metni post'ta en az 32 px, ikincil bilgi (etiket, kaynak) en az 24 px; hikâyede +4 px. Yüksek kontrast (koyu zemin üzerinde beyaz/açık).
+3. **Okunabilirlik:** gövde metni post'ta en az 32 px, ikincil bilgi (etiket, kaynak) en az 24 px; hikâyede +4 px. Yüksek kontrast (krem kâğıt zemin üzerinde lacivert/koyu metin).
 4. **Başlık en fazla 2 satır;** satır içi taşma, kesilen yazı, üst üste binme yok.
 5. **Renk kodu tutarlı:** turnuva/spor etiketleri her zaman aynı renk (render.py › COMP_COLORS).
 6. **Carousel:** her kartta ilerleme noktaları; kapak ve iç kartlarda "Kaydır →", son kartta okura soru.
 7. **Hikâye güvenli alanı:** üst ve alt 250 px'te önemli bilgi yok.
 8. **Görsel malzeme:** yalnızca `pipeline/render.py`; fotoğraf, kulüp/lig logosu, yapay zekâ görseli yok.
 
-## 3b. Görsel dil (v3, 7 Aralık 2026)
-- Koyu lacivert zemin, sağ üstte yeşil, sol altta mavi yumuşak ışık; ince ızgara dokusu. Düz renk blokları ve büyük dekoratif daireler yok.
-- Başlıklar Inter Display (900), gövde Inter, saat ve büyük rakamlar Anton.
-- Bilgi, ince kenarlı yarı saydam kartlarda; kartlar arasında en az 12-18 px, bölümler arasında 30 px üstü boşluk. Yazılar birbirine yapışmaz; satır aralığı gövdede 1.4-1.5.
-- Maç kartı: solda saat + gün (ayrı sütun), sağda renkli turnuva etiketi, karşılaşma, yer/aşama.
-- Büyük rakamın yanında birimi (gol, puan) yazılır; etiket "gol: …" gibi önekle başlamaz.
-- Bir kartta en fazla 4-5 maç kartı ya da 5-6 sıkı satır; fazlası yeni karta bölünür. Kart yarı boş kalırsa bağlam maddeleri (puan durumu vb.) eklenir.
-- Alt bilgi: kaynak solda, "Kaydır →" ve ilerleme noktaları sağda.
+## 3b. Görsel dil (v4 – retro maç programı, 7 Aralık 2026)
+- Krem kâğıt zemin (#EFE6D2) ve ince baskı noktası dokusu; postta üst ve alt kenarda, hikâyede güvenli alanın hemen dışında mavi-yeşil forma çizgileri.
+- Başlıklar Anton, büyük harf, Forkas mavisi, yeşil kaydırılmış gölge. Gövde Bitter; etiket ve üst bilgi Archivo Black.
+- Bağlam satırı (kicker) hafif eğik lacivert etiket; seri etiketi üst bilginin sağında.
+- Bilgi kutuları 4 px lacivert çerçeveli, düz; maddeler kesikli çizgilerle ayrılır. Parlak gradyan, neon kenar, bulanık ışık yok.
+- Büyük rakam, yeşil gölgeli lacivert disk içinde; birimi diskin altında yazılır.
+- Maç kartı: solda saat (Anton) + gün, kesikli ayraç, sağda turnuva etiketi (renk kodlu kare), karşılaşma, yer/aşama.
+- Bir kartta en fazla 4 maç kartı ya da 5-6 sıkı satır; fazlası yeni karta bölünür.
+- Alt bilgi: kaynak solda, "Kaydır →" ve kare ilerleme işaretleri sağda.
 
 ## 4. Yayına göndermeden önce kontrol listesi
 - [ ] Her kart bağlamsız okunduğunda anlaşılıyor mu?
