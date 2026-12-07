@@ -1,7 +1,86 @@
-{"slides":[
-{"name":"01-kapak","type":"cover","tag":"Haftanın Rakamları","title":"Süper Lig 14. haftanın sayıları","subtitle":"Gol yağmuru, zirvede tek puan ve ligin en sağlam savunması. Kasımpaşa-Göztepe maçı bu akşam oynanacak.","source":"AA, Hürriyet, Ajansspor, DHA"},
-{"name":"02-besiktas","type":"stat","tag":"Haftanın Rakamları","number":"6","label":"Beşiktaş'ın Samsunspor'a attığı gol","text":"Beşiktaş Samsunspor'u 6-2 yendi. İkinci yarıda oyuna giren Fabio Miretti 3 gol attı.","source":"Hürriyet"},
-{"name":"03-golcu","type":"stat","tag":"Haftanın Rakamları","number":"13","label":"Vlahovic'in bu sezonki gol sayısı","text":"Dusan Vlahovic 12 maçta 13 gole ulaştı. Fenerbahçe'de Mason Greenwood da 24 maçta 13 gol, 6 asistte.","source":"Hürriyet, Ajansspor"},
-{"name":"04-zirve","type":"stat","tag":"Haftanın Rakamları","number":"1","label":"Zirvedeki puan farkı","text":"Galatasaray Çaykur Rizespor'u 3-2 yenip 35 puana çıktı. Trabzonspor Çorum FK'yı 3-0 geçip 34 puana yükseldi.","source":"DHA, Hürriyet"},
-{"name":"05-savunma","type":"stat","tag":"Haftanın Rakamları","number":"8","label":"Trabzonspor'un 14 maçta yediği gol","text":"Ligin en az gol yiyen takımı Trabzonspor. En golcü takım ise 36 golle Fenerbahçe.","source":"AA, Hürriyet, Politikam"}
-]}
+{
+ "slides": [
+  {
+   "name": "01-kapak",
+   "type": "cover",
+   "tag": "Haftanın Rakamları",
+   "kicker": "Süper Lig · 14. hafta",
+   "title": "14. haftanın rakamları",
+   "subtitle": "Gol yağmuru, zirvede tek puan fark ve ligin en sağlam savunması.",
+   "highlights": [
+    [
+     "6 gol",
+     "Beşiktaş'ın Samsunspor'a attığı gol"
+    ],
+    [
+     "13 gol",
+     "Vlahovic'in sezondaki gol sayısı"
+    ],
+    [
+     "1 puan",
+     "Galatasaray ile Trabzonspor arası"
+    ],
+    [
+     "8 gol",
+     "Trabzonspor'un 14 maçta yediği gol"
+    ]
+   ],
+   "source": "AA, Hürriyet, Ajansspor, DHA"
+  },
+  {
+   "name": "02-besiktas",
+   "type": "stat",
+   "tag": "Haftanın Rakamları",
+   "kicker": "Beşiktaş 6-2 Samsunspor · 6 Aralık",
+   "number": "6",
+   "label": "gol: Beşiktaş, Samsunspor karşısında",
+   "points": [
+    "Fabio Miretti ikinci yarıda oyuna girdi ve 3 gol attı.",
+    "Samsunspor, 45. dakikada Joe Mendes'in kırmızı kartıyla 10 kişi kaldı.",
+    "Beşiktaş 6 maçtır yenilmiyor, 29 puanla 3. sırada."
+   ],
+   "source": "Hürriyet, Politikam"
+  },
+  {
+   "name": "03-golcu",
+   "type": "stat",
+   "tag": "Haftanın Rakamları",
+   "kicker": "Gol krallığı yarışı",
+   "number": "13",
+   "label": "gol: Vlahovic bu sezon 12 maçta",
+   "points": [
+    "Beşiktaş'ın golcüsü Samsunspor maçının ilk golünü 19. dakikada attı.",
+    "Fenerbahçe'de Mason Greenwood da bu sezon 24 maçta 13 gol, 6 asiste ulaştı."
+   ],
+   "source": "Hürriyet, Ajansspor"
+  },
+  {
+   "name": "04-zirve",
+   "type": "stat",
+   "tag": "Haftanın Rakamları",
+   "kicker": "Şampiyonluk yarışı",
+   "number": "1",
+   "label": "puan fark: Galatasaray 35, Trabzonspor 34",
+   "points": [
+    "Galatasaray, Çaykur Rizespor'u 3-2 yendi ve 35 puana çıktı. Barış Alper Yılmaz 2 gol attı.",
+    "Trabzonspor, Çorum FK'yı 3-0 geçti ve 34 puana yükseldi.",
+    "Üçüncü sıradaki Beşiktaş 29 puanda."
+   ],
+   "source": "DHA, Hürriyet, Politikam"
+  },
+  {
+   "name": "05-savunma",
+   "type": "stat",
+   "tag": "Haftanın Rakamları",
+   "kicker": "Savunma ve hücum",
+   "number": "8",
+   "label": "gol: Trabzonspor 14 maçta yalnızca bu kadar yedi",
+   "points": [
+    "Ligin en az gol yiyen takımı Trabzonspor.",
+    "En golcü takım 36 golle Fenerbahçe; Beşiktaş 34 golle ikinci."
+   ],
+   "question": "Sence zirve yarışını kim önde bitirir?",
+   "source": "AA, Hürriyet, Politikam"
+  }
+ ]
+}

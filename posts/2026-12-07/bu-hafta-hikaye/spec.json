@@ -1,3 +1,30 @@
-{"slides":[
-{"name":"01-duyuru","type":"story","tag":"Yeni gönderi","title":"Bu Hafta yayında","number":"13","text":"13 Aralık'a kadar Avrupa kupaları, Süper Lig, EuroLeague ve UFC takvimi profilde. Kaydet, kaçırma.","source":"CNN Türk, Milliyet, gazeteler.info.tr"}
-]}
+{
+ "slides": [
+  {
+   "name": "01-duyuru",
+   "type": "story",
+   "tag": "Yeni gönderi",
+   "kicker": "7–13 Aralık 2026",
+   "title": "Haftanın takvimi yayında",
+   "text": "Avrupa kupaları, Süper Lig, EuroLeague ve UFC profilde.",
+   "items": [
+    {
+     "comp": "Şampiyonlar Ligi",
+     "time": "Salı 23.00",
+     "teams": "AEK Atina – Galatasaray"
+    },
+    {
+     "comp": "EuroLeague",
+     "time": "Per 20.45",
+     "teams": "Fenerbahçe – Anadolu Efes"
+    },
+    {
+     "comp": "Süper Lig",
+     "time": "Pazar 19.00",
+     "teams": "Fenerbahçe – Trabzonspor"
+    }
+   ],
+   "source": "CNN Türk, gazeteler.info.tr, GZT"
+  }
+ ]
+}

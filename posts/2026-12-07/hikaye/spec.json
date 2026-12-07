@@ -1,4 +1,41 @@
-{"slides":[
-{"name":"01-duyuru","type":"story","tag":"Yeni gönderi","title":"Haftanın Rakamları yayında","number":"6","text":"Süper Lig 14. haftanın öne çıkan sayıları profilde. Kaydır, 4 rakamı gör.","source":"AA, Hürriyet, Ajansspor, DHA"},
-{"name":"02-bu-aksam","type":"story","tag":"Bu akşam","title":"Kasımpaşa – Göztepe","number":"20.00","text":"Süper Lig 14. haftanın kapanış maçı. Recep Tayyip Erdoğan Stadyumu, beIN SPORTS 1.","source":"Ajansspor, Spor Ekranı"}
-]}
+{
+ "slides": [
+  {
+   "name": "01-duyuru",
+   "type": "story",
+   "tag": "Yeni gönderi",
+   "kicker": "Süper Lig · 14. hafta",
+   "title": "Haftanın rakamları yayında",
+   "number": "6 gol",
+   "text": "Beşiktaş, Samsunspor'u 6-2 yendi. Haftanın diğer 3 rakamı profilde.",
+   "source": "Hürriyet"
+  },
+  {
+   "name": "02-bu-aksam",
+   "type": "story",
+   "tag": "Bu akşam",
+   "kicker": "Pazartesi 7 Aralık · 14. hafta",
+   "comp": "Süper Lig",
+   "home": "Kasımpaşa",
+   "away": "Göztepe",
+   "info": [
+    [
+     "Saat",
+     "20.00 TSİ"
+    ],
+    [
+     "Stat",
+     "Recep Tayyip Erdoğan"
+    ],
+    [
+     "Yayın",
+     "beIN SPORTS 1"
+    ]
+   ],
+   "points": [
+    "Kasımpaşa 23 puanla 8., Göztepe 18 puanla 10. sırada."
+   ],
+   "source": "Ajansspor, Spor Ekranı"
+  }
+ ]
+}

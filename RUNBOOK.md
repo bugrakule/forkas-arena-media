@@ -3,6 +3,7 @@
 Bu repo @forkasarena Instagram hesabının otomatik içerik hattıdır. Zamanlanmış görevler bu dosyayı okuyup uygular.
 
 ## Kurallar (her çalışmada)
+0. **`PRENSIPLER.md` bağlayıcıdır.** İçerik ve tasarım prensiplerini oku; önizlemeden önce oradaki kontrol listesini uygula.
 1. **Rakam uydurma.** Her sayı, isim, tarih ve sonuç bu çalışmada açılan bir kaynak sayfasında açıkça geçmeli (WebSearch + WebFetch). Doğrulayamadığın bilgiyi kullanma; gerekiyorsa daha az kartla çık.
 2. **Kaynak satırı zorunlu.** Her kartın `source` alanına kaynağın adını yaz (ör. "TFF", "AA Spor").
 3. **Görsel yalnızca `pipeline/render.py` ile.** Yapay zekâ görseli, fotoğraf, kulüp/lig logosu kullanma. `is_ai_generated` gönderme.
@@ -19,8 +20,8 @@ Ayrıntılar `config/seriler.json` › `gunluk_akis`. Eski tema serileri `tema_s
 ## Akış
 1. Bugünün gününü ve çalışmanın sabah mı akşam mı olduğunu bul, `config/seriler.json` › `gunluk_akis` içinden formatı oku.
 2. Kaynakları tara, kullanılacak bilgileri kaynak linkleriyle not al.
-3. `posts/YYYY-MM-DD/<slug>/spec.json` yaz (slug: `sporda-bugun`, `bu-hafta`, `gunun-ozeti`, hikâyeler için `<slug>-hikaye`) (render.py'nin slayt formatı; post slaytları cover/stat/list/text, hikâyeler story).
-4. `python3 pipeline/render.py posts/.../spec.json posts/.../` ile JPEG'leri üret ve PNG'lerine bakarak kontrol et (taşma, okunmayan yazı).
+3. `posts/YYYY-MM-DD/<slug>/spec.json` yaz (slug: `sporda-bugun`, `bu-hafta`, `gunun-ozeti`, hikâyeler için `<slug>-hikaye`) (render.py v2 slayt türleri: cover, fixtures, compact, spotlight, stat, list, text, story; alanlar render.py başındaki açıklamada).
+4. `python3 pipeline/render.py posts/.../spec.json posts/.../` ile JPEG'leri üret. Komut `UYARI` basarsa (taşma, kesilme, büyük boşluk) düzelt ve yeniden üret; sonra PNG'lere bakarak PRENSIPLER kontrol listesini uygula.
 5. Açıklama metnini (caption) yaz: 1-3 kısa cümle + soru, sonra kaynak linkleri, sonra 5-8 hashtag.
 6. Commit + push (`main`). Görsel linki: `https://raw.githubusercontent.com/bugrakule/forkas-arena-media/main/<yol>`.
 7. Kullanıcıya önizlemeyi (PNG'ler + caption + kaynaklar) gönder ve AskUserQuestion ile sor: Paylaş / Düzelt / İptal.
@@ -30,4 +31,4 @@ Ayrıntılar `config/seriler.json` › `gunluk_akis`. Eski tema serileri `tema_s
 ## Görsel ölçüleri
 - Post: 1080×1350 (4:5) · Hikâye: 1080×1920 (9:16) · JPEG ≤ 8 MB.
 
-- List kartlarında başlık kısa olmalı (sağ üstteki yeşil daireye taşmasın); satır: [gün, karşılaşma, saat].
+- Takvim içeriklerinde `fixtures` (ayrıntılı: turnuva, saat, karşılaşma, yer/aşama) ya da `compact` (tam fikstür) kullan; büyük maç için `spotlight`. Tarih her zaman gün adıyla.
