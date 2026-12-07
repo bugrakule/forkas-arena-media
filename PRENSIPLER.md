@@ -19,10 +19,10 @@ Kart **3 saniyede anlaşılmalı** ve kaydırırken durdurmalı. Okur bağlamı 
 ## 3. Tasarım prensipleri
 1. **Hiyerarşi:** üst bilgi (marka + seri etiketi) → bağlam satırı (tarih/kapsam) → başlık → içerik → alt bilgi (kaynak, sayfa no, "Kaydır").
 2. **İçerik yukarıdan başlar,** sayfayı dengeli doldurur. Dekor içerik alanını yemez; büyük dekoratif şekiller, metnin kaçmak zorunda kaldığı boş alanlar yok.
-3. **Okunabilirlik:** gövde metni post'ta en az 32 px, ikincil bilgi en az 26 px; hikâyede +4 px. Yüksek kontrast (koyu zemin üzerinde beyaz/açık).
+3. **Okunabilirlik:** gövde metni post'ta en az 32 px, ikincil bilgi (etiket, kaynak) en az 24 px; hikâyede +4 px. Yüksek kontrast (koyu zemin üzerinde beyaz/açık).
 4. **Başlık en fazla 2 satır;** satır içi taşma, kesilen yazı, üst üste binme yok.
 5. **Renk kodu tutarlı:** turnuva/spor etiketleri her zaman aynı renk (render.py › COMP_COLORS).
-6. **Carousel:** her kartta sayfa numarası (2/5); kapak ve iç kartlarda "Kaydır →", son kartta okura soru.
+6. **Carousel:** her kartta ilerleme noktaları; kapak ve iç kartlarda "Kaydır →", son kartta okura soru.
 7. **Hikâye güvenli alanı:** üst ve alt 250 px'te önemli bilgi yok.
 8. **Görsel malzeme:** yalnızca `pipeline/render.py`; fotoğraf, kulüp/lig logosu, yapay zekâ görseli yok.
 
@@ -39,6 +39,6 @@ Kart **3 saniyede anlaşılmalı** ve kaydırırken durdurmalı. Okur bağlamı 
 - [ ] Her kart bağlamsız okunduğunda anlaşılıyor mu?
 - [ ] Çıplak sayı, gün adı olmayan tarih, kısaltma var mı?
 - [ ] Her öğede ne/kim/ne zaman/nerede/neden var mı?
-- [ ] Taşan, kesilen, üst üste binen ya da 26 px'ten küçük yazı var mı?
+- [ ] Taşan, kesilen, üst üste binen ya da 24 px'ten küçük yazı var mı?
 - [ ] Sayfa dengeli dolu mu, büyük boşluk kalmış mı?
-- [ ] Kaynak satırı ve sayfa numarası her kartta var mı?
+- [ ] Kaynak satırı ve ilerleme noktaları her kartta var mı?
