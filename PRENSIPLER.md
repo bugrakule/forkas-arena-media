@@ -30,7 +30,7 @@ Kart **3 saniyede anlaşılmalı** ve kaydırırken durdurmalı. Okur bağlamı 
 - Krem kâğıt zemin (#EFE6D2) ve ince baskı noktası dokusu; postta üst ve alt kenarda, hikâyede güvenli alanın hemen dışında mavi-yeşil forma çizgileri.
 - Başlıklar Anton, büyük harf, Forkas mavisi, yeşil kaydırılmış gölge. Gövde Bitter; etiket ve üst bilgi Archivo Black.
 - Bağlam satırı (kicker) hafif eğik lacivert etiket; seri etiketi üst bilginin sağında.
-- Bilgi kutuları 4 px lacivert çerçeveli, düz; maddeler kesikli çizgilerle ayrılır. Parlak gradyan, neon kenar, bulanık ışık yok.
+- Bilgi blokları dolgusuz ve kutusuz: yalnızca üstte 5 px lacivert çizgi; maddeler kesikli çizgilerle ayrılır. Beyaz dolgulu, dört kenarı çerçeveli kutu yok. Parlak gradyan, neon kenar, bulanık ışık yok.
 - Büyük rakam, yeşil gölgeli lacivert disk içinde; birimi diskin altında yazılır.
 - Maç kartı: solda saat (Anton) + gün, kesikli ayraç, sağda turnuva etiketi (renk kodlu kare), karşılaşma, yer/aşama.
 - Bir kartta en fazla 4 maç kartı ya da 5-6 sıkı satır; fazlası yeni karta bölünür.
