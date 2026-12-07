@@ -6,21 +6,24 @@
    "tag": "Yeni gönderi",
    "kicker": "7–13 Aralık 2026",
    "title": "Haftanın takvimi yayında",
-   "text": "Avrupa kupaları, Süper Lig, EuroLeague ve UFC profilde.",
+   "text": "Tüm takvim profilde.",
    "items": [
     {
      "comp": "Şampiyonlar Ligi",
-     "time": "Salı 23.00",
+     "time": "23.00",
+     "day": "Salı",
      "teams": "AEK Atina – Galatasaray"
     },
     {
      "comp": "EuroLeague",
-     "time": "Per 20.45",
+     "time": "20.45",
+     "day": "Perşembe",
      "teams": "Fenerbahçe – Anadolu Efes"
     },
     {
      "comp": "Süper Lig",
-     "time": "Pazar 19.00",
+     "time": "19.00",
+     "day": "Pazar",
      "teams": "Fenerbahçe – Trabzonspor"
     }
    ],

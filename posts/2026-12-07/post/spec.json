@@ -33,13 +33,14 @@
    "tag": "Haftanın Rakamları",
    "kicker": "Beşiktaş 6-2 Samsunspor · 6 Aralık",
    "number": "6",
-   "label": "gol: Beşiktaş, Samsunspor karşısında",
+   "label": "Beşiktaş'tan Samsunspor'a",
    "points": [
     "Fabio Miretti ikinci yarıda oyuna girdi ve 3 gol attı.",
     "Samsunspor, 45. dakikada Joe Mendes'in kırmızı kartıyla 10 kişi kaldı.",
     "Beşiktaş 6 maçtır yenilmiyor, 29 puanla 3. sırada."
    ],
-   "source": "Hürriyet, Politikam"
+   "source": "Hürriyet, Politikam",
+   "unit": "gol"
   },
   {
    "name": "03-golcu",
@@ -47,12 +48,13 @@
    "tag": "Haftanın Rakamları",
    "kicker": "Gol krallığı yarışı",
    "number": "13",
-   "label": "gol: Vlahovic bu sezon 12 maçta",
+   "label": "Vlahovic'in bu sezon 12 maçtaki golü",
    "points": [
     "Beşiktaş'ın golcüsü Samsunspor maçının ilk golünü 19. dakikada attı.",
     "Fenerbahçe'de Mason Greenwood da bu sezon 24 maçta 13 gol, 6 asiste ulaştı."
    ],
-   "source": "Hürriyet, Ajansspor"
+   "source": "Hürriyet, Ajansspor",
+   "unit": "gol"
   },
   {
    "name": "04-zirve",
@@ -60,13 +62,14 @@
    "tag": "Haftanın Rakamları",
    "kicker": "Şampiyonluk yarışı",
    "number": "1",
-   "label": "puan fark: Galatasaray 35, Trabzonspor 34",
+   "label": "Zirvede fark: Galatasaray 35, Trabzonspor 34",
    "points": [
     "Galatasaray, Çaykur Rizespor'u 3-2 yendi ve 35 puana çıktı. Barış Alper Yılmaz 2 gol attı.",
     "Trabzonspor, Çorum FK'yı 3-0 geçti ve 34 puana yükseldi.",
     "Üçüncü sıradaki Beşiktaş 29 puanda."
    ],
-   "source": "DHA, Hürriyet, Politikam"
+   "source": "DHA, Hürriyet, Politikam",
+   "unit": "puan"
   },
   {
    "name": "05-savunma",
@@ -74,13 +77,14 @@
    "tag": "Haftanın Rakamları",
    "kicker": "Savunma ve hücum",
    "number": "8",
-   "label": "gol: Trabzonspor 14 maçta yalnızca bu kadar yedi",
+   "label": "Trabzonspor 14 maçta yalnızca bu kadar gol yedi",
    "points": [
     "Ligin en az gol yiyen takımı Trabzonspor.",
     "En golcü takım 36 golle Fenerbahçe; Beşiktaş 34 golle ikinci."
    ],
    "question": "Sence zirve yarışını kim önde bitirir?",
-   "source": "AA, Hürriyet, Politikam"
+   "source": "AA, Hürriyet, Politikam",
+   "unit": "gol"
   }
  ]
 }

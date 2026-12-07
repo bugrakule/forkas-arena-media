@@ -1,17 +1,231 @@
-{"slides":[
-{"name":"01-kapak","type":"cover","tag":"Bu Hafta","kicker":"7–13 Aralık 2026 · Pazartesi–Pazar","title":"Haftanın spor takvimi","subtitle":"Avrupa kupaları, Süper Lig 15. hafta, EuroLeague ve UFC: önemli maçlar gün gün, saatleriyle.","highlights":[["Avrupa","Galatasaray, Fenerbahçe, Beşiktaş ve Trabzonspor sahada"],["Basketbol","EuroLeague'de Fenerbahçe – Anadolu Efes derbisi"],["Zirve","Pazar akşamı Fenerbahçe – Trabzonspor"]],"source":"CNN Türk, worldcup.tr, Milliyet, gazeteler.info.tr"},
-{"name":"02-avrupa","type":"fixtures","tag":"Bu Hafta","kicker":"Futbol · Avrupa kupaları · Saatler TSİ","title":"Avrupa'da dört temsilci","groups":[
- {"day":"Salı 8 Aralık","items":[{"comp":"Şampiyonlar Ligi","time":"23.00","teams":"AEK Atina – Galatasaray","note":"AEK Arena, Atina · Lig aşaması 6. maç"}]},
- {"day":"Çarşamba 9 Aralık","items":[{"comp":"Şampiyonlar Ligi","time":"23.00","teams":"LASK – Fenerbahçe","note":"Oberösterreich Arena, Linz · Lig aşaması 6. maç"}]},
- {"day":"Perşembe 10 Aralık","items":[{"comp":"Konferans Ligi","time":"20.45","teams":"Trabzonspor – Jablonec","note":"Şenol Güneş Spor Kompleksi, Trabzon · Lig aşaması 5. maç"},{"comp":"Avrupa Ligi","time":"23.00","teams":"Bayer Leverkusen – Beşiktaş","note":"BayArena, Leverkusen · Lig aşaması 6. maç"}]}],"source":"CNN Türk, worldcup.tr"},
-{"name":"03-superlig","type":"compact","tag":"Bu Hafta","kicker":"Süper Lig · 15. hafta · Saatler TSİ","title":"Süper Lig'de 15. hafta","groups":[
- {"day":"Cuma 11 Aralık","items":[["20.00","Çorum FK – Amed SF"]]},
- {"day":"Cumartesi 12 Aralık","items":[["13.30","Erzurumspor FK – Kasımpaşa"],["16.00","Alanyaspor – Samsunspor"],["19.00","Eyüpspor – Galatasaray","Lider"]]},
- {"day":"Pazar 13 Aralık","items":[["13.30","Kocaelispor – Gençlerbirliği"],["16.00","Çaykur Rizespor – Başakşehir"],["16.00","Göztepe – Konyaspor"],["19.00","Fenerbahçe – Trabzonspor","Derbi"]]},
- {"day":"Pazartesi 14 Aralık","items":[["20.00","Gaziantep FK – Beşiktaş"]]}],"source":"Milliyet, GZT"},
-{"name":"04-derbi","type":"spotlight","tag":"Haftanın Maçı","kicker":"Süper Lig · 15. hafta","comp":"Süper Lig","home":"Fenerbahçe","away":"Trabzonspor","info":[["Gün","Pazar 13 Aralık"],["Saat","19.00 TSİ"],["Stat","Chobani Stadı"]],"points":["Trabzonspor 34 puanla 2. sırada, lider Galatasaray'ın 1 puan gerisinde.","Fenerbahçe 24 puanda, liderin 11 puan gerisinde.","Trabzonspor taraftarı 15 yıl sonra Kadıköy'de deplasman tribününde olacak.","Emre Belözoğlu sarı kart cezası nedeniyle kulübede olamayacak."],"source":"GZT, Amed TV, Ajansspor, Haberci TV"},
-{"name":"05-basket-ufc","type":"fixtures","tag":"Bu Hafta","kicker":"Basketbol ve dövüş sporları","title":"Parkede derbi, kafeste kemer","groups":[
- {"day":"Perşembe 10 Aralık · TSİ","items":[{"comp":"EuroLeague","time":"20.45","teams":"Fenerbahçe – Anadolu Efes","note":"16. hafta · İstanbul derbisi, ev sahibi Fenerbahçe"}]},
- {"day":"Cuma 11 Aralık · TSİ","items":[{"comp":"EuroLeague","time":"19.00","teams":"Dubai Basketball – Beşiktaş","note":"16. hafta · Beşiktaş deplasmanda"}]},
- {"day":"Cumartesi 12 Aralık · Las Vegas yerel","items":[{"comp":"UFC","teams":"UFC 335: Oliveira – Lopes","note":"T-Mobile Arena · BMF kemeri · Ortak ana maç: Pereira – Pavlovich"}]}],"question":"Bu hafta hangi maçı kaçırmayacaksın?","source":"gazeteler.info.tr, Cageside Press"}
-]}
+{
+ "slides": [
+  {
+   "name": "01-kapak",
+   "type": "cover",
+   "tag": "Bu Hafta",
+   "kicker": "7–13 Aralık 2026 · Pazartesi–Pazar",
+   "title": "Haftanın spor takvimi",
+   "subtitle": "Avrupa kupaları, Süper Lig 15. hafta, EuroLeague ve UFC: önemli maçlar gün gün, saatleriyle.",
+   "highlights": [
+    [
+     "Avrupa",
+     "Dört Türk takımı sahada"
+    ],
+    [
+     "Basketbol",
+     "Fenerbahçe – Anadolu Efes derbisi"
+    ],
+    [
+     "Zirve",
+     "Pazar akşamı Fenerbahçe – Trabzonspor"
+    ]
+   ],
+   "source": "CNN Türk, worldcup.tr, Milliyet, gazeteler.info.tr"
+  },
+  {
+   "name": "02-avrupa",
+   "type": "fixtures",
+   "tag": "Bu Hafta",
+   "kicker": "Futbol · Saatler TSİ",
+   "title": "Avrupa'da dört temsilci",
+   "groups": [
+    {
+     "day": "Salı|8 Aralık",
+     "items": [
+      {
+       "comp": "Şampiyonlar Ligi",
+       "time": "23.00",
+       "teams": "AEK Atina – Galatasaray",
+       "note": "AEK Arena, Atina · Lig aşaması 6. maç"
+      }
+     ]
+    },
+    {
+     "day": "Çarşamba|9 Aralık",
+     "items": [
+      {
+       "comp": "Şampiyonlar Ligi",
+       "time": "23.00",
+       "teams": "LASK – Fenerbahçe",
+       "note": "Oberösterreich Arena, Linz · 6. maç"
+      }
+     ]
+    },
+    {
+     "day": "Perşembe|10 Aralık",
+     "items": [
+      {
+       "comp": "Konferans Ligi",
+       "time": "20.45",
+       "teams": "Trabzonspor – Jablonec",
+       "note": "Şenol Güneş Stadı, Trabzon · 5. maç"
+      },
+      {
+       "comp": "Avrupa Ligi",
+       "time": "23.00",
+       "teams": "Leverkusen – Beşiktaş",
+       "note": "BayArena, Leverkusen · 6. maç"
+      }
+     ]
+    }
+   ],
+   "source": "CNN Türk, worldcup.tr"
+  },
+  {
+   "name": "03-superlig-1",
+   "type": "compact",
+   "tag": "Bu Hafta",
+   "kicker": "Süper Lig · 15. hafta · TSİ",
+   "title": "Süper Lig 15. hafta: Cuma ve Cumartesi",
+   "groups": [
+    {
+     "day": "Cuma 11 Aralık",
+     "items": [
+      [
+       "20.00",
+       "Çorum FK – Amed SF"
+      ]
+     ]
+    },
+    {
+     "day": "Cumartesi 12 Aralık",
+     "items": [
+      [
+       "13.30",
+       "Erzurumspor FK – Kasımpaşa"
+      ],
+      [
+       "16.00",
+       "Alanyaspor – Samsunspor"
+      ],
+      [
+       "19.00",
+       "Eyüpspor – Galatasaray",
+       "Lider"
+      ]
+     ]
+    }
+   ],
+   "source": "Milliyet, Haberci TV, Politikam",
+   "points": [
+    "Lider Galatasaray 35 puanla son sıradaki Eyüpspor'a konuk oluyor.",
+    "Eyüpspor 14 maçta 4 puan topladı."
+   ]
+  },
+  {
+   "name": "03-superlig-2",
+   "type": "compact",
+   "tag": "Bu Hafta",
+   "kicker": "Süper Lig · 15. hafta · TSİ",
+   "title": "Süper Lig 15. hafta: Pazar ve Pazartesi",
+   "groups": [
+    {
+     "day": "Pazar 13 Aralık",
+     "items": [
+      [
+       "13.30",
+       "Kocaelispor – Gençlerbirliği"
+      ],
+      [
+       "16.00",
+       "Rizespor – Başakşehir"
+      ],
+      [
+       "16.00",
+       "Göztepe – Konyaspor"
+      ],
+      [
+       "19.00",
+       "Fenerbahçe – Trabzonspor",
+       "Derbi"
+      ]
+     ]
+    },
+    {
+     "day": "Pazartesi 14 Aralık",
+     "items": [
+      [
+       "20.00",
+       "Gaziantep FK – Beşiktaş"
+      ]
+     ]
+    }
+   ],
+   "source": "Milliyet, GZT"
+  },
+  {
+   "name": "04-derbi",
+   "type": "spotlight",
+   "tag": "Haftanın Maçı",
+   "kicker": "Süper Lig · 15. hafta",
+   "comp": "Süper Lig",
+   "home": "Fenerbahçe",
+   "away": "Trabzonspor",
+   "info": [
+    [
+     "Gün",
+     "Pazar 13 Aralık"
+    ],
+    [
+     "Saat",
+     "19.00 TSİ"
+    ],
+    [
+     "Stat",
+     "Chobani Stadı"
+    ]
+   ],
+   "points": [
+    "Trabzonspor 34 puanla 2., liderin 1 puan gerisinde.",
+    "Fenerbahçe 24 puanda, liderin 11 puan gerisinde.",
+    "Trabzonspor taraftarı 15 yıl sonra Kadıköy'de deplasman tribününde olacak.",
+    "Emre Belözoğlu cezalı, kulübede olamayacak."
+   ],
+   "source": "GZT, Amed TV, Ajansspor, Haberci TV"
+  },
+  {
+   "name": "05-basket-ufc",
+   "type": "fixtures",
+   "tag": "Bu Hafta",
+   "kicker": "Basketbol (TSİ) ve UFC",
+   "title": "Parkede derbi, kafeste kemer",
+   "groups": [
+    {
+     "day": "Perşembe|10 Aralık",
+     "items": [
+      {
+       "comp": "EuroLeague",
+       "time": "20.45",
+       "teams": "Fenerbahçe – Anadolu Efes",
+       "note": "16. hafta · İstanbul derbisi"
+      }
+     ]
+    },
+    {
+     "day": "Cuma|11 Aralık",
+     "items": [
+      {
+       "comp": "EuroLeague",
+       "time": "19.00",
+       "teams": "Dubai – Beşiktaş",
+       "note": "16. hafta · Beşiktaş deplasmanda"
+      }
+     ]
+    },
+    {
+     "day": "Cmt|12 Aralık|Las Vegas",
+     "items": [
+      {
+       "comp": "UFC",
+       "teams": "UFC 335: Oliveira – Lopes",
+       "note": "T-Mobile Arena · BMF kemeri"
+      }
+     ]
+    }
+   ],
+   "question": "Bu hafta hangi maçı kaçırmayacaksın?",
+   "source": "gazeteler.info.tr, Cageside Press"
+  }
+ ]
+}

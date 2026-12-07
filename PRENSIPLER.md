@@ -26,6 +26,15 @@ Kart **3 saniyede anlaşılmalı** ve kaydırırken durdurmalı. Okur bağlamı 
 7. **Hikâye güvenli alanı:** üst ve alt 250 px'te önemli bilgi yok.
 8. **Görsel malzeme:** yalnızca `pipeline/render.py`; fotoğraf, kulüp/lig logosu, yapay zekâ görseli yok.
 
+## 3b. Görsel dil (v3, 7 Aralık 2026)
+- Koyu lacivert zemin, sağ üstte yeşil, sol altta mavi yumuşak ışık; ince ızgara dokusu. Düz renk blokları ve büyük dekoratif daireler yok.
+- Başlıklar Inter Display (900), gövde Inter, saat ve büyük rakamlar Anton.
+- Bilgi, ince kenarlı yarı saydam kartlarda; kartlar arasında en az 12-18 px, bölümler arasında 30 px üstü boşluk. Yazılar birbirine yapışmaz; satır aralığı gövdede 1.4-1.5.
+- Maç kartı: solda saat + gün (ayrı sütun), sağda renkli turnuva etiketi, karşılaşma, yer/aşama.
+- Büyük rakamın yanında birimi (gol, puan) yazılır; etiket "gol: …" gibi önekle başlamaz.
+- Bir kartta en fazla 4-5 maç kartı ya da 5-6 sıkı satır; fazlası yeni karta bölünür. Kart yarı boş kalırsa bağlam maddeleri (puan durumu vb.) eklenir.
+- Alt bilgi: kaynak solda, "Kaydır →" ve ilerleme noktaları sağda.
+
 ## 4. Yayına göndermeden önce kontrol listesi
 - [ ] Her kart bağlamsız okunduğunda anlaşılıyor mu?
 - [ ] Çıplak sayı, gün adı olmayan tarih, kısaltma var mı?
