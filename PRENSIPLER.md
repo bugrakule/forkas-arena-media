@@ -6,7 +6,7 @@ Bu dosya bağlayıcıdır. Her post ve hikâye, kullanıcıya gösterilmeden ön
 Kart **3 saniyede anlaşılmalı** ve kaydırırken durdurmalı. Okur bağlamı bilmiyor varsay: kart kendi başına anlam taşımalı.
 
 ## 2. İçerik prensipleri
-1. **Her öğe beş soruya cevap verir:** Ne? Kim? Ne zaman (gün adı + tarih + saat)? Nerede? Neden önemli?
+1. **Her öğe beş soruya cevap verir:** Ne? Kim? Ne zaman (gün adı + tarih + saat)? Nerede? Neden önemli? Karşılaşmalarda ayrıca: **Hangi kanalda?**
 2. **Çıplak sayı yok.** Her sayının birimi ya da etiketi olur: "8" değil "Salı 8 Aralık"; "34" değil "34 puan".
 3. **Tarih her zaman gün adıyla:** "Salı 8 Aralık · 23.00 TSİ". Saat dilimi farklıysa açıkça yaz ("Las Vegas yerel saati").
 4. **Bağlam cümlesi:** Maç ya da rakam neden önemli? (puan durumu, seri, rekor, ilk kez olan bir şey). Bağlam da kaynakta geçmeli.
@@ -38,7 +38,7 @@ Kart **3 saniyede anlaşılmalı** ve kaydırırken durdurmalı. Okur bağlamı 
 ## 4. Yayına göndermeden önce kontrol listesi
 - [ ] Her kart bağlamsız okunduğunda anlaşılıyor mu?
 - [ ] Çıplak sayı, gün adı olmayan tarih, kısaltma var mı?
-- [ ] Her öğede ne/kim/ne zaman/nerede/neden var mı?
+- [ ] Her öğede ne/kim/ne zaman/nerede/neden var mı? Karşılaşmalarda yayın kanalı var mı?
 - [ ] Taşan, kesilen, üst üste binen ya da 24 px'ten küçük yazı var mı?
 - [ ] Sayfa dengeli dolu mu, büyük boşluk kalmış mı?
 - [ ] Kaynak satırı ve ilerleme noktaları her kartta var mı?
