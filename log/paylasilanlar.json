@@ -7,6 +7,30 @@
       "tur": "reels",
       "media_id": "18109136243152799",
       "dosya": "posts/2026-12-06/yakinda-reels/yakinda.mp4"
+    },
+    {
+      "tarih": "2026-12-07",
+      "seri": "Bu Hafta",
+      "konu": "7-13 Aralık spor takvimi (Avrupa kupaları, Süper Lig 15. hafta, FB-TS derbisi, EuroLeague 16. hafta, UFC 335)",
+      "tur": "carousel",
+      "media_id": "17932186323429045",
+      "dosya": "posts/2026-12-07/bu-hafta/"
+    },
+    {
+      "tarih": "2026-12-07",
+      "seri": "Bu Hafta",
+      "konu": "Bu Hafta duyuru hikâyesi",
+      "tur": "story",
+      "media_id": "18147581644721119",
+      "dosya": "posts/2026-12-07/bu-hafta-hikaye/01-duyuru.jpg"
+    },
+    {
+      "tarih": "2026-12-07",
+      "seri": "Bu akşam",
+      "konu": "Kasımpaşa – Göztepe, Süper Lig 14. hafta, 20.00",
+      "tur": "story",
+      "media_id": "18444937987179490",
+      "dosya": "posts/2026-12-07/hikaye/02-bu-aksam.jpg"
     }
   ]
 }
