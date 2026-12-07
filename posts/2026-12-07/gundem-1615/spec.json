@@ -1,0 +1,130 @@
+{
+ "slides": [
+  {
+   "name": "01a-euro2028",
+   "type": "story",
+   "tag": "Milli Takım",
+   "kicker": "EURO 2028 eleme takvimi · 1/2",
+   "items": [
+    {
+     "comp": "I Grubu · 2027",
+     "day": "26|Mart|Cuma",
+     "teams": "Türkiye – Slovakya"
+    },
+    {
+     "comp": "I Grubu · 2027",
+     "day": "29|Mart|Pazartesi",
+     "teams": "San Marino – Türkiye"
+    },
+    {
+     "comp": "I Grubu · 2027",
+     "day": "15|Haziran|Salı",
+     "teams": "Türkiye – Azerbaycan"
+    },
+    {
+     "comp": "I Grubu · 2027",
+     "day": "25|Eylül|Cumartesi",
+     "teams": "Türkiye – Belçika/Almanya",
+     "note": "Belçika – Almanya eşleşmesinin kaybedeni"
+    }
+   ],
+   "source": "Milliyet, Habertürk"
+  },
+  {
+   "name": "01b-euro2028",
+   "type": "story",
+   "tag": "Milli Takım",
+   "kicker": "EURO 2028 eleme takvimi · 2/2",
+   "items": [
+    {
+     "comp": "I Grubu · 2027",
+     "day": "28|Eylül|Salı",
+     "teams": "Azerbaycan – Türkiye"
+    },
+    {
+     "comp": "I Grubu · 2027",
+     "day": "5|Ekim|Salı",
+     "teams": "Belçika/Almanya – Türkiye",
+     "note": "Belçika – Almanya eşleşmesinin kaybedeni"
+    },
+    {
+     "comp": "I Grubu · 2027",
+     "day": "11|Kasım|Perşembe",
+     "teams": "Türkiye – San Marino"
+    },
+    {
+     "comp": "I Grubu · 2027",
+     "day": "14|Kasım|Pazar",
+     "teams": "Slovakya – Türkiye"
+    }
+   ],
+   "source": "Milliyet, Habertürk"
+  },
+  {
+   "name": "02-besiktas",
+   "type": "story",
+   "tag": "Sakatlık",
+   "kicker": "Beşiktaş · Pazartesi 7 Aralık",
+   "title": "Beşiktaş'ta çifte sakatlık",
+   "text": "Vlahovic ve Murillo'nun sol uyluk iç adalesinde gerilme ve ödem tespit edildi.",
+   "info": [
+    [
+     "Maç",
+     "Samsunspor (Süper Lig)"
+    ],
+    [
+     "Teşhis",
+     "MR, Acıbadem Altunizade"
+    ],
+    [
+     "Dönüş",
+     "Süre açıklanmadı"
+    ]
+   ],
+   "points": [
+    "Kulübe göre iki oyuncunun tedavisine sağlık ekibi başladı."
+   ],
+   "source": "Beşiktaş açıklaması (Hürriyet, SonDakika)"
+  },
+  {
+   "name": "03-osimhen",
+   "type": "story",
+   "tag": "Galatasaray",
+   "kicker": "Osimhen · Pazartesi 7 Aralık",
+   "title": "Osimhen Almanya'ya gidiyor",
+   "text": "“Fransa'ya gitmiyor, Almanya'ya gidiyor.” Galatasaray doktoru Yener İnce, tedavi sürecini anlattı.",
+   "points": [
+    "Kulüp açıklamasına göre Osimhen'in dizinde yabancı cisim var.",
+    "Dönüş için tarih verilmedi: “Bir oyuncu için süre vermek büyük bir cehalettir.”"
+   ],
+   "source": "Habertürk, SonDakika"
+  },
+  {
+   "name": "04-super-kupa",
+   "type": "story",
+   "tag": "Süper Kupa",
+   "kicker": "Turkcell Süper Kupa 2026",
+   "title": "Yarı final adresleri belli",
+   "items": [
+    {
+     "comp": "Süper Kupa · Yarı final",
+     "time": "20.30",
+     "day": "Pazartesi 4 Ocak",
+     "teams": "Galatasaray – Konyaspor",
+     "note": "Adana · Yeni Adana Stadı"
+    },
+    {
+     "comp": "Süper Kupa · Yarı final",
+     "time": "20.30",
+     "day": "Salı 5 Ocak",
+     "teams": "Trabzonspor – Fenerbahçe",
+     "note": "İzmir · Gürsel Aksel"
+    }
+   ],
+   "points": [
+    "Final: Cumartesi 9 Ocak 2027, Antalya Stadı."
+   ],
+   "source": "Hürriyet, SonDakika"
+  }
+ ]
+}
