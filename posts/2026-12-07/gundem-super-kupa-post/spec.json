@@ -1,0 +1,39 @@
+{
+ "slides": [
+  {
+   "name": "01-super-kupa",
+   "type": "fixtures",
+   "tag": "Süper Kupa",
+   "kicker": "Turkcell Süper Kupa 2026",
+   "title": "Yarı final ve final adresleri belli",
+   "groups": [
+    {
+     "items": [
+      {
+       "comp": "Süper Kupa · Yarı final",
+       "time": "20.30",
+       "day": "4 Ocak|Pazartesi",
+       "teams": "Galatasaray – Konyaspor",
+       "note": "Adana · Yeni Adana Stadı · ATV, A Spor"
+      },
+      {
+       "comp": "Süper Kupa · Yarı final",
+       "time": "20.30",
+       "day": "5 Ocak|Salı",
+       "teams": "Trabzonspor – Fenerbahçe",
+       "note": "İzmir · Gürsel Aksel · ATV, A Spor"
+      },
+      {
+       "comp": "Süper Kupa · Final",
+       "day": "9|Ocak|Cumartesi",
+       "teams": "Yarı final galipleri",
+       "note": "Antalya Stadı · ATV, A Spor"
+      }
+     ]
+    }
+   ],
+   "question": "Kupayı kim kaldırır?",
+   "source": "Hürriyet, SonDakika, Fotomaç"
+  }
+ ]
+}

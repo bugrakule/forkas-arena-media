@@ -1,0 +1,98 @@
+{
+ "slides": [
+  {
+   "name": "01-kapak",
+   "type": "cover",
+   "tag": "Milli Takım",
+   "kicker": "EURO 2028 Elemeleri · I Grubu",
+   "title": "Milli Takım'ın eleme takvimi belli oldu",
+   "subtitle": "Türkiye, 2027'de I Grubu'nda 8 maç oynayacak.",
+   "highlights": [
+    [
+     "Rakipler",
+     "Slovakya, San Marino, Azerbaycan"
+    ],
+    [
+     "4. rakip",
+     "Belçika – Almanya eşleşmesinin kaybedeni"
+    ],
+    [
+     "İlk maç",
+     "Cuma 26 Mart · Türkiye – Slovakya"
+    ]
+   ],
+   "source": "Milliyet, Habertürk"
+  },
+  {
+   "name": "02-mart-eylul",
+   "type": "fixtures",
+   "tag": "Milli Takım",
+   "kicker": "I Grubu · 2027 · İlk 4 maç",
+   "title": "",
+   "groups": [
+    {
+     "items": [
+      {
+       "comp": "EURO 2028 Elemeleri",
+       "day": "26|Mart|Cuma",
+       "teams": "Türkiye – Slovakya"
+      },
+      {
+       "comp": "EURO 2028 Elemeleri",
+       "day": "29|Mart|Pazartesi",
+       "teams": "San Marino – Türkiye"
+      },
+      {
+       "comp": "EURO 2028 Elemeleri",
+       "day": "15|Haziran|Salı",
+       "teams": "Türkiye – Azerbaycan"
+      },
+      {
+       "comp": "EURO 2028 Elemeleri",
+       "day": "25|Eylül|Cumartesi",
+       "teams": "Türkiye – Belçika/Almanya",
+       "note": "Belçika – Almanya eşleşmesinin kaybedeni"
+      }
+     ]
+    }
+   ],
+   "source": "Milliyet, Habertürk"
+  },
+  {
+   "name": "03-eylul-kasim",
+   "type": "fixtures",
+   "tag": "Milli Takım",
+   "kicker": "I Grubu · 2027 · Son 4 maç",
+   "title": "",
+   "groups": [
+    {
+     "items": [
+      {
+       "comp": "EURO 2028 Elemeleri",
+       "day": "28|Eylül|Salı",
+       "teams": "Azerbaycan – Türkiye"
+      },
+      {
+       "comp": "EURO 2028 Elemeleri",
+       "day": "5|Ekim|Salı",
+       "teams": "Belçika/Almanya – Türkiye",
+       "note": "Belçika – Almanya eşleşmesinin kaybedeni"
+      },
+      {
+       "comp": "EURO 2028 Elemeleri",
+       "day": "11|Kasım|Perşembe",
+       "teams": "Türkiye – San Marino"
+      },
+      {
+       "comp": "EURO 2028 Elemeleri",
+       "day": "14|Kasım|Pazar",
+       "teams": "Slovakya – Türkiye"
+      }
+     ]
+    }
+   ],
+   "question": "Grupta en zorlu rakip hangisi?",
+   "source": "Milliyet, Habertürk"
+  }
+ ]
+}

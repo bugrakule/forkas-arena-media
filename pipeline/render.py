@@ -143,7 +143,8 @@ def slide_html(sl, i, page, total):
         body = f'<h1>{esc(sl.get("title"))}</h1><div class="sub">{esc(sl.get("subtitle"))}</div>' + (f'<div class="hl">{hl}</div>' if hl else '')
     elif t == "fixtures":
         g = "".join(fixture_item(it, gr.get("day")) for gr in sl["groups"] for it in gr["items"])
-        body = f'<h2>{esc(sl.get("title"))}</h2><div>{g}</div>'
+        h2 = f'<h2>{esc(sl.get("title"))}</h2>' if sl.get("title") else ''
+        body = f'{h2}<div>{g}</div>'
     elif t == "compact":
         g = ""
         for gr in sl["groups"]:
