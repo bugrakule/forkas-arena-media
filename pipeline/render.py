@@ -12,7 +12,7 @@ Post türleri (1080x1350):
   compact   : title, groups: [{day, items: [[saat, karşılaşma, not], ...]}] (sıkı fikstür listesi)
   spotlight : comp, home, away, info: [[etiket, değer], ...], points: [metin, ...]
   stat      : number, label, text, points: [metin, ...]
-  list      : title, rows: [[sıra, isim, değer], ...]
+  list      : title, rows: [[sıra, isim, değer], ...], points (isteğe bağlı)
   text      : title, text
 Hikâye (1080x1920): type "story"; title, number, text; isteğe bağlı home/away/info (maç kartı)
   ya da items (fixtures öğeleri).
@@ -163,7 +163,7 @@ def slide_html(sl, i, page, total):
                 + (f'<div class="p">{esc(sl.get("text"))}</div>' if sl.get("text") else '') + points(sl.get("points")))
     elif t == "list":
         rows = "".join(f'<div class="row"><div class="r">{esc(r[0])}</div><div class="n">{esc(r[1])}</div><div class="v">{esc(r[2])}</div></div>' for r in sl.get("rows", []))
-        body = f'<h2>{esc(sl.get("title"))}</h2><div>{rows}</div>'
+        body = f'<h2>{esc(sl.get("title"))}</h2><div>{rows}</div>' + points(sl.get("points"))
     elif t == "text":
         body = f'<h2>{esc(sl.get("title"))}</h2><div class="p">{esc(sl.get("text"))}</div>'
     elif story:
