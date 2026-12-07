@@ -1,0 +1,99 @@
+{
+ "slides": [
+  {
+   "name": "01-kapak",
+   "type": "cover",
+   "tag": "Bu Hafta",
+   "title": "7-13 Aralık spor takvimi",
+   "subtitle": "Avrupa'da dört Türk futbol takımı sahada, EuroLeague'de İstanbul derbisi, pazar akşamı Kadıköy'de zirve maçı.",
+   "source": "CNN Türk, Milliyet, worldcup.tr, gazeteler.info.tr"
+  },
+  {
+   "name": "02-avrupa",
+   "type": "list",
+   "tag": "Bu Hafta · Avrupa",
+   "title": "Avrupa kupaları",
+   "rows": [
+    [
+     "8",
+     "AEK Atina – Galatasaray",
+     "23.00"
+    ],
+    [
+     "9",
+     "LASK – Fenerbahçe",
+     "23.00"
+    ],
+    [
+     "10",
+     "Trabzonspor – Jablonec",
+     "20.45"
+    ],
+    [
+     "10",
+     "Leverkusen – Beşiktaş",
+     "23.00"
+    ]
+   ],
+   "source": "CNN Türk, worldcup.tr · Saatler TSİ"
+  },
+  {
+   "name": "03-superlig",
+   "type": "list",
+   "tag": "Bu Hafta · Süper Lig",
+   "title": "15. hafta",
+   "rows": [
+    [
+     "11",
+     "Çorum FK – Amed",
+     "20.00"
+    ],
+    [
+     "12",
+     "Eyüpspor – Galatasaray",
+     "19.00"
+    ],
+    [
+     "13",
+     "Rizespor – Başakşehir",
+     "16.00"
+    ],
+    [
+     "13",
+     "Fenerbahçe – Trabzonspor",
+     "19.00"
+    ],
+    [
+     "14",
+     "Gaziantep FK – Beşiktaş",
+     "20.00"
+    ]
+   ],
+   "source": "Milliyet, GZT"
+  },
+  {
+   "name": "04-basket-ufc",
+   "type": "list",
+   "tag": "Bu Hafta · Basket",
+   "title": "Parkede ve kafeste",
+   "rows": [
+    [
+     "10",
+     "Fenerbahçe – Anadolu Efes",
+     "20.45"
+    ],
+    [
+     "11",
+     "Dubai – Beşiktaş",
+     "19.00"
+    ],
+    [
+     "12",
+     "UFC 335: Oliveira – Lopes",
+     "Vegas"
+    ]
+   ],
+   "source": "gazeteler.info.tr, Cageside Press"
+  }
+ ]
+}

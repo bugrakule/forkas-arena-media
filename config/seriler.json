@@ -4,85 +4,8 @@
     "kullanici": "forkasarena"
   },
   "gunluk_standart": {
-    "post": 1,
-    "hikaye": 2
-  },
-  "seriler": {
-    "pazartesi": {
-      "ad": "Haftanın Rakamları",
-      "format": "carousel 4-6 kart (cover + stat kartları)",
-      "kaynaklar": [
-        "tff.org",
-        "superlig resmi sitesi",
-        "aa.com.tr/tr/spor",
-        "trtspor.com.tr"
-      ],
-      "icerik": "Hafta sonu Süper Lig maçlarından 4-5 çarpıcı, kaynakta açıkça geçen istatistik"
-    },
-    "sali": {
-      "ad": "Puan Durumu",
-      "format": "carousel: cover + list kartı (ilk 5) + list kartı (son 5)",
-      "kaynaklar": [
-        "tff.org puan durumu"
-      ],
-      "icerik": "Güncel puan tablosu ve haftanın değişimi"
-    },
-    "carsamba": {
-      "ad": "Spor Sözlüğü",
-      "format": "carousel: cover + 3-4 text kartı",
-      "kaynaklar": [
-        "kalıcı içerik; tanımlar için güvenilir kaynak adı"
-      ],
-      "icerik": "Bir taktik veya istatistik kavramı; daha önce yapılanları log/paylasilanlar.json'dan kontrol et"
-    },
-    "persembe": {
-      "ad": "Dünyadan Rakam",
-      "format": "tek stat kartı veya kısa carousel",
-      "kaynaklar": [
-        "nba.com",
-        "formula1.com",
-        "atptour.com",
-        "wtatennis.com",
-        "euroleaguebasketball.net",
-        "uefa.com",
-        "ufc.com",
-        "tbf.org.tr",
-        "liquipedia.net",
-        "fide.com"
-      ],
-      "icerik": "Haftanın dünya sporlarındaki en dikkat çekici istatistiği; kapsamdaki tüm sporlar arasında dönüşümlü"
-    },
-    "cuma": {
-      "ad": "Maç Önü",
-      "format": "carousel: cover + stat/list kartları",
-      "kaynaklar": [
-        "tff.org fikstür",
-        "kulüplerin resmi siteleri",
-        "aa.com.tr/tr/spor"
-      ],
-      "icerik": "Haftanın en büyük Süper Lig maçı: son 5 maç, aralarındaki son maçlar, form oyuncuları"
-    },
-    "cumartesi": {
-      "ad": "Tahmin Et",
-      "format": "carousel: soru kartı + ipucu kartları + cevap kartı; hikâyede anket fikri",
-      "kaynaklar": [
-        "transfermarkt.com.tr",
-        "kulüplerin resmi siteleri"
-      ],
-      "icerik": "Kariyer veya kadro tahmini; tüm sporlardan"
-    },
-    "pazar": {
-      "ad": "Türkler Dünyada",
-      "format": "carousel: cover + stat kartları",
-      "kaynaklar": [
-        "aa.com.tr/tr/spor",
-        "trtspor.com.tr",
-        "kulüplerin resmi siteleri",
-        "nba.com",
-        "euroleaguebasketball.net"
-      ],
-      "icerik": "Yurt dışındaki Türk sporcuların hafta performansı"
-    }
+    "sabah": "1 post (carousel) + 2 hikâye",
+    "aksam": "1 post (carousel) + 1 hikâye"
   },
   "hikaye_fikirleri": [
     "Günün postunu duyuran kart",
@@ -107,5 +30,127 @@
     "dövüş sporları",
     "e-spor",
     "satranç"
-  ]
+  ],
+  "gunluk_akis": {
+    "sabah": {
+      "ad": "Sporda Bugün",
+      "saat": "08:41 (İstanbul)",
+      "gunler": "salı-pazar",
+      "format": "carousel: cover + günün olaylarını spora göre gruplayan list kartları (gün, karşılaşma, saat TSİ)",
+      "icerik": "O gün oynanacak tüm önemli spor olayları: Süper Lig, Türk takımlarının Avrupa maçları (futbol, basketbol, voleybol), EuroLeague, büyük dünya olayları (F1, tenis, UFC, NBA, satranç, e-spor). Saatler TSİ.",
+      "hikayeler": [
+        "Sporda Bugün postunu duyuran kart",
+        "Tarihte Bugün ya da günün en büyük maçı"
+      ],
+      "kaynaklar": [
+        "tff.org",
+        "aa.com.tr/tr/spor",
+        "trtspor.com.tr",
+        "uefa.com",
+        "euroleaguebasketball.net",
+        "kulüplerin resmi siteleri"
+      ]
+    },
+    "pazartesi_sabah": {
+      "ad": "Bu Hafta",
+      "saat": "08:41 (İstanbul)",
+      "gunler": "pazartesi",
+      "format": "carousel: cover + list kartları (Avrupa kupaları, Süper Lig haftası, basketbol/voleybol, dünya sporları)",
+      "icerik": "Pazartesiden pazara haftanın tüm önemli spor olayları; o günün Sporda Bugün'ü yerine geçer.",
+      "hikayeler": [
+        "Bu Hafta postunu duyuran kart",
+        "Bu akşamki önemli maç"
+      ]
+    },
+    "aksam": {
+      "ad": "Günün Özeti",
+      "saat": "23:17 (İstanbul)",
+      "gunler": "her gün",
+      "format": "carousel: cover + sonuç list kartları + gerekirse 1 stat kartı",
+      "icerik": "O gün biten maçların sonuçları ve öne çıkan rakam. Saat itibarıyla bitmemiş maçlar ertesi sabahın Sporda Bugün'üne not olarak girer.",
+      "hikayeler": [
+        "Günün öne çıkan sonucu"
+      ]
+    }
+  },
+  "tema_serileri_beklemede": {
+    "not": "7 Aralık 2026'da sabah/akşam akışına geçildi; eski günlük tema serileri kullanıcı kararına kadar beklemede.",
+    "seriler": {
+      "pazartesi": {
+        "ad": "Haftanın Rakamları",
+        "format": "carousel 4-6 kart (cover + stat kartları)",
+        "kaynaklar": [
+          "tff.org",
+          "superlig resmi sitesi",
+          "aa.com.tr/tr/spor",
+          "trtspor.com.tr"
+        ],
+        "icerik": "Hafta sonu Süper Lig maçlarından 4-5 çarpıcı, kaynakta açıkça geçen istatistik"
+      },
+      "sali": {
+        "ad": "Puan Durumu",
+        "format": "carousel: cover + list kartı (ilk 5) + list kartı (son 5)",
+        "kaynaklar": [
+          "tff.org puan durumu"
+        ],
+        "icerik": "Güncel puan tablosu ve haftanın değişimi"
+      },
+      "carsamba": {
+        "ad": "Spor Sözlüğü",
+        "format": "carousel: cover + 3-4 text kartı",
+        "kaynaklar": [
+          "kalıcı içerik; tanımlar için güvenilir kaynak adı"
+        ],
+        "icerik": "Bir taktik veya istatistik kavramı; daha önce yapılanları log/paylasilanlar.json'dan kontrol et"
+      },
+      "persembe": {
+        "ad": "Dünyadan Rakam",
+        "format": "tek stat kartı veya kısa carousel",
+        "kaynaklar": [
+          "nba.com",
+          "formula1.com",
+          "atptour.com",
+          "wtatennis.com",
+          "euroleaguebasketball.net",
+          "uefa.com",
+          "ufc.com",
+          "tbf.org.tr",
+          "liquipedia.net",
+          "fide.com"
+        ],
+        "icerik": "Haftanın dünya sporlarındaki en dikkat çekici istatistiği; kapsamdaki tüm sporlar arasında dönüşümlü"
+      },
+      "cuma": {
+        "ad": "Maç Önü",
+        "format": "carousel: cover + stat/list kartları",
+        "kaynaklar": [
+          "tff.org fikstür",
+          "kulüplerin resmi siteleri",
+          "aa.com.tr/tr/spor"
+        ],
+        "icerik": "Haftanın en büyük Süper Lig maçı: son 5 maç, aralarındaki son maçlar, form oyuncuları"
+      },
+      "cumartesi": {
+        "ad": "Tahmin Et",
+        "format": "carousel: soru kartı + ipucu kartları + cevap kartı; hikâyede anket fikri",
+        "kaynaklar": [
+          "transfermarkt.com.tr",
+          "kulüplerin resmi siteleri"
+        ],
+        "icerik": "Kariyer veya kadro tahmini; tüm sporlardan"
+      },
+      "pazar": {
+        "ad": "Türkler Dünyada",
+        "format": "carousel: cover + stat kartları",
+        "kaynaklar": [
+          "aa.com.tr/tr/spor",
+          "trtspor.com.tr",
+          "kulüplerin resmi siteleri",
+          "nba.com",
+          "euroleaguebasketball.net"
+        ],
+        "icerik": "Yurt dışındaki Türk sporcuların hafta performansı"
+      }
+    }
+  }
 }
