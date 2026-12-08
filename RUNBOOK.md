@@ -24,7 +24,7 @@ Ayrıntılar `config/seriler.json` › `gunluk_akis`. Eski tema serileri `tema_s
 2. Kaynakları tara, kullanılacak bilgileri kaynak linkleriyle not al.
 3. `posts/YYYY-MM-DD/<slug>/spec.json` yaz (slug: `sporda-bugun`, `bu-hafta`, `gunun-ozeti`, hikâyeler için `<slug>-hikaye`) (render.py v2 slayt türleri: cover, fixtures, compact, spotlight, stat, list, text, story; alanlar render.py başındaki açıklamada).
 4. `python3 pipeline/render.py posts/.../spec.json posts/.../` ile JPEG'leri üret. Komut `UYARI` basarsa (taşma, kesilme, büyük boşluk) düzelt ve yeniden üret; sonra PNG'lere bakarak PRENSIPLER kontrol listesini uygula.
-5. Açıklama metnini (caption) yaz: 1-2 kısa, merak uyandıran cümle + okura soru + 4-6 hashtag. Kaynak linki YOK (kaynaklar görselde). Kaynak linklerini yalnızca kullanıcıya gönderilen önizleme mesajında listele.
+5. Açıklama metnini (caption) yaz: 1-2 kısa, merak uyandıran cümle + okura soru. Hashtag YOK. Kaynak linki YOK (kaynaklar görselde). Kaynak linklerini yalnızca kullanıcıya gönderilen önizleme mesajında listele.
 6. Commit + push (`main`). Görsel linki: `https://raw.githubusercontent.com/bugrakule/forkas-arena-media/main/<yol>`.
 7. Kullanıcıya önizlemeyi (PNG'ler + caption + kaynaklar) gönder: "Revize varsa yaz, yayın için YAYINLA yaz." Revizeleri uygula, tekrar göster.
 8. Kullanıcı YAYINLA yazınca Windsor: carousel için `instagram` › `create_carousel_post` (image_urls), tek görsel için `create_image_post`, hikâye için `create_story`; hesap id: 17841473778064797.

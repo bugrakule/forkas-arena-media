@@ -16,7 +16,7 @@ Kart **3 saniyede anlaşılmalı** ve kaydırırken durdurmalı. Okur bağlamı 
 8. **Kaynak ve doğruluk** RUNBOOK kurallarına göre (uydurma yok, iki kaynakla teyit, kaynak satırı).
 9. **Ton:** tarafsız, enerjik, kısa cümleler. Ünlem ve abartı ölçülü.
 10. **Haber dili:** gelecekteki olaylar kesin gelecek zamanla yazılır: "kazanırsa 12 puana çıkacak", "Atina'da sahaya çıkacak". Geniş zaman ("çıkar", "oynar") ve konuşma dili kullanılmaz; cümleler ajans haberi gibi net ve kısa.
-11. **Açıklama metni (caption):** 1-2 kısa, merak uyandıran cümle + okura tek soru + 4-6 hashtag. Kaynak linkleri açıklamaya YAZILMAZ (kaynaklar görselde var). Paragraf ve emoji kalabalığı yok.
+11. **Açıklama metni (caption):** 1-2 kısa, merak uyandıran cümle + okura tek soru. Hashtag kullanılmaz (8 Aralık 2026). Kaynak linkleri açıklamaya YAZILMAZ (kaynaklar görselde var). Paragraf ve emoji kalabalığı yok.
 12. **Başlıklar tek satır hedeflenir:** başlığı kısa yaz (yaklaşık 25 karakter). render.py başlığı önce tek satıra sığdırır, olmazsa en fazla 2 satıra izin verir.
 
 ## 3. Tasarım prensipleri
