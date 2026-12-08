@@ -1,0 +1,100 @@
+{
+ "slides": [
+  {
+   "name": "01-alperen",
+   "type": "story",
+   "sport": "basketbol",
+   "tag": "Gündem",
+   "kicker": "NBA · Batı Konferansı · 7. hafta",
+   "title": "Alperen haftanın oyuncusu",
+   "number": "27",
+   "text": "Sayı ortalamasıyla Batı'nın en iyisi; ödülü 3. kez kazandı.",
+   "info": [
+    [
+     "Ribaunt",
+     "8,3"
+    ],
+    [
+     "Asist",
+     "8,0"
+    ]
+   ],
+   "source": "AA, Milliyet, Sporx"
+  },
+  {
+   "name": "02-satranc",
+   "type": "story",
+   "sport": "satranc",
+   "tag": "Gündem",
+   "kicker": "Dünya Satranç Şampiyonası",
+   "title": "Gukesh farkı bire indirdi",
+   "number": "6-5",
+   "text": "Gukesh 11. oyunu kazandı; Sindarov'a 1,5 puan yetecek.",
+   "info": [
+    [
+     "12. oyun",
+     "Bugün 17.00"
+    ],
+    [
+     "Kalan",
+     "3 oyun"
+    ]
+   ],
+   "source": "Chess.com, ChessBase India, Gazeta.uz"
+  },
+  {
+   "name": "03-barca-city",
+   "type": "story",
+   "sport": "futbol",
+   "tag": "Bu gece",
+   "kicker": "Şampiyonlar Ligi · 6. maç",
+   "comp": "Şampiyonlar Ligi",
+   "home": "Barcelona",
+   "away": "Man City",
+   "info": [
+    [
+     "Saat",
+     "23.00 TSİ"
+    ],
+    [
+     "Stat",
+     "Camp Nou"
+    ],
+    [
+     "Yayın",
+     "tabii Spor"
+    ]
+   ],
+   "points": [
+    "Barcelona 12 puanla 4., City 10 puanla 8. sırada."
+   ],
+   "source": "A Spor, Fotomaç, Akşam"
+  },
+  {
+   "name": "04-euro2028",
+   "type": "story",
+   "sport": "futbol",
+   "tag": "Gündem",
+   "kicker": "EURO 2028 Elemeleri · I Grubu",
+   "title": "Milliler'in rakipleri belli",
+   "points": [
+    "Sergen Yalçın: \"Favori biziz dersek biraz mantıksız olur.\""
+   ],
+   "source": "AA, Hürriyet, A Spor",
+   "info": [
+    [
+     "Uluslar Ligi'nden",
+     "Belçika/Almanya kaybedeni"
+    ],
+    [
+     "Diğer rakipler",
+     "Slovakya · Azerbaycan · San Marino"
+    ],
+    [
+     "İlk maç",
+     "26 Mart 2027 · Türkiye–Slovakya"
+    ]
+   ]
+  }
+ ]
+}

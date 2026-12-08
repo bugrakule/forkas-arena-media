@@ -228,6 +228,8 @@ SPORT_KEYS = [
 ]
 
 def spor_tahmin(sl):
+    sp = str(sl.get("sport") or "").lower()
+    if sp in SPORT_BG or sp == "futbol": return sp
     txt = " ".join(str(sl.get(k, "")) for k in ("sport", "tag", "kicker", "title", "comp", "label")).lower()
     txt += " " + json.dumps(sl.get("groups", "")) .lower() + " " + json.dumps(sl.get("items", "")).lower()
     if sl.get("sport"): txt = str(sl["sport"]).lower()
