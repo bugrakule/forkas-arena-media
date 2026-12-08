@@ -33,7 +33,7 @@
   ],
   "gunluk_akis": {
     "sabah": {
-      "ad": "Sporda Bugün",
+      "ad": "Günün Menüsü",
       "saat": "08:41 (İstanbul)",
       "gunler": "salı-pazar",
       "format": "carousel: cover + günün olaylarını spora göre gruplayan list kartları (gün, karşılaşma, saat TSİ)",

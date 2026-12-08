@@ -14,9 +14,9 @@ Bu repo @forkasarena Instagram hesabının otomatik içerik hattıdır. Zamanlan
 8. **Gündem.** Gündem çalışmasında bulunan tüm haberler önemliden önemsize numaralı liste (başlık + tek cümle + link) olarak gönderilir; yalnızca kullanıcının seçtiği numaralar hazırlanır.
 
 ## Günlük akış (7 Aralık 2026'dan itibaren)
-- **Sabah 08:41 – Sporda Bugün:** o günün spor olayları (salı-pazar).
-- **Pazartesi sabahı – Bu Hafta:** haftanın tüm spor olayları; o sabahın Sporda Bugün'ü yerine geçer.
-- **Akşam 23:17 – Günün Özeti:** o gün biten maçların sonuçları.
+- **Sabah 09:47 – Günün Menüsü (Reel):** o günün spor olayları; her gün Reel (gorevler/gunun-menusu.md). Eski Sporda Bugün / Bu Hafta postunun yerine geçti (8 Aralık 2026).
+- **Gün boyu – Gündem:** 10:07, 13:07, 16:07, 19:07, 22:07 taraması, hikâye.
+- **Akşam 22:17 – Günün Özeti (Reel):** tarama yok; o gün yayınlanan hikâyelerden Reel (gorevler/gunun-ozeti.md).
 Ayrıntılar `config/seriler.json` › `gunluk_akis`. Eski tema serileri `tema_serileri_beklemede` altında; kullanıcı istemedikçe kullanma.
 
 ## Akış
