@@ -1,0 +1,43 @@
+{
+ "slides": [
+  {
+   "name": "00-acilis",
+   "type": "story",
+   "sport": "futbol",
+   "tag": "8 Aralık 2026",
+   "kicker": "Bugün Forkas Arena'da",
+   "title": "Günün Özeti",
+   "number": "7",
+   "text": "hikâyede günün spor gündemi.",
+   "points": [
+    "Terim'e UEFA görevi",
+    "Alperen haftanın oyuncusu",
+    "Satrançta kritik viraj",
+    "Milliler'in EURO 2028 rakipleri"
+   ]
+  },
+  {
+   "name": "99-kapanis",
+   "type": "story",
+   "sport": "futbol",
+   "tag": "Forkas Arena",
+   "kicker": "Takipte kal",
+   "title": "Yarın 10.00'da Günün Menüsü",
+   "text": "@forkasarena",
+   "info": [
+    [
+     "Her sabah",
+     "Günün Menüsü"
+    ],
+    [
+     "Gün boyu",
+     "Gündem hikâyeleri"
+    ],
+    [
+     "Her akşam",
+     "Günün Özeti"
+    ]
+   ]
+  }
+ ]
+}
