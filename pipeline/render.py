@@ -113,7 +113,7 @@ h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:84px;line-heigh
 # ---------------------------------------------------------------- arka plan çizimleri (kodla, fotoğraf yok)
 import random as _rnd
 BG_KINDS = ["taktik", "defter", "tahta"]
-BG_DEFAULT = "auto"   # slaytta "bg": "taktik" | "defter" | "tahta" | "yok"
+BG_DEFAULT = "auto"   # slaytta "bg": taktik | defter | tahta | basketbol | voleybol | tenis | f1 | dovus | satranc | espor | yok; "sport" alanı ipucu verir
 
 def _pitch(x, y, w, h, stroke, sw, op, dash=""):
     """Dikey futbol sahası çizgileri."""
@@ -142,11 +142,107 @@ def _marks(r, x, y, w, h, n, col, op, sw):
         out.append(f'<path d="M{x1:.0f} {y1:.0f} Q{cxp:.0f} {cyp:.0f} {x2:.0f} {y2:.0f}" fill="none" stroke="{col}" stroke-width="{sw}" stroke-opacity="{op}" stroke-dasharray="14 14" stroke-linecap="round" marker-end="url(#ok)"/>')
     return "".join(out)
 
+
+# ---- spora özel saha/arena çizimleri
+def _g(inner, sw=4, op=.14, col="#1E3A8A", extra=""):
+    return f'<g fill="none" stroke="{col}" stroke-width="{sw}" stroke-opacity="{op}" stroke-linecap="round" stroke-linejoin="round" {extra}>{inner}</g>'
+
+def _basket(W, H):
+    x, y, w, h = 90, 70, W - 180, H - 140; cx = x + w / 2; kw, kh = w * .32, h * .2
+    arc_r = w * .44
+    i = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}"/><line x1="{x}" y1="{y+h/2}" x2="{x+w}" y2="{y+h/2}"/>'
+         f'<circle cx="{cx}" cy="{y+h/2}" r="{w*.12}"/>'
+         f'<rect x="{cx-kw/2}" y="{y}" width="{kw}" height="{kh}"/><rect x="{cx-kw/2}" y="{y+h-kh}" width="{kw}" height="{kh}"/>'
+         f'<circle cx="{cx}" cy="{y+kh}" r="{kw/2}"/><circle cx="{cx}" cy="{y+h-kh}" r="{kw/2}"/>'
+         f'<path d="M{cx-arc_r} {y} V{y+h*.08} A{arc_r} {arc_r} 0 0 0 {cx+arc_r} {y+h*.08} V{y}"/>'
+         f'<path d="M{cx-arc_r} {y+h} V{y+h*.92} A{arc_r} {arc_r} 0 0 1 {cx+arc_r} {y+h*.92} V{y+h}"/>')
+    hoops = (f'<circle cx="{cx}" cy="{y+h*.045}" r="18" fill="none" stroke="#2ECC71" stroke-width="5" stroke-opacity=".45"/>'
+             f'<circle cx="{cx}" cy="{y+h*.955}" r="18" fill="none" stroke="#2ECC71" stroke-width="5" stroke-opacity=".45"/>')
+    return _g(i) + hoops
+
+def _voley(W, H):
+    x, y, w, h = 150, 110, W - 300, H - 220; ny = y + h / 2
+    i = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}"/><line x1="{x}" y1="{y+h/3}" x2="{x+w}" y2="{y+h/3}"/>'
+         f'<line x1="{x}" y1="{y+2*h/3}" x2="{x+w}" y2="{y+2*h/3}"/>')
+    net = (f'<defs><pattern id="ag" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#1E3A8A" stroke-opacity=".2" stroke-width="2"/></pattern></defs>'
+           f'<rect x="{x-50}" y="{ny-26}" width="{w+100}" height="52" fill="url(#ag)"/>'
+           f'<line x1="{x-50}" y1="{ny-26}" x2="{x+w+50}" y2="{ny-26}" stroke="#1E3A8A" stroke-opacity=".3" stroke-width="8"/>')
+    ball = _g(f'<circle cx="{x+w*.78}" cy="{y+h*.2}" r="60"/><path d="M{x+w*.78-60} {y+h*.2} Q{x+w*.78} {y+h*.2-30} {x+w*.78+42} {y+h*.2-42}"/>'
+              f'<path d="M{x+w*.78} {y+h*.2+60} Q{x+w*.78-10} {y+h*.2} {x+w*.78+30} {y+h*.2-52}"/>', 4, .3, "#2ECC71")
+    return _g(i) + net + ball
+
+def _tenis(W, H):
+    x, y, w, h = 130, 80, W - 260, H - 160; sx = w * .125; ny = y + h / 2; sv = h * .27
+    i = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}"/><line x1="{x+sx}" y1="{y}" x2="{x+sx}" y2="{y+h}"/>'
+         f'<line x1="{x+w-sx}" y1="{y}" x2="{x+w-sx}" y2="{y+h}"/>'
+         f'<line x1="{x+sx}" y1="{ny-sv}" x2="{x+w-sx}" y2="{ny-sv}"/><line x1="{x+sx}" y1="{ny+sv}" x2="{x+w-sx}" y2="{ny+sv}"/>'
+         f'<line x1="{x+w/2}" y1="{ny-sv}" x2="{x+w/2}" y2="{ny+sv}"/>')
+    net = f'<line x1="{x-40}" y1="{ny}" x2="{x+w+40}" y2="{ny}" stroke="#1E3A8A" stroke-opacity=".3" stroke-width="10" stroke-dasharray="4 6"/>'
+    ball = f'<circle cx="{x+w*.72}" cy="{y+h*.18}" r="34" fill="#C6E13A" fill-opacity=".45"/>'
+    return _g(i) + net + ball
+
+def _f1(W, H):
+    path = (f'M{W*.2} {H*.82} C{W*.05} {H*.82} {W*.05} {H*.6} {W*.18} {H*.55} L{W*.45} {H*.45} '
+            f'C{W*.6} {H*.4} {W*.5} {H*.22} {W*.65} {H*.16} C{W*.85} {H*.1} {W*.95} {H*.3} {W*.85} {H*.45} '
+            f'L{W*.78} {H*.62} C{W*.72} {H*.75} {W*.9} {H*.8} {W*.8} {H*.86} Z')
+    trk = (f'<path d="{path}" fill="none" stroke="#1E3A8A" stroke-opacity=".12" stroke-width="70" stroke-linejoin="round"/>'
+           f'<path d="{path}" fill="none" stroke="#EFE6D2" stroke-opacity=".9" stroke-width="54" stroke-linejoin="round"/>'
+           f'<path d="{path}" fill="none" stroke="#1E3A8A" stroke-opacity=".18" stroke-width="3" stroke-dasharray="22 18"/>')
+    chk = "".join(f'<rect x="{W*.36+(k%6)*14:.0f}" y="{H*.82-33+(k//6)*14 + 0:.0f}" width="14" height="14" fill="#1E3A8A" fill-opacity="{.35 if (k%6+k//6)%2 else 0}"/>' for k in range(30))
+    return trk + chk
+
+def _dovus(W, H):
+    cx, cy = W / 2, H / 2
+    def octa(r):
+        import math
+        pts = " ".join(f"{cx+r*math.cos(math.radians(22.5+45*k)):.0f},{cy+r*math.sin(math.radians(22.5+45*k)):.0f}" for k in range(8))
+        return f'<polygon points="{pts}"/>'
+    return (_g(octa(min(W, H) * .46) + octa(min(W, H) * .43), 6, .14) +
+            _g(f'<circle cx="{cx}" cy="{cy}" r="{min(W,H)*.12}"/>', 4, .2, "#2ECC71"))
+
+def _satranc(W, H):
+    s = 120; cells = []
+    for r_ in range(H // s + 1):
+        for c_ in range(W // s + 1):
+            if (r_ + c_) % 2: cells.append(f'<rect x="{c_*s}" y="{r_*s}" width="{s}" height="{s}"/>')
+    return f'<g fill="#1E3A8A" fill-opacity=".055">{"".join(cells)}</g>' + _g(f'<rect x="{s}" y="{s}" width="{W-2*s}" height="{H-2*s}"/>', 4, .12)
+
+def _espor(W, H):
+    grid = (f'<defs><pattern id="px" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#1E3A8A" fill-opacity=".12"/></pattern></defs>'
+            f'<rect width="{W}" height="{H}" fill="url(#px)"/>')
+    cx, cy = W * .76, H * .28
+    hud = _g(f'<circle cx="{cx}" cy="{cy}" r="120"/><circle cx="{cx}" cy="{cy}" r="60"/>'
+             f'<path d="M{cx-170} {cy}H{cx-70}M{cx+70} {cy}H{cx+170}M{cx} {cy-170}V{cy-70}M{cx} {cy+70}V{cy+170}"/>', 5, .2, "#2ECC71")
+    corners = _g(f'<path d="M60 140V60H140M{W-140} 60H{W-60}V140M60 {H-140}V{H-60}H140M{W-140} {H-60}H{W-60}V{H-140}"/>', 6, .18)
+    return grid + hud + corners
+
+SPORT_BG = {"basketbol": _basket, "voleybol": _voley, "tenis": _tenis, "f1": _f1, "dovus": _dovus, "satranc": _satranc, "espor": _espor}
+SPORT_KEYS = [
+    ("basketbol", ["basketbol", "euroleague", "eurocup", "nba", "basketball", "bsl"]),
+    ("voleybol", ["voleybol", "sultanlar", "volleyball", "cev"]),
+    ("tenis", ["tenis", "atp", "wta", "grand slam", "wimbledon", "roland", "us open", "avustralya açık"]),
+    ("f1", ["formula", "f1", "grand prix", "gp ", "motor sporları"]),
+    ("dovus", ["ufc", "boks", "mma", "dövüş", "güreş", "kick"]),
+    ("satranc", ["satranç", "chess", "fide"]),
+    ("espor", ["e-spor", "espor", "esports", "valorant", "league of legends", "cs2", "counter-strike"]),
+]
+
+def spor_tahmin(sl):
+    txt = " ".join(str(sl.get(k, "")) for k in ("sport", "tag", "kicker", "title", "comp", "label")).lower()
+    txt += " " + json.dumps(sl.get("groups", "")) .lower() + " " + json.dumps(sl.get("items", "")).lower()
+    if sl.get("sport"): txt = str(sl["sport"]).lower()
+    scores = {k: sum(txt.count(w) for w in ws) for k, ws in SPORT_KEYS}
+    best = max(scores, key=scores.get)
+    foot = sum(txt.count(w) for w in ["futbol", "süper lig", "şampiyonlar ligi", "avrupa ligi", "konferans", "gol", "uefa", "fifa"])
+    return best if scores[best] > foot and scores[best] > 0 else "futbol"
+
 def arka_plan(kind, W, H, seed):
     r = _rnd.Random(seed)
     arrow = ('<defs><marker id="ok" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">'
              '<path d="M0 0L10 5L0 10z" fill="#1E3A8A" fill-opacity=".22"/></marker></defs>')
-    if kind == "taktik":   # tebeşirli taktik çizimi
+    if kind in SPORT_BG:
+        body = SPORT_BG[kind](W, H)
+    elif kind == "taktik":   # tebeşirli taktik çizimi
         body = _pitch(70, 60, W - 140, H - 120, "#1E3A8A", 4, .13) + _marks(r, 70, 60, W - 140, H - 120, 14, "#1E3A8A", .2, 5)
     elif kind == "defter":  # taktik defteri: kareli kâğıt, spiral, kalem çizimi, hakem kartları
         grid = (f'<defs><pattern id="kr" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#1E3A8A" stroke-opacity=".08" stroke-width="2"/></pattern></defs>'
@@ -257,7 +353,9 @@ def slide_html(sl, i, page, total):
     css = CSS % {"W": W, "H": H, "PT": 250 if story else 110, "PB": 250 if story else 100,
                  "IC": min(max(len(info), 1), 3), "SH": 70 if not story else 60, "DS": 420, "BF": 300}
     bgk = sl.get("bg", BG_DEFAULT)
-    if bgk == "auto": bgk = BG_KINDS[(sum(map(ord, sl.get("name") or str(i))) + i) % 3]
+    if bgk == "auto":
+        sp = spor_tahmin(sl)
+        bgk = sp if sp != "futbol" else BG_KINDS[(sum(map(ord, sl.get("name") or str(i))) + i) % 3]
     stripes = arka_plan(bgk, W, H, (sl.get("name") or "") + str(i)) + (f'<div class="stripes" style="top:{150 if story else 0}px"></div>'
                f'<div class="stripes" style="bottom:{150 if story else 0}px"></div>')
     doc = (f'<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>{css}</style></head><body>{stripes}'
