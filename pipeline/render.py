@@ -8,7 +8,7 @@ Ortak alanlar: name, tag (seri etiketi), kicker (bağlam satırı: tarih/kapsam)
 
 Post türleri (1080x1350):
   cover     : title, subtitle, highlights: [[etiket, metin], ...]
-  fixtures  : title, groups: [{day, items: [{comp, time, teams, note}]}]   (ayrıntılı maç kartları)
+  fixtures  : title, groups: [{day, items: [{comp, time, teams, note}]}], points (isteğe bağlı)   (ayrıntılı maç kartları)
   compact   : title, groups: [{day, items: [[saat, karşılaşma, not], ...]}] (sıkı fikstür listesi)
   spotlight : comp, home, away, info: [[etiket, değer], ...], points: [metin, ...]
   stat      : number, label, text, points: [metin, ...]
@@ -203,7 +203,7 @@ def slide_html(sl, i, page, total):
     elif t == "fixtures":
         g = "".join(fixture_item(it, gr.get("day")) for gr in sl["groups"] for it in gr["items"])
         h2 = f'<h2>{esc(sl.get("title"))}</h2>' if sl.get("title") else ''
-        body = f'{h2}<div>{g}</div>'
+        body = f'{h2}<div>{g}</div>' + points(sl.get("points"))
     elif t == "compact":
         g = ""
         for gr in sl["groups"]:

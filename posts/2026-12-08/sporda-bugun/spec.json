@@ -1,0 +1,149 @@
+{
+ "slides": [
+  {
+   "name": "01-kapak",
+   "type": "cover",
+   "tag": "Sporda Bugün",
+   "kicker": "Salı 8 Aralık 2026 · Saatler TSİ",
+   "title": "Bugün sahada kim var?",
+   "subtitle": "Şampiyonlar Ligi'nde 6. maç gecesi, voleybolda dünya kupası, basketbolda EuroCup: günün programı saatleri ve kanallarıyla.",
+   "highlights": [
+    [
+     "23.00",
+     "AEK Atina – Galatasaray · TRT 1"
+    ],
+    [
+     "9 maç",
+     "Şampiyonlar Ligi'nde 6. maç günü"
+    ],
+    [
+     "Voleybol",
+     "VakıfBank ve Eczacıbaşı São Paulo'da"
+    ],
+    [
+     "19.00",
+     "EuroCup: Bahçeşehir Koleji sahada"
+    ]
+   ],
+   "source": "Fotomaç, A Spor, Milli Gazete, Habertürk"
+  },
+  {
+   "name": "02-galatasaray",
+   "type": "fixtures",
+   "tag": "Sporda Bugün",
+   "kicker": "Futbol · Şampiyonlar Ligi · TSİ",
+   "title": "Aslan Atina'da",
+   "groups": [
+    {
+     "day": "Salı|8 Aralık",
+     "items": [
+      {
+       "comp": "Şampiyonlar Ligi",
+       "time": "23.00",
+       "teams": "AEK Atina – Galatasaray",
+       "note": "AEK Arena, Atina · Lig aşaması 6. maç · TRT 1 (şifresiz)"
+      },
+      {
+       "comp": "Şampiyonlar Ligi",
+       "time": "20.45",
+       "teams": "Viking – Feyenoord",
+       "note": "Lig aşaması 6. maç · tabii Spor"
+      },
+      {
+       "comp": "Şampiyonlar Ligi",
+       "time": "20.45",
+       "teams": "Villarreal – Sabah",
+       "note": "Lig aşaması 6. maç · tabii Spor"
+      }
+     ]
+    }
+   ],
+   "source": "A Spor, Milli Gazete, Yeni Şafak, Fotomaç, Sportschau",
+   "points": [
+    "Galatasaray 9 puanla 14. sırada; kazanırsa 12 puana çıkar."
+   ]
+  },
+  {
+   "name": "03-gece",
+   "type": "compact",
+   "tag": "Sporda Bugün",
+   "kicker": "Şampiyonlar Ligi · 6. maç · TSİ",
+   "title": "23.00'te altı dev maç",
+   "groups": [
+    {
+     "day": "Salı 8 Aralık",
+     "items": [
+      [
+       "23.00",
+       "Barcelona – Manchester City",
+       "tabii Spor"
+      ],
+      [
+       "23.00",
+       "Aston Villa – PSG",
+       "tabii Spor"
+      ],
+      [
+       "23.00",
+       "Bayern Münih – Slavia Prag",
+       "tabii Spor"
+      ],
+      [
+       "23.00",
+       "Manchester United – RB Leipzig",
+       "tabii Spor"
+      ],
+      [
+       "23.00",
+       "Napoli – Club Brugge",
+       "tabii Spor"
+      ],
+      [
+       "23.00",
+       "Roma – Sporting Lizbon",
+       "tabii Spor"
+      ]
+     ]
+    }
+   ],
+   "points": [
+    "Galatasaray da aynı saatte Atina'da sahada (TRT 1)."
+   ],
+   "source": "Fotomaç, Süper Kanal TV, Sportschau, Milli Gazete"
+  },
+  {
+   "name": "04-voleybol-basket",
+   "type": "fixtures",
+   "tag": "Sporda Bugün",
+   "kicker": "Voleybol ve basketbol · TSİ",
+   "title": "São Paulo'da iki Türk takımı",
+   "groups": [
+    {
+     "day": "Salı|8 Aralık",
+     "items": [
+      {
+       "comp": "Voleybol",
+       "time": "16.00",
+       "teams": "NEC Red Rockets – Eczacıbaşı",
+       "note": "Kadınlar Kulüpler Dünya Şampiyonası · A Grubu · São Paulo"
+      },
+      {
+       "comp": "Basketbol",
+       "time": "19.00",
+       "teams": "Bahçeşehir Koleji – Balkan",
+       "note": "EuroCup · İstanbul · TRT Spor"
+      },
+      {
+       "comp": "Voleybol",
+       "time": "19.30",
+       "teams": "VakıfBank – Zhetysu",
+       "note": "Kadınlar Kulüpler Dünya Şampiyonası · B Grubu · São Paulo"
+      }
+     ]
+    }
+   ],
+   "question": "Bugün hangi maçı izleyeceksin?",
+   "source": "Habertürk, Fanatik, Politikam, Fotomaç"
+  }
+ ]
+}

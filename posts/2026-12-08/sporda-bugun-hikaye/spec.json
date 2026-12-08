@@ -1,0 +1,12 @@
+{"slides":[
+{"name":"01-duyuru","type":"story","tag":"Yeni gönderi","kicker":"Salı 8 Aralık 2026","title":"Sporda Bugün yayında","text":"Günün tüm programı saat ve kanallarıyla profilde.",
+ "items":[
+  {"comp":"Voleybol","time":"16.00","day":"Salı","teams":"NEC Red Rockets – Eczacıbaşı"},
+  {"comp":"Voleybol","time":"19.30","day":"Salı","teams":"VakıfBank – Zhetysu"},
+  {"comp":"Şampiyonlar Ligi","time":"23.00","day":"Salı","teams":"AEK Atina – Galatasaray"}],
+ "source":"Habertürk, A Spor, Fotomaç"},
+{"name":"02-bu-aksam","type":"story","tag":"Bu akşam","kicker":"Salı 8 Aralık · Lig aşaması 6. maç","comp":"Şampiyonlar Ligi","home":"AEK Atina","away":"Galatasaray",
+ "info":[["Saat","23.00 TSİ"],["Stat","AEK Arena, Atina"],["Yayın","TRT 1 (şifresiz)"]],
+ "points":["Galatasaray 5 maçta 9 puanla 14. sırada; kazanırsa 12 puana çıkar."],
+ "source":"A Spor, Milli Gazete, Yeni Şafak"}
+]}
