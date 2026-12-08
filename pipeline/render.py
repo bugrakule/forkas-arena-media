@@ -266,6 +266,20 @@ def slide_html(sl, i, page, total):
            f'<div class="ft"><span class="src">{src}</span>{pg}</div></div></body></html>')
     return W, H, doc
 
+FIT_JS = """() => {
+  // Başlıkları önce tek satıra sığdır; olmuyorsa en fazla 2 satır.
+  const lines = el => Math.round(el.getBoundingClientRect().height / (parseFloat(getComputedStyle(el).lineHeight) || 1));
+  for (const el of document.querySelectorAll('h1, h2, .vs .tm, .label')) {
+    const base = parseFloat(getComputedStyle(el).fontSize), min = base * 0.62;
+    let size = base;
+    while (lines(el) > 1 && size > min) { size -= 2; el.style.fontSize = size + 'px'; }
+    if (lines(el) > 1) {           // tek satıra sığmadı: 2 satırda en büyük boyut
+      size = base; el.style.fontSize = size + 'px';
+      while (lines(el) > 2 && size > min) { size -= 2; el.style.fontSize = size + 'px'; }
+    }
+  }
+}"""
+
 CHECK_JS = """() => {
   const out = []; const W = innerWidth, H = innerHeight;
   const main = document.querySelector('.main');
@@ -297,7 +311,7 @@ def render(spec_path, out_dir):
             if sl.get("type") != "story": pg_no += 1
             W, H, doc = slide_html(sl, i, pg_no, total)
             page = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
-            page.set_content(doc); page.wait_for_timeout(150)
+            page.set_content(doc); page.wait_for_timeout(150); page.evaluate(FIT_JS)
             name = sl.get("name") or f"{i:02d}"
             for w in page.evaluate(CHECK_JS): warns.append(f"UYARI {name}: {w}")
             png = os.path.join(out_dir, name + ".png"); page.screenshot(path=png); page.close()

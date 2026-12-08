@@ -15,6 +15,9 @@ Kart **3 saniyede anlaşılmalı** ve kaydırırken durdurmalı. Okur bağlamı 
 7. **Yeterlilik:** Takvim içeriği haftanın/günün tamamını kapsar; "öne çıkanlar" yazıp yarım liste verme. Sığmıyorsa kartı böl.
 8. **Kaynak ve doğruluk** RUNBOOK kurallarına göre (uydurma yok, iki kaynakla teyit, kaynak satırı).
 9. **Ton:** tarafsız, enerjik, kısa cümleler. Ünlem ve abartı ölçülü.
+10. **Haber dili:** gelecekteki olaylar kesin gelecek zamanla yazılır: "kazanırsa 12 puana çıkacak", "Atina'da sahaya çıkacak". Geniş zaman ("çıkar", "oynar") ve konuşma dili kullanılmaz; cümleler ajans haberi gibi net ve kısa.
+11. **Açıklama metni (caption):** 1-2 kısa, merak uyandıran cümle + okura tek soru + 4-6 hashtag. Kaynak linkleri açıklamaya YAZILMAZ (kaynaklar görselde var). Paragraf ve emoji kalabalığı yok.
+12. **Başlıklar tek satır hedeflenir:** başlığı kısa yaz (yaklaşık 25 karakter). render.py başlığı önce tek satıra sığdırır, olmazsa en fazla 2 satıra izin verir.
 
 ## 3. Tasarım prensipleri
 1. **Hiyerarşi:** üst bilgi (marka + seri etiketi) → bağlam satırı (tarih/kapsam) → başlık → içerik → alt bilgi (kaynak, sayfa no, "Kaydır").
