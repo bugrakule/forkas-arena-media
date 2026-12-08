@@ -1,0 +1,29 @@
+{
+ "slides": [
+  {
+   "name": "01-terim",
+   "type": "story",
+   "sport": "futbol",
+   "tag": "Gündem",
+   "kicker": "UEFA görevi",
+   "home": "Como",
+   "away": "PSG",
+   "title": "Terim, Como–PSG'yi izleyecek",
+   "info": [
+    [
+     "Tarih",
+     "20 Ocak 2027"
+    ],
+    [
+     "Görev",
+     "Teknik gözlemci"
+    ]
+   ],
+   "points": [
+    "Maçın teknik analizini UEFA'ya sunacak."
+   ],
+   "source": "AA, Ajansspor, Yeniçağ",
+   "comp": "Şampiyonlar Ligi"
+  }
+ ]
+}
