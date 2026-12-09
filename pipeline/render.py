@@ -59,6 +59,7 @@ body:after{content:"";position:absolute;inset:0;pointer-events:none;background-i
 h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:150px;line-height:.9;text-transform:uppercase;color:#1E3A8A;text-shadow:6px 6px 0 #2ECC71;letter-spacing:.005em}
 h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:84px;line-height:.95;text-transform:uppercase;color:#1E3A8A;text-shadow:4px 4px 0 #2ECC71;margin-bottom:30px}
 .sub{font-weight:600;font-size:36px;line-height:1.38;color:#2B2B2B;margin-top:36px}
+.vt{display:flex;align-items:center;gap:22px}.vt .vl{width:96px;height:118px;object-fit:contain;flex:none;filter:drop-shadow(3px 3px 0 rgba(30,58,138,.3))}
 .gm{border-top:5px solid #1E3A8A;padding:16px 2px 12px}
 .gm .r{display:flex;align-items:center;gap:14px}
 .gm .tn{flex:1;font-family:Anton,Impact,sans-serif;font-size:44px;line-height:1;text-transform:uppercase;color:#1E3A8A;white-space:nowrap;overflow:hidden}
@@ -256,6 +257,24 @@ def arka_plan(kind, W, H, seed):
         body = SPORT_BG[kind](W, H)
     elif kind == "taktik":   # tebeşirli taktik çizimi
         body = _pitch(70, 60, W - 140, H - 120, "#1E3A8A", 4, .13) + _marks(r, 70, 60, W - 140, H - 120, 14, "#1E3A8A", .2, 5)
+    elif kind == "sampiyonlar":   # ŞL gecesi: yıldızlı gece şeridi, ışık kuleleri, tribün kavisleri (UEFA işareti yok)
+        stars = ""
+        for k in range(46):
+            x, y, rr = r.uniform(0, W), r.uniform(0, H * .5), r.uniform(6, 15)
+            pts = " ".join(f"{x+rr*(1 if j%2==0 else .42)*__import__('math').cos(__import__('math').pi/2+j*__import__('math').pi/5):.1f},{y-rr*(1 if j%2==0 else .42)*__import__('math').sin(__import__('math').pi/2+j*__import__('math').pi/5):.1f}" for j in range(10))
+            stars += f'<polygon points="{pts}" fill="#1E3A8A" fill-opacity="{r.uniform(.16,.34):.2f}"/>'
+        sky = (f'<defs><linearGradient id="gk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E3A8A" stop-opacity=".24"/>'
+               f'<stop offset="1" stop-color="#1E3A8A" stop-opacity="0"/></linearGradient></defs><rect width="{W}" height="{H*.45}" fill="url(#gk)"/>')
+        beams = "".join(f'<path d="M{bx} -10 L{bx+dx-160} {H*.62} L{bx+dx+160} {H*.62} Z" fill="#FFFFFF" fill-opacity=".22"/>'
+                        f'<rect x="{bx-34}" y="-6" width="68" height="34" rx="6" fill="#1E3A8A" fill-opacity=".22"/>' for bx, dx in ((120, 260), (W - 120, -260)))
+        bowl = "".join(f'<path d="M-40 {H-k*58} Q{W/2} {H-240-k*70} {W+40} {H-k*58}" fill="none" stroke="#1E3A8A" stroke-opacity="{.16-k*.025:.3f}" stroke-width="5"/>' for k in range(5))
+        body = sky + beams + stars + bowl
+    elif kind == "avrupa":   # Perşembe gecesi: turuncu hız çizgileri + saha
+        lines = "".join(f'<line x1="{-200+k*150}" y1="{H}" x2="{300+k*150}" y2="0" stroke="#F28C28" stroke-opacity="{.07 if k%2 else .13}" stroke-width="{26 if k%3 else 8}"/>' for k in range(14))
+        body = lines + _pitch(70, 60, W - 140, H - 120, "#1E3A8A", 4, .10)
+    elif kind == "konferans":   # yeşil dalga halkaları
+        rings = "".join(f'<circle cx="{W*.85}" cy="{H*.2}" r="{90+k*95}" fill="none" stroke="#2ECC71" stroke-opacity="{.22-k*.018:.3f}" stroke-width="{14 if k%2 else 5}"/>' for k in range(11))
+        body = rings + _pitch(70, 60, W - 140, H - 120, "#1E3A8A", 3, .08)
     elif kind == "defter":  # taktik defteri: kareli kâğıt, spiral, kalem çizimi, hakem kartları
         grid = (f'<defs><pattern id="kr" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#1E3A8A" stroke-opacity=".08" stroke-width="2"/></pattern></defs>'
                 f'<rect width="{W}" height="{H}" fill="url(#kr)"/><line x1="58" y1="0" x2="58" y2="{H}" stroke="#D7263D" stroke-opacity=".25" stroke-width="3"/>')
@@ -342,6 +361,12 @@ def goal_row(m):
             f'<div class="sc{tr}">{esc(m["s"])}</div><div class="tn a">{esc(m["a"])}</div>{badge(m["a"])}</div>'
             f'<div class="g"><div>{esc(hs)}</div><div>{esc(as_)}</div></div></div>')
 
+def vs_team(name, fs=None):
+    st = f' style="font-size:{fs}px"' if fs else ''
+    uri = logo_uri(name or "")
+    lg = f'<img class="vl" src="{uri}" alt="">' if uri else ''
+    return f'<div class="vt">{lg}<div class="tm"{st}>{esc(name)}</div></div>'
+
 def info_grid(info):
     return '<div class="info">' + "".join(f'<div><small>{esc(a)}</small><b>{esc(b)}</b></div>' for a, b in info) + '</div>'
 
@@ -374,7 +399,7 @@ def slide_html(sl, i, page, total):
         body = f'<h2>{esc(sl.get("title"))}</h2><div>{g}</div>' + points(sl.get("points"))
     elif t == "spotlight":
         body = (f'<div class="lbl" style="--c:{col(sl.get("comp"))}">{esc(sl.get("comp"))}</div>'
-                f'<div class="vs"><div class="tm">{esc(sl.get("home"))}</div><div class="v">VS</div><div class="tm">{esc(sl.get("away"))}</div></div>'
+                f'<div class="vs">{vs_team(sl.get("home"))}<div class="v">VS</div>{vs_team(sl.get("away"))}</div>'
                 + info_grid(info) + points(sl.get("points")))
     elif t == "stat":
         unit = f'<span class="unit">{esc(sl["unit"])}</span>' if sl.get("unit") else ''
@@ -392,7 +417,7 @@ def slide_html(sl, i, page, total):
         parts = f'<h1 style="font-size:112px">{esc(sl.get("title"))}</h1>' if sl.get("title") else ''
         if sl.get("home"):
             parts += (f'<div class="lbl" style="--c:{col(sl.get("comp"))};margin-top:30px">{esc(sl.get("comp"))}</div>'
-                      f'<div class="vs"><div class="tm" style="font-size:120px">{esc(sl["home"])}</div><div class="v">VS</div><div class="tm" style="font-size:120px">{esc(sl["away"])}</div></div>')
+                      f'<div class="vs">{vs_team(sl["home"], 120)}<div class="v">VS</div>{vs_team(sl["away"], 120)}</div>')
         if sl.get("number"):
             parts += f'<div class="disc" style="width:380px;height:380px;margin-top:34px"><div class="big" style="font-size:250px">{esc(sl["number"])}</div></div>'
         if sl.get("text"):
@@ -420,6 +445,11 @@ def slide_html(sl, i, page, total):
     css = CSS % {"W": W, "H": H, "PT": 250 if tall else 110, "PB": 250 if tall else 100,
                  "IC": min(max(len(info), 1), 3), "SH": 70 if not story else 60, "DS": 420, "BF": 300}
     bgk = sl.get("bg", BG_DEFAULT)
+    if bgk == "auto":
+        _t = " ".join(str(sl.get(k, "")) for k in ("comp", "kicker", "tag", "title")).lower()
+        if any(w in _t for w in ("şl", "şampiyonlar ligi", "champions")): bgk = "sampiyonlar"
+        elif "avrupa ligi" in _t or "europa" in _t: bgk = "avrupa"
+        elif "konferans" in _t: bgk = "konferans"
     if bgk == "auto":
         sp = spor_tahmin(sl)
         bgk = sp if sp != "futbol" else BG_KINDS[(sum(map(ord, sl.get("name") or str(i))) + i) % 3]

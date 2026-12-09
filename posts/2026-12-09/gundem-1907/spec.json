@@ -19,8 +19,7 @@
      "AEK 3-3 GS, Villarreal 4-2 Sabah"
     ]
    ],
-   "source": "Sabır Gazetesi, galatasaray.org, Sondakika.com",
-   "bg": "taktik"
+   "source": "Sabır Gazetesi, galatasaray.org, Sondakika.com"
   },
   {
    "name": "02-goller-1",
@@ -89,8 +88,7 @@
      ]
     }
    ],
-   "source": "Goal, Sabır Gazetesi, galatasaray.org, VAVEL",
-   "bg": "taktik"
+   "source": "Goal, Sabır Gazetesi, galatasaray.org, VAVEL"
   },
   {
    "name": "03-goller-2",
@@ -99,7 +97,7 @@
    "sport": "futbol",
    "tag": "Tüm goller",
    "kicker": "ŞL · Salı · 2/2",
-   "title": "Kalan 5 maç",
+   "title": "Diğer 5 maç",
    "matches": [
     {
      "h": "Barcelona",
@@ -156,8 +154,7 @@
    "points": [
     "Toplam: 35 gol, 9 maç"
    ],
-   "source": "Hürriyet, Sabır Gazetesi, Sondakika.com",
-   "bg": "taktik"
+   "source": "Hürriyet, Sabır Gazetesi, Sondakika.com"
   }
  ]
 }
