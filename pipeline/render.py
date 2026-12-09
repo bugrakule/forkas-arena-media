@@ -58,17 +58,17 @@ body:after{content:"";position:absolute;inset:0;pointer-events:none;background-i
 .st .main{zoom:1.15}
 .st .ft{zoom:1.2}
 .st .info{grid-template-columns:1fr}
-h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:150px;line-height:.9;text-transform:uppercase;color:#1E3A8A;text-shadow:6px 6px 0 #2ECC71;letter-spacing:.005em}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:150px;line-height:.98;text-transform:uppercase;color:#1E3A8A;text-shadow:6px 6px 0 #2ECC71;letter-spacing:.005em}
 h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:84px;line-height:.95;text-transform:uppercase;color:#1E3A8A;text-shadow:4px 4px 0 #2ECC71;margin-bottom:30px}
 .sub{font-weight:600;font-size:36px;line-height:1.38;color:#2B2B2B;margin-top:36px}
 .vt{display:flex;align-items:center;gap:22px}.vt .vl{width:96px;height:118px;object-fit:contain;flex:none;filter:drop-shadow(3px 3px 0 rgba(30,58,138,.3))}
-.gm{border-top:5px solid #1E3A8A;padding:16px 2px 12px}
+.gm{border-top:5px solid #1E3A8A;padding:18px 2px 16px}
 .gm .r{display:flex;align-items:center;gap:14px}
 .gm .tn{flex:1;font-family:Anton,Impact,sans-serif;font-size:44px;line-height:1;text-transform:uppercase;color:#1E3A8A;white-space:nowrap;overflow:hidden}
 .gm .tn.a{text-align:right}
 .gm .sc{font-family:Anton,Impact,sans-serif;font-size:58px;line-height:1;color:#1E3A8A;background:#2ECC71;border:4px solid #1E3A8A;padding:4px 14px;min-width:120px;text-align:center}
 .gm .sc.tr{background:#FDE68A}
-.gm .g{display:flex;gap:18px;margin-top:10px;font-family:Bitter,serif;font-size:25px;line-height:1.3;color:#2B2B2B}
+.gm .g{display:flex;gap:18px;margin-top:12px;font-family:Bitter,serif;font-size:25px;line-height:1.42;color:#2B2B2B}
 .gm .g div{flex:1}.gm .g div:last-child{text-align:right}
 .bd.lg{background:none;box-shadow:none;border:0;border-radius:0;width:62px;height:76px}.bd.lg img{width:100%%;height:100%%;object-fit:contain;filter:drop-shadow(2px 2px 0 rgba(30,58,138,.35))}
 .bd{flex:none;width:60px;height:60px;border-radius:50%%;display:flex;align-items:center;justify-content:center;font-family:'Archivo Black',Inter,sans-serif;font-size:17px;letter-spacing:.5px;box-shadow:3px 3px 0 #1E3A8A}
@@ -76,7 +76,7 @@ h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:84px;line-heigh
 .hl div{border-top:5px solid #1E3A8A;padding:14px 4px 6px}
 .hl b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:74px;line-height:1;color:#1E3A8A}
 .hl b small{font-size:36px;color:#2ECC71;margin-left:8px;-webkit-text-stroke:1px #1E3A8A;text-transform:uppercase}
-.hl span{display:block;font-weight:600;font-size:26px;line-height:1.3;color:#2B2B2B;margin-top:4px}
+.hl span{display:block;font-weight:600;font-size:26px;line-height:1.4;color:#2B2B2B;margin-top:4px}
 .day{font-family:'Archivo Black',Inter,sans-serif;font-size:26px;letter-spacing:.12em;text-transform:uppercase;color:#1E3A8A;margin:30px 0 12px;border-bottom:3px solid #1E3A8A;padding-bottom:6px}
 .day:first-child{margin-top:0}
 .m{display:flex;gap:26px;align-items:center;border-top:5px solid #1E3A8A;padding:18px 4px 14px;margin-bottom:8px}
@@ -87,10 +87,10 @@ h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:84px;line-heigh
 .lbl{display:flex;align-items:center;gap:12px;font-family:'Archivo Black',Inter,sans-serif;font-size:24px;letter-spacing:.1em;text-transform:uppercase;color:#1E3A8A}
 .lbl:before{content:"";width:18px;height:18px;background:var(--c);border:3px solid #1E3A8A;flex:none}
 .teams{font-family:Anton,Impact,sans-serif;font-size:48px;line-height:1.05;text-transform:uppercase;color:#1E3A8A;margin-top:8px}
-.note{font-weight:600;font-size:26px;color:#2B2B2B;margin-top:6px;line-height:1.3}
+.note{font-weight:600;font-size:26px;color:#2B2B2B;margin-top:8px;line-height:1.4}
 .c{display:flex;align-items:center;gap:24px;padding:16px 0;border-bottom:3px dashed #1E3A8A}
 .c .t{min-width:120px;flex:none;white-space:nowrap;margin-right:8px;font-family:Anton,Impact,sans-serif;font-size:50px;line-height:1;color:#1E3A8A;text-shadow:3px 3px 0 #2ECC71}
-.c .n{flex:1;font-weight:700;font-size:36px;color:#2B2B2B;line-height:1.25}
+.c .n{flex:1;font-weight:700;font-size:36px;color:#2B2B2B;line-height:1.35}
 .c .x{font-family:'Archivo Black',Inter,sans-serif;font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:#EFE6D2;background:#1E3A8A;padding:8px 12px}
 .vs{display:flex;flex-direction:column;gap:12px;margin:22px 0 30px}
 .vs .tm{font-family:Anton,Impact,sans-serif;font-size:110px;line-height:.92;text-transform:uppercase;color:#1E3A8A;text-shadow:5px 5px 0 #2ECC71}
@@ -98,7 +98,7 @@ h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:84px;line-heigh
 .info{display:grid;grid-template-columns:repeat(%(IC)s,1fr);gap:16px}
 .info div{border-top:5px solid #1E3A8A;padding:12px 4px 8px}
 .info small{display:block;font-family:'Archivo Black',Inter,sans-serif;font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:#1E3A8A}
-.info b{display:block;font-weight:700;font-size:32px;color:#2B2B2B;margin-top:6px;line-height:1.25}
+.info b{display:block;font-weight:700;font-size:32px;color:#2B2B2B;margin-top:8px;line-height:1.35}
 .pts{font-size:33px;margin-top:30px;display:flex;flex-direction:column}
 .pts div{font-weight:600;line-height:1.4;color:#2B2B2B;padding:14px 0;border-top:3px dashed #1E3A8A}
 .pts div:last-child{border-bottom:3px dashed #1E3A8A}
@@ -381,7 +381,7 @@ def goal_row(m):
     tr = " tr" if m.get("tr") else ""
     return (f'<div class="gm"><div class="r">{badge(m["h"])}<div class="tn">{esc(m["h"])}</div>'
             f'<div class="sc{tr}">{esc(m["s"])}</div><div class="tn a">{esc(m["a"])}</div>{badge(m["a"])}</div>'
-            f'<div class="g"><div>{esc(hs)}</div><div>{esc(as_)}</div></div></div>')
+            + ('' if hs == as_ == "–" else f'<div class="g"><div>{esc(hs)}</div><div>{esc(as_)}</div></div>') + '</div>')
 
 def vs_team(name, fs=None):
     st = f' style="font-size:{fs}px"' if fs else ''
@@ -441,9 +441,11 @@ def slide_html(sl, i, page, total):
             parts += (f'<div class="lbl" style="--c:{col(sl.get("comp"))};margin-top:30px">{esc(sl.get("comp"))}</div>'
                       f'<div class="vs">{vs_team(sl["home"], 120)}<div class="v">VS</div>{vs_team(sl["away"], 120)}</div>')
         if sl.get("number"):
-            parts += f'<div class="disc" style="width:380px;height:380px;margin-top:34px"><div class="big" style="font-size:250px">{esc(sl["number"])}</div></div>'
+            # Sayı birimiyle birlikte okunur: "35" + "GOL" yan yana; alttaki cümle kendi başına tam cümle olmalı.
+            lab = f'<div class="label" style="font-size:96px;line-height:1.05">{esc(sl["label"])}</div>' if sl.get("label") else ''
+            parts += (f'<div class="bigw" style="margin-top:40px"><div class="disc" style="width:340px;height:340px;flex:none"><div class="big" style="font-size:220px">{esc(sl["number"])}</div></div>{lab}</div>')
         if sl.get("text"):
-            parts += f'<div class="p" style="font-size:44px">{esc(sl["text"])}</div>'
+            parts += f'<div class="p" style="font-size:42px;line-height:1.5;margin-top:40px">{esc(sl["text"])}</div>'
         if sl.get("items"):
             parts += '<div style="margin-top:36px">' + "".join(fixture_item(it) for it in sl["items"]) + '</div>'
         if info:

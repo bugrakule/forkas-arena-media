@@ -8,7 +8,7 @@
    "kicker": "ŞL · Salı gecesi",
    "title": "Avrupa'da gol yağmuru",
    "number": "35",
-   "text": "gol 9 maçta; maç başına 3,9. Tek golsüz maç: Roma – Sporting.",
+   "text": "Maç başına 3,9 gol düştü. Golsüz biten tek maç Roma – Sporting oldu.",
    "info": [
     [
      "En gollü",
@@ -19,7 +19,8 @@
      "AEK 3-3 GS, Villarreal 4-2 Sabah"
     ]
    ],
-   "source": "Sabır Gazetesi, galatasaray.org, Sondakika.com"
+   "source": "Sabır Gazetesi, galatasaray.org, Sondakika.com",
+   "label": "gol, 9 maç"
   },
   {
    "name": "02-goller-1",
