@@ -19,7 +19,145 @@
      "AEK 3-3 GS, Villarreal 4-2 Sabah"
     ]
    ],
-   "source": "Sabır Gazetesi, galatasaray.org, Sondakika.com"
+   "source": "Sabır Gazetesi, galatasaray.org, Sondakika.com",
+   "bg": "taktik"
+  },
+  {
+   "name": "02-goller-1",
+   "type": "goals",
+   "format": "story",
+   "sport": "futbol",
+   "tag": "Tüm goller",
+   "kicker": "ŞL · Salı · 1/2",
+   "title": "En gollü 4 maç",
+   "matches": [
+    {
+     "h": "Bayern",
+     "a": "Slavia Prag",
+     "s": "3-5",
+     "hg": [
+      "Ito 5'",
+      "Karl 49'",
+      "Olise 76'"
+     ],
+     "ag": [
+      "Jurásek 19', 40'",
+      "Kubiak 45+1', 64'",
+      "Suleiman 78'"
+     ]
+    },
+    {
+     "h": "AEK",
+     "a": "Galatasaray",
+     "s": "3-3",
+     "tr": true,
+     "hg": [
+      "Jovic 25' (p)",
+      "Zini 66', 90+2'"
+     ],
+     "ag": [
+      "Torreira 41'",
+      "Barış Alper 49', 69'"
+     ]
+    },
+    {
+     "h": "Villarreal",
+     "a": "Sabah",
+     "s": "4-2",
+     "hg": [
+      "Ayoze 10', 12'",
+      "Gueye 71'",
+      "Mikautadze 90+5'"
+     ],
+     "ag": [
+      "Simić 27'",
+      "Solvet 65'"
+     ]
+    },
+    {
+     "h": "Viking",
+     "a": "Feyenoord",
+     "s": "3-2",
+     "hg": [
+      "Askildsen 13'",
+      "Christiansen 19'",
+      "Stensness 77'"
+     ],
+     "ag": [
+      "Read 25'",
+      "Valente 87'"
+     ]
+    }
+   ],
+   "source": "Goal, Sabır Gazetesi, galatasaray.org, VAVEL",
+   "bg": "taktik"
+  },
+  {
+   "name": "03-goller-2",
+   "type": "goals",
+   "format": "story",
+   "sport": "futbol",
+   "tag": "Tüm goller",
+   "kicker": "ŞL · Salı · 2/2",
+   "title": "Kalan 5 maç",
+   "matches": [
+    {
+     "h": "Barcelona",
+     "a": "Man City",
+     "s": "2-1",
+     "hg": [
+      "Fermín 34'",
+      "Raphinha 78'"
+     ],
+     "ag": [
+      "Haaland 73'"
+     ]
+    },
+    {
+     "h": "Napoli",
+     "a": "Club Brugge",
+     "s": "2-1",
+     "hg": [
+      "Højlund 10'",
+      "De Bruyne 81' (p)"
+     ],
+     "ag": [
+      "Tresoldi"
+     ]
+    },
+    {
+     "h": "Aston Villa",
+     "a": "PSG",
+     "s": "1-1",
+     "hg": [
+      "Goretzka 35'"
+     ],
+     "ag": [
+      "Pacho 89'"
+     ]
+    },
+    {
+     "h": "Man United",
+     "a": "Leipzig",
+     "s": "1-1",
+     "hg": [
+      "Mount 33'"
+     ],
+     "ag": [
+      "Baku 63'"
+     ]
+    },
+    {
+     "h": "Roma",
+     "a": "Sporting",
+     "s": "0-0"
+    }
+   ],
+   "points": [
+    "Toplam: 35 gol, 9 maç"
+   ],
+   "source": "Hürriyet, Sabır Gazetesi, Sondakika.com",
+   "bg": "taktik"
   }
  ]
 }

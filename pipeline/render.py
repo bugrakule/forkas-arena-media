@@ -59,6 +59,15 @@ body:after{content:"";position:absolute;inset:0;pointer-events:none;background-i
 h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:150px;line-height:.9;text-transform:uppercase;color:#1E3A8A;text-shadow:6px 6px 0 #2ECC71;letter-spacing:.005em}
 h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:84px;line-height:.95;text-transform:uppercase;color:#1E3A8A;text-shadow:4px 4px 0 #2ECC71;margin-bottom:30px}
 .sub{font-weight:600;font-size:36px;line-height:1.38;color:#2B2B2B;margin-top:36px}
+.gm{border-top:5px solid #1E3A8A;padding:16px 2px 12px}
+.gm .r{display:flex;align-items:center;gap:14px}
+.gm .tn{flex:1;font-family:Anton,Impact,sans-serif;font-size:44px;line-height:1;text-transform:uppercase;color:#1E3A8A;white-space:nowrap;overflow:hidden}
+.gm .tn.a{text-align:right}
+.gm .sc{font-family:Anton,Impact,sans-serif;font-size:58px;line-height:1;color:#1E3A8A;background:#2ECC71;border:4px solid #1E3A8A;padding:4px 14px;min-width:120px;text-align:center}
+.gm .sc.tr{background:#FDE68A}
+.gm .g{display:flex;gap:18px;margin-top:10px;font-family:Bitter,serif;font-size:25px;line-height:1.3;color:#2B2B2B}
+.gm .g div{flex:1}.gm .g div:last-child{text-align:right}
+.bd{flex:none;width:60px;height:60px;border-radius:50%%;display:flex;align-items:center;justify-content:center;font-family:'Archivo Black',Inter,sans-serif;font-size:17px;letter-spacing:.5px;box-shadow:3px 3px 0 #1E3A8A}
 .hl{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-top:30px}
 .hl div{border-top:5px solid #1E3A8A;padding:14px 4px 6px}
 .hl b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:74px;line-height:1;color:#1E3A8A}
@@ -281,6 +290,32 @@ def fixture_item(it, day=None):
     return (f'<div class="m" style="--c:{c}">{when}<div class="what"><div class="lbl">{esc(it.get("comp"))}</div>'
             f'<div class="teams">{esc(it.get("teams"))}</div>{note}</div></div>')
 
+
+# Takım rozetleri: arma DEĞİL; kulüp renkleriyle kodla çizilmiş kısaltma rozeti.
+TEAM = {
+ "Bayern": ("FCB", "#DC052D", "#FFFFFF"), "Slavia Prag": ("SLA", "#FFFFFF", "#E30613"),
+ "AEK": ("AEK", "#FFD200", "#111111"), "Galatasaray": ("GS", "#A90432", "#FDB912"),
+ "Barcelona": ("FCB", "#A50044", "#EDBB00"), "Man City": ("MCI", "#6CABDD", "#1C2C5B"),
+ "Aston Villa": ("AVL", "#670E36", "#95BFE5"), "PSG": ("PSG", "#004170", "#FFFFFF"),
+ "Man United": ("MUN", "#DA291C", "#FBE122"), "Leipzig": ("RBL", "#FFFFFF", "#DD0741"),
+ "Napoli": ("NAP", "#12A0D7", "#FFFFFF"), "Club Brugge": ("BRU", "#0062B0", "#111111"),
+ "Roma": ("ROM", "#8E1F2F", "#F0BC42"), "Sporting": ("SCP", "#008057", "#FFFFFF"),
+ "Villarreal": ("VIL", "#FFE667", "#005187"), "Sabah": ("SAB", "#0B3D91", "#FFFFFF"),
+ "Viking": ("VIK", "#003E7E", "#FFFFFF"), "Feyenoord": ("FEY", "#E2001A", "#FFFFFF"),
+ "Fenerbahçe": ("FB", "#163962", "#FFED00"), "Beşiktaş": ("BJK", "#111111", "#FFFFFF"),
+ "Trabzonspor": ("TS", "#7B1D3A", "#6EC1E4"),
+}
+def badge(team):
+    code, bg, fg = TEAM.get(team, (team[:3].upper(), "#1E3A8A", "#FFFFFF"))
+    return f'<div class="bd" style="background:{bg};color:{fg};border:3px solid {fg}">{esc(code)}</div>'
+
+def goal_row(m):
+    hs = " · ".join(m.get("hg", [])) or "–"; as_ = " · ".join(m.get("ag", [])) or "–"
+    tr = " tr" if m.get("tr") else ""
+    return (f'<div class="gm"><div class="r">{badge(m["h"])}<div class="tn">{esc(m["h"])}</div>'
+            f'<div class="sc{tr}">{esc(m["s"])}</div><div class="tn a">{esc(m["a"])}</div>{badge(m["a"])}</div>'
+            f'<div class="g"><div>{esc(hs)}</div><div>{esc(as_)}</div></div></div>')
+
 def info_grid(info):
     return '<div class="info">' + "".join(f'<div><small>{esc(a)}</small><b>{esc(b)}</b></div>' for a, b in info) + '</div>'
 
@@ -288,7 +323,7 @@ def points(pts):
     return ('<div class="pts">' + "".join(f'<div>{esc(p)}</div>' for p in pts) + '</div>') if pts else ''
 
 def slide_html(sl, i, page, total):
-    t = sl.get("type"); story = t == "story"
+    t = sl.get("type"); story = t == "story" or sl.get("format") == "story"
     tall = story and sl.get("format") != "post"   # format "post": hikâye düzeni 1080x1350 karede
     W, H = 1080, (1920 if tall else 1350)
     info = sl.get("info") or []
@@ -322,6 +357,9 @@ def slide_html(sl, i, page, total):
     elif t == "list":
         rows = "".join(f'<div class="row"><div class="r">{esc(r[0])}</div><div class="n">{esc(r[1])}</div><div class="v">{esc(r[2])}</div></div>' for r in sl.get("rows", []))
         body = f'<h2>{esc(sl.get("title"))}</h2><div>{rows}</div>' + points(sl.get("points"))
+    elif t == "goals":
+        h = f'<h1 style="font-size:104px">{esc(sl.get("title"))}</h1>' if sl.get("title") else ''
+        body = h + "".join(goal_row(m) for m in sl["matches"]) + points(sl.get("points"))
     elif t == "text":
         body = f'<h2>{esc(sl.get("title"))}</h2><div class="p">{esc(sl.get("text"))}</div>'
     elif story:
@@ -402,7 +440,7 @@ def render(spec_path, out_dir):
     spec = json.load(open(spec_path, encoding="utf-8"))
     os.makedirs(out_dir, exist_ok=True)
     slides = spec["slides"]
-    ispost = lambda s: s.get("type") != "story" or s.get("format") == "post"
+    ispost = lambda s: (s.get("type") != "story" and s.get("format") != "story") or s.get("format") == "post"
     posts = [s for s in slides if ispost(s)]
     total = len(posts) if len(posts) > 1 else 0
     outs, warns = [], []
