@@ -45,7 +45,7 @@ body{width:%(W)spx;height:%(H)spx;overflow:hidden;font-family:Bitter,Georgia,ser
 body:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(30,58,138,.12) 1.4px,transparent 1.6px);background-size:9px 9px;mix-blend-mode:multiply}
 .bgart{position:absolute;inset:0}
 .vs .v.vsc{width:auto;height:auto;border-radius:0;padding:6px 22px;font-size:64px;background:#2ECC71;color:#1E3A8A;border:5px solid #1E3A8A;box-shadow:6px 6px 0 #1E3A8A}
-.per{display:flex;gap:14px;margin-top:18px}
+.per{display:flex;gap:16px;margin-top:8px}
 .per .pc{flex:1;border:4px solid #1E3A8A;background:#EFE6D2;padding:12px 8px;text-align:center}
 .per small{display:block;font-family:'Archivo Black',Inter,sans-serif;font-size:20px;letter-spacing:.08em;color:#1E3A8A;text-transform:uppercase}
 .per b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:48px;line-height:1.1;color:#1E3A8A}
@@ -97,11 +97,11 @@ h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:84px;line-heigh
 .c .t{min-width:120px;flex:none;white-space:nowrap;margin-right:8px;font-family:Anton,Impact,sans-serif;font-size:50px;line-height:1;color:#1E3A8A;text-shadow:3px 3px 0 #2ECC71}
 .c .n{flex:1;font-weight:700;font-size:36px;color:#2B2B2B;line-height:1.35}
 .c .x{font-family:'Archivo Black',Inter,sans-serif;font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:#EFE6D2;background:#1E3A8A;padding:8px 12px}
-.vs{display:flex;flex-direction:column;gap:12px;margin:22px 0 30px}
+.vs{display:flex;flex-direction:column;gap:22px;margin:48px 0 40px}
 .vs .tm{font-family:Anton,Impact,sans-serif;font-size:110px;line-height:.92;text-transform:uppercase;color:#1E3A8A;text-shadow:5px 5px 0 #2ECC71}
 .vs .v{align-self:flex-start;width:84px;height:84px;border-radius:50%%;background:#2ECC71;border:4px solid #1E3A8A;color:#1E3A8A;font-family:'Archivo Black',Inter,sans-serif;font-size:30px;display:flex;align-items:center;justify-content:center}
 .info{display:grid;grid-template-columns:repeat(%(IC)s,1fr);gap:16px}
-.info div{border-top:5px solid #1E3A8A;padding:12px 4px 8px}
+.info div{border-top:5px solid #1E3A8A;padding:16px 4px 12px}
 .info small{display:block;font-family:'Archivo Black',Inter,sans-serif;font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:#1E3A8A}
 .info b{display:block;font-weight:700;font-size:32px;color:#2B2B2B;margin-top:8px;line-height:1.35}
 .pts{font-size:33px;margin-top:30px;display:flex;flex-direction:column}
@@ -484,8 +484,8 @@ def slide_html(sl, i, page, total):
     elif story:
         parts = f'<h1 style="font-size:112px">{esc(sl.get("title"))}</h1>' if sl.get("title") else ''
         if sl.get("home"):
-            parts += (f'<div class="lbl" style="--c:{col(sl.get("comp"))};margin-top:30px">{esc(sl.get("comp"))}</div>'
-                      f'<div class="vs">{vs_team(sl["home"], 120)}<div class="v{" vsc" if sl.get("score") else ""}">{esc(sl.get("score") or "VS")}</div>{vs_team(sl["away"], 120)}</div>')
+            parts += ((f'<div class="lbl" style="--c:{col(sl.get("comp"))};margin-top:30px">{esc(sl.get("comp"))}</div>' if not sl.get("kicker") else '') +
+                      f'<div class="vs">{vs_team(sl["home"], 104)}<div class="v{" vsc" if sl.get("score") else ""}">{esc(sl.get("score") or "VS")}</div>{vs_team(sl["away"], 104)}</div>')
         if sl.get("periods"):   # çeyrek / set / devre skorları: [etiket, ev, dep]
             cells = "".join(f'<div class="pc"><small>{esc(a)}</small><b>{esc(b)}-{esc(c)}</b></div>' for a, b, c in sl["periods"])
             parts += f'<div class="per">{cells}</div>'
@@ -494,11 +494,11 @@ def slide_html(sl, i, page, total):
             lab = f'<div class="label" style="font-size:96px;line-height:1.05">{esc(sl["label"])}</div>' if sl.get("label") else ''
             parts += (f'<div class="bigw" style="margin-top:40px"><div class="disc" style="width:340px;height:340px;flex:none"><div class="big" style="font-size:220px">{esc(sl["number"])}</div></div>{lab}</div>')
         if sl.get("text"):
-            parts += f'<div class="p" style="font-size:42px;line-height:1.5;margin-top:40px">{esc(sl["text"])}</div>'
+            parts += f'<div class="p" style="font-size:42px;line-height:1.55;margin-top:48px">{esc(sl["text"])}</div>'
         if sl.get("items"):
             parts += '<div style="margin-top:36px">' + "".join(fixture_item(it) for it in sl["items"]) + '</div>'
         if info:
-            parts += '<div style="margin-top:36px">' + info_grid(info) + '</div>'
+            parts += '<div style="margin-top:48px">' + info_grid(info) + '</div>'
         if sl.get("points"):
             parts += points(sl["points"]).replace('class="pts"', 'class="pts" style="font-size:40px"')
         body = parts
@@ -578,6 +578,12 @@ CHECK_JS = """() => {
   }
   const free = main.clientHeight - [...main.children].reduce((a, c) => a + c.getBoundingClientRect().height, 0);
   const lim = main.classList.contains('mid') ? 0.45 : 0.3;
+  // FERAHLIK STANDARDI (9 Aralık 2026): içerik bloğunun altında en az %(AIR)s px nefes payı kalmalı; kalmıyorsa metin/satır azaltılır, aralık daraltılmaz.
+  const kids = [...main.children]; if (kids.length) {
+    const used = kids[kids.length-1].getBoundingClientRect().bottom - kids[0].getBoundingClientRect().top;
+    const air = main.getBoundingClientRect().height - used;
+    if (air < %(AIR)s && !(main.scrollHeight > main.clientHeight + 2)) out.push('sıkışık: nefes payı ' + Math.round(air) + ' px (< %(AIR)s) – bir satır/öğe çıkar');
+  }
   if (free > main.clientHeight * lim) out.push('sayfanın büyük kısmı boş (' + Math.round(free) + ' px) – içeriği büyüt ya da ekle');
   return out;
 }"""
@@ -601,7 +607,7 @@ def render(spec_path, out_dir):
             page = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
             page.set_content(doc); page.wait_for_timeout(150); page.evaluate(FIT_JS)
             name = sl.get("name") or f"{i:02d}"
-            for w in page.evaluate(CHECK_JS): warns.append(f"UYARI {name}: {w}")
+            for w in page.evaluate(CHECK_JS.replace("%(AIR)s", "140" if H > 1500 else "90")): warns.append(f"UYARI {name}: {w}")
             png = os.path.join(out_dir, name + ".png"); page.screenshot(path=png); page.close()
             jpg = os.path.join(out_dir, name + ".jpg")
             Image.open(png).convert("RGB").save(jpg, quality=92)

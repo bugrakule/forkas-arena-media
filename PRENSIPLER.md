@@ -65,3 +65,10 @@ Kart **3 saniyede anlaşılmalı** ve kaydırırken durdurmalı. Okur bağlamı 
   * Sıkışıklık yok: satır aralığı gövde metinde en az 1.35–1.5, bloklar arasında nefes payı. Sığmıyorsa yazı/satır azaltılır, aralık daraltılmaz.
   * Anlamlı bölme: büyük sayı birimiyle birlikte okunur ("35" + "GOL, 9 MAÇ"), alttaki cümle "gol 9 maçta…" gibi yarım başlamaz; her metin bloğu kendi başına tam cümledir. Başlık, sayı ve cümleler anlam birimlerine göre bölünür, satır sonunda kelime/ifade koparılmaz.
   * Boş satır göstermeyiz (ör. 0-0 maçta "–" satırı yok).
+- FERAHLIK STANDARDI (9 Aralık 2026, kullanıcı kararı — tüm hikâye ve postlarda):
+  * Nefes payı: içerik bloğunun altında hikâyede en az 140 px, postta en az 90 px boşluk kalır. render.py bunu ölçer; "sıkışık" UYARISI çıkarsa aralık daraltılmaz, öğe/satır çıkarılır.
+  * Hikâye iskeleti (maç sonucu): üstte TEK etiket (kicker) + başlık + takımlar ve skor kutusu + çeyrek/set şeridi + en fazla 2 satırlık TEK cümle. Bilgi satırı (info) ancak nefes payı izin verirse, en fazla 1 tane.
+  * Etiket tekrarı yok: kicker varsa takımların üstünde ikinci bir lig etiketi gösterilmez.
+  * Bloklar arası boşluk: başlık→takımlar 48 px, takımlar arası 22 px, şerit→cümle 48 px; gövde metninde satır aralığı 1.55.
+  * Hikâyede takım adı 104 px; uzun adlar için kısaltma (ör. "Galatasaray" değil gerekiyorsa "GS") tercih edilmez, önce başka öğe çıkarılır.
+  * Ayrıntı (öne çıkan oyuncular, sıradaki maç…) sığmıyorsa ikinci hikâyeye bölünür ya da carousel açıklamasına taşınır.
