@@ -52,7 +52,7 @@ body:after{content:"";position:absolute;inset:0;pointer-events:none;background-i
 .sbn{flex:1;font-family:'Archivo Black',Inter,sans-serif;font-size:46px;line-height:1.1;text-transform:uppercase;color:#1E3A8A;letter-spacing:.01em}
 .sbs{font-family:Anton,Impact,sans-serif;font-size:96px;line-height:1;color:#1E3A8A;min-width:130px;text-align:right}
 .sbr.w .sbs{color:#1E3A8A;text-shadow:5px 5px 0 #2ECC71}
-.sbr.l .sbn,.sbr.l .sbs{opacity:.45}
+.sbr.l .sbs{text-shadow:none}
 .note-card{margin-top:48px;background:#1E3A8A;color:#EFE6D2;font-weight:600;font-size:38px;line-height:1.5;padding:30px 34px;box-shadow:10px 10px 0 #2ECC71;border-left:14px solid #2ECC71}
 .vs .v.vsc{width:auto;height:auto;border-radius:0;padding:6px 22px;font-size:64px;background:#2ECC71;color:#1E3A8A;border:5px solid #1E3A8A;box-shadow:6px 6px 0 #1E3A8A}
 .per{display:flex;gap:0;margin-top:30px}
