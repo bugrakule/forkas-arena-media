@@ -1,0 +1,21 @@
+{"slides":[
+{"name":"01-kapak","type":"cover","sport":"futbol","tag":"Günün Menüsü","kicker":"9 Aralık 2026 · Çarşamba",
+ "title":"Günün Menüsü","subtitle":"Linz'de Fenerbahçe, Avrupa'da efeler, dünyada sultanlar.",
+ "highlights":[["23.00","LASK – Fenerbahçe"],["16.00","VakıfBank – Al Ahly"],["20.00","Trabzonspor – Rytas"],["22.00","Modena – Halkbank"]]},
+ {"name":"02-lask-fb","type":"spotlight","sport":"futbol","tag":"Günün Menüsü","kicker":"Şampiyonlar Ligi · 6. maç",
+ "comp":"Şampiyonlar Ligi","home":"LASK","away":"Fenerbahçe",
+ "info":[["Saat","23.00"],["Kanal","TRT 1"],["Hakem","João Pinheiro"]],
+ "points":["Fenerbahçe bu sezon ŞL'de 5 maçta yalnızca 1 kez kaybetti.","Asensio sakatlığı nedeniyle forma giyemeyecek."],
+ "source":"Hürriyet, Milliyet, Milli Gazete"},
+ {"name":"03-futbol","type":"compact","sport":"futbol","tag":"Günün Menüsü","kicker":"Futbol · Şampiyonlar Ligi","title":"Avrupa'da gece",
+ "groups":[{"day":"Çarşamba","items":[["20.45","Slovan Bratislava – Shakhtar",""],["20.45","Real Betis – Como",""],["23.00","LASK – Fenerbahçe","TRT 1"],["23.00","Arsenal – Real Madrid",""],["23.00","Liverpool – Porto",""],["23.00","Dortmund – Inter",""]]}],
+ "source":"Fotomaç, Türkgün, Nokta Gazetesi"},
+ {"name":"04-voleybol","type":"compact","sport":"voleybol","tag":"Günün Menüsü","kicker":"Voleybol","title":"Filede gün boyu",
+ "groups":[{"day":"Kulüpler Dünya Şampiyonası","items":[["16.00","VakıfBank – Al Ahly","HT Spor"],["02.30","Osasco – Eczacıbaşı","gece"]]},
+  {"day":"CEV","items":[["20.00","Ziraat Bankkart – Montpellier","TRT Spor Y."],["20.00","Ceske Budejovice – Spor Toto",""],["22.00","Modena – Halkbank",""]]}],
+ "source":"Voleybol Aktüel, Voleybol Gündem, AA"},
+ {"name":"05-basketbol","type":"compact","sport":"basketbol","tag":"Günün Menüsü","kicker":"Basketbol","title":"Potada Avrupa",
+ "groups":[{"day":"Kadınlar · derbi","items":[["19.00","Fenerbahçe – Galatasaray",""]]},
+  {"day":"Avrupa kupaları","items":[["20.00","Trabzonspor – Rytas",""],["20.00","Tofaş – JL Bourg",""],["20.00","Craiova – Esenler Erokspor",""],["22.30","Roma – Türk Telekom",""]]}],
+ "source":"Nokta Gazetesi, Duhuliye, Türkgün"}
+]}

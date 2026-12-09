@@ -1,9 +1,10 @@
-# Günün Menüsü (sabah 10:00 – tek sayfa post)
+# Günün Menüsü (sabah 10:00 – kaydırmalı post + 1 hikâye)
 Hatırlatma metni: `[Forkas Arena · Sabah] gorevler/_ortak.md ve gorevler/gunun-menusu.md talimatlarını uygula.`
 Sonraki çalıştırma: yarın 09:47.
 
-9 Aralık 2026 kararı: Günün Menüsü TEK SAYFA görsel post. (Dünün Özeti ayrı görevdir: gorevler/dunun-ozeti.md, 09:00.) Reel ve sabah hikâyesi yok.
+9 Aralık 2026 (10:24) kararı: Günün Menüsü KAYDIRMALI post + 1 duyuru hikâyesi. (Dünün Özeti ayrı görevdir: gorevler/dunun-ozeti.md, 09:00.) Reel ve sabah hikâyesi yok.
 
 - Seçim (_ortak 2): bugünün en önemli 10 olayını tüm sporlardan listele (saat TSİ, kanal); numaraları bekle. Gün/saat/kanal iki kaynakla teyitli. Pazartesi haftanın büyük olaylarını da ekle.
-- Sayfa: `type: compact`, tag/title "Günün Menüsü", kicker bugünün tarihi, groups spora göre ({day: "Futbol", items: [[saat, karşılaşma, kanal]]}); toplam en çok 7 satır. Kanal teyit edilemezse organizasyon kısaltması yaz. Örnek: posts/2026-12-09/sabah/spec.json (2. slayt). Klasör: posts/YYYY-MM-DD/gunun-menusu/.
-- Önizleme: görsel + açıklama (1-2 cümle + soru, hashtag yok) + Kaynaklar. YAYINLA → create_image_post (image_url, caption). Log'a tur "post", seri "Günün Menüsü".
+- Slaytlar (posts/YYYY-MM-DD/gunun-menusu/, örnek posts/2026-12-09/gunun-menusu/spec.json): 1) kapak `cover` (highlights: saat + maç, en çok 4); 2) günün en büyük maçı `spotlight` (comp, home, away, info [Saat, Kanal, Hakem], points); 3+) spor başına bir `compact` sayfa (Futbol, Voleybol, Basketbol, diğer), sayfa başına en çok 6-7 satır.
+- Hikâye: posts/YYYY-MM-DD/duyuru-hikaye/ içinde `story` "Günün Menüsü yayında" (kicker "Günün Menüsü · tarih", text tek cümle, points = 4 öne çıkan maç "saat maç"). Örnek: posts/2026-12-09/duyuru-hikaye/spec.json.
+- Önizleme: slaytlar + hikâye + açıklama (1-2 cümle + soru, hashtag yok) + Kaynaklar. YAYINLA → önce create_carousel_post (image_urls, caption), sonra create_story (duyuru). Log'a ekle.
