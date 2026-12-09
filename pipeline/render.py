@@ -76,7 +76,7 @@ h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:84px;line-heigh
 .teams{font-family:Anton,Impact,sans-serif;font-size:48px;line-height:1.05;text-transform:uppercase;color:#1E3A8A;margin-top:8px}
 .note{font-weight:600;font-size:26px;color:#2B2B2B;margin-top:6px;line-height:1.3}
 .c{display:flex;align-items:center;gap:24px;padding:16px 0;border-bottom:3px dashed #1E3A8A}
-.c .t{width:120px;flex:none;font-family:Anton,Impact,sans-serif;font-size:50px;line-height:1;color:#1E3A8A;text-shadow:3px 3px 0 #2ECC71}
+.c .t{min-width:120px;flex:none;white-space:nowrap;margin-right:8px;font-family:Anton,Impact,sans-serif;font-size:50px;line-height:1;color:#1E3A8A;text-shadow:3px 3px 0 #2ECC71}
 .c .n{flex:1;font-weight:700;font-size:36px;color:#2B2B2B;line-height:1.25}
 .c .x{font-family:'Archivo Black',Inter,sans-serif;font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:#EFE6D2;background:#1E3A8A;padding:8px 12px}
 .vs{display:flex;flex-direction:column;gap:12px;margin:22px 0 30px}

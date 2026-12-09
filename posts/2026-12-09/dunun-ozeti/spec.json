@@ -5,30 +5,127 @@
    "type": "cover",
    "sport": "futbol",
    "tag": "Dünün Özeti",
-   "kicker": "8 Aralık 2026",
+   "kicker": "8 Aralık 2026 · Salı",
    "title": "Dünün Özeti",
-   "subtitle": "Sahada ve gündemde öne çıkanlar; sonuçlar, rakamlar, kararlar.",
+   "subtitle": "Şampiyonlar Ligi gecesi, Türk takımlarının Avrupa ve dünya sınavı, satrançta kritik viraj.",
    "highlights": [
     [
      "3-3",
      "AEK – Galatasaray"
     ],
     [
-     "2-1",
-     "Barcelona – City"
+     "3-5",
+     "Bayern – Slavia Prag"
+    ],
+    [
+     "108-68",
+     "Bahçeşehir – Balkan"
     ],
     [
      "7-5",
-     "Sindarov önde"
-    ],
-    [
-     "27",
-     "Alperen'in sayı ortalaması"
+     "Sindarov – Gukesh"
     ]
    ]
   },
   {
-   "name": "02-aek-gs",
+   "name": "02-turk-takimlari",
+   "type": "compact",
+   "sport": "futbol",
+   "tag": "Dünün Özeti",
+   "kicker": "8 Aralık · Türk takımları",
+   "title": "Temsilcilerimiz",
+   "groups": [
+    {
+     "day": "Futbol",
+     "items": [
+      [
+       "3-3",
+       "AEK – Galatasaray",
+       "ŞL"
+      ]
+     ]
+    },
+    {
+     "day": "Voleybol",
+     "items": [
+      [
+       "3-0",
+       "Galatasaray Madeş – Panathinaikos",
+       "CEV ŞL"
+      ],
+      [
+       "3-0",
+       "Eczacıbaşı – NEC Kawasaki",
+       "Dünya Ş."
+      ],
+      [
+       "3-0",
+       "VakıfBank – Zhetysu",
+       "Dünya Ş."
+      ]
+     ]
+    },
+    {
+     "day": "Basketbol",
+     "items": [
+      [
+       "108-68",
+       "Bahçeşehir – Balkan",
+       "EuroCup"
+      ]
+     ]
+    }
+   ],
+   "source": "galatasaray.org, AA, Sözcü, Habertürk, Spordepor"
+  },
+  {
+   "name": "03-sampiyonlar-ligi",
+   "type": "compact",
+   "sport": "futbol",
+   "tag": "Dünün Özeti",
+   "kicker": "Şampiyonlar Ligi · 6. maç",
+   "title": "Avrupa'da gece",
+   "groups": [
+    {
+     "day": "Salı sonuçları",
+     "items": [
+      [
+       "3-5",
+       "Bayern – Slavia Prag",
+       ""
+      ],
+      [
+       "2-1",
+       "Barcelona – Man City",
+       ""
+      ],
+      [
+       "1-1",
+       "Aston Villa – PSG",
+       ""
+      ],
+      [
+       "1-1",
+       "Man United – Leipzig",
+       ""
+      ],
+      [
+       "2-1",
+       "Napoli – Club Brugge",
+       ""
+      ],
+      [
+       "0-0",
+       "Roma – Sporting",
+       ""
+      ]
+     ]
+    }
+   ],
+   "source": "Sabır Gazetesi, Hürriyet, Haber Kenti"
+  },
+  {
+   "name": "04-aek-gs",
    "type": "story",
    "format": "post",
    "sport": "futbol",
@@ -54,29 +151,7 @@
    "source": "galatasaray.org, Milliyet, Habertürk"
   },
   {
-   "name": "03-barca-city",
-   "type": "story",
-   "format": "post",
-   "sport": "futbol",
-   "tag": "Sonuç",
-   "kicker": "Şampiyonlar Ligi · 6. maç",
-   "number": "2-1",
-   "title": "Barcelona – Man City",
-   "text": "Raphinha 78. dakikada maçı Barcelona'ya çevirdi.",
-   "info": [
-    [
-     "Barcelona",
-     "Fermín López 34', Raphinha 78'"
-    ],
-    [
-     "Man City",
-     "Haaland 73'"
-    ]
-   ],
-   "source": "Hürriyet, haber.com, Sabır Gazetesi"
-  },
-  {
-   "name": "04-satranc",
+   "name": "05-satranc",
    "type": "story",
    "format": "post",
    "sport": "satranc",
@@ -98,74 +173,35 @@
    "source": "ChessBase India, The Thursday Times"
   },
   {
-   "name": "05-alperen",
-   "type": "story",
-   "sport": "basketbol",
-   "tag": "Gündem",
-   "kicker": "NBA · Batı Konferansı · 7. hafta",
-   "title": "Alperen haftanın oyuncusu",
-   "number": "27",
-   "text": "Sayı ortalamasıyla Batı'nın en iyisi; ödülü 3. kez kazandı.",
-   "info": [
-    [
-     "Ribaunt",
-     "8,3"
-    ],
-    [
-     "Asist",
-     "8,0"
-    ]
-   ],
-   "source": "AA, Milliyet, Sporx",
-   "format": "post"
-  },
-  {
-   "name": "06-terim",
-   "type": "story",
+   "name": "06-gundem",
+   "type": "list",
    "sport": "futbol",
-   "tag": "Gündem",
-   "kicker": "UEFA görevi",
-   "home": "Como",
-   "away": "PSG",
-   "title": "Terim, Como–PSG'yi izleyecek",
-   "info": [
+   "tag": "Dünün Özeti",
+   "kicker": "8 Aralık · Gündem",
+   "title": "Gündemden",
+   "rows": [
     [
-     "Tarih",
-     "20 Ocak 2027"
+     "NBA",
+     "Alperen, Batı'da haftanın oyuncusu",
+     "27 sayı"
     ],
     [
-     "Görev",
-     "Teknik gözlemci"
-    ]
-   ],
-   "points": [
-    "Maçın teknik analizini UEFA'ya sunacak."
-   ],
-   "source": "AA, Ajansspor, Yeniçağ",
-   "comp": "Şampiyonlar Ligi",
-   "format": "post"
-  },
-  {
-   "name": "07-euro2028",
-   "type": "story",
-   "sport": "futbol",
-   "tag": "Gündem",
-   "kicker": "EURO 2028 Elemeleri · I Grubu",
-   "title": "Milliler'in rakipleri belli",
-   "source": "AA, Hürriyet, A Spor",
-   "info": [
-    [
-     "Uluslar Ligi'nden",
-     "Belçika/Almanya kaybedeni"
+     "UEFA",
+     "Terim, Como–PSG'de gözlemci",
+     "20 Ocak"
     ],
     [
-     "Diğer rakipler",
-     "Slovakya · Azerbaycan · San Marino"
+     "EURO 2028",
+     "Milliler'in grubu belli",
+     "4 rakip"
+    ],
+    [
+     "ŞL",
+     "Emre: \"İlk hedef 24'e kalmak\"",
+     "LASK"
     ]
    ],
-   "format": "post",
-   "number": "4",
-   "text": "rakip belli; ilk maç 26 Mart 2027'de Slovakya ile."
+   "source": "AA, Fotomaç, Hürriyet"
   }
  ]
 }
