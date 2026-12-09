@@ -44,6 +44,8 @@ CSS = """
 body{width:%(W)spx;height:%(H)spx;overflow:hidden;font-family:Bitter,Georgia,serif;color:#1E3A8A;position:relative;background:#EFE6D2}
 body:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(30,58,138,.12) 1.4px,transparent 1.6px);background-size:9px 9px;mix-blend-mode:multiply}
 .bgart{position:absolute;inset:0}
+.accbar{position:absolute;left:0;right:0;height:8px;z-index:1}
+.cmpl{height:60px;margin:-12px 0 -12px 18px;flex:none}
 .stripes{position:absolute;left:0;right:0;height:%(SH)spx;background:repeating-linear-gradient(90deg,#1E3A8A 0 60px,#2ECC71 60px 120px,#EFE6D2 120px 140px)}
 .wrap{position:absolute;inset:0;padding:%(PT)spx 80px %(PB)spx;display:flex;flex-direction:column}
 .hd{display:flex;align-items:center;gap:14px}
@@ -275,6 +277,12 @@ def arka_plan(kind, W, H, seed):
     elif kind == "konferans":   # yeşil dalga halkaları
         rings = "".join(f'<circle cx="{W*.85}" cy="{H*.2}" r="{90+k*95}" fill="none" stroke="#2ECC71" stroke-opacity="{.22-k*.018:.3f}" stroke-width="{14 if k%2 else 5}"/>' for k in range(11))
         body = rings + _pitch(70, 60, W - 140, H - 120, "#1E3A8A", 3, .08)
+    elif kind == "superlig":   # Süper Lig: kırmızı-beyaz tribün şeritleri, saha
+        stands = "".join(f'<path d="M-40 {H-k*64} Q{W/2} {H-200-k*76} {W+40} {H-k*64}" fill="none" stroke="{"#E30A17" if k%2==0 else "#1E3A8A"}" stroke-opacity="{.16 if k%2==0 else .10}" stroke-width="{22 if k%2==0 else 6}"/>' for k in range(6))
+        body = _pitch(70, 60, W - 140, H - 120, "#1E3A8A", 4, .10) + stands
+    elif kind == "milli":   # Milli maç: dalgalanan kırmızı şerit ve ay-yıldızsız sade bayrak dalgası
+        waves = "".join(f'<path d="M-50 {y} C{W*.25} {y-70} {W*.5} {y+70} {W+50} {y-10}" fill="none" stroke="#E30A17" stroke-opacity="{op}" stroke-width="{sw}"/>' for y, op, sw in ((H*.12, .22, 60), (H*.2, .12, 24), (H*.86, .18, 50), (H*.93, .10, 18)))
+        body = waves + _pitch(70, 60, W - 140, H - 120, "#1E3A8A", 3, .08)
     elif kind == "defter":  # taktik defteri: kareli kâğıt, spiral, kalem çizimi, hakem kartları
         grid = (f'<defs><pattern id="kr" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#1E3A8A" stroke-opacity=".08" stroke-width="2"/></pattern></defs>'
                 f'<rect width="{W}" height="{H}" fill="url(#kr)"/><line x1="58" y1="0" x2="58" y2="{H}" stroke="#D7263D" stroke-opacity=".25" stroke-width="3"/>')
@@ -294,6 +302,18 @@ def arka_plan(kind, W, H, seed):
     else:
         return ""
     return f'<svg class="bgart" width="{W}" height="{H}" viewBox="0 0 {W} {H}" aria-hidden="true">{arrow}{body}</svg>'
+
+THEME = {   # bağlama göre atmosfer: arka plan + vurgu rengi (+ varsa organizasyon logosu); marka çekirdeği (mavi-yeşil, retro) sabit
+ "sampiyonlar": {"acc": "#0B1F5C", "logo": "sampiyonlar-ligi.svg"},
+ "avrupa": {"acc": "#F28C28"}, "konferans": {"acc": "#16A34A"},
+ "superlig": {"acc": "#E30A17"}, "milli": {"acc": "#E30A17"},
+}
+def comp_logo(kind):
+    t = THEME.get(kind, {}); f = t.get("logo")
+    if not f: return ""
+    fp = os.path.join(LOGO_DIR, "comp", f)
+    if not os.path.exists(fp): return ""
+    return '<img class="cmpl" src="data:image/svg+xml;base64,' + base64.b64encode(open(fp, "rb").read()).decode() + '" alt="">'
 
 def esc(s): return html.escape(str(s if s is not None else ""))
 
@@ -450,13 +470,21 @@ def slide_html(sl, i, page, total):
         if any(w in _t for w in ("şl", "şampiyonlar ligi", "champions")): bgk = "sampiyonlar"
         elif "avrupa ligi" in _t or "europa" in _t: bgk = "avrupa"
         elif "konferans" in _t: bgk = "konferans"
+        elif "süper lig" in _t or "trendyol" in _t: bgk = "superlig"
+        elif "milli" in _t or "a milli" in _t or "euro 2028" in _t or "dünya kupası" in _t: bgk = "milli"
     if bgk == "auto":
         sp = spor_tahmin(sl)
         bgk = sp if sp != "futbol" else BG_KINDS[(sum(map(ord, sl.get("name") or str(i))) + i) % 3]
-    stripes = arka_plan(bgk, W, H, (sl.get("name") or "") + str(i)) + (f'<div class="stripes" style="top:{150 if tall else 0}px"></div>'
+    th = THEME.get(bgk, {}); acc = th.get("acc")
+    if acc and kicker:
+        kicker = kicker.replace('<div class="kicker">', f'<div class="kicker" style="background:{acc};box-shadow:5px 5px 0 #1E3A8A">', 1)
+    accbar = (f'<div class="accbar" style="top:{(150 if tall else 0)+30}px;background:{acc}"></div>'
+              f'<div class="accbar" style="bottom:{(150 if tall else 0)+30}px;background:{acc}"></div>') if acc else ''
+    clogo = comp_logo(bgk)
+    stripes = accbar + arka_plan(bgk, W, H, (sl.get("name") or "") + str(i)) + (f'<div class="stripes" style="top:{150 if tall else 0}px"></div>'
                f'<div class="stripes" style="bottom:{150 if tall else 0}px"></div>')
     doc = (f'<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>{css}</style></head><body>{stripes}'
-           f'<div class="wrap{" st" if tall else ""}"><div class="hd">{MARK.format(s=54, id=i)}<span class="brand">FORKAS ARENA</span>{tag}</div>'
+           f'<div class="wrap{" st" if tall else ""}"><div class="hd">{MARK.format(s=54, id=i)}<span class="brand">FORKAS ARENA</span>{tag}{clogo}</div>'
            f'{kicker}<div class="main{" mid" if t in ("stat","story") else ""}">{body}</div>'
            f'<div class="ft"><span class="src">{src}</span>{pg}</div></div></body></html>')
     return W, H, doc
