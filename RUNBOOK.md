@@ -15,7 +15,8 @@ Bu repo @forkasarena Instagram hesabının otomatik içerik hattıdır. Zamanlan
 
 ## Günlük akış (7 Aralık 2026'dan itibaren)
 - **Sabah 08:47 – Dünün Özeti:** dünün tüm önemli sonuçları, kaydırmalı post (gorevler/dunun-ozeti.md).
-- **Sabah 09:47 – Günün Menüsü:** bugünün programı, tek sayfa post (gorevler/gunun-menusu.md).
+- **Günün Menüsü — iş günleri 09:47, hafta sonu ve resmi tatiller 11:47:** bugünün programı, carousel (gorevler/gunun-menusu.md).
+- **Özel günler — bir önceki akşam 21:47 hazırlık, günün 00:01inde onaysız yayın:** gorevler/ozel-gun.md, config/ozel-gunler.json.
 - **Gün boyu – Gündem:** 10:07, 13:07, 16:07, 19:07, 22:07 taraması, hikâye.
 - Akşam Günün Özeti kaldırıldı (9 Aralık 2026).
 Ayrıntılar `config/seriler.json` › `gunluk_akis`. Eski tema serileri `tema_serileri_beklemede` altında; kullanıcı istemedikçe kullanma.

@@ -1,0 +1,23 @@
+{
+ "aciklama": "Resmi tatiller ve özel günler. 'tatil': Günün Menüsü 12:00'de çıkar (hafta sonu gibi). 'post': günün ilk dakikalarında (anma günlerinde 'saat') sormadan özel gün postu yayınlanır. Dini bayram tarihleri Diyanet takvimine göre.",
+ "gunler": [
+  {"tarih": "2027-01-01", "ad": "Yılbaşı", "tatil": true, "post": true, "tema": "yilbasi", "saat": "00:01"},
+  {"tarih": "2027-03-08", "ad": "Ramazan Bayramı arifesi (yarım gün)", "tatil": false, "post": false},
+  {"tarih": "2027-03-09", "ad": "Ramazan Bayramı 1. gün", "tatil": true, "post": true, "tema": "bayram", "saat": "00:01"},
+  {"tarih": "2027-03-10", "ad": "Ramazan Bayramı 2. gün", "tatil": true, "post": false},
+  {"tarih": "2027-03-11", "ad": "Ramazan Bayramı 3. gün", "tatil": true, "post": false},
+  {"tarih": "2027-03-18", "ad": "Çanakkale Zaferi ve Şehitleri Anma Günü", "tatil": false, "post": true, "tema": "anma", "saat": "00:01"},
+  {"tarih": "2027-04-23", "ad": "Ulusal Egemenlik ve Çocuk Bayramı", "tatil": true, "post": true, "tema": "milli", "saat": "00:01"},
+  {"tarih": "2027-05-01", "ad": "Emek ve Dayanışma Günü", "tatil": true, "post": true, "tema": "milli", "saat": "00:01"},
+  {"tarih": "2027-05-15", "ad": "Kurban Bayramı arifesi (yarım gün)", "tatil": false, "post": false},
+  {"tarih": "2027-05-16", "ad": "Kurban Bayramı 1. gün", "tatil": true, "post": true, "tema": "bayram", "saat": "00:01"},
+  {"tarih": "2027-05-17", "ad": "Kurban Bayramı 2. gün", "tatil": true, "post": false},
+  {"tarih": "2027-05-18", "ad": "Kurban Bayramı 3. gün", "tatil": true, "post": false},
+  {"tarih": "2027-05-19", "ad": "Atatürk'ü Anma, Gençlik ve Spor Bayramı (Kurban Bayramı 4. gün)", "tatil": true, "post": true, "tema": "milli", "saat": "00:01", "not": "Spor sayfası için yılın en önemli günü: spora özel, en özenli tasarım."},
+  {"tarih": "2027-07-15", "ad": "Demokrasi ve Milli Birlik Günü", "tatil": true, "post": true, "tema": "anma", "saat": "00:01"},
+  {"tarih": "2027-08-30", "ad": "Zafer Bayramı", "tatil": true, "post": true, "tema": "milli", "saat": "00:01"},
+  {"tarih": "2027-10-28", "ad": "Cumhuriyet Bayramı arifesi (yarım gün)", "tatil": false, "post": false},
+  {"tarih": "2027-10-29", "ad": "Cumhuriyet Bayramı (104. yıl)", "tatil": true, "post": true, "tema": "milli", "saat": "00:01"},
+  {"tarih": "2027-11-10", "ad": "Atatürk'ü Anma Günü (89. yıl)", "tatil": false, "post": true, "tema": "anma", "saat": "09:05"}
+ ]
+}

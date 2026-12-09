@@ -44,6 +44,14 @@ CSS = """
 body{width:%(W)spx;height:%(H)spx;overflow:hidden;font-family:Bitter,Georgia,serif;color:#1E3A8A;position:relative;background:#EFE6D2}
 body:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(30,58,138,.12) 1.4px,transparent 1.6px);background-size:9px 9px;mix-blend-mode:multiply}
 .bgart{position:absolute;inset:0}
+.oz{text-align:center;display:flex;flex-direction:column;align-items:center}
+.oz-date{font-family:'Archivo Black',Inter,sans-serif;font-size:26px;letter-spacing:.18em;text-transform:uppercase;color:#1E3A8A}
+.oz-motif{margin-top:24px}
+.oz-big{font-family:Anton,Impact,sans-serif;font-size:300px;line-height:1;color:#1E3A8A;margin-top:18px}
+.oz-bl{font-family:'Archivo Black',Inter,sans-serif;font-size:40px;letter-spacing:.2em;text-transform:uppercase;color:#1E3A8A;margin-top:4px}
+h1.oz-t{font-size:96px;line-height:1.02;margin-top:40px;max-width:900px}
+.oz-line{width:120px;height:8px;margin:44px auto 0}
+.oz-p{font-family:Bitter,serif;font-weight:600;font-size:38px;line-height:1.5;color:#2B2B2B;margin-top:32px;max-width:820px}
 .sb{margin-top:44px;border-top:6px solid #1E3A8A;border-bottom:6px solid #1E3A8A}
 .sbh{display:flex;align-items:center;gap:12px;font-family:'Archivo Black',Inter,sans-serif;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:#1E3A8A;padding:16px 0 4px}
 .sbr{display:flex;align-items:center;gap:22px;padding:20px 0}
@@ -298,6 +306,27 @@ def arka_plan(kind, W, H, seed):
     elif kind == "milli":   # Milli maç: dalgalanan kırmızı şerit ve ay-yıldızsız sade bayrak dalgası
         waves = "".join(f'<path d="M-50 {y} C{W*.25} {y-70} {W*.5} {y+70} {W+50} {y-10}" fill="none" stroke="#E30A17" stroke-opacity="{op}" stroke-width="{sw}"/>' for y, op, sw in ((H*.12, .22, 60), (H*.2, .12, 24), (H*.86, .18, 50), (H*.93, .10, 18)))
         body = waves + _pitch(70, 60, W - 140, H - 120, "#1E3A8A", 3, .08)
+    elif kind == "bayram":   # dini bayram: ince çizgili sekiz köşeli yıldız rozetleri (geometrik motif), yeşil-lacivert
+        import math
+        def star(cx, cy, r, op):
+            pts = []
+            for k in range(16):
+                rr = r if k % 2 == 0 else r * 0.62
+                a = math.pi / 8 * k
+                pts.append(f"{cx + rr*math.cos(a):.1f},{cy + rr*math.sin(a):.1f}")
+            return f'<polygon points="{" ".join(pts)}" fill="none" stroke="#2ECC71" stroke-opacity="{op}" stroke-width="3"/><circle cx="{cx}" cy="{cy}" r="{r*0.38:.1f}" fill="none" stroke="#1E3A8A" stroke-opacity="{op*0.8}" stroke-width="2"/>'
+        body = "".join(star(x, y, 70, .22) for x in range(90, W, 220) for y in (190, H - 190)) + "".join(star(x, y, 46, .10) for x in (60, W - 60) for y in range(330, H - 300, 170))
+    elif kind == "yilbasi":   # yılbaşı: skorbord ampul noktaları + konfeti şeritleri
+        import random
+        rnd = random.Random(seed)
+        dots = "".join(f'<circle cx="{x}" cy="{y}" r="5" fill="#1E3A8A" fill-opacity=".16"/>' for x in range(60, W, 36) for y in (170, 206, H - 206, H - 170))
+        def _cf():
+            x = rnd.choice([rnd.randint(30, 160), rnd.randint(W-160, W-30)]); y = rnd.randint(240, H-260)
+            return f'<rect x="{x}" y="{y}" width="{rnd.randint(10,22)}" height="{rnd.randint(26,44)}" fill="{rnd.choice(["#2ECC71","#1E3A8A","#E30A17"])}" fill-opacity=".55" transform="rotate({rnd.randint(-50,50)} {x} {y})"/>'
+        conf = "".join(_cf() for _ in range(34))
+        body = dots + conf
+    elif kind == "anma":   # anma günleri: sade kâğıt, ince çift çerçeve, süs yok
+        body = f'<rect x="44" y="140" width="{W-88}" height="{H-280}" fill="none" stroke="#1E3A8A" stroke-opacity=".35" stroke-width="3"/><rect x="58" y="154" width="{W-116}" height="{H-308}" fill="none" stroke="#1E3A8A" stroke-opacity=".18" stroke-width="1.5"/>'
     elif kind == "defter":  # taktik defteri: kareli kâğıt, spiral, kalem çizimi, hakem kartları
         grid = (f'<defs><pattern id="kr" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#1E3A8A" stroke-opacity=".08" stroke-width="2"/></pattern></defs>'
                 f'<rect width="{W}" height="{H}" fill="url(#kr)"/><line x1="58" y1="0" x2="58" y2="{H}" stroke="#D7263D" stroke-opacity=".25" stroke-width="3"/>')
@@ -321,7 +350,7 @@ def arka_plan(kind, W, H, seed):
 THEME = {   # bağlama göre atmosfer: arka plan + vurgu rengi (+ varsa organizasyon logosu); marka çekirdeği (mavi-yeşil, retro) sabit
  "sampiyonlar": {"acc": "#0B1F5C", "logo": "sampiyonlar-ligi"},
  "avrupa": {"acc": "#F28C28", "logo": "avrupa-ligi"}, "konferans": {"acc": "#16A34A", "logo": "konferans-ligi"},
- "superlig": {"acc": "#E30A17", "logo": "super-lig"}, "milli": {"acc": "#E30A17", "logo": "milli-takim"},
+ "superlig": {"acc": "#E30A17", "logo": "super-lig"}, "bayram": {"acc": "#1E3A8A"}, "yilbasi": {"acc": "#1E3A8A"}, "anma": {"acc": "#1E3A8A"}, "milli": {"acc": "#E30A17", "logo": "milli-takim"},
 }
 LEAGUE_LOGO = [("premier lig", "premier-league"), ("premier league", "premier-league"), ("la liga", "la-liga"), ("laliga", "la-liga"),
  ("serie a", "serie-a"), ("bundesliga", "bundesliga"), ("ligue 1", "ligue-1"), ("eredivisie", "eredivisie"), ("liga portugal", "primeira-liga"),
@@ -489,6 +518,22 @@ def slide_html(sl, i, page, total):
     elif t == "goals":
         h = f'<h1 style="font-size:104px">{esc(sl.get("title"))}</h1>' if sl.get("title") else ''
         body = h + "".join(goal_row(m) for m in sl["matches"]) + points(sl.get("points"))
+    elif t == "ozel":   # özel gün: tarih satırı + büyük merkez öğe + başlık + tek cümle
+        sh = {"milli": "#E30A17", "anma": "transparent"}.get(sl.get("bg"), "#2ECC71")
+        big = f'<div class="oz-big" style="text-shadow:8px 8px 0 {sh}">{esc(sl["big"])}</div>' if sl.get("big") else ''
+        if sl.get("motif") == "yildiz":   # bayram merkez motifi: iç içe sekiz köşeli yıldız (geometrik süsleme)
+            import math
+            def poly(r, ri, rot=0):
+                return " ".join(f"{160 + (r if k % 2 == 0 else ri)*math.cos(math.pi/8*k + rot):.1f},{160 + (r if k % 2 == 0 else ri)*math.sin(math.pi/8*k + rot):.1f}" for k in range(16))
+            big = ('<svg class="oz-motif" width="320" height="320" viewBox="0 0 320 320">'
+                   f'<polygon points="{poly(150, 104)}" fill="#2ECC71" stroke="#1E3A8A" stroke-width="8" transform="translate(10 10)" opacity=".9"/>'
+                   f'<polygon points="{poly(150, 104)}" fill="#EFE6D2" stroke="#1E3A8A" stroke-width="8"/>'
+                   f'<polygon points="{poly(96, 66, math.pi/16)}" fill="none" stroke="#2ECC71" stroke-width="6"/>'
+                   '<circle cx="160" cy="160" r="30" fill="#1E3A8A"/></svg>')
+        bl = f'<div class="oz-bl">{esc(sl["big_label"])}</div>' if sl.get("big_label") else ''
+        body = (f'<div class="oz">{('<div class="oz-date">' + esc(sl["date"]) + '</div>') if sl.get("date") else ""}{big}{bl}'
+                f'<h1 class="oz-t"{" style=text-shadow:none" if sl.get("bg") == "anma" else ""}>{esc(sl.get("title"))}</h1>'
+                + (f'<div class="oz-line" style="background:{sh if sh != "transparent" else "#1E3A8A"}"></div><div class="oz-p">{esc(sl["text"])}</div>' if sl.get("text") else '') + '</div>')
     elif t == "text":
         body = f'<h2>{esc(sl.get("title"))}</h2><div class="p">{esc(sl.get("text"))}</div>'
     elif story:
@@ -571,7 +616,7 @@ def slide_html(sl, i, page, total):
                f'<div class="stripes" style="bottom:{150 if tall else 0}px"></div>')
     doc = (f'<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>{css}</style></head><body>{stripes}'
            f'<div class="wrap{" st" if tall else ""}"><div class="hd">{MARK.format(s=54, id=i)}<span class="brand">FORKAS ARENA</span>{tag}{clogo}</div>'
-           f'{kicker}<div class="main{" mid" if t in ("stat","story") else ""}">{body}</div>'
+           f'{kicker}<div class="main{" mid" if t in ("stat","story","ozel") else ""}">{body}</div>'
            f'<div class="ft"><span class="src">{src}</span>{pg}</div></div></body></html>')
     return W, H, doc
 
