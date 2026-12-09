@@ -80,3 +80,5 @@ Kart **3 saniyede anlaşılmalı** ve kaydırırken durdurmalı. Okur bağlamı 
   * Genel kural: zemin üstünde beyaz/krem kutu-çerçeve kullanılmaz; ayrım çizgi, renk ve yazı tipiyle yapılır.
 - NOT KARTI CÜMLESİ (9 Aralık 2026, kullanıcı kararı): Her zaman kurallı, düzgün, kısa TEK cümle — özne + yüklem, en fazla ~10 kelime, nokta ile biter. Öznesiz ("Fransa şampiyonunu geçti"), yarım ya da devrik cümle yok. Örnek: "Ziraat, Fransa şampiyonunu 83 dakikada geçti."
 - Etiketlerin (lig, grup, kicker) önünde renkli kutucuk/işaret kullanılmaz.
+- KAPSAM (9 Aralık 2026, kullanıcı kararı): Buraya yazılan tasarım ve metin kuralları (ferahlık, hiyerarşi, kutusuz düzen, etiket kutucuğu yok, kaybeden soluk değil, not kartı cümlesi, lig teması/logosu, açıklama yapısı) post, carousel, hikâye ve Reels dahil TÜM paylaşımlar için geçerlidir. Şablonlar değişse ya da özel postlar yapılsa da bu genel kurallar aynen uygulanır.
+- YAYIN ÖNBELLEĞİ: raw.githubusercontent birkaç dakika eski sürümü verebilir. Revize edilen bir görsel yayınlanacaksa yeni bir yola (ör. .../v2/dosya.jpg) kopyalanıp o yoldan yayınlanır.
