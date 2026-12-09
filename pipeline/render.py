@@ -67,7 +67,7 @@ h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:84px;line-heigh
 .gm .sc.tr{background:#FDE68A}
 .gm .g{display:flex;gap:18px;margin-top:10px;font-family:Bitter,serif;font-size:25px;line-height:1.3;color:#2B2B2B}
 .gm .g div{flex:1}.gm .g div:last-child{text-align:right}
-.bd.lg{background:#fff;box-shadow:3px 3px 0 #1E3A8A;border:3px solid #1E3A8A}.bd.lg img{width:78%%;height:78%%;object-fit:contain}
+.bd.lg{background:none;box-shadow:none;border:0;border-radius:0;width:62px;height:76px}.bd.lg img{width:100%%;height:100%%;object-fit:contain;filter:drop-shadow(2px 2px 0 rgba(30,58,138,.35))}
 .bd{flex:none;width:60px;height:60px;border-radius:50%%;display:flex;align-items:center;justify-content:center;font-family:'Archivo Black',Inter,sans-serif;font-size:17px;letter-spacing:.5px;box-shadow:3px 3px 0 #1E3A8A}
 .hl{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-top:30px}
 .hl div{border-top:5px solid #1E3A8A;padding:14px 4px 6px}
@@ -310,7 +310,19 @@ LOGO_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 def _slug(t):
     tr = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
     return re.sub(r"[^a-z0-9]+", "-", t.translate(tr).lower()).strip("-")
+LOGO_ALIAS = {
+ "Bayern": "bayern-munich", "Slavia Prag": "sk-slavia-prague", "AEK": "aek-athens", "Barcelona": "fc-barcelona",
+ "Man City": "manchester-city", "PSG": "paris-saint-germain", "Man United": "manchester-united", "Leipzig": "rb-leipzig",
+ "Napoli": "ssc-napoli", "Club Brugge": "club-brugge-kv", "Roma": "as-roma", "Sporting": "sporting-cp",
+ "Villarreal": "villarreal-cf", "Viking": "viking-fk", "Feyenoord": "feyenoord-rotterdam", "Beşiktaş": "besiktas-jk",
+ "Real Madrid": "real-madrid", "Arsenal": "arsenal-fc", "Liverpool": "liverpool-fc", "Inter": "inter-milan",
+ "Dortmund": "borussia-dortmund", "Leverkusen": "bayer-04-leverkusen", "Atlético": "atl-tico-de-madrid",
+}
 def logo_uri(team):
+    s = _slug(team); cands = [LOGO_ALIAS.get(team), s]
+    for c in cands:
+        if c and os.path.exists(os.path.join(LOGO_DIR, "lib", c + ".png")):
+            return "data:image/png;base64," + base64.b64encode(open(os.path.join(LOGO_DIR, "lib", c + ".png"), "rb").read()).decode()
     for ext, mime in (("png", "image/png"), ("svg", "image/svg+xml"), ("webp", "image/webp"), ("jpg", "image/jpeg")):
         f = os.path.join(LOGO_DIR, f"{_slug(team)}.{ext}")
         if os.path.exists(f):
