@@ -51,5 +51,5 @@ Kart **3 saniyede anlaşılmalı** ve kaydırırken durdurmalı. Okur bağlamı 
 ## 3c. İçeriğe özel dokunuş (9 Aralık 2026)
 - Standart şablon temeldir; ama her içerik kendine özel bir dokunuş ister. Skor varsa tüm goller (oyuncu + dakika, penaltı (p)), maç kartında takım rozetleri, Türk takımının skoru vurgulu (sarı skor kutusu `tr: true`).
 - Yeni slayt türü `goals` (`format: "story"` ile hikâye): matches [{h, a, s, hg[], ag[], tr}] — sayfa başına en çok 4-5 maç; fazlası 1/2, 2/2 diye bölünür.
-- Kulüp armaları/logoları KULLANILMAZ (marka/telif). Yerine `TEAM` sözlüğündeki kulüp renkleriyle kodla çizilen kısaltma rozetleri (render.py `badge()`); yeni takım çıkınca sözlüğe ekle.
+- Kulüp logoları HER ZAMAN kullanılır (Buğra'nın kararı, 9 Aralık 2026). Logolar kodla çizilmez; gerçek dosya `brand/logos/<takim-slug>.png|svg` (ör. galatasaray.png, besiktas.png, man-city.png) olarak repoda durur, render.py `badge()` dosya varsa onu basar. Dosyası olmayan takım için geçici olarak `TEAM` renk rozeti çıkar ve önizlemede eksik logolar listelenir.
 - Arka planda hakem kartı (defter) yazıyla çakışıyorsa `bg: "taktik"` kullan.

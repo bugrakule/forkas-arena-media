@@ -18,7 +18,7 @@ Hikâye (1080x1920): type "story"; title, number, text; isteğe bağlı home/awa
   ya da items (fixtures öğeleri).
 Çıktı: JPEG (Instagram) + PNG. Taşma ya da küçük yazı varsa UYARI basar.
 """
-import html, json, os, re, sys
+import base64, html, json, os, re, sys
 
 GREEN = "#2ECC71"; BLUE = "#1E3A8A"; NAVY = "#0B1D2A"; WHITE = "#FFFFFF"
 COMP_COLORS = {
@@ -67,6 +67,7 @@ h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:84px;line-heigh
 .gm .sc.tr{background:#FDE68A}
 .gm .g{display:flex;gap:18px;margin-top:10px;font-family:Bitter,serif;font-size:25px;line-height:1.3;color:#2B2B2B}
 .gm .g div{flex:1}.gm .g div:last-child{text-align:right}
+.bd.lg{background:#fff;box-shadow:3px 3px 0 #1E3A8A;border:3px solid #1E3A8A}.bd.lg img{width:78%%;height:78%%;object-fit:contain}
 .bd{flex:none;width:60px;height:60px;border-radius:50%%;display:flex;align-items:center;justify-content:center;font-family:'Archivo Black',Inter,sans-serif;font-size:17px;letter-spacing:.5px;box-shadow:3px 3px 0 #1E3A8A}
 .hl{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-top:30px}
 .hl div{border-top:5px solid #1E3A8A;padding:14px 4px 6px}
@@ -305,7 +306,20 @@ TEAM = {
  "Fenerbahçe": ("FB", "#163962", "#FFED00"), "Beşiktaş": ("BJK", "#111111", "#FFFFFF"),
  "Trabzonspor": ("TS", "#7B1D3A", "#6EC1E4"),
 }
+LOGO_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "brand", "logos")
+def _slug(t):
+    tr = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
+    return re.sub(r"[^a-z0-9]+", "-", t.translate(tr).lower()).strip("-")
+def logo_uri(team):
+    for ext, mime in (("png", "image/png"), ("svg", "image/svg+xml"), ("webp", "image/webp"), ("jpg", "image/jpeg")):
+        f = os.path.join(LOGO_DIR, f"{_slug(team)}.{ext}")
+        if os.path.exists(f):
+            return f"data:{mime};base64," + base64.b64encode(open(f, "rb").read()).decode()
+    return None
 def badge(team):
+    uri = logo_uri(team)
+    if uri:   # Buğra'nın kararı (9 Aralık 2026): logo dosyası varsa her zaman kullan
+        return f'<div class="bd lg"><img src="{uri}" alt=""></div>'
     code, bg, fg = TEAM.get(team, (team[:3].upper(), "#1E3A8A", "#FFFFFF"))
     return f'<div class="bd" style="background:{bg};color:{fg};border:3px solid {fg}">{esc(code)}</div>'
 
