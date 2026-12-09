@@ -1,0 +1,25 @@
+{
+ "slides": [
+  {
+   "name": "01-35-gol",
+   "type": "story",
+   "sport": "futbol",
+   "tag": "Gündem",
+   "kicker": "ŞL · Salı gecesi",
+   "title": "Avrupa'da gol yağmuru",
+   "number": "35",
+   "text": "gol 9 maçta; maç başına 3,9. Tek golsüz maç: Roma – Sporting.",
+   "info": [
+    [
+     "En gollü",
+     "Bayern 3-5 Slavia Prag"
+    ],
+    [
+     "6 gollü",
+     "AEK 3-3 GS, Villarreal 4-2 Sabah"
+    ]
+   ],
+   "source": "Sabır Gazetesi, galatasaray.org, Sondakika.com"
+  }
+ ]
+}
