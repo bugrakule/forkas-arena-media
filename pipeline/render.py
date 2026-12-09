@@ -362,11 +362,20 @@ LOGO_ALIAS = {
 NBA = {k: v for k, v in [(n.title() if n != "76ers" else n, n) for n in ["76ers","bucks","bulls","cavaliers","celtics","clippers","grizzlies","hawks","heat","hornets","jazz","kings","knicks","lakers","magic","mavericks","nets","nuggets","pacers","pelicans","pistons","raptors","rockets","spurs","suns","thunder","timberwolves","warriors","wizards"]]}
 NBA["Trail Blazers"] = NBA["Blazers"] = "trailBlazers"
 COUNTRY = {"Türkiye":"tr","Almanya":"de","Fransa":"fr","İngiltere":"gb-eng","İskoçya":"gb-sct","Galler":"gb-wls","Kuzey İrlanda":"gb-nir","İspanya":"es","İtalya":"it","Portekiz":"pt","Hollanda":"nl","Belçika":"be","Hırvatistan":"hr","Sırbistan":"rs","Yunanistan":"gr","Polonya":"pl","Ukrayna":"ua","Rusya":"ru","İsviçre":"ch","Avusturya":"at","Danimarka":"dk","İsveç":"se","Norveç":"no","Finlandiya":"fi","İzlanda":"is","Çekya":"cz","Slovakya":"sk","Macaristan":"hu","Romanya":"ro","Bulgaristan":"bg","Slovenya":"si","Bosna Hersek":"ba","Karadağ":"me","Arnavutluk":"al","Kosova":"xk","Kuzey Makedonya":"mk","Gürcistan":"ge","Azerbaycan":"az","Ermenistan":"am","Kazakistan":"kz","İrlanda":"ie","Brezilya":"br","Arjantin":"ar","Uruguay":"uy","Kolombiya":"co","Şili":"cl","Meksika":"mx","ABD":"us","Kanada":"ca","Japonya":"jp","Güney Kore":"kr","Çin":"cn","Avustralya":"au","Fas":"ma","Mısır":"eg","Senegal":"sn","Nijerya":"ng","Fildişi Sahili":"ci","Gana":"gh","Kamerun":"cm","Cezayir":"dz","Tunus":"tn","Suudi Arabistan":"sa","Katar":"qa","İran":"ir","Irak":"iq","İsrail":"il","Litvanya":"lt","Letonya":"lv","Estonya":"ee","Belarus":"by","Moldova":"md","Lüksemburg":"lu","Kıbrıs":"cy","Malta":"mt","Hindistan":"in","Yeni Zelanda":"nz","Güney Afrika":"za","Peru":"pe","Ekvador":"ec","Paraguay":"py","Venezuela":"ve","Küba":"cu","Dominik Cumhuriyeti":"do","Porto Riko":"pr","Tayland":"th","Endonezya":"id","Filipinler":"ph"}
-def logo_uri(team):
+ORG = {"F1": "formula-1", "Formula 1": "formula-1", "MotoGP": "motogp", "ESL": "esl", "FIDE": "fide"}
+def logo_uri(team, _deep=False):
     s = _slug(team); cands = [LOGO_ALIAS.get(team), s]
     for c in cands:
         if c and os.path.exists(os.path.join(LOGO_DIR, "lib", c + ".png")):
             return "data:image/png;base64," + base64.b64encode(open(os.path.join(LOGO_DIR, "lib", c + ".png"), "rb").read()).decode()
+    # F1 takımları (Ferrari, McLaren, Haas, Alpine, Williams)
+    for k in ("ferrari", "mclaren", "haas", "alpine", "williams"):
+        if team and k in _slug(team) and os.path.exists(os.path.join(LOGO_DIR, "f1", k + ".svg")):
+            return "data:image/svg+xml;base64," + base64.b64encode(open(os.path.join(LOGO_DIR, "f1", k + ".svg"), "rb").read()).decode()
+    # Organizasyonlar (MotoGP, ESL, FIDE, Formula 1…) isimle de çağrılabilir
+    for k in (ORG.get(team), _slug(team or "")):
+        if k and os.path.exists(os.path.join(LOGO_DIR, "comp", k + ".svg")):
+            return "data:image/svg+xml;base64," + base64.b64encode(open(os.path.join(LOGO_DIR, "comp", k + ".svg"), "rb").read()).decode()
     # NBA takımları: takma ad (Lakers, Celtics…) ile
     nb = NBA.get(team) or NBA.get(team.split()[-1] if team else "")
     if nb and os.path.exists(os.path.join(LOGO_DIR, "nba", nb + ".png")):
@@ -380,6 +389,12 @@ def logo_uri(team):
         f = os.path.join(LOGO_DIR, f"{_slug(team)}.{ext}")
         if os.path.exists(f):
             return f"data:{mime};base64," + base64.b64encode(open(f, "rb").read()).decode()
+    # Çok branşlı kulüpler: "Fenerbahçe Beko", "Galatasaray MCT Technic", "Beşiktaş Fibabanka" → kulübün ana arması
+    w = (team or "").split()
+    if len(w) > 1 and not _deep:
+        for n in range(len(w) - 1, 0, -1):
+            r = logo_uri(" ".join(w[:n]), True)
+            if r: return r
     return None
 def badge(team):
     uri = logo_uri(team)
