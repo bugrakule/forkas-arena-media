@@ -44,6 +44,11 @@ CSS = """
 body{width:%(W)spx;height:%(H)spx;overflow:hidden;font-family:Bitter,Georgia,serif;color:#1E3A8A;position:relative;background:#EFE6D2}
 body:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(30,58,138,.12) 1.4px,transparent 1.6px);background-size:9px 9px;mix-blend-mode:multiply}
 .bgart{position:absolute;inset:0}
+.vs .v.vsc{width:auto;height:auto;border-radius:0;padding:6px 22px;font-size:64px;background:#2ECC71;color:#1E3A8A;border:5px solid #1E3A8A;box-shadow:6px 6px 0 #1E3A8A}
+.per{display:flex;gap:14px;margin-top:18px}
+.per .pc{flex:1;border:4px solid #1E3A8A;background:#EFE6D2;padding:12px 8px;text-align:center}
+.per small{display:block;font-family:'Archivo Black',Inter,sans-serif;font-size:20px;letter-spacing:.08em;color:#1E3A8A;text-transform:uppercase}
+.per b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:48px;line-height:1.1;color:#1E3A8A}
 .accbar{position:absolute;left:0;right:0;height:8px;z-index:1}
 .cmpl{height:60px;margin:-12px 0 -12px 18px;flex:none}
 .stripes{position:absolute;left:0;right:0;height:%(SH)spx;background:repeating-linear-gradient(90deg,#1E3A8A 0 60px,#2ECC71 60px 120px,#EFE6D2 120px 140px)}
@@ -348,7 +353,7 @@ TEAM = {
  "Roma": ("ROM", "#8E1F2F", "#F0BC42"), "Sporting": ("SCP", "#008057", "#FFFFFF"),
  "Villarreal": ("VIL", "#FFE667", "#005187"), "Sabah": ("SAB", "#0B3D91", "#FFFFFF"),
  "Viking": ("VIK", "#003E7E", "#FFFFFF"), "Feyenoord": ("FEY", "#E2001A", "#FFFFFF"),
- "Fenerbahçe": ("FB", "#163962", "#FFED00"), "Beşiktaş": ("BJK", "#111111", "#FFFFFF"),
+ "Fenerbahçe": ("FB", "#163962", "#FFED00"), "Ziraat Bankkart": ("ZRT", "#E30A17", "#FFFFFF"), "Montpellier": ("MHSC", "#1F3C88", "#F58220"), "Beşiktaş": ("BJK", "#111111", "#FFFFFF"),
  "Trabzonspor": ("TS", "#7B1D3A", "#6EC1E4"),
 }
 LOGO_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "brand", "logos")
@@ -367,7 +372,7 @@ NBA = {k: v for k, v in [(n.title() if n != "76ers" else n, n) for n in ["76ers"
 NBA["Trail Blazers"] = NBA["Blazers"] = "trailBlazers"
 COUNTRY = {"Türkiye":"tr","Almanya":"de","Fransa":"fr","İngiltere":"gb-eng","İskoçya":"gb-sct","Galler":"gb-wls","Kuzey İrlanda":"gb-nir","İspanya":"es","İtalya":"it","Portekiz":"pt","Hollanda":"nl","Belçika":"be","Hırvatistan":"hr","Sırbistan":"rs","Yunanistan":"gr","Polonya":"pl","Ukrayna":"ua","Rusya":"ru","İsviçre":"ch","Avusturya":"at","Danimarka":"dk","İsveç":"se","Norveç":"no","Finlandiya":"fi","İzlanda":"is","Çekya":"cz","Slovakya":"sk","Macaristan":"hu","Romanya":"ro","Bulgaristan":"bg","Slovenya":"si","Bosna Hersek":"ba","Karadağ":"me","Arnavutluk":"al","Kosova":"xk","Kuzey Makedonya":"mk","Gürcistan":"ge","Azerbaycan":"az","Ermenistan":"am","Kazakistan":"kz","İrlanda":"ie","Brezilya":"br","Arjantin":"ar","Uruguay":"uy","Kolombiya":"co","Şili":"cl","Meksika":"mx","ABD":"us","Kanada":"ca","Japonya":"jp","Güney Kore":"kr","Çin":"cn","Avustralya":"au","Fas":"ma","Mısır":"eg","Senegal":"sn","Nijerya":"ng","Fildişi Sahili":"ci","Gana":"gh","Kamerun":"cm","Cezayir":"dz","Tunus":"tn","Suudi Arabistan":"sa","Katar":"qa","İran":"ir","Irak":"iq","İsrail":"il","Litvanya":"lt","Letonya":"lv","Estonya":"ee","Belarus":"by","Moldova":"md","Lüksemburg":"lu","Kıbrıs":"cy","Malta":"mt","Hindistan":"in","Yeni Zelanda":"nz","Güney Afrika":"za","Peru":"pe","Ekvador":"ec","Paraguay":"py","Venezuela":"ve","Küba":"cu","Dominik Cumhuriyeti":"do","Porto Riko":"pr","Tayland":"th","Endonezya":"id","Filipinler":"ph"}
 ORG = {"F1": "formula-1", "Formula 1": "formula-1", "MotoGP": "motogp", "ESL": "esl", "FIDE": "fide"}
-BASKET = {"Efes": "anadolu-efes", "Anadolu Efes": "anadolu-efes", "Olympiakos": "olympiacos", "Olimpiakos": "olympiacos", "Panathinaikos AKTOR": "panathinaikos",
+BASKET = {"Rytas": "rytas", "Rytas Vilnius": "rytas", "Efes": "anadolu-efes", "Anadolu Efes": "anadolu-efes", "Olympiakos": "olympiacos", "Olimpiakos": "olympiacos", "Panathinaikos AKTOR": "panathinaikos",
  "Kızılyıldız": "kizilyildiz", "Crvena Zvezda": "kizilyildiz", "Kızılyıldız Meridianbet": "kizilyildiz", "Partizan Mozzart Bet": "partizan", "Žalgiris": "zalgiris",
  "Monaco Basket": "monaco-basket", "Maccabi Tel Aviv": "maccabi-tel-aviv", "Virtus": "virtus-bologna", "Virtus Bologna": "virtus-bologna", "ALBA Berlin": "alba-berlin",
  "ASVEL": "asvel", "Olimpia Milano": "olimpia-milano", "EA7 Milano": "olimpia-milano", "Milano": "olimpia-milano", "Darüşşafaka": "darussafaka", "Valencia Basket": "valencia-basket"}
@@ -427,7 +432,7 @@ def goal_row(m):
 def vs_team(name, fs=None):
     st = f' style="font-size:{fs}px"' if fs else ''
     uri = logo_uri(name or "")
-    lg = f'<img class="vl" src="{uri}" alt="">' if uri else ''
+    lg = f'<img class="vl" src="{uri}" alt="">' if uri else (badge(name) if name in TEAM else '')
     return f'<div class="vt">{lg}<div class="tm"{st}>{esc(name)}</div></div>'
 
 def info_grid(info):
@@ -480,7 +485,10 @@ def slide_html(sl, i, page, total):
         parts = f'<h1 style="font-size:112px">{esc(sl.get("title"))}</h1>' if sl.get("title") else ''
         if sl.get("home"):
             parts += (f'<div class="lbl" style="--c:{col(sl.get("comp"))};margin-top:30px">{esc(sl.get("comp"))}</div>'
-                      f'<div class="vs">{vs_team(sl["home"], 120)}<div class="v">VS</div>{vs_team(sl["away"], 120)}</div>')
+                      f'<div class="vs">{vs_team(sl["home"], 120)}<div class="v{" vsc" if sl.get("score") else ""}">{esc(sl.get("score") or "VS")}</div>{vs_team(sl["away"], 120)}</div>')
+        if sl.get("periods"):   # çeyrek / set / devre skorları: [etiket, ev, dep]
+            cells = "".join(f'<div class="pc"><small>{esc(a)}</small><b>{esc(b)}-{esc(c)}</b></div>' for a, b, c in sl["periods"])
+            parts += f'<div class="per">{cells}</div>'
         if sl.get("number"):
             # Sayı birimiyle birlikte okunur: "35" + "GOL" yan yana; alttaki cümle kendi başına tam cümle olmalı.
             lab = f'<div class="label" style="font-size:96px;line-height:1.05">{esc(sl["label"])}</div>' if sl.get("label") else ''
@@ -512,6 +520,9 @@ def slide_html(sl, i, page, total):
     bgk = sl.get("bg", BG_DEFAULT)
     if bgk == "auto":
         _t = " ".join(str(sl.get(k, "")) for k in ("comp", "kicker", "tag", "title")).lower()
+        # UEFA / Süper Lig temaları yalnızca FUTBOL içeriğinde (CEV, BCL, EuroLeague vb. "Şampiyonlar Ligi" adını taşısa da futbol değil)
+        _sp = str(sl.get("sport") or "").lower()
+        if (_sp and _sp != "futbol") or any(w in _t for w in ("cev", "basketbol", "voleybol", "fiba", "bcl", "euroleague", "eurocup")): _t = ""
         if any(w in _t for w in ("şl", "şampiyonlar ligi", "champions")): bgk = "sampiyonlar"
         elif "avrupa ligi" in _t or "europa" in _t: bgk = "avrupa"
         elif "konferans" in _t: bgk = "konferans"

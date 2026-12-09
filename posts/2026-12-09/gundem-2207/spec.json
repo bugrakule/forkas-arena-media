@@ -1,0 +1,125 @@
+{
+ "slides": [
+  {
+   "name": "01-fb-kupa",
+   "type": "story",
+   "sport": "basketbol",
+   "tag": "Şampiyon",
+   "kicker": "Kadın Basketbol · Kupa",
+   "title": "Kupa yine Fenerbahçe'nin",
+   "comp": "Cumhurbaşkanlığı Kupası Finali",
+   "home": "Fenerbahçe",
+   "away": "Galatasaray",
+   "score": "76-72",
+   "periods": [
+    [
+     "1. Çeyrek",
+     "18",
+     "24"
+    ],
+    [
+     "Devre",
+     "36",
+     "41"
+    ],
+    [
+     "3. Çeyrek",
+     "54",
+     "55"
+    ],
+    [
+     "Maç",
+     "76",
+     "72"
+    ]
+   ],
+   "text": "Son çeyreği 22-17 alan Fenerbahçe, kupayı üst üste 3. kez kazandı.",
+   "info": [
+    [
+     "Öne çıkanlar",
+     "Meesseman 18 · Kuier 19 (GS)"
+    ]
+   ],
+   "source": "NTV Spor, Haber Kenti, Politikam"
+  },
+  {
+   "name": "02-ziraat",
+   "type": "story",
+   "sport": "voleybol",
+   "tag": "Voleybol",
+   "kicker": "CEV Şampiyonlar Ligi",
+   "title": "Ziraat set vermedi",
+   "comp": "B Grubu · 1. maç",
+   "home": "Ziraat Bankkart",
+   "away": "Montpellier",
+   "score": "3-0",
+   "periods": [
+    [
+     "1. Set",
+     "25",
+     "20"
+    ],
+    [
+     "2. Set",
+     "26",
+     "24"
+    ],
+    [
+     "3. Set",
+     "26",
+     "24"
+    ]
+   ],
+   "text": "Geçen sezonun Avrupa üçüncüsü, Fransa şampiyonunu 83 dakikada geçti.",
+   "info": [
+    [
+     "Sıradaki maç",
+     "5 Ocak 2027 · Dinamo Bükreş"
+    ]
+   ],
+   "source": "Sabah, Haberler.com, Sondakika.com"
+  },
+  {
+   "name": "03-trabzon-basket",
+   "type": "story",
+   "sport": "basketbol",
+   "tag": "Basketbol",
+   "kicker": "BCL · A Grubu",
+   "title": "Trabzonspor sonda kaybetti",
+   "comp": "Basketbol Şampiyonlar Ligi",
+   "home": "Trabzonspor",
+   "away": "Rytas Vilnius",
+   "score": "81-84",
+   "periods": [
+    [
+     "1. Çeyrek",
+     "18",
+     "27"
+    ],
+    [
+     "Devre",
+     "47",
+     "36"
+    ],
+    [
+     "3. Çeyrek",
+     "62",
+     "59"
+    ],
+    [
+     "Maç",
+     "81",
+     "84"
+    ]
+   ],
+   "text": "Devreye 11 sayı önde giren bordo-mavililer, son çeyreği 19-25 kaybetti.",
+   "info": [
+    [
+     "Not",
+     "Hakan Demir'in ilk BCL maçı"
+    ]
+   ],
+   "source": "Ajansspor, Haber61, Günebakış"
+  }
+ ]
+}
