@@ -72,3 +72,8 @@ Kart **3 saniyede anlaşılmalı** ve kaydırırken durdurmalı. Okur bağlamı 
   * Bloklar arası boşluk: başlık→takımlar 48 px, takımlar arası 22 px, şerit→cümle 48 px; gövde metninde satır aralığı 1.55.
   * Hikâyede takım adı 104 px; uzun adlar için kısaltma (ör. "Galatasaray" değil gerekiyorsa "GS") tercih edilmez, önce başka öğe çıkarılır.
   * Ayrıntı (öne çıkan oyuncular, sıradaki maç…) sığmıyorsa ikinci hikâyeye bölünür ya da carousel açıklamasına taşınır.
+- HİYERARŞİ (9 Aralık 2026, kullanıcı kararı): Başlık, takımlar ve ek bilgi birbirinden görsel olarak AYRIŞMALI.
+  * Başlık: Anton, büyük, yeşil gölgeli — sayfada bu stilde tek öğe başlıktır.
+  * Takımlar/skor: SKORBORD kartı (krem kart, lacivert çerçeve ve gölge, üstte lacivert lig şeridi; satırda logo + Archivo Black takım adı + Anton skor). Kazanan vurgulu, kaybeden soluk. Skor yoksa VS düzeni.
+  * Ek bilgi cümlesi: çıplak paragraf DEĞİL; lacivert NOT KARTI (krem yazı, sol yeşil şerit, yeşil gölge).
+  * Çeyrek/set şeridi skorbordun altında, 36 px boşlukla.

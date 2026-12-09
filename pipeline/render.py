@@ -44,8 +44,18 @@ CSS = """
 body{width:%(W)spx;height:%(H)spx;overflow:hidden;font-family:Bitter,Georgia,serif;color:#1E3A8A;position:relative;background:#EFE6D2}
 body:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(30,58,138,.12) 1.4px,transparent 1.6px);background-size:9px 9px;mix-blend-mode:multiply}
 .bgart{position:absolute;inset:0}
+.sb{margin-top:48px;border:5px solid #1E3A8A;background:#F7F1E3;box-shadow:10px 10px 0 #1E3A8A}
+.sbh{background:#1E3A8A;color:#EFE6D2;font-family:'Archivo Black',Inter,sans-serif;font-size:22px;letter-spacing:.12em;text-transform:uppercase;padding:12px 24px}
+.sbr{display:flex;align-items:center;gap:22px;padding:22px 24px}
+.sbr + .sbr{border-top:3px dashed #1E3A8A}
+.sbl{width:84px;height:96px;display:flex;align-items:center;justify-content:center;flex:none}.sbl img{max-width:84px;max-height:96px;object-fit:contain}
+.sbn{flex:1;font-family:'Archivo Black',Inter,sans-serif;font-size:46px;line-height:1.1;text-transform:uppercase;color:#1E3A8A;letter-spacing:.01em}
+.sbs{font-family:Anton,Impact,sans-serif;font-size:96px;line-height:1;color:#1E3A8A;min-width:130px;text-align:right}
+.sbr.w .sbs{color:#1E3A8A;text-shadow:5px 5px 0 #2ECC71}
+.sbr.l .sbn,.sbr.l .sbs{opacity:.45}
+.note-card{margin-top:48px;background:#1E3A8A;color:#EFE6D2;font-weight:600;font-size:38px;line-height:1.5;padding:30px 34px;box-shadow:10px 10px 0 #2ECC71;border-left:14px solid #2ECC71}
 .vs .v.vsc{width:auto;height:auto;border-radius:0;padding:6px 22px;font-size:64px;background:#2ECC71;color:#1E3A8A;border:5px solid #1E3A8A;box-shadow:6px 6px 0 #1E3A8A}
-.per{display:flex;gap:16px;margin-top:8px}
+.per{display:flex;gap:16px;margin-top:36px}
 .per .pc{flex:1;border:4px solid #1E3A8A;background:#EFE6D2;padding:12px 8px;text-align:center}
 .per small{display:block;font-family:'Archivo Black',Inter,sans-serif;font-size:20px;letter-spacing:.08em;color:#1E3A8A;text-transform:uppercase}
 .per b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:48px;line-height:1.1;color:#1E3A8A}
@@ -483,9 +493,21 @@ def slide_html(sl, i, page, total):
         body = f'<h2>{esc(sl.get("title"))}</h2><div class="p">{esc(sl.get("text"))}</div>'
     elif story:
         parts = f'<h1 style="font-size:112px">{esc(sl.get("title"))}</h1>' if sl.get("title") else ''
-        if sl.get("home"):
+        if sl.get("home") and sl.get("score") and "-" in str(sl["score"]):
+            # SKORBORD: başlıktan ayrışan kart — takım satırları (logo + ad + skor), kazanan vurgulu, kaybeden soluk
+            hs, as_ = [x.strip() for x in str(sl["score"]).split("-", 1)]
+            try: win = "h" if float(hs) > float(as_) else ("a" if float(as_) > float(hs) else "")
+            except ValueError: win = ""
+            def row(name, sc, side):
+                uri = logo_uri(name or "")
+                lg = f'<img src="{uri}" alt="">' if uri else badge(name)
+                cls = "w" if win == side else ("l" if win else "")
+                return f'<div class="sbr {cls}"><div class="sbl">{lg}</div><div class="sbn">{esc(name)}</div><div class="sbs">{esc(sc)}</div></div>'
+            lbl = f'<div class="sbh">{esc(sl.get("comp"))}</div>' if sl.get("comp") else ''
+            parts += f'<div class="sb">{lbl}{row(sl["home"], hs, "h")}{row(sl["away"], as_, "a")}</div>'
+        elif sl.get("home"):
             parts += ((f'<div class="lbl" style="--c:{col(sl.get("comp"))};margin-top:30px">{esc(sl.get("comp"))}</div>' if not sl.get("kicker") else '') +
-                      f'<div class="vs">{vs_team(sl["home"], 104)}<div class="v{" vsc" if sl.get("score") else ""}">{esc(sl.get("score") or "VS")}</div>{vs_team(sl["away"], 104)}</div>')
+                      f'<div class="vs">{vs_team(sl["home"], 104)}<div class="v">VS</div>{vs_team(sl["away"], 104)}</div>')
         if sl.get("periods"):   # çeyrek / set / devre skorları: [etiket, ev, dep]
             cells = "".join(f'<div class="pc"><small>{esc(a)}</small><b>{esc(b)}-{esc(c)}</b></div>' for a, b, c in sl["periods"])
             parts += f'<div class="per">{cells}</div>'
@@ -494,7 +516,7 @@ def slide_html(sl, i, page, total):
             lab = f'<div class="label" style="font-size:96px;line-height:1.05">{esc(sl["label"])}</div>' if sl.get("label") else ''
             parts += (f'<div class="bigw" style="margin-top:40px"><div class="disc" style="width:340px;height:340px;flex:none"><div class="big" style="font-size:220px">{esc(sl["number"])}</div></div>{lab}</div>')
         if sl.get("text"):
-            parts += f'<div class="p" style="font-size:42px;line-height:1.55;margin-top:48px">{esc(sl["text"])}</div>'
+            parts += f'<div class="note-card">{esc(sl["text"])}</div>'
         if sl.get("items"):
             parts += '<div style="margin-top:36px">' + "".join(fixture_item(it) for it in sl["items"]) + '</div>'
         if info:
