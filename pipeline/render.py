@@ -308,6 +308,10 @@ THEME = {   # bağlama göre atmosfer: arka plan + vurgu rengi (+ varsa organiza
  "avrupa": {"acc": "#F28C28", "logo": "avrupa-ligi"}, "konferans": {"acc": "#16A34A", "logo": "konferans-ligi"},
  "superlig": {"acc": "#E30A17", "logo": "super-lig"}, "milli": {"acc": "#E30A17", "logo": "milli-takim"},
 }
+LEAGUE_LOGO = [("premier lig", "premier-league"), ("premier league", "premier-league"), ("la liga", "la-liga"), ("laliga", "la-liga"),
+ ("serie a", "serie-a"), ("bundesliga", "bundesliga"), ("ligue 1", "ligue-1"), ("eredivisie", "eredivisie"), ("liga portugal", "primeira-liga"),
+ ("uluslar ligi", "uluslar-ligi"), ("nations league", "uluslar-ligi"), ("fa cup", "fa-cup"), ("championship", "championship"), ("mls", "mls"),
+ ("nba", "nba"), ("formula 1", "formula-1"), ("f1", "formula-1"), ("motogp", "motogp"), ("esl", "esl"), ("fide", "fide")]
 def comp_logo(kind):
     t = THEME.get(kind, {}); f = t.get("logo")
     if not f: return ""
@@ -363,6 +367,10 @@ NBA = {k: v for k, v in [(n.title() if n != "76ers" else n, n) for n in ["76ers"
 NBA["Trail Blazers"] = NBA["Blazers"] = "trailBlazers"
 COUNTRY = {"Türkiye":"tr","Almanya":"de","Fransa":"fr","İngiltere":"gb-eng","İskoçya":"gb-sct","Galler":"gb-wls","Kuzey İrlanda":"gb-nir","İspanya":"es","İtalya":"it","Portekiz":"pt","Hollanda":"nl","Belçika":"be","Hırvatistan":"hr","Sırbistan":"rs","Yunanistan":"gr","Polonya":"pl","Ukrayna":"ua","Rusya":"ru","İsviçre":"ch","Avusturya":"at","Danimarka":"dk","İsveç":"se","Norveç":"no","Finlandiya":"fi","İzlanda":"is","Çekya":"cz","Slovakya":"sk","Macaristan":"hu","Romanya":"ro","Bulgaristan":"bg","Slovenya":"si","Bosna Hersek":"ba","Karadağ":"me","Arnavutluk":"al","Kosova":"xk","Kuzey Makedonya":"mk","Gürcistan":"ge","Azerbaycan":"az","Ermenistan":"am","Kazakistan":"kz","İrlanda":"ie","Brezilya":"br","Arjantin":"ar","Uruguay":"uy","Kolombiya":"co","Şili":"cl","Meksika":"mx","ABD":"us","Kanada":"ca","Japonya":"jp","Güney Kore":"kr","Çin":"cn","Avustralya":"au","Fas":"ma","Mısır":"eg","Senegal":"sn","Nijerya":"ng","Fildişi Sahili":"ci","Gana":"gh","Kamerun":"cm","Cezayir":"dz","Tunus":"tn","Suudi Arabistan":"sa","Katar":"qa","İran":"ir","Irak":"iq","İsrail":"il","Litvanya":"lt","Letonya":"lv","Estonya":"ee","Belarus":"by","Moldova":"md","Lüksemburg":"lu","Kıbrıs":"cy","Malta":"mt","Hindistan":"in","Yeni Zelanda":"nz","Güney Afrika":"za","Peru":"pe","Ekvador":"ec","Paraguay":"py","Venezuela":"ve","Küba":"cu","Dominik Cumhuriyeti":"do","Porto Riko":"pr","Tayland":"th","Endonezya":"id","Filipinler":"ph"}
 ORG = {"F1": "formula-1", "Formula 1": "formula-1", "MotoGP": "motogp", "ESL": "esl", "FIDE": "fide"}
+BASKET = {"Efes": "anadolu-efes", "Anadolu Efes": "anadolu-efes", "Olympiakos": "olympiacos", "Olimpiakos": "olympiacos", "Panathinaikos AKTOR": "panathinaikos",
+ "Kızılyıldız": "kizilyildiz", "Crvena Zvezda": "kizilyildiz", "Kızılyıldız Meridianbet": "kizilyildiz", "Partizan Mozzart Bet": "partizan", "Žalgiris": "zalgiris",
+ "Monaco Basket": "monaco-basket", "Maccabi Tel Aviv": "maccabi-tel-aviv", "Virtus": "virtus-bologna", "Virtus Bologna": "virtus-bologna", "ALBA Berlin": "alba-berlin",
+ "ASVEL": "asvel", "Olimpia Milano": "olimpia-milano", "EA7 Milano": "olimpia-milano", "Milano": "olimpia-milano", "Darüşşafaka": "darussafaka", "Valencia Basket": "valencia-basket"}
 def logo_uri(team, _deep=False):
     s = _slug(team); cands = [LOGO_ALIAS.get(team), s]
     for c in cands:
@@ -376,6 +384,12 @@ def logo_uri(team, _deep=False):
     for k in (ORG.get(team), _slug(team or "")):
         if k and os.path.exists(os.path.join(LOGO_DIR, "comp", k + ".svg")):
             return "data:image/svg+xml;base64," + base64.b64encode(open(os.path.join(LOGO_DIR, "comp", k + ".svg"), "rb").read()).decode()
+    # Basketbol (EuroLeague vb.): brand/logos/basket/<slug> — takma adlarla
+    bk = BASKET.get(team) or _slug(team or "")
+    for ext, mime in (("png", "image/png"), ("jpg", "image/jpeg")):
+        fp = os.path.join(LOGO_DIR, "basket", f"{bk}.{ext}")
+        if os.path.exists(fp):
+            return f"data:{mime};base64," + base64.b64encode(open(fp, "rb").read()).decode()
     # NBA takımları: takma ad (Lakers, Celtics…) ile
     nb = NBA.get(team) or NBA.get(team.split()[-1] if team else "")
     if nb and os.path.exists(os.path.join(LOGO_DIR, "nba", nb + ".png")):
@@ -512,6 +526,14 @@ def slide_html(sl, i, page, total):
     accbar = (f'<div class="accbar" style="top:{(150 if tall else 0)+30}px;background:{acc}"></div>'
               f'<div class="accbar" style="bottom:{(150 if tall else 0)+30}px;background:{acc}"></div>') if acc else ''
     clogo = comp_logo(bgk)
+    if not clogo:   # tema olmayan ligler: adı geçiyorsa resmi lig logosu yine başlık satırına
+        _tt = " ".join(str(sl.get(k, "")) for k in ("comp", "kicker", "tag")).lower()
+        for key, fn in LEAGUE_LOGO:
+            if key in _tt:
+                fp = os.path.join(LOGO_DIR, "comp", fn + ".svg")
+                if os.path.exists(fp):
+                    clogo = '<img class="cmpl" src="data:image/svg+xml;base64,' + base64.b64encode(open(fp, "rb").read()).decode() + '" alt="">'
+                break
     stripes = accbar + arka_plan(bgk, W, H, (sl.get("name") or "") + str(i)) + (f'<div class="stripes" style="top:{150 if tall else 0}px"></div>'
                f'<div class="stripes" style="bottom:{150 if tall else 0}px"></div>')
     doc = (f'<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>{css}</style></head><body>{stripes}'

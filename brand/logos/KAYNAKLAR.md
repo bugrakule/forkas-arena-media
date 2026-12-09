@@ -7,6 +7,7 @@
 | flags/ | 278 ülke bayrağı — milli takımlar (Türkiye, Türkiye (K), A Milli Takım…) | github.com/lipis/flag-icons | MIT |
 | comp/ | Organizasyonlar: sampiyonlar-ligi, formula-1 (yıl yazısı kırpıldı), motogp, esl, fide | github.com/detain/svg-logos | — |
 | f1/ | F1 takımları: ferrari, mclaren, haas, alpine, williams | github.com/detain/svg-logos | — |
+| basket/ | 15 EuroLeague kulübü (Olympiacos, Panathinaikos, Partizan, Kızılyıldız, Žalgiris, Baskonia, Valencia, Monaco, Maccabi, Virtus, ALBA, ASVEL, Olimpia Milano, Darüşşafaka) | github.com/timurkulenovic/sports-logos | — |
 | (otomatik) | Çok branşlı kulüpler: "Fenerbahçe Beko", "Galatasaray MCT Technic"… → kulübün ana arması (lib/) | — | — |
 | (kök) | Elle eklenenler: <slug>.png/svg | kullanıcı / araştırma | — |
 
@@ -16,5 +17,12 @@
 3. GitHub dışı sitelerden (logotyp.us, seeklogo, uefa.com, tff.org…) kabuk indiremez. O zaman önizlemede "Eksik logolar: …" satırıyla Buğra'ya kaynak linkini ver; dosya gelince ekle.
 4. Logo bulunamazsa geçici olarak renkli kod rozeti kullanılır; logo asla elle çizilmez.
 
-## Hâlâ eksik (açık GitHub arşivlerinde güncel sürümü yok; tarayıcı bağlanınca toplanacak)
-Avrupa Ligi, Konferans Ligi, Trendyol Süper Lig, güncel EuroLeague, güncel ATP/WTA, Anadolu Efes, VakıfBank, Eczacıbaşı Dynavit, Mercedes/Red Bull/Aston Martin/Sauber/Racing Bulls (F1). Arşivdeki eski sürümler (2016 öncesi EuroLeague, eski ATP, eski Mercedes) bilerek ALINMADI.
+## Lig ve organizasyon logoları (comp/) — github.com/habereet/team-league-competition-logos
+Avrupa Ligi, Uluslar Ligi, Trendyol Süper Lig, Premier League, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, Championship, FA Cup, Carabao Cup, MLS, NBA, İskoçya/Belçika/Avusturya/Çekya/Norveç/Azerbaycan/Ukrayna/Slovakya ligleri. Sabah (Azerbaycan) arması: brand/logos/sabah.svg.
+Kicker/comp'ta lig adı geçince logo başlık satırına otomatik gelir (render.py LEAGUE_LOGO + THEME).
+
+## Taranan ve işe yaramayan kaynaklar (tekrar bakma)
+Leo4815162342/football-logos (repoda sadece önizleme görselleri var; dosyalar football-logos.cc'de), klunn91 (yalnız ABD ligleri), frertommy (NBA/NFL/MLB + 7 Avrupa ligi kulübü — lib/ ile aynı).
+
+## Hâlâ eksik (açık GitHub arşivlerinde yok; tarayıcı bağlanınca toplanacak)
+Konferans Ligi, EuroLeague lig logosu, güncel ATP/WTA, voleybol kulüpleri (VakıfBank, Eczacıbaşı Dynavit, THY, Zeren, Ziraat Bankkart, Halkbank…), F1: Mercedes, Red Bull, Aston Martin, Sauber, Racing Bulls. Arşivdeki eski sürümler bilerek ALINMADI.
