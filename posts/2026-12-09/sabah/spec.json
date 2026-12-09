@@ -1,0 +1,101 @@
+{
+ "slides": [
+  {
+   "name": "01-dunun-ozeti",
+   "type": "list",
+   "sport": "futbol",
+   "tag": "Dünün Özeti",
+   "kicker": "8 Aralık 2026 · Salı",
+   "title": "Dünün Özeti",
+   "rows": [
+    [
+     "ŞL",
+     "AEK – Galatasaray",
+     "3-3"
+    ],
+    [
+     "ŞL",
+     "Barcelona – Man City",
+     "2-1"
+    ],
+    [
+     "Satranç",
+     "Sindarov – Gukesh, 12. oyun",
+     "7-5"
+    ],
+    [
+     "NBA",
+     "Alperen haftanın oyuncusu",
+     "27 sayı"
+    ],
+    [
+     "UEFA",
+     "Terim, Como–PSG'de gözlemci",
+     "20 Ocak"
+    ],
+    [
+     "EURO 2028",
+     "Milliler'in grubu belli",
+     "4 rakip"
+    ]
+   ],
+   "source": "galatasaray.org, Hürriyet, ChessBase India, AA"
+  },
+  {
+   "name": "02-gunun-menusu",
+   "type": "compact",
+   "sport": "futbol",
+   "tag": "Günün Menüsü",
+   "kicker": "9 Aralık 2026 · Çarşamba",
+   "title": "Günün Menüsü",
+   "groups": [
+    {
+     "day": "Futbol",
+     "items": [
+      [
+       "23.00",
+       "LASK – Fenerbahçe",
+       "TRT 1"
+      ],
+      [
+       "23.00",
+       "Arsenal – Real Madrid",
+       "ŞL"
+      ]
+     ]
+    },
+    {
+     "day": "Voleybol",
+     "items": [
+      [
+       "16.00",
+       "VakıfBank – Al Ahly",
+       "HT Spor"
+      ],
+      [
+       "19.00",
+       "Ziraat – Montpellier",
+       "TRT Spor Y."
+      ]
+     ]
+    },
+    {
+     "day": "Basketbol",
+     "items": [
+      [
+       "19.00",
+       "Fenerbahçe – Galatasaray (K)",
+       ""
+      ],
+      [
+       "20.00",
+       "Trabzonspor – Rytas",
+       "EuroCup"
+      ]
+     ]
+    }
+   ],
+   "source": "Hürriyet, Fotomaç, Türkgün, Voleybol Gündem"
+  }
+ ]
+}
