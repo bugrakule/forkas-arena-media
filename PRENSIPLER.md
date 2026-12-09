@@ -74,7 +74,9 @@ Kart **3 saniyede anlaşılmalı** ve kaydırırken durdurmalı. Okur bağlamı 
   * Ayrıntı (öne çıkan oyuncular, sıradaki maç…) sığmıyorsa ikinci hikâyeye bölünür ya da carousel açıklamasına taşınır.
 - HİYERARŞİ (9 Aralık 2026, kullanıcı kararı): Başlık, takımlar ve ek bilgi birbirinden görsel olarak AYRIŞMALI.
   * Başlık: Anton, büyük, yeşil gölgeli — sayfada bu stilde tek öğe başlıktır.
-  * Takımlar/skor: SKORBORD — kutu/beyaz çerçeve YOK (kullanıcı beğenmedi); üst ve altta kalın lacivert çizgi, satırlar arası kesikli çizgi, üstte küçük yeşil kareli lig etiketi; satırda logo + Archivo Black takım adı + Anton skor. Kaybeden takım SOLUK GÖSTERİLMEZ (kullanıcı kararı); kazanan yalnızca skorundaki yeşil gölgeyle ayrışır. Skor yoksa VS düzeni.
+  * Takımlar/skor: SKORBORD — kutu/beyaz çerçeve YOK (kullanıcı beğenmedi); üst ve altta kalın lacivert çizgi, satırlar arası kesikli çizgi, üstte küçük lig etiketi (önünde kutucuk/işaret YOK); satırda logo + Archivo Black takım adı + Anton skor. Kaybeden takım SOLUK GÖSTERİLMEZ (kullanıcı kararı); kazanan yalnızca skorundaki yeşil gölgeyle ayrışır. Skor yoksa VS düzeni.
   * Ek bilgi cümlesi: çıplak paragraf DEĞİL; lacivert NOT KARTI (krem yazı, sol yeşil şerit, yeşil gölge).
   * Çeyrek/set şeridi skorbordun altında; kutusuz, hücreler dikey lacivert çizgiyle ayrılır.
   * Genel kural: zemin üstünde beyaz/krem kutu-çerçeve kullanılmaz; ayrım çizgi, renk ve yazı tipiyle yapılır.
+- NOT KARTI CÜMLESİ (9 Aralık 2026, kullanıcı kararı): Her zaman kurallı, düzgün, kısa TEK cümle — özne + yüklem, en fazla ~10 kelime, nokta ile biter. Öznesiz ("Fransa şampiyonunu geçti"), yarım ya da devrik cümle yok. Örnek: "Ziraat, Fransa şampiyonunu 83 dakikada geçti."
+- Etiketlerin (lig, grup, kicker) önünde renkli kutucuk/işaret kullanılmaz.

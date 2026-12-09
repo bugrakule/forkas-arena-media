@@ -45,7 +45,7 @@ body{width:%(W)spx;height:%(H)spx;overflow:hidden;font-family:Bitter,Georgia,ser
 body:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(30,58,138,.12) 1.4px,transparent 1.6px);background-size:9px 9px;mix-blend-mode:multiply}
 .bgart{position:absolute;inset:0}
 .sb{margin-top:44px;border-top:6px solid #1E3A8A;border-bottom:6px solid #1E3A8A}
-.sbh{display:flex;align-items:center;gap:12px;font-family:'Archivo Black',Inter,sans-serif;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:#1E3A8A;padding:16px 0 4px}.sbh:before{content:"";width:16px;height:16px;background:#2ECC71;border:3px solid #1E3A8A}
+.sbh{display:flex;align-items:center;gap:12px;font-family:'Archivo Black',Inter,sans-serif;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:#1E3A8A;padding:16px 0 4px}
 .sbr{display:flex;align-items:center;gap:22px;padding:20px 0}
 .sbr + .sbr{border-top:3px dashed #1E3A8A}
 .sbl{width:84px;height:96px;display:flex;align-items:center;justify-content:center;flex:none}.sbl img{max-width:84px;max-height:96px;object-fit:contain}
@@ -100,7 +100,7 @@ h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:84px;line-heigh
 .m .when .dd{font-weight:700;font-size:24px;color:#2B2B2B;line-height:1.2}
 .m .what{flex:1;min-width:0}
 .lbl{display:flex;align-items:center;gap:12px;font-family:'Archivo Black',Inter,sans-serif;font-size:24px;letter-spacing:.1em;text-transform:uppercase;color:#1E3A8A}
-.lbl:before{content:"";width:18px;height:18px;background:var(--c);border:3px solid #1E3A8A;flex:none}
+.lbl:before{content:none}
 .teams{font-family:Anton,Impact,sans-serif;font-size:48px;line-height:1.05;text-transform:uppercase;color:#1E3A8A;margin-top:8px}
 .note{font-weight:600;font-size:26px;color:#2B2B2B;margin-top:8px;line-height:1.4}
 .c{display:flex;align-items:center;gap:24px;padding:16px 0;border-bottom:3px dashed #1E3A8A}
