@@ -44,9 +44,9 @@ CSS = """
 body{width:%(W)spx;height:%(H)spx;overflow:hidden;font-family:Bitter,Georgia,serif;color:#1E3A8A;position:relative;background:#EFE6D2}
 body:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(30,58,138,.12) 1.4px,transparent 1.6px);background-size:9px 9px;mix-blend-mode:multiply}
 .bgart{position:absolute;inset:0}
-.sb{margin-top:48px;border:5px solid #1E3A8A;background:#F7F1E3;box-shadow:10px 10px 0 #1E3A8A}
-.sbh{background:#1E3A8A;color:#EFE6D2;font-family:'Archivo Black',Inter,sans-serif;font-size:22px;letter-spacing:.12em;text-transform:uppercase;padding:12px 24px}
-.sbr{display:flex;align-items:center;gap:22px;padding:22px 24px}
+.sb{margin-top:44px;border-top:6px solid #1E3A8A;border-bottom:6px solid #1E3A8A}
+.sbh{display:flex;align-items:center;gap:12px;font-family:'Archivo Black',Inter,sans-serif;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:#1E3A8A;padding:16px 0 4px}.sbh:before{content:"";width:16px;height:16px;background:#2ECC71;border:3px solid #1E3A8A}
+.sbr{display:flex;align-items:center;gap:22px;padding:20px 0}
 .sbr + .sbr{border-top:3px dashed #1E3A8A}
 .sbl{width:84px;height:96px;display:flex;align-items:center;justify-content:center;flex:none}.sbl img{max-width:84px;max-height:96px;object-fit:contain}
 .sbn{flex:1;font-family:'Archivo Black',Inter,sans-serif;font-size:46px;line-height:1.1;text-transform:uppercase;color:#1E3A8A;letter-spacing:.01em}
@@ -55,8 +55,8 @@ body:after{content:"";position:absolute;inset:0;pointer-events:none;background-i
 .sbr.l .sbn,.sbr.l .sbs{opacity:.45}
 .note-card{margin-top:48px;background:#1E3A8A;color:#EFE6D2;font-weight:600;font-size:38px;line-height:1.5;padding:30px 34px;box-shadow:10px 10px 0 #2ECC71;border-left:14px solid #2ECC71}
 .vs .v.vsc{width:auto;height:auto;border-radius:0;padding:6px 22px;font-size:64px;background:#2ECC71;color:#1E3A8A;border:5px solid #1E3A8A;box-shadow:6px 6px 0 #1E3A8A}
-.per{display:flex;gap:16px;margin-top:36px}
-.per .pc{flex:1;border:4px solid #1E3A8A;background:#EFE6D2;padding:12px 8px;text-align:center}
+.per{display:flex;gap:0;margin-top:30px}
+.per .pc{flex:1;padding:6px 8px;text-align:center}.per .pc + .pc{border-left:3px solid #1E3A8A}
 .per small{display:block;font-family:'Archivo Black',Inter,sans-serif;font-size:20px;letter-spacing:.08em;color:#1E3A8A;text-transform:uppercase}
 .per b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:48px;line-height:1.1;color:#1E3A8A}
 .accbar{position:absolute;left:0;right:0;height:8px;z-index:1}
