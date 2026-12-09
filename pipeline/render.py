@@ -62,7 +62,7 @@ h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:150px;line-heig
 h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:84px;line-height:.95;text-transform:uppercase;color:#1E3A8A;text-shadow:4px 4px 0 #2ECC71;margin-bottom:30px}
 .sub{font-weight:600;font-size:36px;line-height:1.38;color:#2B2B2B;margin-top:36px}
 .vt{display:flex;align-items:center;gap:22px}.vt .vl{width:96px;height:118px;object-fit:contain;flex:none;filter:drop-shadow(3px 3px 0 rgba(30,58,138,.3))}
-.gm{border-top:5px solid #1E3A8A;padding:18px 2px 16px}
+.gm{border-top:5px solid #1E3A8A;padding:16px 2px 14px}
 .gm .r{display:flex;align-items:center;gap:14px}
 .gm .tn{flex:1;font-family:Anton,Impact,sans-serif;font-size:44px;line-height:1;text-transform:uppercase;color:#1E3A8A;white-space:nowrap;overflow:hidden}
 .gm .tn.a{text-align:right}
