@@ -359,11 +359,23 @@ LOGO_ALIAS = {
  "Real Madrid": "real-madrid", "Arsenal": "arsenal-fc", "Liverpool": "liverpool-fc", "Inter": "inter-milan",
  "Dortmund": "borussia-dortmund", "Leverkusen": "bayer-04-leverkusen", "Atlético": "atl-tico-de-madrid", "Jablonec": "fk-jablonec",
 }
+NBA = {k: v for k, v in [(n.title() if n != "76ers" else n, n) for n in ["76ers","bucks","bulls","cavaliers","celtics","clippers","grizzlies","hawks","heat","hornets","jazz","kings","knicks","lakers","magic","mavericks","nets","nuggets","pacers","pelicans","pistons","raptors","rockets","spurs","suns","thunder","timberwolves","warriors","wizards"]]}
+NBA["Trail Blazers"] = NBA["Blazers"] = "trailBlazers"
+COUNTRY = {"Türkiye":"tr","Almanya":"de","Fransa":"fr","İngiltere":"gb-eng","İskoçya":"gb-sct","Galler":"gb-wls","Kuzey İrlanda":"gb-nir","İspanya":"es","İtalya":"it","Portekiz":"pt","Hollanda":"nl","Belçika":"be","Hırvatistan":"hr","Sırbistan":"rs","Yunanistan":"gr","Polonya":"pl","Ukrayna":"ua","Rusya":"ru","İsviçre":"ch","Avusturya":"at","Danimarka":"dk","İsveç":"se","Norveç":"no","Finlandiya":"fi","İzlanda":"is","Çekya":"cz","Slovakya":"sk","Macaristan":"hu","Romanya":"ro","Bulgaristan":"bg","Slovenya":"si","Bosna Hersek":"ba","Karadağ":"me","Arnavutluk":"al","Kosova":"xk","Kuzey Makedonya":"mk","Gürcistan":"ge","Azerbaycan":"az","Ermenistan":"am","Kazakistan":"kz","İrlanda":"ie","Brezilya":"br","Arjantin":"ar","Uruguay":"uy","Kolombiya":"co","Şili":"cl","Meksika":"mx","ABD":"us","Kanada":"ca","Japonya":"jp","Güney Kore":"kr","Çin":"cn","Avustralya":"au","Fas":"ma","Mısır":"eg","Senegal":"sn","Nijerya":"ng","Fildişi Sahili":"ci","Gana":"gh","Kamerun":"cm","Cezayir":"dz","Tunus":"tn","Suudi Arabistan":"sa","Katar":"qa","İran":"ir","Irak":"iq","İsrail":"il","Litvanya":"lt","Letonya":"lv","Estonya":"ee","Belarus":"by","Moldova":"md","Lüksemburg":"lu","Kıbrıs":"cy","Malta":"mt","Hindistan":"in","Yeni Zelanda":"nz","Güney Afrika":"za","Peru":"pe","Ekvador":"ec","Paraguay":"py","Venezuela":"ve","Küba":"cu","Dominik Cumhuriyeti":"do","Porto Riko":"pr","Tayland":"th","Endonezya":"id","Filipinler":"ph"}
 def logo_uri(team):
     s = _slug(team); cands = [LOGO_ALIAS.get(team), s]
     for c in cands:
         if c and os.path.exists(os.path.join(LOGO_DIR, "lib", c + ".png")):
             return "data:image/png;base64," + base64.b64encode(open(os.path.join(LOGO_DIR, "lib", c + ".png"), "rb").read()).decode()
+    # NBA takımları: takma ad (Lakers, Celtics…) ile
+    nb = NBA.get(team) or NBA.get(team.split()[-1] if team else "")
+    if nb and os.path.exists(os.path.join(LOGO_DIR, "nba", nb + ".png")):
+        return "data:image/png;base64," + base64.b64encode(open(os.path.join(LOGO_DIR, "nba", nb + ".png"), "rb").read()).decode()
+    # Milli takımlar: ülke adı → bayrak (Türkiye, Almanya, A Milli Takım, "Türkiye (K)"…)
+    base = team.replace("A Milli Takım", "Türkiye").split(" (")[0].strip() if team else ""
+    cc = COUNTRY.get(base)
+    if cc and os.path.exists(os.path.join(LOGO_DIR, "flags", cc + ".svg")):
+        return "data:image/svg+xml;base64," + base64.b64encode(open(os.path.join(LOGO_DIR, "flags", cc + ".svg"), "rb").read()).decode()
     for ext, mime in (("png", "image/png"), ("svg", "image/svg+xml"), ("webp", "image/webp"), ("jpg", "image/jpeg")):
         f = os.path.join(LOGO_DIR, f"{_slug(team)}.{ext}")
         if os.path.exists(f):

@@ -17,3 +17,6 @@ Bu görevler Buğra ile olan TEK konuşmada çalışır (send_later hatırlatmal
 
 ## Lig teması ve logosu (düstur)
 Her slayta `comp` alanı yaz (Şampiyonlar Ligi, Avrupa Ligi, Konferans Ligi, Süper Lig, Milli...). render.py temayı ve varsa resmi organizasyon logosunu kendisi ekler. Ayrıntı: PRENSIPLER.md 3c.
+
+## Logo (her görevde)
+Kullanılacak her takım, milli takım, kurum ve organizasyon logosu kütüphanede olmalı. Eksikse brand/logos/KAYNAKLAR.md'deki prosedürle araştırıp ekle (önce GitHub açık repoları); eklenemeyenleri önizlemede "Eksik logolar" satırında Buğra'ya bildir.
