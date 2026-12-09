@@ -1,0 +1,61 @@
+{
+ "slides": [
+  {
+   "name": "01-bayern",
+   "type": "story",
+   "sport": "futbol",
+   "tag": "Gündem",
+   "kicker": "ŞL · Bayern 3-5 Slavia",
+   "title": "Bayern'de tarihi gece",
+   "number": "5",
+   "text": "golü Şampiyonlar Ligi'nde evinde ilk kez yedi.",
+   "info": [
+    [
+     "Slavia'nın golleri",
+     "Jurásek 2, Kubiak 2, Suleiman"
+    ],
+    [
+     "Bir ilk daha",
+     "2013'ten beri lig aşamasında evinde ilk yenilgi"
+    ]
+   ],
+   "source": "Goal, Yahoo Sports, Bundle"
+  },
+  {
+   "name": "02-sl-bu-aksam",
+   "type": "story",
+   "sport": "futbol",
+   "tag": "Bu akşam",
+   "kicker": "ŞL · 6. maç günü",
+   "title": "Avrupa'da 9 maç",
+   "text": "23.00'te ayrıca Dortmund, Liverpool, PSV, Lens, Stuttgart.",
+   "items": [
+    {
+     "comp": "ŞL",
+     "time": "20.45",
+     "day": "tabii Spor",
+     "teams": "Betis – Como"
+    },
+    {
+     "comp": "ŞL",
+     "time": "20.45",
+     "day": "tabii Spor",
+     "teams": "Slovan – Shakhtar"
+    },
+    {
+     "comp": "ŞL",
+     "time": "23.00",
+     "day": "TRT 1",
+     "teams": "LASK – Fenerbahçe"
+    },
+    {
+     "comp": "ŞL",
+     "time": "23.00",
+     "day": "tabii Spor",
+     "teams": "Arsenal – Real Madrid"
+    }
+   ],
+   "source": "Türkgün, Fotomaç"
+  }
+ ]
+}
