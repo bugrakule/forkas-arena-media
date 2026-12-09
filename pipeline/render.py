@@ -335,7 +335,7 @@ LOGO_ALIAS = {
  "Napoli": "ssc-napoli", "Club Brugge": "club-brugge-kv", "Roma": "as-roma", "Sporting": "sporting-cp",
  "Villarreal": "villarreal-cf", "Viking": "viking-fk", "Feyenoord": "feyenoord-rotterdam", "Beşiktaş": "besiktas-jk",
  "Real Madrid": "real-madrid", "Arsenal": "arsenal-fc", "Liverpool": "liverpool-fc", "Inter": "inter-milan",
- "Dortmund": "borussia-dortmund", "Leverkusen": "bayer-04-leverkusen", "Atlético": "atl-tico-de-madrid",
+ "Dortmund": "borussia-dortmund", "Leverkusen": "bayer-04-leverkusen", "Atlético": "atl-tico-de-madrid", "Jablonec": "fk-jablonec",
 }
 def logo_uri(team):
     s = _slug(team); cands = [LOGO_ALIAS.get(team), s]
