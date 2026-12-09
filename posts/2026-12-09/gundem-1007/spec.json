@@ -1,0 +1,148 @@
+{
+ "slides": [
+  {
+   "name": "01-buruk",
+   "type": "story",
+   "sport": "futbol",
+   "tag": "Gündem",
+   "kicker": "AEK 3-3 Galatasaray · maç sonu",
+   "title": "Buruk: \"Köy liginde miyiz?\"",
+   "text": "Okan Buruk hakem yönetimine ve AEK'in sahibinin sahaya girmesine sert tepki gösterdi.",
+   "info": [
+    [
+     "Hakem",
+     "Sandro Schärer"
+    ],
+    [
+     "Kırmızı kart",
+     "Barış Alper, Rota"
+    ],
+    [
+     "Sıradaki maç",
+     "Feyenoord"
+    ]
+   ],
+   "points": [
+    "Barış Alper Yılmaz, Feyenoord maçında cezalı olacak."
+   ],
+   "source": "TRT Spor, Cumhuriyet, Milliyet"
+  },
+  {
+   "name": "02-agbadou",
+   "type": "story",
+   "sport": "futbol",
+   "tag": "Gündem",
+   "kicker": "Beşiktaş · sakatlık",
+   "title": "Beşiktaş'ta Agbadou şoku",
+   "number": "3",
+   "text": "ay sahalardan uzak kalması bekleniyor; evinde kaza geçirdi.",
+   "info": [
+    [
+     "Sakatlık",
+     "Sağ ayak bileğinde kırık"
+    ],
+    [
+     "Tedavi",
+     "Ameliyat planlanıyor"
+    ]
+   ],
+   "source": "Beşiktaş JK açıklaması, Milliyet, Yeni Şafak"
+  },
+  {
+   "name": "03-kuhbauer",
+   "type": "story",
+   "sport": "futbol",
+   "tag": "Bu akşam",
+   "kicker": "ŞL · LASK – Fenerbahçe",
+   "title": "LASK hocası Greenwood'u işaret etti",
+   "text": "Kühbauer: \"Fenerbahçe'nin çok iyi futbolcuları var ve Greenwood onlardan birisi.\"",
+   "info": [
+    [
+     "Saat",
+     "23.00"
+    ],
+    [
+     "Yayın",
+     "TRT 1"
+    ],
+    [
+     "LASK'ın hedefi",
+     "Kazanıp 9 puana çıkmak"
+    ]
+   ],
+   "source": "AA, NTV Spor, Milli Gazete"
+  },
+  {
+   "name": "04-persembe",
+   "type": "story",
+   "sport": "futbol",
+   "tag": "Yarın",
+   "kicker": "Perşembe · 10 Aralık",
+   "title": "Perşembe Avrupa gecesi",
+   "text": "İki temsilcimizin maçı da TRT 1'den canlı yayınlanacak.",
+   "items": [
+    {
+     "comp": "Konferans Ligi",
+     "time": "20.45",
+     "day": "Perşembe",
+     "teams": "Trabzonspor – Jablonec"
+    },
+    {
+     "comp": "Avrupa Ligi",
+     "time": "23.00",
+     "day": "Perşembe",
+     "teams": "Leverkusen – Beşiktaş"
+    }
+   ],
+   "source": "Habertürk, Mynet, Ajansspor"
+  },
+  {
+   "name": "05-cev-kupasi",
+   "type": "story",
+   "sport": "voleybol",
+   "tag": "Bu akşam",
+   "kicker": "Voleybol · CEV Kupası 16'lı tur",
+   "title": "Efeler Avrupa'da deplasmanda",
+   "text": "İlk maçlar bu akşam; rövanşlar 6 Ocak'ta Ankara'da oynanacak.",
+   "items": [
+    {
+     "comp": "Voleybol",
+     "time": "20.00",
+     "day": "Çarşamba",
+     "teams": "Ceske Budejovice – Spor Toto"
+    },
+    {
+     "comp": "Voleybol",
+     "time": "22.00",
+     "day": "Çarşamba",
+     "teams": "Modena – Halkbank"
+    }
+   ],
+   "source": "AA, Voleybol Aktüel, Sporx"
+  },
+  {
+   "name": "06-vakifbank",
+   "type": "story",
+   "sport": "voleybol",
+   "tag": "Bugün",
+   "kicker": "Kulüpler Dünya Şampiyonası",
+   "comp": "Voleybol",
+   "home": "VakıfBank",
+   "away": "Al Ahly",
+   "info": [
+    [
+     "Saat",
+     "16.00"
+    ],
+    [
+     "Yayın",
+     "HT Spor"
+    ]
+   ],
+   "points": [
+    "Sarı-siyahlılar turnuvaya Zhetysu'yu 3-0 yenerek başladı."
+   ],
+   "source": "Voleybol Gündem, Spordepor, Voleybol Aktüel"
+  }
+ ]
+}
