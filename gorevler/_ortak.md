@@ -14,3 +14,6 @@ Bu görevler Buğra ile olan TEK konuşmada çalışır (send_later hatırlatmal
 9. Yayın: Windsor.ai (ToolSearch ile yükle), connector instagram, hesap 17841473778064797; post create_carousel_post (image_urls), hikâye create_story (image_url), Reel create_video_post (video_url, cover_url, share_to_feed true, caption); görsel linki https://raw.githubusercontent.com/bugrakule/forkas-arena-media/main/<yol> (JPEG). is_ai_generated gönderme.
 10. log/paylasilanlar.json'a ekle (tarih, seri, konu, tur, media id, dosya), commit + push, tek satır özet.
 11. Yapacak iş yoksa (maç yok, haber yok) Buğra'ya mesaj atma; tek satır not düş ve bitir (0. adım yine yapılmış olmalı).
+
+## Lig teması ve logosu (düstur)
+Her slayta `comp` alanı yaz (Şampiyonlar Ligi, Avrupa Ligi, Konferans Ligi, Süper Lig, Milli...). render.py temayı ve varsa resmi organizasyon logosunu kendisi ekler. Ayrıntı: PRENSIPLER.md 3c.

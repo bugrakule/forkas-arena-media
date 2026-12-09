@@ -304,16 +304,18 @@ def arka_plan(kind, W, H, seed):
     return f'<svg class="bgart" width="{W}" height="{H}" viewBox="0 0 {W} {H}" aria-hidden="true">{arrow}{body}</svg>'
 
 THEME = {   # bağlama göre atmosfer: arka plan + vurgu rengi (+ varsa organizasyon logosu); marka çekirdeği (mavi-yeşil, retro) sabit
- "sampiyonlar": {"acc": "#0B1F5C", "logo": "sampiyonlar-ligi.svg"},
- "avrupa": {"acc": "#F28C28"}, "konferans": {"acc": "#16A34A"},
- "superlig": {"acc": "#E30A17"}, "milli": {"acc": "#E30A17"},
+ "sampiyonlar": {"acc": "#0B1F5C", "logo": "sampiyonlar-ligi"},
+ "avrupa": {"acc": "#F28C28", "logo": "avrupa-ligi"}, "konferans": {"acc": "#16A34A", "logo": "konferans-ligi"},
+ "superlig": {"acc": "#E30A17", "logo": "super-lig"}, "milli": {"acc": "#E30A17", "logo": "milli-takim"},
 }
 def comp_logo(kind):
     t = THEME.get(kind, {}); f = t.get("logo")
     if not f: return ""
-    fp = os.path.join(LOGO_DIR, "comp", f)
-    if not os.path.exists(fp): return ""
-    return '<img class="cmpl" src="data:image/svg+xml;base64,' + base64.b64encode(open(fp, "rb").read()).decode() + '" alt="">'
+    for ext, mime in (("svg", "image/svg+xml"), ("png", "image/png"), ("webp", "image/webp"), ("jpg", "image/jpeg")):
+        fp = os.path.join(LOGO_DIR, "comp", f + "." + ext)
+        if os.path.exists(fp):
+            return f'<img class="cmpl" src="data:{mime};base64,' + base64.b64encode(open(fp, "rb").read()).decode() + '" alt="">'
+    return ""
 
 def esc(s): return html.escape(str(s if s is not None else ""))
 

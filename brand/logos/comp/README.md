@@ -1,0 +1,1 @@
+Organizasyon logoları. Dosya adı = tema adı: sampiyonlar-ligi, avrupa-ligi, konferans-ligi, super-lig, milli-takim (.svg/.png/.webp/.jpg). Dosya konunca render.py otomatik kullanır. Asla elle çizilmez.
