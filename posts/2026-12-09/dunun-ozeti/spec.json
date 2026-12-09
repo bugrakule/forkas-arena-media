@@ -1,0 +1,171 @@
+{
+ "slides": [
+  {
+   "name": "01-kapak",
+   "type": "cover",
+   "sport": "futbol",
+   "tag": "Dünün Özeti",
+   "kicker": "8 Aralık 2026",
+   "title": "Dünün Özeti",
+   "subtitle": "Sahada ve gündemde öne çıkanlar; sonuçlar, rakamlar, kararlar.",
+   "highlights": [
+    [
+     "3-3",
+     "AEK – Galatasaray"
+    ],
+    [
+     "2-1",
+     "Barcelona – City"
+    ],
+    [
+     "7-5",
+     "Sindarov önde"
+    ],
+    [
+     "27",
+     "Alperen'in sayı ortalaması"
+    ]
+   ]
+  },
+  {
+   "name": "02-aek-gs",
+   "type": "story",
+   "format": "post",
+   "sport": "futbol",
+   "tag": "Sonuç",
+   "kicker": "Şampiyonlar Ligi · 6. maç",
+   "number": "3-3",
+   "title": "AEK – Galatasaray",
+   "text": "Galatasaray galibiyeti 90+2'de kaçırdı; puanını 10'a çıkardı.",
+   "info": [
+    [
+     "Galatasaray",
+     "Torreira 41', Barış Alper 49', 69'"
+    ],
+    [
+     "AEK",
+     "Jovic 25' (pen.), Zini 66', 90+2'"
+    ],
+    [
+     "Kırmızı kart",
+     "Rota, Barış Alper"
+    ]
+   ],
+   "source": "galatasaray.org, Milliyet, Habertürk"
+  },
+  {
+   "name": "03-barca-city",
+   "type": "story",
+   "format": "post",
+   "sport": "futbol",
+   "tag": "Sonuç",
+   "kicker": "Şampiyonlar Ligi · 6. maç",
+   "number": "2-1",
+   "title": "Barcelona – Man City",
+   "text": "Raphinha 78. dakikada maçı Barcelona'ya çevirdi.",
+   "info": [
+    [
+     "Barcelona",
+     "Fermín López 34', Raphinha 78'"
+    ],
+    [
+     "Man City",
+     "Haaland 73'"
+    ]
+   ],
+   "source": "Hürriyet, haber.com, Sabır Gazetesi"
+  },
+  {
+   "name": "04-satranc",
+   "type": "story",
+   "format": "post",
+   "sport": "satranc",
+   "tag": "Sonuç",
+   "kicker": "Dünya Satranç Şampiyonası · 12. oyun",
+   "number": "7-5",
+   "title": "Sindarov'a yarım puan yetecek",
+   "text": "12. oyunu siyahlarla 33 hamlede kazandı.",
+   "info": [
+    [
+     "13. oyun",
+     "10 Aralık Perşembe"
+    ],
+    [
+     "Kalan",
+     "2 oyun"
+    ]
+   ],
+   "source": "ChessBase India, The Thursday Times"
+  },
+  {
+   "name": "05-alperen",
+   "type": "story",
+   "sport": "basketbol",
+   "tag": "Gündem",
+   "kicker": "NBA · Batı Konferansı · 7. hafta",
+   "title": "Alperen haftanın oyuncusu",
+   "number": "27",
+   "text": "Sayı ortalamasıyla Batı'nın en iyisi; ödülü 3. kez kazandı.",
+   "info": [
+    [
+     "Ribaunt",
+     "8,3"
+    ],
+    [
+     "Asist",
+     "8,0"
+    ]
+   ],
+   "source": "AA, Milliyet, Sporx",
+   "format": "post"
+  },
+  {
+   "name": "06-terim",
+   "type": "story",
+   "sport": "futbol",
+   "tag": "Gündem",
+   "kicker": "UEFA görevi",
+   "home": "Como",
+   "away": "PSG",
+   "title": "Terim, Como–PSG'yi izleyecek",
+   "info": [
+    [
+     "Tarih",
+     "20 Ocak 2027"
+    ],
+    [
+     "Görev",
+     "Teknik gözlemci"
+    ]
+   ],
+   "points": [
+    "Maçın teknik analizini UEFA'ya sunacak."
+   ],
+   "source": "AA, Ajansspor, Yeniçağ",
+   "comp": "Şampiyonlar Ligi",
+   "format": "post"
+  },
+  {
+   "name": "07-euro2028",
+   "type": "story",
+   "sport": "futbol",
+   "tag": "Gündem",
+   "kicker": "EURO 2028 Elemeleri · I Grubu",
+   "title": "Milliler'in rakipleri belli",
+   "source": "AA, Hürriyet, A Spor",
+   "info": [
+    [
+     "Uluslar Ligi'nden",
+     "Belçika/Almanya kaybedeni"
+    ],
+    [
+     "Diğer rakipler",
+     "Slovakya · Azerbaycan · San Marino"
+    ]
+   ],
+   "format": "post",
+   "number": "4",
+   "text": "rakip belli; ilk maç 26 Mart 2027'de Slovakya ile."
+  }
+ ]
+}

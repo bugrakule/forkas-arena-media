@@ -289,7 +289,8 @@ def points(pts):
 
 def slide_html(sl, i, page, total):
     t = sl.get("type"); story = t == "story"
-    W, H = 1080, (1920 if story else 1350)
+    tall = story and sl.get("format") != "post"   # format "post": hikâye düzeni 1080x1350 karede
+    W, H = 1080, (1920 if tall else 1350)
     info = sl.get("info") or []
     if t == "cover":
         def _hb(a):
@@ -352,16 +353,16 @@ def slide_html(sl, i, page, total):
         nxt = '<span class="sw">Kaydır →</span>' if page < total else ''
         pg = f'{nxt}<span class="dots">{dots}</span>'
     src = f'Kaynak: {esc(sl["source"])}' if sl.get("source") else ''
-    css = CSS % {"W": W, "H": H, "PT": 250 if story else 110, "PB": 250 if story else 100,
+    css = CSS % {"W": W, "H": H, "PT": 250 if tall else 110, "PB": 250 if tall else 100,
                  "IC": min(max(len(info), 1), 3), "SH": 70 if not story else 60, "DS": 420, "BF": 300}
     bgk = sl.get("bg", BG_DEFAULT)
     if bgk == "auto":
         sp = spor_tahmin(sl)
         bgk = sp if sp != "futbol" else BG_KINDS[(sum(map(ord, sl.get("name") or str(i))) + i) % 3]
-    stripes = arka_plan(bgk, W, H, (sl.get("name") or "") + str(i)) + (f'<div class="stripes" style="top:{150 if story else 0}px"></div>'
-               f'<div class="stripes" style="bottom:{150 if story else 0}px"></div>')
+    stripes = arka_plan(bgk, W, H, (sl.get("name") or "") + str(i)) + (f'<div class="stripes" style="top:{150 if tall else 0}px"></div>'
+               f'<div class="stripes" style="bottom:{150 if tall else 0}px"></div>')
     doc = (f'<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>{css}</style></head><body>{stripes}'
-           f'<div class="wrap{" st" if story else ""}"><div class="hd">{MARK.format(s=54, id=i)}<span class="brand">FORKAS ARENA</span>{tag}</div>'
+           f'<div class="wrap{" st" if tall else ""}"><div class="hd">{MARK.format(s=54, id=i)}<span class="brand">FORKAS ARENA</span>{tag}</div>'
            f'{kicker}<div class="main{" mid" if t in ("stat","story") else ""}">{body}</div>'
            f'<div class="ft"><span class="src">{src}</span>{pg}</div></div></body></html>')
     return W, H, doc
@@ -401,14 +402,15 @@ def render(spec_path, out_dir):
     spec = json.load(open(spec_path, encoding="utf-8"))
     os.makedirs(out_dir, exist_ok=True)
     slides = spec["slides"]
-    posts = [s for s in slides if s.get("type") != "story"]
+    ispost = lambda s: s.get("type") != "story" or s.get("format") == "post"
+    posts = [s for s in slides if ispost(s)]
     total = len(posts) if len(posts) > 1 else 0
     outs, warns = [], []
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg_no = 0
         for i, sl in enumerate(slides, 1):
-            if sl.get("type") != "story": pg_no += 1
+            if ispost(sl): pg_no += 1
             W, H, doc = slide_html(sl, i, pg_no, total)
             page = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
             page.set_content(doc); page.wait_for_timeout(150); page.evaluate(FIT_JS)

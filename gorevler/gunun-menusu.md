@@ -1,14 +1,20 @@
-# Günün Menüsü (sabah Reel)
+# Sabah: Dünün Özeti × Günün Menüsü (2 kaydırmalı post)
 Hatırlatma metni: `[Forkas Arena · Sabah] gorevler/_ortak.md ve gorevler/gunun-menusu.md talimatlarını uygula.`
 Sonraki çalıştırma: yarın 09:47.
 
-8 Aralık 2026 kararı: eski "Sporda Bugün" / "Bu Hafta" postu kalktı. Her sabah bu görev **Günün Menüsü** adıyla bir **Reel** üretir.
+9 Aralık 2026 kararı: her sabah YALNIZCA iki kaydırmalı (carousel) post çıkar. Reel ve sabah hikâyesi yok (gün içi Gündem hikâyeleri devam eder).
 
-- Kapsam: bugünün önemli spor olayları; Süper Lig, Türk takımlarının Avrupa maçları (futbol, basketbol, voleybol), EuroLeague, büyük dünya olayları (F1, tenis, UFC, NBA, satranç, e-spor). Pazartesi ek olarak haftanın büyük olaylarını da listele (Reel'in adı yine Günün Menüsü). Dünkü Günün Özeti notlarını dikkate al.
-- Seçim (_ortak 2): bugünün en önemli 10 olayını tüm sporlardan listele (saat TSİ, kanal kısa notuyla); Buğra'nın seçtiklerinden üret. Gün, saat, kanal iki kaynakla teyit edilir.
-- Slaytlar: her seçilen olay için bir hikâye kartı (render.py `story` türü; maçta home/away + comp + info [Saat, Kanal, Stat]; aynı spordan birkaç kısa maç varsa tek kartta `items`). Klasör: `posts/YYYY-MM-DD/gunun-menusu/`, spec.json + JPEG'ler. UYARI kalmayana kadar düzelt.
-- Reel: aynı klasöre `reel.json` yaz ve `python3 pipeline/reel.py posts/YYYY-MM-DD/gunun-menusu/reel.json posts/YYYY-MM-DD/gunun-menusu/reel` çalıştır.
-  reel.json: `{"seri":"Günün Menüsü","tarih":"9 Aralık 2026","alt":"Bugün sahada","aciklama":"maç ve olay seni bekliyor.","sayi":<olay sayısı>,"basliklar":[en fazla 4 kısa başlık],"slaytlar":[kart yolları, saat sırasıyla],"kapanis":"Akşam Günün Özeti'nde buluşalım"}`
-- Hikâyeler (günlük standart 2 hikâye): (1) Reel'in açılış kartı `reel/00-acilis.jpg` duyuru olarak, (2) günün en büyük maçının kartı.
-- Önizleme: reel.mp4 + kapak + 2 hikâye SendUserFile ile; açıklama metni (_ortak 6) ve Kaynaklar. YAYINLA gelince: Reel `create_video_post` (video_url = raw .../reel/reel.mp4, cover_url = raw .../reel/kapak.jpg, share_to_feed true, caption), ardından 2 hikâye `create_story`.
-- Önemli olay yoksa içerik hazırlama (_ortak 11).
+## 1) Dünün Özeti (seçim listesi YOK)
+- log/paylasilanlar.json'dan DÜNÜN tarihli hikâyeleri (tur story) sırasıyla al; spec'lerini ilgili posts/<dün>/<klasör>/spec.json dosyalarından bul. Duyuru/tanıtım kartlarını (ör. "... yayında") alma.
+- Dünkü hikâye bir maçı ya da süren bir olayı önceden duyurduysa (ör. "Bu akşam AEK–Galatasaray", "12. oyun bugün"), o kartın yerine SONUÇ kartı koy: skor/sonuç iki kaynakla teyitli; `type: story, format: post`, number = skor, title = "Ev – Deplasman", text tek cümle, info = goller / kırmızı kart vb.
+- Diğer hikâyeler aynen `format: "post"` eklenerek yeniden çizilir (1080x1350).
+- Kapak: `type: cover`, tag/title "Dünün Özeti", kicker dünün tarihi, highlights en çok 4 [rakam, etiket].
+- Klasör: posts/YYYY-MM-DD/dunun-ozeti/ (bugünün tarihi). En fazla 10 slayt. Dün hikâye yoksa bu postu atla.
+
+## 2) Günün Menüsü
+- Seçim (_ortak 2): bugünün en önemli 10 olayını tüm sporlardan listele (saat TSİ, kanal); Dünün Özeti önizlemesiyle AYNI mesajda gönder ve numaraları bekle. Gün/saat/kanal iki kaynakla teyitli. Pazartesi haftanın büyük olaylarını da ekle.
+- Slaytlar: kapak (`cover`, title "Günün Menüsü", kicker bugünün tarihi, highlights: saat + maç) + seçilen olaylar. Maçlar için `spotlight` (comp, home, away, info [Saat, Kanal, Stat], points) ya da aynı spordan çok maç varsa `fixtures`/`compact`. Klasör: posts/YYYY-MM-DD/gunun-menusu/.
+
+## Yayın
+- Önizleme: iki postun görselleri + her biri için açıklama (1-2 cümle + soru, hashtag yok) + Kaynaklar. "Revize varsa yaz, yayın için YAYINLA yaz."
+- YAYINLA → önce Dünün Özeti, sonra Günün Menüsü: create_carousel_post (image_urls, caption). Log'a tur "post".
