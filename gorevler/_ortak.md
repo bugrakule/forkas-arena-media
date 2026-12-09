@@ -8,7 +8,7 @@ Bu görevler Buğra ile olan TEK konuşmada çalışır (send_later hatırlatmal
 3. Her bilgi açılan bir kaynak sayfasında açıkça geçmeli; önemli bilgileri iki kaynakla teyit et. Uydurma yok. Karşılaşmalarda gün, saat (TSİ) ve yayın kanalı; kanal bulunamazsa yazma ve önizlemede belirt.
 4. Haber dili (PRENSIPLER 10): gelecek olaylar "-acak/-ecek" ile. Başlıklar kısa, tek satır hedefli.
 5. Görsel: yalnızca `pipeline/render.py`. UYARI kalmayana kadar düzelt, PNG'lere bakıp PRENSIPLER kontrol listesini uygula. Arka plan spora göre otomatik seçilir; slayta "sport" alanı (futbol, basketbol, voleybol, tenis, f1, dovus, satranc, espor) eklemek seçimi kesinleştirir. Commit + push (main).
-6. Açıklama metni: 1-2 kısa, ilgi çekici cümle + okura soru. Hashtag YOK (8 Aralık 2026 kararı). Kaynak linki YOK.
+6. Açıklama metni: PRENSIPLER.md madde 11'deki yapı — giriş paragrafı + emojili sayfa sayfa başlık maddeleri + 💬 soru. Hashtag YOK, kaynak linki YOK.
 7. Önizleme: SendUserFile ile görseller; SendUserMessage ile başlık satırı ("**Forkas Arena · <görev adı> · <tarih>**"), açıklama metni ve AYRI bir "Kaynaklar" listesi (yalnızca Buğra için). Sonuna: "Revize varsa yaz, yayın için YAYINLA yaz." Ardından kısa PushNotification.
 8. Buğra açıkça "YAYINLA" yazmadan hiçbir yayın aksiyonu çalıştırma. Birden fazla görev onay bekliyorsa Buğra hangisini kastettiğini belirtmezse sor.
 9. Yayın: Windsor.ai (ToolSearch ile yükle), connector instagram, hesap 17841473778064797; post create_carousel_post (image_urls), hikâye create_story (image_url), Reel create_video_post (video_url, cover_url, share_to_feed true, caption); görsel linki https://raw.githubusercontent.com/bugrakule/forkas-arena-media/main/<yol> (JPEG). is_ai_generated gönderme.

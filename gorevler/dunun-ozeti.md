@@ -12,5 +12,5 @@ Sonraki çalıştırma: yarın 08:47.
   4-5. Günün en büyük 1-2 maçı/olayı için detay kartı (`type: story`, `format: post`, number = skor, info = goller/kartlar).
   6. "Gündemden" `list` (rows [etiket, başlık, rakam]).
 - Hikâye: posts/YYYY-MM-DD/duyuru-hikaye/ içinde `story` "Dünün Özeti yayında" (kicker "Dünün Özeti · dünün tarihi", text tek cümle, points = 4 öne çıkan sonuç). Örnek: posts/2026-12-09/duyuru-hikaye/spec.json.
-- Önizleme: görseller + hikâye + açıklama (1-2 cümle + soru, hashtag yok) + Kaynaklar. "İçerik/revize varsa yaz, yayın için YAYINLA yaz." PushNotification.
+- Önizleme: görseller + hikâye + açıklama (PRENSIPLER 11: giriş + emojili sayfa maddeleri + soru, hashtag yok) + Kaynaklar. "İçerik/revize varsa yaz, yayın için YAYINLA yaz." PushNotification.
 - YAYINLA → önce create_carousel_post (image_urls sırayla, caption), sonra create_story (duyuru). Log'a tur "post", seri "Dünün Özeti".
