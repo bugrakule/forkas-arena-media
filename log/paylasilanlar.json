@@ -404,7 +404,8 @@
    "tur": "post",
    "konu": "Temsilcilerimiz 9 Aralık (2 sayfa)",
    "dosya": "posts/2026-12-10/dunun-ozeti/",
-   "media_id": "18125120707981946"
+   "media_id": "18125120707981946",
+   "durum": "hatalı (FB 8 puan yazıyordu) – kullanıcı uygulamadan silecek; yerine v2"
   },
   {
    "tarih": "2026-12-10",
@@ -432,6 +433,33 @@
    "konu": "Temsilcilerimiz yayında duyurusu",
    "dosya": "posts/2026-12-10/duyuru-hikaye/01-temsilcilerimiz-yayinda.jpg",
    "media_id": "17895117891458804"
+  },
+  {
+   "tarih": "2026-12-10",
+   "saat": "10:28",
+   "seri": "Dünün Özeti",
+   "tur": "post",
+   "konu": "Temsilcilerimiz 9 Aralık – düzeltilmiş (FB 9 puan)",
+   "dosya": "posts/2026-12-10/dunun-ozeti/v2/",
+   "media_id": "18658787728057735"
+  },
+  {
+   "tarih": "2026-12-10",
+   "saat": "10:28",
+   "seri": "Günün Menüsü",
+   "tur": "post",
+   "konu": "10 Aralık: Leverkusen–BJK, Konferans, EuroLeague (4 sayfa)",
+   "dosya": "posts/2026-12-10/gunun-menusu/",
+   "media_id": "18183297286449629"
+  },
+  {
+   "tarih": "2026-12-10",
+   "saat": "10:28",
+   "seri": "Günün Menüsü",
+   "tur": "story",
+   "konu": "Günün Menüsü yayında duyurusu",
+   "dosya": "posts/2026-12-10/duyuru-menu/01-gunun-menusu-yayinda.jpg",
+   "media_id": "17991943544881315"
   }
  ]
 }

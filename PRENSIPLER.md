@@ -84,3 +84,4 @@ Kart **3 saniyede anlaşılmalı** ve kaydırırken durdurmalı. Okur bağlamı 
 - YAYIN ÖNBELLEĞİ: raw.githubusercontent birkaç dakika eski sürümü verebilir. Revize edilen bir görsel yayınlanacaksa yeni bir yola (ör. .../v2/dosya.jpg) kopyalanıp o yoldan yayınlanır.
 - ÖZEL GÜNLER (10 Aralık 2026): Resmi tatil/bayram/önemli anma günlerinde günün ilk dakikalarında özel post + hikâye, ONAYSIZ (gorevler/ozel-gun.md, config/ozel-gunler.json). Önemsiz günlerde çıkılmaz. type "ozel"; temalar: milli (kırmızı dalga), bayram (geometrik yıldız motifi), yilbasi (skorbord ampulleri + kenarda konfeti), anma (sade çift çerçeve, gölgesiz başlık). Genel kurallar aynen geçerli.
 - Günün Menüsü: hafta sonu ve resmi tatillerde 12:00, diğer günler 10:00.
+- SİLME: Windsor.ai Instagram medyası silemiyor (instagram_manage_contents izni yok). Hatalı paylaşım Buğra tarafından Instagram uygulamasından silinir; düzeltilmiş sürüm yeni yoldan (v2) yayınlanır.
