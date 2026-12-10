@@ -1,0 +1,222 @@
+{
+ "slides": [
+  {
+   "name": "01-kapak",
+   "type": "cover",
+   "sport": "futbol",
+   "tag": "Dünün Özeti",
+   "kicker": "9 Aralık 2026 · Çarşamba",
+   "title": "Dünün Özeti",
+   "subtitle": "Şampiyonlar Ligi'nde dev gece, Fenerbahçe'den deplasman puanı, kadın basketbolunda kupa sevinci.",
+   "highlights": [
+    [
+     "2-2",
+     "LASK – Fenerbahçe"
+    ],
+    [
+     "2-4",
+     "Arsenal – Real Madrid"
+    ],
+    [
+     "1-2",
+     "Liverpool – Porto"
+    ],
+    [
+     "76-72",
+     "FB Tarfin – GS"
+    ]
+   ]
+  },
+  {
+   "name": "02-temsilcilerimiz",
+   "type": "compact",
+   "sport": "futbol",
+   "tag": "Dünün Özeti",
+   "kicker": "9 Aralık · Türk takımları",
+   "title": "Temsilcilerimiz",
+   "groups": [
+    {
+     "day": "Futbol",
+     "items": [
+      [
+       "2-2",
+       "LASK – Fenerbahçe",
+       "ŞL"
+      ]
+     ]
+    },
+    {
+     "day": "Basketbol",
+     "items": [
+      [
+       "76-72",
+       "Fenerbahçe – Galatasaray",
+       "Kadın Kupa"
+      ],
+      [
+       "81-84",
+       "Trabzonspor – Rytas",
+       "BCL"
+      ],
+      [
+       "72-77",
+       "Tofaş – JL Bourg",
+       "EuroCup"
+      ],
+      [
+       "97-75",
+       "Roma – Türk Telekom",
+       "EuroCup"
+      ]
+     ]
+    },
+    {
+     "day": "Voleybol",
+     "items": [
+      [
+       "3-0",
+       "Ziraat Bankkart – Montpellier",
+       "CEV ŞL"
+      ]
+     ]
+    }
+   ],
+   "source": "Habertürk, Hürriyet, NTV Spor, Basket Dergisi, Eurohoops, Sabah"
+  },
+  {
+   "name": "03-sampiyonlar-ligi",
+   "type": "compact",
+   "sport": "futbol",
+   "tag": "Dünün Özeti",
+   "kicker": "Şampiyonlar Ligi · 6. maç",
+   "title": "Avrupa'da gece",
+   "groups": [
+    {
+     "day": "Çarşamba sonuçları",
+     "items": [
+      [
+       "2-4",
+       "Arsenal – Real Madrid",
+       ""
+      ],
+      [
+       "2-1",
+       "Dortmund – Inter",
+       ""
+      ],
+      [
+       "1-2",
+       "Liverpool – Porto",
+       ""
+      ],
+      [
+       "4-0",
+       "Lens – Bodo/Glimt",
+       ""
+      ],
+      [
+       "1-1",
+       "PSV – Atlético",
+       ""
+      ],
+      [
+       "0-1",
+       "Stuttgart – Lille",
+       ""
+      ],
+      [
+       "0-3",
+       "Slovan – Shakhtar",
+       ""
+      ],
+      [
+       "0-0",
+       "Betis – Como",
+       ""
+      ]
+     ]
+    }
+   ],
+   "source": "A Spor, CGTN Türk, Gazete Oksijen"
+  },
+  {
+   "name": "04-lask-fb",
+   "type": "story",
+   "format": "post",
+   "sport": "futbol",
+   "tag": "Sonuç",
+   "kicker": "Şampiyonlar Ligi · 6. maç",
+   "title": "Fenerbahçe iki kez öne geçti",
+   "comp": "Linz · 9 Aralık",
+   "home": "LASK",
+   "away": "Fenerbahçe",
+   "score": "2-2",
+   "home_goals": [
+    "Adeniran 58'",
+    "Lang 83'"
+   ],
+   "away_goals": [
+    "Guendouzi 26'",
+    "Greenwood 76'"
+   ],
+   "text": "Fenerbahçe, puanını 8'e yükseltti.",
+   "source": "Habertürk, GZT, Hürriyet"
+  },
+  {
+   "name": "05-arsenal-real",
+   "type": "story",
+   "format": "post",
+   "sport": "futbol",
+   "tag": "Sonuç",
+   "kicker": "Şampiyonlar Ligi · 6. maç",
+   "title": "Real Madrid 6'da 6 yaptı",
+   "comp": "Londra · 9 Aralık",
+   "home": "Arsenal",
+   "away": "Real Madrid",
+   "score": "2-4",
+   "home_goals": [
+    "Ødegaard 13'",
+    "Gyökeres 38'"
+   ],
+   "away_goals": [
+    "Mbappé 2', 19'",
+    "Diomande 4'",
+    "Bellingham 45+3'"
+   ],
+   "text": "Altı gol de ilk yarıda geldi.",
+   "source": "Hürriyet, Sky Sports, NBC Sports"
+  },
+  {
+   "name": "06-gundem",
+   "type": "list",
+   "sport": "futbol",
+   "tag": "Dünün Özeti",
+   "kicker": "9 Aralık · Gündem",
+   "title": "Gündemden",
+   "rows": [
+    [
+     "ŞL",
+     "Real Madrid 18 puanla zirvede",
+     "18 puan"
+    ],
+    [
+     "Arda Güler",
+     "Rio Ferdinand'dan övgü",
+     "90 dk"
+    ],
+    [
+     "Fenerbahçe",
+     "Avrupa'da 4 maçlık seri",
+     "8 puan"
+    ],
+    [
+     "Satranç",
+     "Sindarov–Gukesh 13. oyun bugün",
+     "7-5"
+    ]
+   ],
+   "source": "A Spor, Internethaber, Habertürk",
+   "bg": "taktik"
+  }
+ ]
+}

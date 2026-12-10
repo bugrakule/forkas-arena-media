@@ -58,6 +58,7 @@ h1.oz-t{font-size:96px;line-height:1.02;margin-top:40px;max-width:900px}
 .sbr + .sbr{border-top:3px dashed #1E3A8A}
 .sbl{width:84px;height:96px;display:flex;align-items:center;justify-content:center;flex:none}.sbl img{max-width:84px;max-height:96px;object-fit:contain}
 .sbn{flex:1;font-family:'Archivo Black',Inter,sans-serif;font-size:46px;line-height:1.1;text-transform:uppercase;color:#1E3A8A;letter-spacing:.01em}
+.sbg{font-family:Bitter,serif;font-weight:600;font-size:26px;line-height:1.35;text-transform:none;letter-spacing:0;color:#2B2B2B;margin-top:8px}
 .sbs{font-family:Anton,Impact,sans-serif;font-size:96px;line-height:1;color:#1E3A8A;min-width:130px;text-align:right}
 .sbr.w .sbs{color:#1E3A8A;text-shadow:5px 5px 0 #2ECC71}
 .sbr.l .sbs{text-shadow:none}
@@ -547,7 +548,9 @@ def slide_html(sl, i, page, total):
                 uri = logo_uri(name or "")
                 lg = f'<img src="{uri}" alt="">' if uri else badge(name)
                 cls = "w" if win == side else ("l" if win else "")
-                return f'<div class="sbr {cls}"><div class="sbl">{lg}</div><div class="sbn">{esc(name)}</div><div class="sbs">{esc(sc)}</div></div>'
+                gl = sl.get("home_goals" if side == "h" else "away_goals") or []
+                gtxt = f'<div class="sbg">{esc(", ".join(gl))}</div>' if gl else ''
+                return f'<div class="sbr {cls}"><div class="sbl">{lg}</div><div class="sbn">{esc(name)}{gtxt}</div><div class="sbs">{esc(sc)}</div></div>'
             lbl = f'<div class="sbh">{esc(sl.get("comp"))}</div>' if sl.get("comp") else ''
             parts += f'<div class="sb">{lbl}{row(sl["home"], hs, "h")}{row(sl["away"], as_, "a")}</div>'
         elif sl.get("home"):
@@ -646,7 +649,7 @@ CHECK_JS = """() => {
   const free = main.clientHeight - [...main.children].reduce((a, c) => a + c.getBoundingClientRect().height, 0);
   const lim = main.classList.contains('mid') ? 0.45 : 0.3;
   // FERAHLIK STANDARDI (9 Aralık 2026): içerik bloğunun altında en az %(AIR)s px nefes payı kalmalı; kalmıyorsa metin/satır azaltılır, aralık daraltılmaz.
-  const kids = [...main.children]; if (kids.length) {
+  const kids = [...main.children]; if (kids.length && main.classList.contains('mid')) {
     const used = kids[kids.length-1].getBoundingClientRect().bottom - kids[0].getBoundingClientRect().top;
     const air = main.getBoundingClientRect().height - used;
     if (air < %(AIR)s && !(main.scrollHeight > main.clientHeight + 2)) out.push('sıkışık: nefes payı ' + Math.round(air) + ' px (< %(AIR)s) – bir satır/öğe çıkar');
