@@ -44,6 +44,7 @@ CSS = """
 body{width:%(W)spx;height:%(H)spx;overflow:hidden;font-family:Bitter,Georgia,serif;color:#1E3A8A;position:relative;background:#EFE6D2}
 body:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(30,58,138,.12) 1.4px,transparent 1.6px);background-size:9px 9px;mix-blend-mode:multiply}
 .bgart{position:absolute;inset:0}
+.st-logo{height:112px;width:auto;object-fit:contain;display:block;margin-bottom:24px}
 .oz{text-align:center;display:flex;flex-direction:column;align-items:center}
 .oz-date{font-family:'Archivo Black',Inter,sans-serif;font-size:26px;letter-spacing:.18em;text-transform:uppercase;color:#1E3A8A}
 .oz-motif{margin-top:24px}
@@ -539,6 +540,9 @@ def slide_html(sl, i, page, total):
         body = f'<h2>{esc(sl.get("title"))}</h2><div class="p">{esc(sl.get("text"))}</div>'
     elif story:
         parts = f'<h1 style="font-size:112px">{esc(sl.get("title"))}</h1>' if sl.get("title") else ''
+        if sl.get("logo_team"):   # haberin kulübü/kurumu: başlığın üstünde resmi logo (logolar her zaman)
+            _u = logo_uri(sl["logo_team"])
+            if _u: parts = f'<img class="st-logo" src="{_u}" alt="">' + parts
         if sl.get("home") and sl.get("score") and "-" in str(sl["score"]):
             # SKORBORD: başlıktan ayrışan kart — takım satırları (logo + ad + skor), kazanan vurgulu, kaybeden soluk
             hs, as_ = [x.strip() for x in str(sl["score"]).split("-", 1)]
