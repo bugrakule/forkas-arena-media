@@ -1,0 +1,165 @@
+{
+ "slides": [
+  {
+   "name": "01-kapak",
+   "type": "cover",
+   "sport": "futbol",
+   "tag": "Günün Menüsü",
+   "kicker": "10 Aralık 2026 · Perşembe",
+   "title": "Günün Menüsü",
+   "subtitle": "Leverkusen'de Beşiktaş, Trabzon'da Konferans Ligi, Ataşehir'de EuroLeague derbisi.",
+   "highlights": [
+    [
+     "23.00",
+     "Leverkusen – Beşiktaş"
+    ],
+    [
+     "20.45",
+     "Trabzonspor – Jablonec"
+    ],
+    [
+     "20.45",
+     "Fenerbahçe – Efes"
+    ],
+    [
+     "22.45",
+     "Paris – Real Madrid"
+    ]
+   ]
+  },
+  {
+   "name": "02-leverkusen-bjk",
+   "type": "spotlight",
+   "sport": "futbol",
+   "tag": "Günün Menüsü",
+   "kicker": "Avrupa Ligi · 6. hafta",
+   "home": "Leverkusen",
+   "away": "Beşiktaş",
+   "info": [
+    [
+     "Saat",
+     "23.00"
+    ],
+    [
+     "Kanal",
+     "TRT 1"
+    ],
+    [
+     "Stat",
+     "BayArena"
+    ]
+   ],
+   "points": [
+    "10 puanlı Beşiktaş 7., 12 puanlı Leverkusen 4. sırada.",
+    "Vlahovic, Murillo ve Agbadou forma giyemeyecek."
+   ],
+   "source": "Sabah, Akşam, Duhuliye, Milliyet"
+  },
+  {
+   "name": "03-konferans",
+   "type": "compact",
+   "sport": "futbol",
+   "tag": "Günün Menüsü",
+   "kicker": "Konferans Ligi · 5. hafta",
+   "comp": "Konferans Ligi",
+   "title": "Konferans gecesi",
+   "groups": [
+    {
+     "day": "20.45",
+     "items": [
+      [
+       "20.45",
+       "Trabzonspor – Jablonec",
+       "TRT 1"
+      ],
+      [
+       "20.45",
+       "Freiburg – Panathinaikos",
+       ""
+      ],
+      [
+       "20.45",
+       "Riga – Atalanta",
+       ""
+      ],
+      [
+       "20.45",
+       "Iberia 1999 – Kızılyıldız",
+       ""
+      ]
+     ]
+    },
+    {
+     "day": "23.00",
+     "items": [
+      [
+       "23.00",
+       "Brighton – Monaco",
+       ""
+      ],
+      [
+       "23.00",
+       "Aarhus – Twente",
+       ""
+      ]
+     ]
+    }
+   ],
+   "points": [
+    "Trabzonspor kazanırsa puanını 12'ye çıkaracak."
+   ],
+   "source": "Mackolik, Sporx, Akdeniz Gazetesi, NTV Spor"
+  },
+  {
+   "name": "04-basketbol",
+   "type": "compact",
+   "sport": "basketbol",
+   "tag": "Günün Menüsü",
+   "kicker": "EuroLeague · 16. hafta",
+   "title": "Potada derbi gecesi",
+   "groups": [
+    {
+     "day": "Türk derbisi",
+     "items": [
+      [
+       "20.45",
+       "Fenerbahçe – Anadolu Efes",
+       "S Sport"
+      ]
+     ]
+    },
+    {
+     "day": "Avrupa",
+     "items": [
+      [
+       "21.00",
+       "Zalgiris – Baskonia",
+       ""
+      ],
+      [
+       "21.45",
+       "Hapoel Tel Aviv – ASVEL",
+       ""
+      ],
+      [
+       "22.30",
+       "Valencia – Kızılyıldız",
+       ""
+      ],
+      [
+       "22.30",
+       "Olimpia Milano – Bayern",
+       ""
+      ],
+      [
+       "22.45",
+       "Paris – Real Madrid",
+       ""
+      ]
+     ]
+    }
+   ],
+   "source": "BirGün, fenerbahce.org, Sporx"
+  }
+ ]
+}
