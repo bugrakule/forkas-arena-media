@@ -1,0 +1,84 @@
+{
+ "slides": [
+  {
+   "name": "01-avrupada-gece",
+   "type": "compact",
+   "sport": "futbol",
+   "tag": "Gece",
+   "kicker": "Şampiyonlar Ligi · 6. maç",
+   "title": "Avrupa'da gece",
+   "groups": [
+    {
+     "day": "Çarşamba sonuçları",
+     "items": [
+      [
+       "2-4",
+       "Arsenal – Real Madrid",
+       ""
+      ],
+      [
+       "2-1",
+       "Dortmund – Inter",
+       ""
+      ],
+      [
+       "1-2",
+       "Liverpool – Porto",
+       ""
+      ],
+      [
+       "4-0",
+       "Lens – Bodo/Glimt",
+       ""
+      ],
+      [
+       "1-1",
+       "PSV – Atlético",
+       ""
+      ],
+      [
+       "0-1",
+       "Stuttgart – Lille",
+       ""
+      ],
+      [
+       "0-3",
+       "Slovan – Shakhtar",
+       ""
+      ],
+      [
+       "0-0",
+       "Betis – Como",
+       ""
+      ]
+     ]
+    }
+   ],
+   "source": "A Spor, CGTN Türk, Gazete Oksijen",
+   "format": "story"
+  },
+  {
+   "name": "02-arsenal-real",
+   "type": "story",
+   "sport": "futbol",
+   "tag": "Gecenin maçı",
+   "kicker": "Şampiyonlar Ligi · 6. maç",
+   "title": "Real Madrid 6'da 6 yaptı",
+   "comp": "Londra · 9 Aralık",
+   "home": "Arsenal",
+   "away": "Real Madrid",
+   "score": "2-4",
+   "home_goals": [
+    "Ødegaard 13'",
+    "Gyökeres 38'"
+   ],
+   "away_goals": [
+    "Mbappé 2', 19'",
+    "Diomande 4'",
+    "Bellingham 45+3'"
+   ],
+   "text": "Altı gol de ilk yarıda geldi.",
+   "source": "Hürriyet, Sky Sports, NBC Sports"
+  }
+ ]
+}

@@ -1,5 +1,19 @@
-{"slides":[
-{"name":"01-dunun-ozeti-yayinda","type":"story","sport":"futbol","tag":"Yeni gönderi","kicker":"Dünün Özeti · 9 Aralık",
- "title":"Dünün Özeti yayında","text":"Dünün tüm önemli sonuçları profilde.",
- "points":["LASK 2-2 Fenerbahçe","Arsenal 2-4 Real Madrid","Liverpool 1-2 Porto","Fenerbahçe Tarfin kupada"]}
-]}
+{
+ "slides": [
+  {
+   "name": "01-temsilcilerimiz-yayinda",
+   "type": "story",
+   "sport": "futbol",
+   "tag": "Yeni gönderi",
+   "kicker": "Dünün Özeti · 9 Aralık",
+   "title": "Temsilcilerimiz yayında",
+   "text": "Türk takımlarının dünkü sonuçları profilde.",
+   "points": [
+    "LASK 2-2 Fenerbahçe",
+    "Kadın Kupa: Fenerbahçe 76-72",
+    "Ziraat 3-0 Montpellier",
+    "Trabzonspor 81-84 Rytas"
+   ]
+  }
+ ]
+}
