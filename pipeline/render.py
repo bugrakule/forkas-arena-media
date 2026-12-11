@@ -394,7 +394,7 @@ TEAM = {
  "Roma": ("ROM", "#8E1F2F", "#F0BC42"), "Sporting": ("SCP", "#008057", "#FFFFFF"),
  "Villarreal": ("VIL", "#FFE667", "#005187"), "Sabah": ("SAB", "#0B3D91", "#FFFFFF"),
  "Viking": ("VIK", "#003E7E", "#FFFFFF"), "Feyenoord": ("FEY", "#E2001A", "#FFFFFF"),
- "Fenerbahçe": ("FB", "#163962", "#FFED00"), "Ziraat Bankkart": ("ZRT", "#E30A17", "#FFFFFF"), "Montpellier": ("MHSC", "#1F3C88", "#F58220"), "Beşiktaş": ("BJK", "#111111", "#FFFFFF"),
+ "Fenerbahçe": ("FB", "#163962", "#FFED00"), "Ziraat Bankkart": ("ZRT", "#E30A17", "#FFFFFF"), "Montpellier": ("MHSC", "#1F3C88", "#F58220"), "Dubai Basketbol": ("DXB", "#111111", "#FFFFFF"), "Beşiktaş": ("BJK", "#111111", "#FFFFFF"),
  "Trabzonspor": ("TS", "#7B1D3A", "#6EC1E4"),
 }
 LOGO_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "brand", "logos")
@@ -470,9 +470,9 @@ def goal_row(m):
             f'<div class="sc{tr}">{esc(m["s"])}</div><div class="tn a">{esc(m["a"])}</div>{badge(m["a"])}</div>'
             + ('' if hs == as_ == "–" else f'<div class="g"><div>{esc(hs)}</div><div>{esc(as_)}</div></div>') + '</div>')
 
-def vs_team(name, fs=None):
+def vs_team(name, fs=None, logo=None):
     st = f' style="font-size:{fs}px"' if fs else ''
-    uri = logo_uri(name or "")
+    uri = logo_uri(logo or name or "")   # logo: sporcu/milli için bayrak vb. (home_logo/away_logo)
     lg = f'<img class="vl" src="{uri}" alt="">' if uri else (badge(name) if name in TEAM else '')
     return f'<div class="vt">{lg}<div class="tm"{st}>{esc(name)}</div></div>'
 
@@ -508,7 +508,7 @@ def slide_html(sl, i, page, total):
         body = f'<h2>{esc(sl.get("title"))}</h2><div>{g}</div>' + points(sl.get("points"))
     elif t == "spotlight":
         body = (f'<div class="lbl" style="--c:{col(sl.get("comp"))}">{esc(sl.get("comp"))}</div>'
-                f'<div class="vs">{vs_team(sl.get("home"))}<div class="v">VS</div>{vs_team(sl.get("away"))}</div>'
+                f'<div class="vs">{vs_team(sl.get("home"), logo=sl.get("home_logo"))}<div class="v">VS</div>{vs_team(sl.get("away"), logo=sl.get("away_logo"))}</div>'
                 + info_grid(info) + points(sl.get("points")))
     elif t == "stat":
         unit = f'<span class="unit">{esc(sl["unit"])}</span>' if sl.get("unit") else ''

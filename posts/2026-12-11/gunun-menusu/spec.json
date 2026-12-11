@@ -1,0 +1,120 @@
+{
+ "slides": [
+  {
+   "name": "01-kapak",
+   "type": "cover",
+   "sport": "futbol",
+   "tag": "Günün Menüsü",
+   "kicker": "11 Aralık 2026 · Cuma",
+   "title": "Günün Menüsü",
+   "subtitle": "Dubai'de Beşiktaş, Çorum'da Süper Lig, gece Cardiff'te dev boks maçı.",
+   "highlights": [
+    [
+     "19.00",
+     "Dubai – Beşiktaş"
+    ],
+    [
+     "20.00",
+     "Çorum FK – Amedspor"
+    ],
+    [
+     "02.00",
+     "Netflix'te boks gecesi"
+    ],
+    [
+     "04.00",
+     "Fury – Joshua"
+    ]
+   ]
+  },
+  {
+   "name": "02-fury-joshua",
+   "type": "spotlight",
+   "sport": "dovus",
+   "tag": "Günün Menüsü",
+   "kicker": "Boks · Cardiff",
+   "comp": "Ağır sıklet",
+   "home": "Tyson Fury",
+   "away": "Anthony Joshua",
+   "home_logo": "İngiltere",
+   "away_logo": "İngiltere",
+   "info": [
+    [
+     "Ana kart",
+     "02.00"
+    ],
+    [
+     "Ringe çıkış",
+     "~04.00"
+    ],
+    [
+     "Yayın",
+     "Netflix"
+    ]
+   ],
+   "points": [
+    "Fury 36-2-1, Joshua 30-4'lük rekorla ringe çıkacak.",
+    "Saatler Türkiye saatiyle Cumartesi gecesine denk geliyor."
+   ],
+   "source": "Sky Sports, Max Boxing, Netflix Tudum"
+  },
+  {
+   "name": "03-corum-amed",
+   "type": "spotlight",
+   "sport": "futbol",
+   "tag": "Günün Menüsü",
+   "kicker": "Süper Lig · 15. hafta",
+   "home": "Çorum FK",
+   "away": "Amedspor",
+   "info": [
+    [
+     "Saat",
+     "20.00"
+    ],
+    [
+     "Kanal",
+     "beIN SPORTS 1"
+    ],
+    [
+     "Stat",
+     "Çorum Şehir"
+    ]
+   ],
+   "points": [
+    "Süper Lig'de 15. hafta bu maçla açılacak.",
+    "Çorum FK son iki maçını kaybetti."
+   ],
+   "source": "Haber Expres, Ajansspor, beIN Sports",
+   "away_logo": "Amed SK"
+  },
+  {
+   "name": "04-dubai-bjk",
+   "type": "spotlight",
+   "sport": "basketbol",
+   "tag": "Günün Menüsü",
+   "kicker": "EuroLeague · 16. hafta",
+   "home": "Dubai Basketbol",
+   "away": "Beşiktaş Fuzul",
+   "info": [
+    [
+     "Saat",
+     "19.00"
+    ],
+    [
+     "Kanal",
+     "S Sport"
+    ],
+    [
+     "Salon",
+     "Coca-Cola Arena"
+    ]
+   ],
+   "points": [
+    "Beşiktaş son üç maçını kaybetti.",
+    "Dubai 10 galibiyetle 5. sırada.",
+    "Beşiktaş 6 galibiyetle 15. sırada."
+   ],
+   "source": "AA, Birgün, Basketfaul"
+  }
+ ]
+}
