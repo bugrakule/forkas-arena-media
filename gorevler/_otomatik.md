@@ -16,7 +16,9 @@ Her revize bu dosyaya ve PRENSIPLER.md'ye işlenir ve bir daha tekrarlanmaz. Bu�
     • Hikâye: <başlık>"
    (Reel atıldıysa "Reel: <başlık>".) Elenenler yalnızca sayı olarak; gerekirse tek satır neden. Uzun açıklama, görsel yığını, soru yok.
    HER ÇALIŞMANIN SONUNDA PushNotification (Buğra sonuçları telefon bildirim ekranından takip ediyor, 11 Aralık):
-   bildirim tek başına anlaşılır olmalı — görev + saat + ne bulundu + ne atıldı + başlıklar, 200 karakteri geçmeden. Örnekler:
+   bildirim tek başına anlaşılır kısa sonuç (görev + saat + kaç paylaşım + başlıklar sığarsa); AYRINTILAR sohbet mesajında
+   maddeli liste olarak (her paylaşım bir madde: tür + başlık; elenenler tek madde; kaynaklar son satır). Buğra detayı isterse
+   bildirime tıklayıp sohbete girer. Bildirim örnekleri:
    "Forkas · 13:07 Gündem: 6 haber tarandı, 2 paylaşım. Hikâye: Trossard 2026'yı kapattı. Post: GS son 16'da"
    "Forkas · 08:47 Dünün Özeti yayında: Temsilcilerimiz postu + 3 hikâye (Sindarov, Avrupa Ligi, duyuru)"
    "Forkas · 16:07 Gündem: kayda değer haber yok, paylaşım yapılmadı"
