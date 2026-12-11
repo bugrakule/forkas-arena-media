@@ -1,0 +1,8 @@
+{"slides":[
+ {"name":"01-trossard","type":"story","sport":"futbol","tag":"Sakatlık","kicker":"Beşiktaş · Avrupa Ligi","logo_team":"Beşiktaş",
+  "title":"Trossard'a kötü haber","number":"27'","label":"dakikada oyundan çıktı",
+  "text":"Italiano'ya göre Trossard bu yıl sahaya dönemeyecek.","source":"Haber3, Politikam"},
+ {"name":"02-nba-kupasi","type":"story","sport":"basketbol","tag":"NBA","kicker":"NBA Kupası · Final","comp":"Indianapolis · Hinkle Fieldhouse",
+  "title":"Kupa gecesi","home":"Spurs","away":"Celtics",
+  "text":"Final, Türkiye saatiyle gece 04.00'te başlayacak.","source":"NBA.com, Bleacher Report"}
+]}
