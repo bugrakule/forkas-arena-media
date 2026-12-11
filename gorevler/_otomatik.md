@@ -15,10 +15,14 @@ Her revize bu dosyaya ve PRENSIPLER.md'ye işlenir ve bir daha tekrarlanmaz. Bu�
     • Post: <başlık>
     • Hikâye: <başlık>"
    (Reel atıldıysa "Reel: <başlık>".) Elenenler yalnızca sayı olarak; gerekirse tek satır neden. Uzun açıklama, görsel yığını, soru yok.
-   Aynı anda PushNotification: özetin tek satırlık hali (ör. "10:07 gündem: 5 haber, 2 paylaşım — 1 post, 1 hikâye").
+   HER ÇALIŞMANIN SONUNDA PushNotification (Buğra sonuçları telefon bildirim ekranından takip ediyor, 11 Aralık):
+   bildirim tek başına anlaşılır olmalı — görev + saat + ne bulundu + ne atıldı + başlıklar, 200 karakteri geçmeden. Örnekler:
+   "Forkas · 13:07 Gündem: 6 haber tarandı, 2 paylaşım. Hikâye: Trossard 2026'yı kapattı. Post: GS son 16'da"
+   "Forkas · 08:47 Dünün Özeti yayında: Temsilcilerimiz postu + 3 hikâye (Sindarov, Avrupa Ligi, duyuru)"
+   "Forkas · 16:07 Gündem: kayda değer haber yok, paylaşım yapılmadı"
    Kaynaklar özetin altında kısa bir satır.
 6. KOTA YOK (Buğra, 11 Aralık): paylaşmak zorunda değilsin. Bulunanlar sayfanın kalitesinde ve kayda değer değilse o taramayı pas geç.
-   Pas geçilen taramada yalnızca tek satır yaz ("13:07 gündemini taradım, kayda değer bir şey yok, pas geçtim."), bildirim gönderme.
+   Pas geçilen taramada tek satır yaz ve aynı bilgiyi bildirim olarak da gönder ("Forkas · 13:07 Gündem: kayda değer haber yok, paylaşım yapılmadı").
 
 ## 2. Yayından ÖNCE durulacak tek durumlar
 - Sonuç ya da bilgi iki kaynakla teyit edilemediyse: yayınlama, raporda "teyit bekliyor" de.
