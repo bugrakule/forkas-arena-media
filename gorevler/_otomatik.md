@@ -17,14 +17,15 @@ Her revize bu dosyaya ve PRENSIPLER.md'ye işlenir ve bir daha tekrarlanmaz.
 ## 2. Yayından ÖNCE durulacak tek durumlar
 - Sonuç ya da bilgi iki kaynakla teyit edilemediyse: yayınlama, raporda "teyit bekliyor" de.
 - Yayınlanmış bir içeriği düzeltmek/silmek gerekiyorsa (Windsor silemiyor): düzeltilmişi yeni yoldan yayınla, eskisini silmesini Buğra'dan iste.
-- Söylenti (iddia) haberleri yayınlanmaz. İstisna: büyük kulübün imza aşamasındaki dev transferi, iki güçlü kaynakla ve "iddia" etiketiyle.
+- Söylentiler (iddia) sıradan haliyle yayınlanmaz. Gündemi sarsan, çok ciddi transfer iddiaları girer (büyük 4'ün yıldız oyuncusu, dev bonservis,
+  görüşmelerin resmen başladığı aşama, gündemi kaplayan hikâye): en az iki güçlü kaynak ve görselde açık "iddia" etiketiyle.
 
 ## 3. Seçim öncelikleri (Buğra'nın 8–11 Aralık seçimlerinden çıkarıldı)
 Buğra'nın seçtikleri: Türk takımlarının Avrupa maçları ve sonuçları; büyük 4'ün (GS, FB, BJK, TS) önemli gelişmeleri (Osimhen bonservisi,
 Trossard sakatlığı, Buruk açıklaması); ŞL'nin dev maçları (Arsenal–Real, Barcelona–City, Bayern'in 5 gol yemesi); milli takım (EURO 2028 kurası);
 Türk sporcular dünyada (Alperen Şengün); Türk kadın voleybolu ve EuroLeague temsilcileri (VakıfBank, Eczacıbaşı, Ziraat, FB, Efes);
 dünyanın büyük tek seferlik olayları (Dünya Satranç Şampiyonası, Fury–Joshua, NBA Kupası finali); istatistik hikâyeleri (ŞL haftasında 35 gol).
-Seçmedikleri: alt lig maçları (Ümraniyespor–Boluspor, 1. Lig), transfer söylentileri (Lukaku, Mosquera), rakip başkanların söz düelloları,
+Seçmedikleri (sıradan halleri): alt lig maçları (Ümraniyespor–Boluspor), sıradan transfer söylentileri (Lukaku, Mosquera), anlamsız söz düelloları,
 gazete manşeti derlemeleri, niş branşlar (padel, Efeler Ligi), Avrupa liglerinin sıradan cuma maçları, aynı maçın tekrar önizlemesi.
 
 Öncelik sırası:
@@ -37,7 +38,15 @@ gazete manşeti derlemeleri, niş branşlar (padel, Efeler Ligi), Avrupa ligleri
 7. Dünyanın büyük olayları (finaller, şampiyonluklar, dev dövüşler, F1 şampiyonluğu, Grand Slam finali).
 8. Niş ama tarihi anlar (satranç dünya şampiyonluğu gibi): günde en fazla 1.
 
+Haber değeri kuralı (Buğra, 11 Aralık): bir konu kategorisinden bağımsız olarak gündemde çok yer ediyorsa, çok konuşuluyor/tıklanıyorsa, büyük bir
+kriz ya da çok önemli bir açıklamaysa HEMEN alınır. Örnekler:
+- Alt ligler: şampiyonluk, Süper Lig'e/üst lige çıkma, küme düşme, play-off maçları ve sonuçları.
+- Başkan/teknik direktör açıklamaları: sıradan atışmalar değil; ama büyük kriz, ağır suçlama, istifa, federasyonla kavga, çok ses getiren sözler girer.
+- Çok ciddi transfer iddiaları (bkz. 2).
+
 ## 4. Format kararı (post mu hikâye mi)
+Temel ölçüt (Buğra, 11 Aralık): KALICI, üzerine yorum yapılacak, profilde durması gereken içerik → POST. HIZLI BİLGİLENDİRME (quick info)
+→ HİKÂYE, atılıp geçilir. Çok önemli olaylar ikisine birden: önce anında hikâye, ardından post.
 | İçerik | Format |
 |---|---|
 | Günün Menüsü (günün programı) | Post (kaydırmalı) + "yayında" hikâyesi |
@@ -47,6 +56,9 @@ gazete manşeti derlemeleri, niş branşlar (padel, Efeler Ligi), Avrupa ligleri
 | Türk takımının tek maç sonucu (gece) | Hikâye (anında), ertesi sabah Temsilcilerimiz postunda da yer alır |
 | TARİHİ AN: Türk takımı tur atladı/elendi, kupa kazandı, milli takım turnuvaya katıldı, rekor | Hikâye (anında) + ayrı post |
 | Dev transfer resmileşti (büyük 4) | Hikâye + post |
+| Büyük kriz, ses getiren açıklama, gündemi saran tartışma | Hikâye (anında); tartışma sürecekse ve yorum çekecekse post da |
+| Ciddi transfer iddiası | Hikâye ("iddia" etiketli) |
+| Alt ligde şampiyonluk / üst lige çıkma / küme düşme | Hikâye; Süper Lig'e çıkış ya da tarihi düşüşte post da |
 | İstatistik derlemesi (haftanın gol sayısı vb.) | Hikâye (2–3 sayfa) |
 Hikâye sayısı: tarama başına 1–4; günde ~8–12 hikâye, 2–3 post. Aynı haberi iki kez verme (log'a bak).
 
