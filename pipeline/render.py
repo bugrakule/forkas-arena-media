@@ -516,6 +516,9 @@ def goal_row(m):
 def logolu(metin):
     """'A – B' satırında her takımın adının önüne kütüphanedeki logosu (toplu skor/program sayfaları da logolu)."""
     parca = str(metin).split(" – ")
+    if len(parca) == 1:   # tek takım satırı (gelir, sıralama listeleri)
+        u = logo_uri(parca[0].strip())
+        return (f'<img class="rl" src="{u}" alt="">' if u else '') + esc(metin)
     if len(parca) != 2: return esc(metin)
     out = []
     for p in parca:
