@@ -1,0 +1,20 @@
+{"slides":[
+ {"name":"01-temsilcilerimiz","type":"compact","sport":"futbol","tag":"Dünün Özeti","kicker":"Dünün Özeti · 10 Aralık","title":"Temsilcilerimiz",
+  "groups":[
+   {"day":"Futbol","items":[["2-0","Trabzonspor – Jablonec","UECL"],["4-0","Leverkusen – Beşiktaş","UEL"]]},
+   {"day":"Basketbol","items":[["86-79","Fenerbahçe – Anadolu Efes","EuroLeague"]]},
+   {"day":"Voleybol","items":[["3-0","Eczacıbaşı – Alianza Lima","Kulüpler DŞ"],["0-3","Bauru – VakıfBank","Kulüpler DŞ"]]}],
+  "source":"Habertürk, Hürriyet, AA, Fanatik, Voleybolunsesi","bg":"taktik"},
+ {"name":"02-ts-jablonec","type":"story","format":"post","sport":"futbol","tag":"Sonuç","kicker":"Konferans Ligi · 5. maç","title":"Trabzonspor ilk 8 yolunda",
+  "comp":"Trabzon · 10 Aralık","home":"Trabzonspor","away":"Jablonec","score":"2-0",
+  "home_goals":["Onuachu 34'","Fabinho 90+2' (P)"],"away_goals":[],
+  "text":"Trabzonspor, puanını 12'ye yükseltti.","source":"Habertürk, Hürriyet, TRT Spor"},
+ {"name":"03-leverkusen-bjk","type":"story","format":"post","sport":"futbol","tag":"Sonuç","kicker":"Avrupa Ligi · 6. maç","title":"Beşiktaş'a Almanya'da ağır yenilgi",
+  "comp":"Leverkusen · 10 Aralık","home":"Leverkusen","away":"Beşiktaş","score":"4-0",
+  "home_goals":["Moreira 18'","Kofane 55'","Quansah 86', 90+1'"],"away_goals":[],
+  "text":"Beşiktaş, 10 puanda kaldı.","source":"Hürriyet, CNN Türk, beIN Sports"},
+ {"name":"04-fb-efes","type":"story","format":"post","sport":"basketbol","tag":"Sonuç","kicker":"EuroLeague · 16. hafta","title":"Derbi Fenerbahçe'nin",
+  "comp":"İstanbul · 10 Aralık","home":"Fenerbahçe Tarfin","away":"Anadolu Efes","score":"86-79",
+  "periods":[["1.Ç","21","16"],["2.Ç","20","22"],["3.Ç","25","18"],["4.Ç","20","23"]],
+  "text":"Fenerbahçe, sahasında 9'da 9 yaptı.","source":"AA, Habertürk, A Spor"}
+]}

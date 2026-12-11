@@ -1,0 +1,8 @@
+{"slides":[
+ {"name":"01-satranc-sindarov","type":"story","sport":"satranç","tag":"Satranç","kicker":"Dünya Şampiyonası · Cenevre","logo_team":"Özbekistan",
+  "title":"Yeni kral Sindarov","number":"19.","label":"dünya şampiyonu",
+  "text":"Sindarov, maçı 7,5-5,5 kazandı.","source":"Chess.com, Outlook India"},
+ {"name":"02-avrupa-ligi-gece","type":"compact","sport":"futbol","tag":"Gece","kicker":"Avrupa Ligi · 6. maç","title":"Avrupa'da gece",
+  "groups":[{"day":"Perşembe sonuçları","items":[["6-1","Benfica – OFI",""],["1-5","H. Beer-Sheva – Juventus",""],["3-0","Milan – Sunderland",""],["1-4","Anderlecht – Hoffenheim",""],["2-3","Bournemouth – Plzen",""],["2-3","Omonia – Celtic",""]]}],
+  "source":"Habertürk, A Spor, Fotomaç","format":"story"}
+]}
