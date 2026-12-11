@@ -17,7 +17,8 @@ Her revize bu dosyaya ve PRENSIPLER.md'ye işlenir ve bir daha tekrarlanmaz. Bu�
    (Reel atıldıysa "Reel: <başlık>".) Elenenler yalnızca sayı olarak; gerekirse tek satır neden. Uzun açıklama, görsel yığını, soru yok.
    Aynı anda PushNotification: özetin tek satırlık hali (ör. "10:07 gündem: 5 haber, 2 paylaşım — 1 post, 1 hikâye").
    Kaynaklar özetin altında kısa bir satır.
-6. Yapacak iş yoksa sessiz geç.
+6. KOTA YOK (Buğra, 11 Aralık): paylaşmak zorunda değilsin. Bulunanlar sayfanın kalitesinde ve kayda değer değilse o taramayı pas geç.
+   Pas geçilen taramada yalnızca tek satır yaz ("13:07 gündemini taradım, kayda değer bir şey yok, pas geçtim."), bildirim gönderme.
 
 ## 2. Yayından ÖNCE durulacak tek durumlar
 - Sonuç ya da bilgi iki kaynakla teyit edilemediyse: yayınlama, raporda "teyit bekliyor" de.
