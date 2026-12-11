@@ -116,6 +116,7 @@ h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:84px;line-heigh
 .c{display:flex;align-items:center;gap:24px;padding:16px 0;border-bottom:3px dashed #1E3A8A}
 .c .t{min-width:120px;flex:none;white-space:nowrap;margin-right:8px;font-family:Anton,Impact,sans-serif;font-size:50px;line-height:1;color:#1E3A8A;text-shadow:3px 3px 0 #2ECC71}
 .c .n{flex:1;font-weight:700;font-size:36px;color:#2B2B2B;line-height:1.35}
+.c .n .rl{height:42px;width:42px;object-fit:contain;vertical-align:-9px;margin-right:10px}
 .c .x{font-family:'Archivo Black',Inter,sans-serif;font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:#EFE6D2;background:#1E3A8A;padding:8px 12px}
 .vs{display:flex;flex-direction:column;gap:22px;margin:48px 0 40px}
 .vs .tm{font-family:Anton,Impact,sans-serif;font-size:110px;line-height:.92;text-transform:uppercase;color:#1E3A8A;text-shadow:5px 5px 0 #2ECC71}
@@ -350,14 +351,40 @@ def arka_plan(kind, W, H, seed):
     return f'<svg class="bgart" width="{W}" height="{H}" viewBox="0 0 {W} {H}" aria-hidden="true">{arrow}{body}</svg>'
 
 THEME = {   # bağlama göre atmosfer: arka plan + vurgu rengi (+ varsa organizasyon logosu); marka çekirdeği (mavi-yeşil, retro) sabit
- "sampiyonlar": {"acc": "#0B1F5C", "logo": "sampiyonlar-ligi"},
- "avrupa": {"acc": "#F28C28", "logo": "avrupa-ligi"}, "konferans": {"acc": "#16A34A", "logo": "konferans-ligi"},
- "superlig": {"acc": "#E30A17", "logo": "super-lig"}, "bayram": {"acc": "#1E3A8A"}, "yilbasi": {"acc": "#1E3A8A"}, "anma": {"acc": "#1E3A8A"}, "milli": {"acc": "#E30A17", "logo": "milli-takim"},
+ "sampiyonlar": {"acc": "#0B1F5C", "logo": "sampiyonlar-ligi", "ad": "Şampiyonlar Ligi", "kupa": "kulak"},
+ "avrupa": {"acc": "#F28C28", "logo": "avrupa-ligi", "ad": "Avrupa Ligi", "kupa": "uzun"}, "konferans": {"acc": "#16A34A", "logo": "konferans-ligi", "ad": "Konferans Ligi", "kupa": "ince"},
+ "superlig": {"acc": "#E30A17", "logo": "super-lig", "ad": "Süper Lig", "kupa": "yildiz"}, "bayram": {"acc": "#1E3A8A"}, "yilbasi": {"acc": "#1E3A8A"}, "anma": {"acc": "#1E3A8A"}, "milli": {"acc": "#E30A17", "logo": "milli-takim", "ad": "Milli Takım"},
 }
 LEAGUE_LOGO = [("premier lig", "premier-league"), ("premier league", "premier-league"), ("la liga", "la-liga"), ("laliga", "la-liga"),
  ("serie a", "serie-a"), ("bundesliga", "bundesliga"), ("ligue 1", "ligue-1"), ("eredivisie", "eredivisie"), ("liga portugal", "primeira-liga"),
  ("uluslar ligi", "uluslar-ligi"), ("nations league", "uluslar-ligi"), ("fa cup", "fa-cup"), ("championship", "championship"), ("mls", "mls"),
  ("nba", "nba"), ("formula 1", "formula-1"), ("f1", "formula-1"), ("motogp", "motogp"), ("esl", "esl"), ("fide", "fide")]
+def kupa_svg(kind, W, H, acc):
+    """Organizasyon temasına göre arka planda büyük, soluk, genel bir kupa silueti (çizim; gerçek kupanın birebir kopyası değil)."""
+    k = THEME.get(kind, {}).get("kupa")
+    if not k: return ""
+    w = W * .46; x = W - w - 40; y = H - w - (260 if H > 1500 else 150)
+    if k == "kulak":   # iki büyük kulplu kupa
+        d = (f'<path d="M{w*.28},0 h{w*.44} q0,{w*.62} -{w*.22},{w*.74} q-{w*.22},-{w*.12} -{w*.22},-{w*.74}z"/>'
+             f'<path d="M{w*.28},{w*.08} q-{w*.3},{w*.02} -{w*.26},{w*.3} q{w*.04},{w*.22} {w*.3},{w*.24}" fill="none" stroke-width="{w*.05}"/>'
+             f'<path d="M{w*.72},{w*.08} q{w*.3},{w*.02} {w*.26},{w*.3} q-{w*.04},{w*.22} -{w*.3},{w*.24}" fill="none" stroke-width="{w*.05}"/>')
+    elif k == "uzun":  # uzun gövdeli kupa
+        d = (f'<path d="M{w*.32},0 h{w*.36} l-{w*.04},{w*.5} q-{w*.06},{w*.2} -{w*.14},{w*.24} q-{w*.08},-{w*.04} -{w*.14},-{w*.24}z"/>'
+             f'<rect x="{w*.44}" y="{w*.74}" width="{w*.12}" height="{w*.14}"/>')
+    elif k == "ince":  # ince, uzun kadeh
+        d = (f'<path d="M{w*.36},0 h{w*.28} q0,{w*.5} -{w*.14},{w*.62} q-{w*.14},-{w*.12} -{w*.14},-{w*.62}z"/>'
+             f'<rect x="{w*.47}" y="{w*.62}" width="{w*.06}" height="{w*.26}"/>')
+    else:              # yıldızlı kupa
+        d = (f'<path d="M{w*.26},{w*.06} h{w*.48} q0,{w*.5} -{w*.24},{w*.6} q-{w*.24},-{w*.1} -{w*.24},-{w*.6}z"/>'
+             f'<path d="M{w*.5},{w*.16} l{w*.04},{w*.09} {w*.1},{w*.01} -{w*.075},{w*.065} {w*.025},{w*.1} -{w*.09},-{w*.055} -{w*.09},{w*.055} {w*.025},-{w*.1} -{w*.075},-{w*.065} {w*.1},-{w*.01}z" fill="#EFE6D2"/>'
+             f'<rect x="{w*.45}" y="{w*.66}" width="{w*.1}" height="{w*.22}"/>')
+    base = f'<rect x="{w*.3}" y="{w*.88}" width="{w*.4}" height="{w*.1}" rx="6"/>'
+    return (f'<svg class="bgart" width="{W}" height="{H}" viewBox="0 0 {W} {H}" aria-hidden="true">'
+            f'<g transform="translate({x:.0f},{y:.0f})" fill="{acc}" stroke="{acc}" opacity=".13">{d}{base}</g></svg>')
+
+LEAGUE_AD = {"premier-league": "Premier Lig", "la-liga": "La Liga", "serie-a": "Serie A", "bundesliga": "Bundesliga", "ligue-1": "Ligue 1",
+ "eredivisie": "Eredivisie", "primeira-liga": "Liga Portugal", "uluslar-ligi": "Uluslar Ligi", "fa-cup": "FA Cup", "championship": "Championship",
+ "mls": "MLS", "nba": "NBA", "formula-1": "Formula 1", "motogp": "MotoGP", "esl": "ESL", "fide": "FIDE"}
 def comp_logo(kind):
     t = THEME.get(kind, {}); f = t.get("logo")
     if not f: return ""
@@ -402,6 +429,8 @@ def _slug(t):
     tr = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
     return re.sub(r"[^a-z0-9]+", "-", t.translate(tr).lower()).strip("-")
 LOGO_ALIAS = {
+ "H. Beer-Sheva": "hapoel-beer-sheva", "Hapoel Beer-Sheva": "hapoel-beer-sheva",
+ "Milan": "ac-milan", "Inter": "inter-milan", "Plzen": "fc-viktoria-plzen", "OFI": "ofi-crete",
  "Bayern": "bayern-munich", "Slavia Prag": "sk-slavia-prague", "AEK": "aek-athens", "Barcelona": "fc-barcelona",
  "Man City": "manchester-city", "PSG": "paris-saint-germain", "Man United": "manchester-united", "Leipzig": "rb-leipzig",
  "Napoli": "ssc-napoli", "Club Brugge": "club-brugge-kv", "Roma": "as-roma", "Sporting": "sporting-cp",
@@ -417,11 +446,25 @@ BASKET = {"Rytas": "rytas", "Rytas Vilnius": "rytas", "Efes": "anadolu-efes", "A
  "Kızılyıldız": "kizilyildiz", "Crvena Zvezda": "kizilyildiz", "Kızılyıldız Meridianbet": "kizilyildiz", "Partizan Mozzart Bet": "partizan", "Žalgiris": "zalgiris",
  "Monaco Basket": "monaco-basket", "Maccabi Tel Aviv": "maccabi-tel-aviv", "Virtus": "virtus-bologna", "Virtus Bologna": "virtus-bologna", "ALBA Berlin": "alba-berlin",
  "ASVEL": "asvel", "Olimpia Milano": "olimpia-milano", "EA7 Milano": "olimpia-milano", "Milano": "olimpia-milano", "Darüşşafaka": "darussafaka", "Valencia Basket": "valencia-basket"}
+_LIBC = []
+def _LIB_FILES():
+    if not _LIBC: _LIBC.extend(sorted(f for f in os.listdir(os.path.join(LOGO_DIR, "lib")) if f.endswith(".png")))
+    return _LIBC
 def logo_uri(team, _deep=False):
     s = _slug(team); cands = [LOGO_ALIAS.get(team), s]
     for c in cands:
         if c and os.path.exists(os.path.join(LOGO_DIR, "lib", c + ".png")):
             return "data:image/png;base64," + base64.b64encode(open(os.path.join(LOGO_DIR, "lib", c + ".png"), "rb").read()).decode()
+    # Kütüphanede kısa adla bulanık eşleşme: "Benfica" → sl-benfica, "Juventus" → juventus-fc (en az ek kelimeli dosya; eşitlikte belirsiz → yok)
+    if s and not _deep:
+        tok = set(s.split("-")); best = []
+        for fn in _LIB_FILES():
+            ft = fn[:-4].split("-")
+            if tok <= set(ft):
+                best.append((len(ft) - len(tok), fn))
+        best.sort()
+        if best and (len(best) == 1 or best[0][0] < best[1][0]):
+            return "data:image/png;base64," + base64.b64encode(open(os.path.join(LOGO_DIR, "lib", best[0][1]), "rb").read()).decode()
     # F1 takımları (Ferrari, McLaren, Haas, Alpine, Williams)
     for k in ("ferrari", "mclaren", "haas", "alpine", "williams"):
         if team and k in _slug(team) and os.path.exists(os.path.join(LOGO_DIR, "f1", k + ".svg")):
@@ -470,6 +513,16 @@ def goal_row(m):
             f'<div class="sc{tr}">{esc(m["s"])}</div><div class="tn a">{esc(m["a"])}</div>{badge(m["a"])}</div>'
             + ('' if hs == as_ == "–" else f'<div class="g"><div>{esc(hs)}</div><div>{esc(as_)}</div></div>') + '</div>')
 
+def logolu(metin):
+    """'A – B' satırında her takımın adının önüne kütüphanedeki logosu (toplu skor/program sayfaları da logolu)."""
+    parca = str(metin).split(" – ")
+    if len(parca) != 2: return esc(metin)
+    out = []
+    for p in parca:
+        u = logo_uri(p.strip())
+        out.append((f'<img class="rl" src="{u}" alt="">' if u else '') + esc(p))
+    return ' – '.join(out)
+
 def vs_team(name, fs=None, logo=None):
     st = f' style="font-size:{fs}px"' if fs else ''
     uri = logo_uri(logo or name or "")   # logo: sporcu/milli için bayrak vb. (home_logo/away_logo)
@@ -504,7 +557,7 @@ def slide_html(sl, i, page, total):
             g += f'<div class="day">{esc(gr["day"])}</div>'
             for r in gr["items"]:
                 x = f'<span class="x">{esc(r[2])}</span>' if len(r) > 2 and r[2] else ''
-                g += f'<div class="c"><span class="t">{esc(r[0])}</span><span class="n">{esc(r[1])}</span>{x}</div>'
+                g += f'<div class="c"><span class="t">{esc(r[0])}</span><span class="n">{logolu(r[1])}</span>{x}</div>'
         body = f'<h2>{esc(sl.get("title"))}</h2><div>{g}</div>' + points(sl.get("points"))
     elif t == "spotlight":
         body = (f'<div class="lbl" style="--c:{col(sl.get("comp"))}">{esc(sl.get("comp"))}</div>'
@@ -606,6 +659,8 @@ def slide_html(sl, i, page, total):
         sp = spor_tahmin(sl)
         bgk = sp if sp != "futbol" else BG_KINDS[(sum(map(ord, sl.get("name") or str(i))) + i) % 3]
     th = THEME.get(bgk, {}); acc = th.get("acc")
+    if th.get("ad") and not sl.get("tag_sabit"):   # sağ üst etiket: organizasyonun adı ("Gece", "Sonuç" gibi genel etiketler değil)
+        tag = f'<span class="tag">{esc(th["ad"])}</span>'
     if acc and kicker:
         kicker = kicker.replace('<div class="kicker">', f'<div class="kicker" style="background:{acc};box-shadow:5px 5px 0 #1E3A8A">', 1)
     accbar = (f'<div class="accbar" style="top:{(150 if tall else 0)+30}px;background:{acc}"></div>'
@@ -618,8 +673,10 @@ def slide_html(sl, i, page, total):
                 fp = os.path.join(LOGO_DIR, "comp", fn + ".svg")
                 if os.path.exists(fp):
                     clogo = '<img class="cmpl" src="data:image/svg+xml;base64,' + base64.b64encode(open(fp, "rb").read()).decode() + '" alt="">'
+                if not sl.get("tag_sabit"):
+                    tag = f'<span class="tag">{esc(LEAGUE_AD.get(fn, key.title()))}</span>'
                 break
-    stripes = accbar + arka_plan(bgk, W, H, (sl.get("name") or "") + str(i)) + (f'<div class="stripes" style="top:{150 if tall else 0}px"></div>'
+    stripes = accbar + arka_plan(bgk, W, H, (sl.get("name") or "") + str(i)) + (kupa_svg(bgk, W, H, acc) if acc else "") + (f'<div class="stripes" style="top:{150 if tall else 0}px"></div>'
                f'<div class="stripes" style="bottom:{150 if tall else 0}px"></div>')
     doc = (f'<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>{css}</style></head><body>{stripes}'
            f'<div class="wrap{" st" if tall else ""}"><div class="hd">{MARK.format(s=54, id=i)}<span class="brand">FORKAS ARENA</span>{tag}{clogo}</div>'

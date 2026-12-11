@@ -85,3 +85,8 @@ Kart **3 saniyede anlaşılmalı** ve kaydırırken durdurmalı. Okur bağlamı 
 - ÖZEL GÜNLER (10 Aralık 2026): Resmi tatil/bayram/önemli anma günlerinde günün ilk dakikalarında özel post + hikâye, ONAYSIZ (gorevler/ozel-gun.md, config/ozel-gunler.json). Önemsiz günlerde çıkılmaz. type "ozel"; temalar: milli (kırmızı dalga), bayram (geometrik yıldız motifi), yilbasi (skorbord ampulleri + kenarda konfeti), anma (sade çift çerçeve, gölgesiz başlık). Genel kurallar aynen geçerli.
 - Günün Menüsü: hafta sonu ve resmi tatillerde 12:00, diğer günler 10:00.
 - SİLME: Windsor.ai Instagram medyası silemiyor (instagram_manage_contents izni yok). Hatalı paylaşım Buğra tarafından Instagram uygulamasından silinir; düzeltilmiş sürüm yeni yoldan (v2) yayınlanır.
+
+## OTOMATİK MOD VE TASARIM DÜSTURU (11 Aralık 2026)
+- Seçim/format/yayın Claude'da: gorevler/_otomatik.md (öncelikler, post–hikâye tablosu, anında yayın, Buğra'nın seçim geçmişinden çıkan tercihler).
+- Logo her yerde, toplu skor satırları dahil. Sağ üst etiket organizasyon adı ("Gece" gibi genel etiket yok). Organizasyon temasında soluk kupa silueti.
+- Her paylaşım konuya özel; marka çekirdeği (retro mavi-yeşil) sabit. Haber fotoğrafı ve kişi fotoğrafı kullanılmaz (telif + kişi görüntüsü).

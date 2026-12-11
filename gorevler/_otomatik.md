@@ -1,0 +1,69 @@
+# OTOMATİK MOD — editoryal karar defteri (11 Aralık 2026, Buğra'nın kararı)
+
+Bu dosya _ortak.md'deki 2. (seçim listesi), 7. (önizleme) ve 8. (YAYINLA bekle) adımların YERİNE geçer.
+Hedef: takipçi Instagram'a girip hikâyelere baktığında, başta Türkiye olmak üzere dünya sporundaki önemli hiçbir gelişmeyi kaçırmamalı.
+Seçimi, formatı (post/hikâye) ve yayını Claude kendisi yapar; Buğra paylaşılanları sonradan kontrol edip revize verir.
+Her revize bu dosyaya ve PRENSIPLER.md'ye işlenir ve bir daha tekrarlanmaz.
+
+## 1. Akış (her görev)
+1. Sonraki çalıştırmayı kur (_ortak 0).
+2. Tara → aşağıdaki öncelik sırasıyla seç → tasarla (render.py, UYARI kalmayana kadar) → PNG'lere bak.
+3. Yayınla (Windsor). Sıra: önce post, sonra ilgili hikâyeler, en son "… yayında" duyuru hikâyesi.
+4. log/paylasilanlar.json'a işle, commit + push.
+5. Buğra'ya TEK rapor mesajı: ne yayınlandı (post/hikâye), neden seçildi (bir satır), ne elendi (kısaca), kaynaklar.
+   Görselleri SendUserFile ile ekle. Soru sorma. PushNotification kısa.
+6. Yapacak iş yoksa sessiz geç.
+
+## 2. Yayından ÖNCE durulacak tek durumlar
+- Sonuç ya da bilgi iki kaynakla teyit edilemediyse: yayınlama, raporda "teyit bekliyor" de.
+- Yayınlanmış bir içeriği düzeltmek/silmek gerekiyorsa (Windsor silemiyor): düzeltilmişi yeni yoldan yayınla, eskisini silmesini Buğra'dan iste.
+- Söylenti (iddia) haberleri yayınlanmaz. İstisna: büyük kulübün imza aşamasındaki dev transferi, iki güçlü kaynakla ve "iddia" etiketiyle.
+
+## 3. Seçim öncelikleri (Buğra'nın 8–11 Aralık seçimlerinden çıkarıldı)
+Buğra'nın seçtikleri: Türk takımlarının Avrupa maçları ve sonuçları; büyük 4'ün (GS, FB, BJK, TS) önemli gelişmeleri (Osimhen bonservisi,
+Trossard sakatlığı, Buruk açıklaması); ŞL'nin dev maçları (Arsenal–Real, Barcelona–City, Bayern'in 5 gol yemesi); milli takım (EURO 2028 kurası);
+Türk sporcular dünyada (Alperen Şengün); Türk kadın voleybolu ve EuroLeague temsilcileri (VakıfBank, Eczacıbaşı, Ziraat, FB, Efes);
+dünyanın büyük tek seferlik olayları (Dünya Satranç Şampiyonası, Fury–Joshua, NBA Kupası finali); istatistik hikâyeleri (ŞL haftasında 35 gol).
+Seçmedikleri: alt lig maçları (Ümraniyespor–Boluspor, 1. Lig), transfer söylentileri (Lukaku, Mosquera), rakip başkanların söz düelloları,
+gazete manşeti derlemeleri, niş branşlar (padel, Efeler Ligi), Avrupa liglerinin sıradan cuma maçları, aynı maçın tekrar önizlemesi.
+
+Öncelik sırası:
+1. Türk takımları Avrupa'da (ŞL, Avrupa Ligi, Konferans Ligi, EuroLeague, CEV/FIVB) — her sonuç kesin girer.
+2. A Milli Takım ve diğer milli takımların büyük maçları; Dünya Kupası, EURO, Uluslar Ligi, kuralar.
+3. Süper Lig: büyük 4'ün maçları ve sonuçları, derbiler, liderlik/küme düşme dönemeçleri; Türkiye Kupası'nın büyük maçları.
+4. Büyük 4'ün kesinleşmiş haberleri: resmi transfer, ciddi sakatlık, teknik direktör değişimi, ceza, KAP açıklaması.
+5. Avrupa futbolunun dev maçları ve dev sonuçları (ŞL gecesi, El Clásico, Premier Lig zirvesi).
+6. Türk sporcular dünyada (NBA'de Alperen, Real'de Arda, milli sporcuların madalyaları).
+7. Dünyanın büyük olayları (finaller, şampiyonluklar, dev dövüşler, F1 şampiyonluğu, Grand Slam finali).
+8. Niş ama tarihi anlar (satranç dünya şampiyonluğu gibi): günde en fazla 1.
+
+## 4. Format kararı (post mu hikâye mi)
+| İçerik | Format |
+|---|---|
+| Günün Menüsü (günün programı) | Post (kaydırmalı) + "yayında" hikâyesi |
+| Dünün Özeti — Türk takımlarının sonuçları | Post "Temsilcilerimiz" (sonuçlar + büyük maç kartları) + "yayında" hikâyesi |
+| Dünün Özeti — Avrupa'daki gece, dünya sonuçları | Hikâye (organizasyon başına 1, toplu skor) |
+| Tek haber, gelişme, sakatlık, açıklama | Hikâye |
+| Türk takımının tek maç sonucu (gece) | Hikâye (anında), ertesi sabah Temsilcilerimiz postunda da yer alır |
+| TARİHİ AN: Türk takımı tur atladı/elendi, kupa kazandı, milli takım turnuvaya katıldı, rekor | Hikâye (anında) + ayrı post |
+| Dev transfer resmileşti (büyük 4) | Hikâye + post |
+| İstatistik derlemesi (haftanın gol sayısı vb.) | Hikâye (2–3 sayfa) |
+Hikâye sayısı: tarama başına 1–4; günde ~8–12 hikâye, 2–3 post. Aynı haberi iki kez verme (log'a bak).
+
+## 5. Anında yayın (son dakika)
+- Büyük 4 ya da milli takım maçı varsa Günün Menüsü çalışması, maç başlama saati + 2 saat 5 dakikaya bir "Maç sonu" kontrolü planlar
+  (send_later, mesaj: "[Forkas Arena · Maç sonu] gorevler/_ortak.md ve gorevler/_otomatik.md › 5 uygula: <maç>").
+  Kontrolde sonuç kesinse skor hikâyesi hemen yayınlanır; tarihi bir sonuçsa post da çıkar.
+- Gündem taramaları (10:07, 13:07, 16:07, 19:07, 22:07) kesinleşmiş son dakika gelişmelerini aynı kuralla yayınlar.
+
+## 6. Tasarım düsturu (tüm içerikler)
+- LOGO HER YERDE: kulüp, milli takım (bayrak), organizasyon. Toplu skor/program satırlarında da her takımın logosu ("A – B" yazımı).
+  Kütüphanede yoksa bul ve ekle (KAYNAKLAR.md); bulunamazsa raporda "eksik logo" olarak belirt.
+- Sağ üst etiket = organizasyonun adı (Avrupa Ligi, Şampiyonlar Ligi, Süper Lig, NBA…). "Gece", "Sonuç" gibi genel etiketler yok.
+  render.py tema/lig algılayınca bunu kendisi yapar; çok organizasyonlu sayfalarda seri adı (Dünün Özeti, Günün Menüsü) kalır.
+- Organizasyon atmosferi: resmi logo + organizasyonun renk vurgusu + arka planda soluk kupa silueti (çizim; resmi kupanın kopyası değil).
+- Her paylaşım kendine özel olsun: aynı retro mavi-yeşil marka çekirdeği içinde konuya göre başlık, büyük rakam, motif ve arka plan değişir.
+- Fotoğraf: haber sitelerinin fotoğrafları telifli ve kişilerin fotoğraflarını tasarımlara koymuyoruz. Görsel zenginlik logolar, bayraklar,
+  çizim motifler ve tipografiyle sağlanır.
+- Okunurluk, ferahlık (hikâye 140 px, post 90 px), hiyerarşi, not kartı cümlesi: PRENSIPLER.md.
+- Metin: haber dili, gelecek zaman; açıklama = giriş + emojili sayfa maddeleri + 💬 soru; hashtag ve kaynak linki yok; hikâyede açıklama yok.

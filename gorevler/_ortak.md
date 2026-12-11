@@ -1,5 +1,7 @@
 # Ortak kurallar (tüm Forkas Arena görevleri)
 
+**OTOMATİK MOD (11 Aralık 2026): seçim, format ve yayın kararlarını gorevler/_otomatik.md belirler; aşağıdaki 2, 7 ve 8. adımlar yalnızca Buğra açıkça liste/onay isterse uygulanır.**
+
 Bu görevler Buğra ile olan TEK konuşmada çalışır (send_later hatırlatmalarıyla). Kullanıcıyla Türkçe konuş.
 
 0. **Önce bir sonraki çalıştırmayı kur.** Görev dosyasındaki "Sonraki çalıştırma" kuralına göre `send_later` ile bir sonraki hatırlatmayı planla (Europe/Istanbul saatiyle, `at` alanında `YYYY-MM-DDTHH:MM:00[Europe/Istanbul]`). Mesaj metni: görev dosyasının en üstündeki "Hatırlatma metni". Bu adım atlanırsa zincir kopar.
