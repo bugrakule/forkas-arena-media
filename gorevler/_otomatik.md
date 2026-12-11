@@ -3,15 +3,20 @@
 Bu dosya _ortak.md'deki 2. (seçim listesi), 7. (önizleme) ve 8. (YAYINLA bekle) adımların YERİNE geçer.
 Hedef: takipçi Instagram'a girip hikâyelere baktığında, başta Türkiye olmak üzere dünya sporundaki önemli hiçbir gelişmeyi kaçırmamalı.
 Seçimi, formatı (post/hikâye) ve yayını Claude kendisi yapar; Buğra paylaşılanları sonradan kontrol edip revize verir.
-Her revize bu dosyaya ve PRENSIPLER.md'ye işlenir ve bir daha tekrarlanmaz.
+Her revize bu dosyaya ve PRENSIPLER.md'ye işlenir ve bir daha tekrarlanmaz. Buğra'nın sonradan yaptığı her yorum kalıcı düsturdur.
 
 ## 1. Akış (her görev)
 1. Sonraki çalıştırmayı kur (_ortak 0).
 2. Tara → aşağıdaki öncelik sırasıyla seç → tasarla (render.py, UYARI kalmayana kadar) → PNG'lere bak.
 3. Yayınla (Windsor). Sıra: önce post, sonra ilgili hikâyeler, en son "… yayında" duyuru hikâyesi.
 4. log/paylasilanlar.json'a işle, commit + push.
-5. Buğra'ya TEK rapor mesajı: ne yayınlandı (post/hikâye), neden seçildi (bir satır), ne elendi (kısaca), kaynaklar.
-   Görselleri SendUserFile ile ekle. Soru sorma. PushNotification kısa.
+5. Bitince Buğra'ya KISA ÖZET (Buğra'nın istediği biçim, 11 Aralık):
+   "Saat 10:07 gündemini taradım. 5 haber buldum, 2'sini attım:
+    • Post: <başlık>
+    • Hikâye: <başlık>"
+   (Reel atıldıysa "Reel: <başlık>".) Elenenler yalnızca sayı olarak; gerekirse tek satır neden. Uzun açıklama, görsel yığını, soru yok.
+   Aynı anda PushNotification: özetin tek satırlık hali (ör. "10:07 gündem: 5 haber, 2 paylaşım — 1 post, 1 hikâye").
+   Kaynaklar özetin altında kısa bir satır.
 6. Yapacak iş yoksa sessiz geç.
 
 ## 2. Yayından ÖNCE durulacak tek durumlar
@@ -60,7 +65,9 @@ Temel ölçüt (Buğra, 11 Aralık): KALICI, üzerine yorum yapılacak, profilde
 | Ciddi transfer iddiası | Hikâye ("iddia" etiketli) |
 | Alt ligde şampiyonluk / üst lige çıkma / küme düşme | Hikâye; Süper Lig'e çıkış ya da tarihi düşüşte post da |
 | İstatistik derlemesi (haftanın gol sayısı vb.) | Hikâye (2–3 sayfa) |
-Hikâye sayısı: tarama başına 1–4; günde ~8–12 hikâye, 2–3 post. Aynı haberi iki kez verme (log'a bak).
+Hikâye sayısı (Buğra, 11 Aralık): kalabalık hikâye YOK. Tarama başına genelde 1–2, en çok 3; günde ~6–8 hikâye, 2–3 post.
+Birden fazla hikâye atılacaksa arka arkaya değil, ~5 dakika arayla at (aynı çalışma içinde bash `sleep 300`; ek planlı görev açma).
+Aynı haberi iki kez verme (log'a bak).
 
 ## 5. Anında yayın (son dakika)
 - Büyük 4 ya da milli takım maçı varsa Günün Menüsü çalışması, maç başlama saati + 2 saat 5 dakikaya bir "Maç sonu" kontrolü planlar
