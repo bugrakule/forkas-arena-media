@@ -1,0 +1,10 @@
+{"slides":[
+ {"name":"01-corum-amed","type":"story","sport":"futbol","tag":"Süper Lig","kicker":"Süper Lig · 15. hafta","title":"Amedspor'dan gol şov",
+  "comp":"Çorum · 11 Aralık","home":"Çorum FK","away":"Amedspor","away_logo":"Amed SK","score":"0-4",
+  "home_goals":[],"away_goals":["Çağlar Söyüncü 18' (k.k.)","Orban 39', 51'","Ballet 63'"],
+  "text":"Amedspor, puanını 30'a çıkarıp 3. sıraya yükseldi.","source":"Milliyet, Hürriyet, Amed TV"},
+ {"name":"02-dubai-bjk","type":"story","sport":"basketbol","tag":"EuroLeague","kicker":"EuroLeague · 16. hafta","title":"Dubai'de ağır yenilgi",
+  "comp":"Dubai · 11 Aralık","home":"Dubai Basketbol","away":"Beşiktaş Fuzul","score":"103-82",
+  "periods":[["1.Ç","25","16"],["2.Ç","25","19"],["3.Ç","27","23"],["4.Ç","26","24"]],
+  "text":"Beşiktaş, üst üste 4. yenilgisini aldı.","source":"Hürriyet, NTV Spor, A Spor"}
+]}
