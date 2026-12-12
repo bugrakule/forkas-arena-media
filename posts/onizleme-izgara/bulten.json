@@ -1,4 +1,87 @@
-{"kose":"bulten","pages":[
-{"type":"cover","roma_tarih":"XIII · XII · MMXXVI","title":"ARENA BÜLTEN","home":"Eyüpspor","away":"Galatasaray","score":"0-4","away_goals":["Batrakov 17'","Eren 32'","Sara 34'","Nhaga 83'"],"comp":"DÜN GECE · SÜPER LİG","today":"19.00 · Fenerbahçe – Trabzonspor","source":"Hürriyet, Fanatik, HT Spor"},
-{"type":"results","roma_tarih":"XII · XII · MMXXVI","title":"DÜN GECE","sub":"SONUÇLAR","groups":[{"comp":"SÜPER LİG","rows":[["Eyüpspor","0-4","Galatasaray"],["Alanyaspor","1-2","Samsunspor"],["Erzurumspor","0-1","Kasımpaşa"]]},{"comp":"PREMİER LİG","rows":[["Manchester City","3-3","Chelsea"],["Liverpool","0-0","Leeds United"]]}],"source":"Hürriyet, Fanatik, ESPN, NBC Sports"},
-{"type":"program","roma_tarih":"XIII · XII · MMXXVI","title":"BUGÜN","sub":"SÜPER LİG · 15. HAFTA","rows":[["16.00","Göztepe","Konyaspor","beIN SPORTS MAX 1"],["19.00","Fenerbahçe","Trabzonspor","beIN SPORTS 1 · Chobani Stadyumu"]],"source":"TFF, beIN SPORTS"}]}
+{
+ "kose": "bulten",
+ "pages": [
+  {
+   "type": "cover",
+   "roma_tarih": "XIII · XII · MMXXVI",
+   "title": "Arena Bülten",
+   "home": "Eyüpspor",
+   "away": "Galatasaray",
+   "score": "0-4",
+   "away_goals": [
+    "Batrakov 17'",
+    "Eren 32'",
+    "Sara 34'",
+    "Nhaga 83'"
+   ],
+   "comp": "Dün gece · Süper Lig",
+   "today": "19.00 · Fenerbahçe – Trabzonspor",
+   "source": "Hürriyet, Fanatik, HT Spor"
+  },
+  {
+   "type": "results",
+   "roma_tarih": "XII · XII · MMXXVI",
+   "title": "Dün Gece",
+   "groups": [
+    {
+     "comp": "SÜPER LİG",
+     "rows": [
+      [
+       "Eyüpspor",
+       "0-4",
+       "Galatasaray"
+      ],
+      [
+       "Alanyaspor",
+       "1-2",
+       "Samsunspor"
+      ],
+      [
+       "Erzurumspor",
+       "0-1",
+       "Kasımpaşa"
+      ]
+     ]
+    },
+    {
+     "comp": "PREMİER LİG",
+     "rows": [
+      [
+       "Manchester City",
+       "3-3",
+       "Chelsea"
+      ],
+      [
+       "Liverpool",
+       "0-0",
+       "Leeds United"
+      ]
+     ]
+    }
+   ],
+   "source": "Hürriyet, Fanatik, ESPN, NBC Sports",
+   "k2": "Süper Lig ve Premier Lig sonuçları"
+  },
+  {
+   "type": "program",
+   "roma_tarih": "XIII · XII · MMXXVI",
+   "title": "Bugün",
+   "rows": [
+    [
+     "16.00",
+     "Göztepe",
+     "Konyaspor",
+     "beIN SPORTS MAX 1"
+    ],
+    [
+     "19.00",
+     "Fenerbahçe",
+     "Trabzonspor",
+     "beIN SPORTS 1 · Chobani Stadyumu"
+    ]
+   ],
+   "source": "TFF, beIN SPORTS",
+   "k2": "Süper Lig · 15. hafta"
+  }
+ ]
+}
