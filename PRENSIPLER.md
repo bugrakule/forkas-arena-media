@@ -1,5 +1,11 @@
 # Forkas Arena – çekirdek prensipler (bağlayıcı)
 
+**ANA KURAL (Buğra, 13 Ara 2026):** Genel tasarım kuralları = docs/marka-sistemi.md (kreatif yönlendirme). Renkler #173B82 · #22C66B · #FFFFFF · #F4EBD6 · #101B2B.
+- Her içerik için BAĞIMSIZ art direction: önceki tasarımı/şablonu otomatik kopyalama; tasarımlar arasında görsel çeşitlilik, marka bütünlüğü korunur.
+- İlk taslakta bile sıradan Canva şablonu, yapay zekâ posteri, gereksiz dekoratif efekt yok. Hedef: profesyonel spor medya markasının yayınlayacağı seviye.
+- Fotoğraf: yalnız serbest lisanslı arşiv (Wikimedia Commons vb.); kaynak satırında fotoğrafçı + lisans (ör. "Fotoğraf: X / Wikimedia Commons, CC BY-SA 4.0"). Haber sitesi/ajans fotoğrafı yok, sahte/üretilmiş fotoğraf yok.
+- Aşağıdaki eski tasarım maddeleri marka-sistemi.md ile çelişirse marka-sistemi.md geçerlidir. Köşe sistemi (izgara) ve otomasyon tasarımlar Buğra'nın onayıyla yeniden açılana kadar DURAKLATILDI.
+
 Ölçüler, şablon ve slayt türü ayrıntıları: docs/tasarim-ayrinti.md — yalnız yeni şablon/tasarım sorunu olduğunda oku.
 
 ## İçerik
