@@ -17,7 +17,7 @@
 11. Açıklama (post + Reels): 1–2 cümle giriş → her sayfa için emojili madde + tek satır özet → 💬 tek soru. Hashtag yok, kaynak linki yok. Hikâyede açıklama yok.
 
 ## Tasarım
-Tek referans: docs/marka-sistemi.md. Eski tasarım kuralları kaldırıldı (13 Ara; arşiv: docs/arsiv/eski-tasarim/).
+GÜNCEL SON HÂL (Buğra, 13 Ara 01:10): docs/onayli-tasarimlar/ — Bülten mavi retro, Dev Ekran İsviçre stili, Perde Arkası Art Deco (+ Canva Perde Arkası), hikâyeler retro. Üreticiler: pipeline/izgara.py, pipeline/render.py. docs/marka-sistemi.md genel yönlendirme olarak kalır; onaylı görsellerle çelişirse onaylı görseller geçerlidir.
 
 ## Yayın
 - Revize görsel yeni yoldan (v2) yayınlanır (CDN önbelleği). Windsor silemez; hatalıyı Buğra siler.
