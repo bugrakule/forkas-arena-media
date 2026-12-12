@@ -1,0 +1,64 @@
+{
+ "slides": [
+  {
+   "name": "h3-iddia",
+   "type": "story",
+   "sport": "futbol",
+   "tag": "İddia",
+   "tag_sabit": true,
+   "kicker": "İddia · Transfer",
+   "logo_team": "Fenerbahçe",
+   "title": "McTominay için yarış",
+   "text": "Fenerbahçe ve Trabzonspor'un McTominay'ı istediği iddia edildi.",
+   "info": [
+    [
+     "Durum",
+     "Resmî açıklama yok"
+    ]
+   ],
+   "source": "T24"
+  },
+  {
+   "name": "h4-istatistik",
+   "type": "story",
+   "sport": "futbol",
+   "tag": "Süper Lig",
+   "kicker": "Süper Lig · 15. hafta",
+   "logo_team": "Alanyaspor",
+   "title": "Galibiyet hasreti",
+   "number": "9",
+   "label": "MAÇ",
+   "text": "Alanyaspor 9 lig maçıdır kazanamıyor.",
+   "source": "Hürriyet, Yeniçağ"
+  },
+  {
+   "name": "h5-mac-gunu",
+   "type": "story",
+   "sport": "futbol",
+   "tag": "Süper Lig",
+   "kicker": "Bugün · 19.00 · beIN SPORTS 1",
+   "title": "Kadıköy'de derbi",
+   "home": "Fenerbahçe",
+   "away": "Trabzonspor",
+   "text": "Derbiyi Abdullah Buğra Taşkınsoy yönetecek.",
+   "source": "TFF, beIN SPORTS"
+  },
+  {
+   "name": "h6-bulten-yayinda",
+   "type": "story",
+   "sport": "futbol",
+   "tag": "Arena Bülten",
+   "tag_sabit": true,
+   "kicker": "Arena Bülten · 13 Aralık",
+   "title": "Arena Bülten yayında",
+   "text": "Dünün sonuçları ve bugünün maçları profilde.",
+   "points": [
+    "0-4 · Eyüpspor – Galatasaray",
+    "1-2 · Alanyaspor – Samsunspor",
+    "0-0 · Liverpool – Leeds United",
+    "19.00 · Fenerbahçe – Trabzonspor"
+   ],
+   "source": ""
+  }
+ ]
+}
