@@ -4,10 +4,14 @@ _ortak.md'nin onaylı mod adımlarının yerine geçer (onaylı mod: docs/onayli
 Claude seçer, formatı belirler, yayınlar; Buğra sonradan revize eder. Buğra'nın her yorumu kalıcı düsturdur → bu dosya + PRENSIPLER.md + hafıza.
 Hedef: takipçi, başta Türkiye, dünya sporundaki önemli hiçbir gelişmeyi kaçırmaz. Tam eski metin: docs/arsiv/_otomatik-2026-12-12.md.
 
+## 0. Profil ızgarası (Buğra, 12 Ara) — docs/izgara-plani.md
+Her gün TAM 3 post, hep bu sırayla: 10:00 ARENA BÜLTEN (mavi) → 13:00 DEV EKRAN (beyaz) → 19:00 PERDE ARKASI (yeşil). Bunların dışında POST YOK; her şey hikâye.
+Köşe adları, renkleri ve kapak düzeni değişmez. Sabitleme yok. Bir gün eksik kalırsa ızgara kayar: köşe ne olursa olsun çıkar (maç yoksa Bülten "bugün maç yok + haftanın takvimi").
+
 ## 1. Akış (her görev)
 1. Sonraki çalıştırmayı kur (_ortak 0).
 2. Tara → §3 ile seç → render.py (UYARI kalmayana kadar) → PNG'lere bak.
-3. Yayın sırası: post → ilgili hikâyeler → "… yayında" duyuru hikâyesi. Birden çok hikâye ~5 dk arayla (bash `sleep 300`).
+3. Yayın sırası: post → ilgili hikâyeler → "… yayında" duyuru hikâyesi. POSTLAR YALNIZCA 3 KÖŞE (aşağıda §0). Birden çok hikâye ~5 dk arayla (bash `sleep 300`).
 4. log'a işle, commit + push.
 5. Rapor: sohbette maddeli liste (her paylaşım bir madde: tür + başlık; elenenler tek madde; kaynaklar son satır) + HER ÇALIŞMADA tek başına anlaşılır PushNotification (<200 karakter).
    Örnek: "Forkas · 13:07 Gündem: 6 haber tarandı, 2 paylaşım. Hikâye: X. Post: Y" · "Forkas · 16:07 Gündem: kayda değer haber yok, paylaşım yapılmadı"
@@ -39,23 +43,22 @@ Alınmaz (sıradan halleri): alt lig maçları, sıradan transfer söylentileri,
 Kalıcı, yorum çekecek, profilde durması gereken → POST. Hızlı bilgilendirme → HİKÂYE. Çok önemli → önce anında hikâye, ardından post.
 | İçerik | Format |
 |---|---|
-| Günün Menüsü | Kaydırmalı post + "yayında" hikâyesi |
-| Dünün Özeti (HER GÜN, 12 Ara Buğra kararı) | Her sabah MUTLAKA kaydırmalı post: kapak + Türk temsilcileri + öne çıkan dünya sonuçları/olayları + "yayında" hikâyesi. Gece hikâye olarak atılan sonuçlar da posta girer; hikâye postun yerine geçmez. Çok büyük tek olaylar ayrıca hikâye (en fazla 2). |
-| Tek haber, sakatlık, açıklama | Hikâye |
-| Türk takımının tek maç sonucu (gece) | Anında hikâye; ertesi sabah Dünün Özeti postunda da |
-| Tarihi an (tur atlama/elenme, kupa, turnuvaya katılım, rekor) | Hikâye + ayrı post |
-| Büyük 4'te dev transfer resmileşti | Hikâye + post |
-| Büyük kriz / ses getiren açıklama | Hikâye; tartışma sürecek ve yorum çekecekse post da |
+| Arena Bülten (dün + bugün) | Post 10:00 + "yayında" hikâyesi |
+| Dev Ekran (günün rakamı) | Post 13:00 |
+| Perde Arkası (bilgi/tarih) | Post 19:00 |
+| Tek haber, sakatlık, açıklama, kriz | Hikâye |
+| Maç sonucu (Türk takımı, büyük 4, milli, dev maç) | Anında hikâye; ertesi sabah Arena Bülten'de |
+| Tarihi an (tur, kupa, rekor, dev transfer resmileşti) | Hikâye (gerekirse 2 sayfa); ertesi sabah Bülten kapağı adayı |
 | Ciddi transfer iddiası | "iddia" etiketli hikâye |
-| Alt ligde şampiyonluk / çıkma / düşme | Hikâye; Süper Lig'e çıkış ya da tarihi düşüşte post da |
-| İstatistik derlemesi | Hikâye (2–3 sayfa) |
+| İstatistik derlemesi | Hikâye (2–3 sayfa) ya da ertesi günün Dev Ekran'ı |
+| Özel gün (resmi tatil, bayram, anma) | Hikâye (00:01); o günün Perde Arkası konuyla bağlanabilir |
 Hikâye sayısı: tarama başına genelde 1–2, en çok 3; günde ~6–8 hikâye, 2–3 post. Aynı haberi iki kez verme (log'un son kayıtlarına bak).
 
 ## 5. Anında yayın (son dakika)
-- Büyük 4 ya da milli takım maçı varsa Günün Menüsü çalışması, başlama + 2 sa 5 dk'ya "Maç sonu" kontrolü planlar
+- Büyük 4 ya da milli takım maçı varsa Arena Bülten çalışması, başlama + 2 sa 5 dk'ya "Maç sonu" kontrolü planlar
   (send_later, mesaj: "[Forkas Arena · Maç sonu] gorevler/_ortak.md ve gorevler/_otomatik.md › 5 uygula: <maç>").
   Sonuç kesinse skor hikâyesi hemen yayınlanır; tarihi sonuçta post da çıkar.
-- Gündem taramaları (10:07, 13:07, 16:07, 19:07, 22:07) kesinleşmiş son dakika gelişmelerini aynı kuralla yayınlar.
+- Gündem taramaları (07:07–01:07, 2 saatte bir) kesinleşmiş son dakika gelişmelerini aynı kuralla yayınlar.
 
 ## 6. Tasarım
 PRENSIPLER.md (çekirdek). Ayrıntı gerekiyorsa docs/tasarim-ayrinti.md.

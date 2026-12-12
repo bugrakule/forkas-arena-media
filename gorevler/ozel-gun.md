@@ -10,13 +10,13 @@ Kullanıcı kararı (10 Aralık 2026): Resmi tatil, bayram ve gerçekten önemli
    - Alanlar: `date` (ör. "29 Ekim 2027"), `big` (yıl sayısı, saat vb.) + `big_label` ya da `motif: "yildiz"` (bayram), `title` (kutlama/anma cümlesi), `text` (kurallı tek cümle).
    - Spor sayfası dokunuşu: uygun olduğunda sporla bağ kur (yılbaşı "yeni sezon / ilk düdük", 19 Mayıs gençlik ve spor). Anma günlerinde (anma teması) şaka, spor esprisi, konfeti, yeşil gölge YOK; sade ve saygılı.
    - Siyasi yorum, taraf tutan ifade, gerçek kişi fotoğrafı YOK. Bayramlarda sade, kapsayıcı dil.
-   - Hem post (1080x1350) hem hikâye (format "story") üret.
+   - Yalnızca hikâye (format "story") üret.
 3. Render, UYARI kalmayana kadar düzelt. Dosyalar: posts/<tarih>/ozel-gun/ — yayın için sürüm yolu kullan (raw önbelleği).
 4. Commit + push. Buğra'ya bilgi amaçlı önizleme gönder: "Yarın 00:01'de otomatik yayınlanacak; değiştirmek istersen yaz." (Onay beklenmez.)
 5. send_later ile yayın çalışmasını kur: özel günün kendi `saat`inde (çoğu 00:01; 10 Kasım 09:05), mesaj: "[Forkas Arena · Özel gün YAYIN] gorevler/ozel-gun.md B bölümünü uygula: <tarih>".
 
 ## B) Yayın — özel günün saati
 1. Repo'yu çek; Buğra hazırlıktan sonra revize istediyse onu uygula.
-2. create_image_post (post) + açıklama; ardından create_story (hikâye). Açıklama: PRENSIPLER madde 11 yapısı ama kısa — 1-2 cümle + uygun tek emoji; soru zorunlu değil; hashtag/kaynak yok.
+2. YALNIZCA create_story (12 Ara ızgara kararı: günde tam 3 post; özel gün postu atılmaz). O günün Perde Arkası konusu uygunsa güne bağlanır. Açıklama: PRENSIPLER madde 11 yapısı ama kısa — 1-2 cümle + uygun tek emoji; soru zorunlu değil; hashtag/kaynak yok.
 3. log/paylasilanlar.json'a ekle, commit + push. Buğra'ya tek satır bilgi.
 4. Sıradaki "post": true günü bul; onun bir önceki akşamı 21:47 için hazırlık (A) çalışmasını send_later ile kur. Mesaj: "[Forkas Arena · Özel gün HAZIRLIK] gorevler/ozel-gun.md A bölümünü uygula: <sıradaki tarih>". Liste biterse yeni yılın resmi tatillerini (Diyanet takvimi) araştırıp config'e ekle, sonra kur.

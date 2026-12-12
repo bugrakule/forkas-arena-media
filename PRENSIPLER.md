@@ -22,7 +22,7 @@
 
 ## Yayın
 - Revize görsel yeni yoldan (v2) yayınlanır (CDN önbelleği). Windsor silemez; hatalıyı Buğra siler.
-- Format, seçim, saatler ve Dünün Özeti'nin her gün post olması: gorevler/_otomatik.md › 4 ve görev dosyaları.
+- Izgara: günde tam 3 post — Arena Bülten (mavi, retro), Dev Ekran (beyaz, İsviçre stili), Perde Arkası (yeşil, Art Deco); gerisi hikâye. Ayrıntı: gorevler/_otomatik.md › 0 ve 4, docs/izgara-plani.md.
 
 ## Yayın öncesi kontrol
 Bağlamsız anlaşılıyor mu · çıplak sayı/gün adsız tarih/kısaltma yok mu · 5 soru + kanal var mı · taşan/kesilen/küçük yazı yok mu · sayfa dengeli mi · kaynak satırı ve ilerleme noktaları var mı.
