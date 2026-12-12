@@ -1,5 +1,7 @@
 # Ortak kurallar (tüm Forkas Arena görevleri)
 
+**DURAKLATILDI (Buğra, 12 Ara 23:28): tasarımlar yeniden çalışılana kadar HİÇBİR yayın yapılmaz. Bir görev tetiklenirse hiçbir şey paylaşma, sonraki çalıştırmayı kurma; Buğra'ya "görevler duraklatıldı" de ve bitir.**
+
 Türkçe konuş. Görevler Buğra ile olan tek sohbette send_later hatırlatmalarıyla çalışır. Seçim, format ve yayın: gorevler/_otomatik.md (otomatik mod). Onaylı mod yalnız Buğra isterse: docs/onayli-mod.md.
 
 **Token düsturu:** Yalnızca görevin gerektirdiği dosya/bölümü oku; tüm repoyu tarama. Uzun çıktıları filtrele (grep/jq/tail). Log'dan yalnız son kayıtları oku. İş bitince /compact öner.
