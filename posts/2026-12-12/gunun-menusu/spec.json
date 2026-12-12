@@ -1,0 +1,84 @@
+{
+ "slides": [
+  {
+   "name": "01-kapak",
+   "type": "cover",
+   "sport": "futbol",
+   "tag": "Günün Menüsü",
+   "kicker": "12 Aralık 2026 · Cumartesi",
+   "title": "Günün Menüsü",
+   "subtitle": "Lider Galatasaray deplasmanda, voleybolda iki temsilcimiz dünya finali için sahada.",
+   "highlights": [
+    [
+     "19.00",
+     "Eyüpspor – Galatasaray"
+    ],
+    [
+     "22.00",
+     "Eczacıbaşı – Bauru"
+    ],
+    [
+     "02.00",
+     "VakıfBank – Osasco"
+    ]
+   ]
+  },
+  {
+   "name": "02-eyup-gs",
+   "type": "spotlight",
+   "sport": "futbol",
+   "tag": "Günün Menüsü",
+   "kicker": "Süper Lig · 15. hafta",
+   "home": "Eyüpspor",
+   "away": "Galatasaray",
+   "info": [
+    [
+     "Saat",
+     "19.00"
+    ],
+    [
+     "Kanal",
+     "beIN SPORTS 1"
+    ],
+    [
+     "Hakem",
+     "Fatih Tokail"
+    ]
+   ],
+   "points": [
+    "Galatasaray 35 puanla lider, Eyüpspor 4 puanla son sırada.",
+    "Osimhen ve Leao sakat, Sanchez cezalı."
+   ],
+   "source": "Fanatik, Haber7, Ajansspor"
+  },
+  {
+   "name": "03-voleybol",
+   "type": "spotlight",
+   "sport": "voleybol",
+   "tag": "Günün Menüsü",
+   "kicker": "Kulüpler Dünya Şampiyonası · Yarı final",
+   "home": "Eczacıbaşı",
+   "away": "Bauru",
+   "info": [
+    [
+     "Saat",
+     "22.00"
+    ],
+    [
+     "Kanal",
+     "HT Spor"
+    ],
+    [
+     "Şehir",
+     "Sao Paulo"
+    ]
+   ],
+   "points": [
+    "İki temsilcimiz de gruplarını set vermeden bitirdi.",
+    "VakıfBank, gece 02.00'de Osasco ile oynayacak.",
+    "İkisi de kazanırsa final Türk finali olacak."
+   ],
+   "source": "Voleybolunsesi, Manşet Haber, Akşam"
+  }
+ ]
+}

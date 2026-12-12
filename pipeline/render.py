@@ -421,7 +421,7 @@ TEAM = {
  "Roma": ("ROM", "#8E1F2F", "#F0BC42"), "Sporting": ("SCP", "#008057", "#FFFFFF"),
  "Villarreal": ("VIL", "#FFE667", "#005187"), "Sabah": ("SAB", "#0B3D91", "#FFFFFF"),
  "Viking": ("VIK", "#003E7E", "#FFFFFF"), "Feyenoord": ("FEY", "#E2001A", "#FFFFFF"),
- "Fenerbahçe": ("FB", "#163962", "#FFED00"), "Ziraat Bankkart": ("ZRT", "#E30A17", "#FFFFFF"), "Montpellier": ("MHSC", "#1F3C88", "#F58220"), "Dubai Basketbol": ("DXB", "#111111", "#FFFFFF"), "Beşiktaş": ("BJK", "#111111", "#FFFFFF"),
+ "Fenerbahçe": ("FB", "#163962", "#FFED00"), "Ziraat Bankkart": ("ZRT", "#E30A17", "#FFFFFF"), "Montpellier": ("MHSC", "#1F3C88", "#F58220"), "Dubai Basketbol": ("DXB", "#111111", "#FFFFFF"), "Eczacıbaşı": ("ECZ", "#F47920", "#FFFFFF"), "VakıfBank": ("VB", "#FFD100", "#111111"), "Bauru": ("BAU", "#C8102E", "#FFFFFF"), "Osasco": ("OSA", "#1D4F91", "#FFFFFF"), "Beşiktaş": ("BJK", "#111111", "#FFFFFF"),
  "Trabzonspor": ("TS", "#7B1D3A", "#6EC1E4"),
 }
 LOGO_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "brand", "logos")
