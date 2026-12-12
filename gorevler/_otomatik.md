@@ -56,6 +56,11 @@ kriz ya da çok önemli bir açıklamaysa HEMEN alınır. Örnekler:
 - Başkan/teknik direktör açıklamaları: sıradan atışmalar değil; ama büyük kriz, ağır suçlama, istifa, federasyonla kavga, çok ses getiren sözler girer.
 - Çok ciddi transfer iddiaları (bkz. 2).
 
+## 3b. Amedspor (Buğra, 12 Aralık)
+- Amedspor için övücü başlık/dil YOK ("gol şov", "farklı geçti", "yükseldi" vurgusu vb.).
+- Amedspor'un kendi maçları için ayrı hikâye/post yapılmaz. Sonuçları yalnızca toplu skor listelerinde, tarafsız biçimde (sadece skor) yer alır.
+- Amedspor bir büyük 4 takımıyla oynuyorsa haber büyük 4 takımı üzerinden kurulur.
+
 ## 4. Format kararı (post mu hikâye mi)
 Temel ölçüt (Buğra, 11 Aralık): KALICI, üzerine yorum yapılacak, profilde durması gereken içerik → POST. HIZLI BİLGİLENDİRME (quick info)
 → HİKÂYE, atılıp geçilir. Çok önemli olaylar ikisine birden: önce anında hikâye, ardından post.
