@@ -1,4 +1,4 @@
-# Instagram ızgara düzeni ve köşeler (Buğra, 12 Ara 2026 — taslak, köşe adı seçimi bekliyor)
+# Instagram ızgara düzeni ve köşeler (Buğra, 12 Ara 2026 — köşe adları seçildi, şablon aşamasında)
 
 Karar: Günün Menüsü + Dünün Özeti tek gönderide birleşir. Her gün TAM 3 gönderi, her sütun ayrı köşe, ayrı renk/tasarım.
 Renkler logodan: mavi, beyaz (açık zemin), yeşil — profilde dikey şeritler gibi durur.
@@ -33,4 +33,5 @@ Renkler logodan: mavi, beyaz (açık zemin), yeşil — profilde dikey şeritler
 ## Kararlar (Buğra, 12 Ara 22:10)
 - Ek postlar: yeni düzende tarihi anlar dahil ek post YOK; yalnız hikâye, ertesi sabah mavi gönderiye girer.
 - Geçiş: şablonlar hazır olana kadar eski düzen sürer (08:47 Dünün Özeti postu + Günün Menüsü postu).
-- Köşe adı üçlüsü: henüz seçilmedi.
+- Köşe adları (KESİN, 12 Ara 22:34): Sol yeşil = PERDE ARKASI · Orta beyaz = DEV EKRAN · Sağ mavi = ARENA BÜLTEN.
+- Kapaklar SABİT format: köşe adı büyük ve hep aynı yerde (üstte, ortalı) + altında köşe alt başlığı; ortada günün ÖZET bilgisi (mavi: tarih + dünün en çarpıcı skoru + bugünün en büyük maçı; beyaz: dev rakam + tek cümle; yeşil: yıl/rakam + tek cümle bilgi). Taslak kod: docs/izgara/kapak-taslak.py
