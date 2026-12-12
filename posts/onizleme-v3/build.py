@@ -8,6 +8,7 @@ from playwright.sync_api import sync_playwright
 NAVY, GREEN, WHITE, CREAM, DARK = "#173B82", "#22C66B", "#FFFFFF", "#F4EBD6", "#101B2B"
 LOGO = "data:image/svg+xml;base64," + base64.b64encode((R / "brand/logo.svg").read_bytes()).decode()
 L = lambda t: RN.logo_uri(t)
+COMP = lambda f, h: f'<img src="data:image/svg+xml;base64,{base64.b64encode((R/"brand/logos/comp"/f).read_bytes()).decode()}" style="height:{h}px;width:auto">'
 GRAIN = ('<svg style="position:absolute;inset:0;pointer-events:none" width="1080" height="1350"><filter id="g">'
          '<feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="4"/>'
          '<feColorMatrix values="0 0 0 0 {c} 0 0 0 0 {c} 0 0 0 0 {c} 0 0 0 {o} 0"/></filter>'
@@ -68,10 +69,10 @@ p2 = page(WHITE, NAVY, f"""
 <div class="a A" style="left:60px;top:132px;font-size:200px;line-height:1;color:{DARK}">DÜN GECE</div>
 <div class="a" style="left:64px;top:356px;font-size:24px;font-weight:600;color:rgba(23,59,130,.6)">12 Aralık 2026, Cumartesi</div>
 <div class="a" style="left:64px;right:64px;top:430px">
- <div style="display:flex;align-items:center;gap:16px;padding-bottom:10px;border-bottom:6px solid {NAVY}"><span class=B style="font-size:40px;letter-spacing:.04em">SÜPER LİG</span></div>
+ <div style="display:flex;align-items:center;gap:16px;padding-bottom:10px;border-bottom:6px solid {NAVY}">{COMP("super-lig.svg",44)}<span class=B style="font-size:40px;letter-spacing:.04em">SÜPER LİG</span></div>
  {rows([("Alanyaspor","1-2","Samsunspor"),("Erzurumspor","0-1","Kasımpaşa")])}
  <div style="height:44px"></div>
- <div style="display:flex;align-items:center;gap:16px;padding-bottom:10px;border-bottom:6px solid {NAVY}"><span class=B style="font-size:40px;letter-spacing:.04em">PREMİER LİG</span></div>
+ <div style="display:flex;align-items:center;gap:16px;padding-bottom:10px;border-bottom:6px solid {NAVY}">{COMP("premier-league.svg",44)}<span class=B style="font-size:40px;letter-spacing:.04em">PREMİER LİG</span></div>
  {rows([("Manchester City","3-3","Chelsea"),("Liverpool","0-0","Leeds United")])}
 </div>
 {foot("Hürriyet, Fanatik, ESPN, NBC Sports", "2/3", NAVY)}""", ("0", ".025"))
@@ -83,7 +84,7 @@ p3 = page(NAVY, WHITE, f"""
 <div class="a" style="left:64px;right:64px;top:150px;display:flex;align-items:center;gap:20px;padding:22px 0;border-top:2px solid rgba(255,255,255,.25);border-bottom:2px solid rgba(255,255,255,.25)">
   <span class=A style="font-size:56px;line-height:1">16.00</span>{crest("Göztepe",52,WHITE)}<span class=B style="font-size:50px;line-height:1">GÖZTEPE – KONYASPOR</span>{crest("Konyaspor",52,WHITE)}
   <span style="margin-left:auto;font-size:20px;font-weight:600;color:rgba(255,255,255,.65)">beIN SPORTS MAX 1</span></div>
-<div class="a B" style="left:64px;top:330px;font-size:44px;color:{GREEN};letter-spacing:.04em">SÜPER LİG · DERBİ</div>
+<div class="a" style="left:64px;top:326px;display:flex;align-items:center;gap:14px"><span style="background:{WHITE};border-radius:8px;padding:6px 8px;display:flex">{COMP("super-lig.svg",40)}</span><span class=B style="font-size:44px;color:{GREEN};letter-spacing:.04em">SÜPER LİG · DERBİ</span></div>
 <div class="a A" style="left:52px;top:376px;font-size:330px;line-height:1;color:{GREEN}">19.00</div>
 <div class="a" style="left:64px;right:64px;top:760px;display:flex;justify-content:space-between;align-items:flex-start">
   <div style="width:420px">{crest("Fenerbahçe",176,WHITE)}<div class=B style="font-size:96px;line-height:1;margin-top:26px">FENERBAHÇE</div></div>
