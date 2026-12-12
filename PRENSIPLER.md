@@ -90,3 +90,5 @@ Kart **3 saniyede anlaşılmalı** ve kaydırırken durdurmalı. Okur bağlamı 
 - Seçim/format/yayın Claude'da: gorevler/_otomatik.md (öncelikler, post–hikâye tablosu, anında yayın, Buğra'nın seçim geçmişinden çıkan tercihler).
 - Logo her yerde, toplu skor satırları dahil. Sağ üst etiket organizasyon adı ("Gece" gibi genel etiket yok). Organizasyon temasında soluk kupa silueti.
 - Her paylaşım konuya özel; marka çekirdeği (retro mavi-yeşil) sabit. Haber fotoğrafı ve kişi fotoğrafı kullanılmaz (telif + kişi görüntüsü).
+
+- Dünün Özeti her sabah kaydırmalı post olarak paylaşılır; yalnız hikâyeyle geçiştirilmez (Buğra, 12 Aralık 2026).

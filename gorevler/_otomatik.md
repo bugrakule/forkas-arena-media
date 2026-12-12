@@ -67,8 +67,8 @@ Temel ölçüt (Buğra, 11 Aralık): KALICI, üzerine yorum yapılacak, profilde
 | İçerik | Format |
 |---|---|
 | Günün Menüsü (günün programı) | Post (kaydırmalı) + "yayında" hikâyesi |
-| Dünün Özeti — Türk takımlarının sonuçları | Post "Temsilcilerimiz" (sonuçlar + büyük maç kartları) + "yayında" hikâyesi |
-| Dünün Özeti — Avrupa'daki gece, dünya sonuçları | Hikâye (organizasyon başına 1, toplu skor) |
+| Dünün Özeti (HER GÜN, 12 Ara Buğra kararı) | Her sabah MUTLAKA kaydırmalı post: kapak + Türk temsilcileri + öne çıkan dünya sonuçları/olayları (Joshua–Fury, NBA Kupası gibi) + "yayında" hikâyesi. Gece hikâye olarak atılan sonuçlar da posta girer; hikâye postun yerine geçmez. |
+| Dünün Özeti — ek hikâyeler | Çok büyük tek olaylar ayrıca hikâye olabilir (en fazla 2) |
 | Tek haber, gelişme, sakatlık, açıklama | Hikâye |
 | Türk takımının tek maç sonucu (gece) | Hikâye (anında), ertesi sabah Temsilcilerimiz postunda da yer alır |
 | TARİHİ AN: Türk takımı tur atladı/elendi, kupa kazandı, milli takım turnuvaya katıldı, rekor | Hikâye (anında) + ayrı post |

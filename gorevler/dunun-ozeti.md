@@ -12,5 +12,5 @@ Sonraki çalıştırma: yarın 08:47.
   4-5. Günün en büyük 1-2 maçı/olayı için detay kartı (`type: story`, `format: post`, number = skor, info = goller/kartlar).
   6. "Gündemden" `list` (rows [etiket, başlık, rakam]).
 - Hikâye: posts/YYYY-MM-DD/duyuru-hikaye/ içinde `story` "Dünün Özeti yayında" (kicker "Dünün Özeti · dünün tarihi", text tek cümle, points = 4 öne çıkan sonuç). Örnek: posts/2026-12-09/duyuru-hikaye/spec.json.
-- Önizleme: görseller + hikâye + açıklama (PRENSIPLER 11: giriş + emojili sayfa maddeleri + soru, hashtag yok) + Kaynaklar. Otomatik modda doğrudan yayın + rapor (_otomatik.md). Format: Türk takımları → "Temsilcilerimiz" post; Avrupa/dünya sonuçları → organizasyon başına hikâye (toplu skor, logolu).
+- Önizleme: görseller + hikâye + açıklama (PRENSIPLER 11: giriş + emojili sayfa maddeleri + soru, hashtag yok) + Kaynaklar. Otomatik modda doğrudan yayın + rapor (_otomatik.md). Format (12 Ara Buğra kararı): Dünün Özeti HER GÜN post olarak çıkar; Türk temsilcileri + dünyadaki büyük sonuçlar aynı carousel'de. Önceden hikâye olarak atılmış olması postu atlamak için sebep değildir. Ek hikâye en fazla 2.
 - Yayın: önce create_carousel_post (image_urls sırayla, caption), sonra create_story (duyuru). Log'a tur "post", seri "Dünün Özeti".
