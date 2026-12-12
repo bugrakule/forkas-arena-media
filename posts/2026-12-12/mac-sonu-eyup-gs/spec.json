@@ -1,0 +1,25 @@
+{
+ "slides": [
+  {
+   "name": "01-eyupspor-galatasaray",
+   "type": "story",
+   "sport": "futbol",
+   "theme": "superlig",
+   "tag": "Süper Lig",
+   "kicker": "15. hafta · Eyüp deplasmanı",
+   "title": "Galatasaray dörtledi",
+   "home": "Eyüpspor",
+   "away": "Galatasaray",
+   "score": "0-4",
+   "home_goals": [],
+   "away_goals": [
+    "Batrakov 17'",
+    "Eren 32'",
+    "Sara 34'",
+    "Nhaga 83'"
+   ],
+   "text": "Galatasaray, 38 puanla liderliğini korudu.",
+   "source": "Hürriyet, Fanatik, HT Spor"
+  }
+ ]
+}
