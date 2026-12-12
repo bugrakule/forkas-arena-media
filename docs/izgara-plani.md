@@ -1,0 +1,31 @@
+# Instagram ızgara düzeni ve köşeler (Buğra, 12 Ara 2026 — taslak, köşe adı seçimi bekliyor)
+
+Karar: Günün Menüsü + Dünün Özeti tek gönderide birleşir. Her gün TAM 3 gönderi, her sütun ayrı köşe, ayrı renk/tasarım.
+Renkler logodan: mavi, beyaz (açık zemin), yeşil — profilde dikey şeritler gibi durur.
+
+## Sütunlar (en yeni gönderi sol üstte; sabah atılan gün sonunda en sağa kayar)
+- Sağ · MAVİ · ~10:00 — dünün sonuçları + bugünün maçları (kaydırmalı). Kapak: dünün en çarpıcı skoru → dünün sonuçları → bugünün maçları ve saatleri.
+- Orta · BEYAZ/açık zemin · ~13:00 — tek dev rakam + altında tek cümle (istatistik). En sade; kaydedilip paylaşılmaya uygun.
+- Sol · YEŞİL · ~19:00 — bilgi/tarih/hikâye ("biliyor muydun?"). Maç sonucuna bağlı değil; önceden hazırlanıp sıraya konabilir.
+
+## Izgara kuralları
+1. Her gün tam 3 gönderi, hep aynı sıra (mavi → beyaz → yeşil). Eksik gün ızgarayı kaydırır. Maç yoksa da mavi atılır ("bugün maç yok + haftanın takvimi"); beyaz ve yeşil için yedek gönderi hazır tutulur.
+2. Sabitleme yok (sabitlenecekse üçü birden).
+3. Kapak yazıları ortada (profil ızgarası kırpar).
+4. Köşe adları ve renkleri değişmez.
+5. Tüm sporlar: adlar futbola özgü olmamalı.
+
+## Köşe adı adayları (Sol yeşil | Orta beyaz | Sağ mavi)
+1. Soyunma Odası | Dev Ekran | Basın Tribünü (öne çıkan öneri)
+2. Arka Sayfa | Rakamlar Köşesi | Manşet
+3. Uzatma Dakikaları | Pozisyon | İlk Düdük
+4. Tozlu Raflar | Rakam Laboratuvarı | Sabah Baskısı
+5. Kulis | Röntgen | Brifing
+6. Kimse Anlatmadı | Sayılar Yalan Söylemez | Dün Gece, Bu Akşam
+7. Arşiv Görüntüsü | Tekrar İzle | Canlı Yayın
+8. Arena Wiki | Arena Metrik | Arena Nabız
+9. Kenar Çizgisi | Orta Saha | Başlama Vuruşu
+10. Taktik Tahtası | Isı Haritası | Isınma Turu
+
+## Sıradaki iş
+Üçlü seçimi → üç kapak şablonu → otomasyon talimatlarının (gorevler/) bu düzene göre güncellenmesi.
