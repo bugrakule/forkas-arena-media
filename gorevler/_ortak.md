@@ -1,24 +1,16 @@
 # Ortak kurallar (tüm Forkas Arena görevleri)
 
-**OTOMATİK MOD (11 Aralık 2026): seçim, format ve yayın kararlarını gorevler/_otomatik.md belirler; aşağıdaki 2, 7 ve 8. adımlar yalnızca Buğra açıkça liste/onay isterse uygulanır.**
+Türkçe konuş. Görevler Buğra ile olan tek sohbette send_later hatırlatmalarıyla çalışır. Seçim, format ve yayın: gorevler/_otomatik.md (otomatik mod). Onaylı mod yalnız Buğra isterse: docs/onayli-mod.md.
 
-Bu görevler Buğra ile olan TEK konuşmada çalışır (send_later hatırlatmalarıyla). Kullanıcıyla Türkçe konuş.
+**Token düsturu:** Yalnızca görevin gerektirdiği dosya/bölümü oku; tüm repoyu tarama. Uzun çıktıları filtrele (grep/jq/tail). Log'dan yalnız son kayıtları oku. İş bitince /compact öner.
 
-0. **Önce bir sonraki çalıştırmayı kur.** Görev dosyasındaki "Sonraki çalıştırma" kuralına göre `send_later` ile bir sonraki hatırlatmayı planla (Europe/Istanbul saatiyle, `at` alanında `YYYY-MM-DDTHH:MM:00[Europe/Istanbul]`). Mesaj metni: görev dosyasının en üstündeki "Hatırlatma metni". Bu adım atlanırsa zincir kopar.
-1. Repo: `/home/claude/forkas-arena-media`. Yoksa `add_repo` (bugrakule/forkas-arena-media, push) ile ekleyip klonla; varsa `git pull --ff-only`. RUNBOOK.md, PRENSIPLER.md, config/seriler.json ve log/paylasilanlar.json bağlayıcıdır.
-2. **Seçim adımı (Günün Özeti hariç her görevde):** İçerik hazırlamadan önce adayları tara ve Buğra'ya EN ÖNEMLİ 10 SEÇENEĞİ numaralı liste olarak gönder (kalın başlık + tek cümle özet + spor etiketi; haberse linkli, söylentiyse "iddia"). Liste çok sporlu olmalı: futbolun yanında basketbol, voleybol, tenis, F1, dövüş sporları, satranç, e-spor ve Türk sporcuların başarıları taranır; günün gerçekten öne çıkan futbol dışı olayları varsa en az 4 madde futbol dışı olur. Sonuna "Hazırlamamı istediğin numaraları yaz." ekle, kısa PushNotification at ve BEKLE. Yalnızca seçilen numaraları hazırla.
-3. Her bilgi açılan bir kaynak sayfasında açıkça geçmeli; önemli bilgileri iki kaynakla teyit et. Uydurma yok. Karşılaşmalarda gün, saat (TSİ) ve yayın kanalı; kanal bulunamazsa yazma ve önizlemede belirt.
-4. Haber dili (PRENSIPLER 10): gelecek olaylar "-acak/-ecek" ile. Başlıklar kısa, tek satır hedefli.
-5. Görsel: yalnızca `pipeline/render.py`. UYARI kalmayana kadar düzelt, PNG'lere bakıp PRENSIPLER kontrol listesini uygula. Arka plan spora göre otomatik seçilir; slayta "sport" alanı (futbol, basketbol, voleybol, tenis, f1, dovus, satranc, espor) eklemek seçimi kesinleştirir. Commit + push (main).
-6. Açıklama metni: PRENSIPLER.md madde 11'deki yapı — giriş paragrafı + emojili sayfa sayfa başlık maddeleri + 💬 soru. Hashtag YOK, kaynak linki YOK.
-7. Önizleme: SendUserFile ile görseller; SendUserMessage ile başlık satırı ("**Forkas Arena · <görev adı> · <tarih>**"), açıklama metni ve AYRI bir "Kaynaklar" listesi (yalnızca Buğra için). Sonuna: "Revize varsa yaz, yayın için YAYINLA yaz." Ardından kısa PushNotification.
-8. Buğra açıkça "YAYINLA" yazmadan hiçbir yayın aksiyonu çalıştırma. Birden fazla görev onay bekliyorsa Buğra hangisini kastettiğini belirtmezse sor.
-9. Yayın: Windsor.ai (ToolSearch ile yükle), connector instagram, hesap 17841473778064797; post create_carousel_post (image_urls), hikâye create_story (image_url), Reel create_video_post (video_url, cover_url, share_to_feed true, caption); görsel linki https://raw.githubusercontent.com/bugrakule/forkas-arena-media/main/<yol> (JPEG). is_ai_generated gönderme.
-10. log/paylasilanlar.json'a ekle (tarih, seri, konu, tur, media id, dosya), commit + push, tek satır özet.
-11. Yapacak iş yoksa (maç yok, haber yok) Buğra'ya mesaj atma; tek satır not düş ve bitir (0. adım yine yapılmış olmalı).
-
-## Lig teması ve logosu (düstur)
-Her slayta `comp` alanı yaz (Şampiyonlar Ligi, Avrupa Ligi, Konferans Ligi, Süper Lig, Milli...). render.py temayı ve varsa resmi organizasyon logosunu kendisi ekler. Ayrıntı: PRENSIPLER.md 3c.
-
-## Logo (her görevde)
-Kullanılacak her takım, milli takım, kurum ve organizasyon logosu kütüphanede olmalı. Eksikse brand/logos/KAYNAKLAR.md'deki prosedürle araştırıp ekle (önce GitHub açık repoları); eklenemeyenleri önizlemede "Eksik logolar" satırında Buğra'ya bildir.
+0. **Önce bir sonraki çalıştırmayı kur.** Görev dosyasındaki "Sonraki çalıştırma" kuralına göre `send_later` (`at`: `YYYY-MM-DDTHH:MM:00[Europe/Istanbul]`, initiation human_schedule). Mesaj: görev dosyasının üstündeki "Hatırlatma metni". Atlanırsa zincir kopar.
+1. Repo: `/home/claude/forkas-arena-media`; yoksa `add_repo` (bugrakule/forkas-arena-media, push) + klon, varsa `git pull -q --ff-only`.
+   Her görevde oku: bu dosya, _otomatik.md, görev dosyası, PRENSIPLER.md. Yalnız gerektiğinde: RUNBOOK.md, config/seriler.json, docs/tasarim-ayrinti.md, brand/logos/KAYNAKLAR.md.
+   Log'u tamamen okuma: `jq -c '.paylasimlar[-15:]' log/paylasilanlar.json` (ya da tarihle grep).
+2. Teyit: her bilgi açılan bir kaynak sayfasında açıkça geçer; önemli bilgi iki kaynakla. Uydurma yok. Maçta gün, saat (TSİ), kanal; kanal bulunamazsa yazma.
+3. Metin: haber dili ve açıklama yapısı PRENSIPLER 10–11.
+4. Görsel: yalnız `pipeline/render.py`; UYARI kalmayana kadar düzelt, PNG'lere bakıp PRENSIPLER kontrolünü uygula. Slayta `sport` (futbol, basketbol, voleybol, tenis, f1, dovus, satranc, espor) ve `comp` (lig/organizasyon) yaz. Eksik logoyu KAYNAKLAR.md prosedürüyle ekle (önce GitHub açık repoları); eklenemeyeni raporda bildir. PNG'leri commit'leme.
+5. Yayın: Windsor.ai (ToolSearch ile yükle), connector instagram, hesap 17841473778064797; post create_carousel_post (image_urls, caption), hikâye create_story (image_url), Reel create_video_post (video_url, cover_url, share_to_feed true, caption). Görsel linki https://raw.githubusercontent.com/bugrakule/forkas-arena-media/main/<yol> (JPEG). is_ai_generated gönderme.
+6. log/paylasilanlar.json › paylasimlar'a ekle (tarih, saat, seri, tur, konu, dosya, media_id), commit + push.
+7. Yapacak iş yoksa tek satır not + bildirim (_otomatik › 1.6); 0. adım yine yapılmış olmalı.
