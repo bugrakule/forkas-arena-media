@@ -1,7 +1,7 @@
 # Instagram ızgara düzeni ve köşeler (Buğra, 12 Ara 2026 — köşe adları seçildi, şablon aşamasında)
 
 Karar: Günün Menüsü + Dünün Özeti tek gönderide birleşir. Her gün TAM 3 gönderi, her sütun ayrı köşe, ayrı renk/tasarım.
-Renkler logodan: mavi, beyaz (açık zemin), yeşil — profilde dikey şeritler gibi durur.
+(Renk ve tasarım kararları 13 Ara'da kaldırıldı; tasarım: docs/marka-sistemi.md.)
 
 ## Sütunlar (en yeni gönderi sol üstte; sabah atılan gün sonunda en sağa kayar)
 - Sağ · MAVİ · ~10:00 — dünün sonuçları + bugünün maçları (kaydırmalı). Kapak: dünün en çarpıcı skoru → dünün sonuçları → bugünün maçları ve saatleri.
@@ -12,7 +12,7 @@ Renkler logodan: mavi, beyaz (açık zemin), yeşil — profilde dikey şeritler
 1. Her gün tam 3 gönderi, hep aynı sıra (mavi → beyaz → yeşil). Eksik gün ızgarayı kaydırır. Maç yoksa da mavi atılır ("bugün maç yok + haftanın takvimi"); beyaz ve yeşil için yedek gönderi hazır tutulur.
 2. Sabitleme yok (sabitlenecekse üçü birden).
 3. Kapak yazıları ortada (profil ızgarası kırpar).
-4. Köşe adları ve renkleri değişmez.
+4. Köşe adları değişmez.
 5. Tüm sporlar: adlar futbola özgü olmamalı.
 
 ## Köşe adı adayları (Sol yeşil | Orta beyaz | Sağ mavi)
@@ -36,4 +36,3 @@ Renkler logodan: mavi, beyaz (açık zemin), yeşil — profilde dikey şeritler
 - Köşe adları (KESİN, 12 Ara 22:34): Sol yeşil = PERDE ARKASI · Orta beyaz = DEV EKRAN · Sağ mavi = ARENA BÜLTEN.
 - Kapaklar SABİT format: köşe adı büyük ve hep aynı yerde (üstte, ortalı) + altında köşe alt başlığı; ortada günün ÖZET bilgisi (mavi: tarih + dünün en çarpıcı skoru + bugünün en büyük maçı; beyaz: dev rakam + tek cümle; yeşil: yıl/rakam + tek cümle bilgi). Taslak kod: docs/izgara/kapak-taslak.py
 
-- Tasarım akımları (12 Ara): Arena Bülten = NEOKLASİK (23:18 kararı; önce retro denendi), Dev Ekran = İsviçre stili, Perde Arkası = Art Deco. Şablonlar: pipeline/izgara.py
