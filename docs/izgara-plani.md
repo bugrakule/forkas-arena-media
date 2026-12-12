@@ -35,3 +35,5 @@ Renkler logodan: mavi, beyaz (açık zemin), yeşil — profilde dikey şeritler
 - Geçiş: şablonlar hazır olana kadar eski düzen sürer (08:47 Dünün Özeti postu + Günün Menüsü postu).
 - Köşe adları (KESİN, 12 Ara 22:34): Sol yeşil = PERDE ARKASI · Orta beyaz = DEV EKRAN · Sağ mavi = ARENA BÜLTEN.
 - Kapaklar SABİT format: köşe adı büyük ve hep aynı yerde (üstte, ortalı) + altında köşe alt başlığı; ortada günün ÖZET bilgisi (mavi: tarih + dünün en çarpıcı skoru + bugünün en büyük maçı; beyaz: dev rakam + tek cümle; yeşil: yıl/rakam + tek cümle bilgi). Taslak kod: docs/izgara/kapak-taslak.py
+
+- Tasarım akımları (12 Ara): Arena Bülten = NEOKLASİK (23:18 kararı; önce retro denendi), Dev Ekran = İsviçre stili, Perde Arkası = Art Deco. Şablonlar: pipeline/izgara.py
