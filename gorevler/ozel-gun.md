@@ -6,7 +6,11 @@ Kullanıcı kararı (10 Aralık 2026): Resmi tatil, bayram ve gerçekten önemli
 
 ## A) Hazırlık — özel günden bir önceki akşam 21:47
 1. _ortak.md'nin repo/kurulum adımları. config/ozel-gunler.json'dan yarının kaydını al.
-2. Tasarım: YALNIZCA docs/marka-sistemi.md (Buğra, 13 Ara) — her post için bağımsız art direction; önceki tasarım/şablon kopyalanmaz. Anma günlerinde sade ve saygılı; siyasi yorum ve gerçek kişi fotoğrafı yok.
+2. Tasarım: `type: "ozel"` (render.py), `bg` = kaydın teması (milli / bayram / yilbasi / anma). Dikkatli, özenli, yaratıcı; PRENSIPLER.md'deki bütün genel kurallar geçerli (ferahlık, hiyerarşi, kutusuz, etiket kutucuğu yok, kurallı tek cümle).
+   - Alanlar: `date` (ör. "29 Ekim 2027"), `big` (yıl sayısı, saat vb.) + `big_label` ya da `motif: "yildiz"` (bayram), `title` (kutlama/anma cümlesi), `text` (kurallı tek cümle).
+   - Spor sayfası dokunuşu: uygun olduğunda sporla bağ kur (yılbaşı "yeni sezon / ilk düdük", 19 Mayıs gençlik ve spor). Anma günlerinde (anma teması) şaka, spor esprisi, konfeti, yeşil gölge YOK; sade ve saygılı.
+   - Siyasi yorum, taraf tutan ifade, gerçek kişi fotoğrafı YOK. Bayramlarda sade, kapsayıcı dil.
+   - Yalnızca hikâye (format "story") üret.
 3. Render, UYARI kalmayana kadar düzelt. Dosyalar: posts/<tarih>/ozel-gun/ — yayın için sürüm yolu kullan (raw önbelleği).
 4. Commit + push. Buğra'ya bilgi amaçlı önizleme gönder: "Yarın 00:01'de otomatik yayınlanacak; değiştirmek istersen yaz." (Onay beklenmez.)
 5. send_later ile yayın çalışmasını kur: özel günün kendi `saat`inde (çoğu 00:01; 10 Kasım 09:05), mesaj: "[Forkas Arena · Özel gün YAYIN] gorevler/ozel-gun.md B bölümünü uygula: <tarih>".

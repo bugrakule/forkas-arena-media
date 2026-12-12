@@ -6,11 +6,11 @@ Hedef: takipçi, başta Türkiye, dünya sporundaki önemli hiçbir gelişmeyi k
 
 ## 0. Profil ızgarası (Buğra, 12 Ara) — docs/izgara-plani.md
 Her gün TAM 3 post, hep bu sırayla: 10:00 ARENA BÜLTEN (mavi) → 13:00 DEV EKRAN (beyaz) → 19:00 PERDE ARKASI (yeşil). Bunların dışında POST YOK; her şey hikâye.
-Köşe adları değişmez; görsel tasarım docs/marka-sistemi.md'ye göre her post için ayrı kurulur. Sabitleme yok. Bir gün eksik kalırsa ızgara kayar: köşe ne olursa olsun çıkar (maç yoksa Bülten "bugün maç yok + haftanın takvimi").
+Köşe adları, renkleri ve kapak düzeni değişmez. Sabitleme yok. Bir gün eksik kalırsa ızgara kayar: köşe ne olursa olsun çıkar (maç yoksa Bülten "bugün maç yok + haftanın takvimi").
 
 ## 1. Akış (her görev)
 1. Sonraki çalıştırmayı kur (_ortak 0).
-2. Tara → §3 ile seç → tasarım (docs/marka-sistemi.md) → PNG'lere bak.
+2. Tara → §3 ile seç → render.py (UYARI kalmayana kadar) → PNG'lere bak.
 3. Yayın sırası: post → ilgili hikâyeler → "… yayında" duyuru hikâyesi. POSTLAR YALNIZCA 3 KÖŞE (aşağıda §0). Birden çok hikâye ~5 dk arayla (bash `sleep 300`).
 4. log'a işle, commit + push.
 5. Rapor: sohbette maddeli liste (her paylaşım bir madde: tür + başlık; elenenler tek madde; kaynaklar son satır) + HER ÇALIŞMADA tek başına anlaşılır PushNotification (<200 karakter).
@@ -61,4 +61,4 @@ Hikâye sayısı: tarama başına genelde 1–2, en çok 3; günde ~6–8 hikây
 - Gündem taramaları (07:07–01:07, 2 saatte bir) kesinleşmiş son dakika gelişmelerini aynı kuralla yayınlar.
 
 ## 6. Tasarım
-Tasarım: YALNIZCA docs/marka-sistemi.md (Buğra, 13 Ara) — her post için bağımsız art direction; önceki tasarım/şablon kopyalanmaz.
+PRENSIPLER.md (çekirdek). Ayrıntı gerekiyorsa docs/tasarim-ayrinti.md.
