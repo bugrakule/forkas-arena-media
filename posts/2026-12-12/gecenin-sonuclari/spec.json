@@ -1,0 +1,30 @@
+{
+ "slides": [
+  {
+   "name": "01-joshua-fury",
+   "type": "story",
+   "sport": "dovus",
+   "tag": "Boks",
+   "kicker": "Fury – Joshua · Cardiff",
+   "title": "Kemer Joshua'nın",
+   "number": "12",
+   "label": "raunt sonunda hakem kararı",
+   "text": "Joshua, Fury'yi oy çokluğuyla yenip WBA unvanını aldı.",
+   "source": "ESPN, DAZN, Netflix"
+  },
+  {
+   "name": "02-nba-kupasi",
+   "type": "story",
+   "sport": "basketbol",
+   "tag": "NBA",
+   "kicker": "NBA Kupası · Final",
+   "title": "Kupa Celtics'in",
+   "comp": "Indianapolis · Hinkle Fieldhouse",
+   "home": "Celtics",
+   "away": "Spurs",
+   "score": "94-84",
+   "text": "Paul George, 22 sayısının 15'ini son çeyrekte attı.",
+   "source": "NBA.com, ESPN, CBS Sports"
+  }
+ ]
+}
