@@ -29,3 +29,8 @@ Renkler logodan: mavi, beyaz (açık zemin), yeşil — profilde dikey şeritler
 
 ## Sıradaki iş
 Üçlü seçimi → üç kapak şablonu → otomasyon talimatlarının (gorevler/) bu düzene göre güncellenmesi.
+
+## Kararlar (Buğra, 12 Ara 22:10)
+- Ek postlar: yeni düzende tarihi anlar dahil ek post YOK; yalnız hikâye, ertesi sabah mavi gönderiye girer.
+- Geçiş: şablonlar hazır olana kadar eski düzen sürer (08:47 Dünün Özeti postu + Günün Menüsü postu).
+- Köşe adı üçlüsü: henüz seçilmedi.
