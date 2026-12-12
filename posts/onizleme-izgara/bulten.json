@@ -1,6 +1,4 @@
-{"kose":"bulten","pages":[
-{"type":"cover","date":"PAZAR · 13 ARALIK","home":"Eyüpspor","away":"Galatasaray","score":"0-4","comp":"Süper Lig","today":"19.00 · Fenerbahçe – Trabzonspor","source":""},
-{"type":"results","title":"DÜN GECE","groups":[
- {"comp":"Süper Lig","rows":[["Erzurumspor","0-1","Kasımpaşa"],["Alanyaspor","1-2","Samsunspor"],["Eyüpspor","0-4","Galatasaray"]]},
- {"comp":"Premier Lig","rows":[["Liverpool","0-0","Leeds United"]]}],"source":"Hürriyet, Fanatik, NBC Sports"},
-{"type":"program","title":"BUGÜN","rows":[["16.00","Göztepe","Konyaspor","Süper Lig · beIN SPORTS MAX 1"],["19.00","Fenerbahçe","Trabzonspor","Süper Lig · beIN SPORTS 1"]],"source":"TFF, beIN SPORTS"}]}
+{"kose":"bulten","slides":[
+{"name":"01-bulten-kapak","type":"story","format":"post","sport":"futbol","tag":"Arena Bülten","tag_sabit":true,"kicker":"13 Aralık 2026 · Pazar","title":"Arena Bülten","comp":"Dün gece · Süper Lig","home":"Eyüpspor","away":"Galatasaray","score":"0-4","away_goals":["Batrakov 17'","Eren 32'","Sara 34'","Nhaga 83'"],"text":"Bu akşam 19.00'da Kadıköy'de derbi var.","source":"Hürriyet, Fanatik, HT Spor"},
+{"name":"02-bulten-dun","type":"goals","sport":"futbol","tag":"Arena Bülten","tag_sabit":true,"kicker":"Dün · Süper Lig ve Premier Lig","title":"Dün gece","matches":[{"h":"Eyüpspor","a":"Galatasaray","s":"0-4","ag":["Batrakov 17'","Eren 32'","Sara 34'","Nhaga 83'"]},{"h":"Alanyaspor","a":"Samsunspor","s":"1-2","hg":["Makouta 59'"],"ag":["Sekongo 31'","Bayo 45'"]},{"h":"Erzurumspor","a":"Kasımpaşa","s":"0-1","ag":["Hajradinovic 8'"]},{"h":"Liverpool","a":"Leeds United","s":"0-0"}],"source":"Hürriyet, Fanatik, NBC Sports"},
+{"name":"03-bulten-bugun","type":"spotlight","sport":"futbol","tag":"Arena Bülten","tag_sabit":true,"kicker":"Bugün · Süper Lig 15. hafta","comp":"Süper Lig","home":"Fenerbahçe","away":"Trabzonspor","info":[["Saat","19.00"],["Kanal","beIN SPORTS 1"],["Stat","Chobani Stadyumu"],["Hakem","A. Buğra Taşkınsoy"]],"points":["16.00 · Göztepe – Konyaspor · beIN SPORTS MAX 1"],"source":"TFF, beIN SPORTS"}]}

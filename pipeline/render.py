@@ -507,11 +507,11 @@ def badge(team):
     return f'<div class="bd" style="background:{bg};color:{fg};border:3px solid {fg}">{esc(code)}</div>'
 
 def goal_row(m):
-    hs = " · ".join(m.get("hg", [])) or "–"; as_ = " · ".join(m.get("ag", [])) or "–"
+    hs = " · ".join(m.get("hg", [])); as_ = " · ".join(m.get("ag", []))   # golü olmayan taraf boş kalır ("–" satırı yok)
     tr = " tr" if m.get("tr") else ""
     return (f'<div class="gm"><div class="r">{badge(m["h"])}<div class="tn">{esc(m["h"])}</div>'
             f'<div class="sc{tr}">{esc(m["s"])}</div><div class="tn a">{esc(m["a"])}</div>{badge(m["a"])}</div>'
-            + ('' if hs == as_ == "–" else f'<div class="g"><div>{esc(hs)}</div><div>{esc(as_)}</div></div>') + '</div>')
+            + ('' if not hs and not as_ else f'<div class="g"><div>{esc(hs)}</div><div>{esc(as_)}</div></div>') + '</div>')
 
 def logolu(metin):
     """'A – B' satırında her takımın adının önüne kütüphanedeki logosu (toplu skor/program sayfaları da logolu)."""
