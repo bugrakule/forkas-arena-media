@@ -88,21 +88,58 @@ def bulten_ozel(sl, i, n):
     doc = re.sub(r'<div class="main[^"]*">.*?(?=<div class="ft">)', lambda m: main, doc, count=1, flags=re.S)
     return W, H, doc.replace("</head>", BK_CSS + "</head>", 1)
 
+ZAMAN = ("dün", "bugün", "yarın", "bu akşam", "bu gece", "gece", "dün gece", "dün akşam")
+
+EK_LOGO = [("süper lig", "super-lig"), ("şampiyonlar ligi", "sampiyonlar-ligi"), ("avrupa ligi", "avrupa-ligi"),
+           ("uluslar ligi", "uluslar-ligi"), ("formula 1", "formula-1"), ("nba", "nba")]
+
+def zamansiz(t):
+    return " · ".join(x for x in str(t).split(" · ") if x.strip().lower() not in ZAMAN)
+
+def bulten_hazirla(sl):
+    """Bülten sayfası: comp ve kicker'dan zaman öneki düşer; comp varsa sabit etikete (kicker) taşınır."""
+    sl = dict(sl)
+    if sl.get("type") in ("bkapak", "bolum"): return sl
+    if sl.get("comp"):
+        c = zamansiz(sl["comp"])
+        if not sl.get("kicker"): sl["kicker"] = c
+        sl.pop("comp")
+    if sl.get("kicker"): sl["kicker"] = zamansiz(sl["kicker"])
+    return sl
+
+def _comp_svg(ad):
+    t = ad.lower()
+    for key, fn in EK_LOGO + RN.LEAGUE_LOGO:
+        if key in t:
+            fp = pathlib.Path(RN.LOGO_DIR) / "comp" / (fn + ".svg")
+            if fp.exists(): return "data:image/svg+xml;base64," + base64.b64encode(fp.read_bytes()).decode()
+    return None
+
 def kicker_yana(doc):
-    """Etiket (kicker) başlığın SAĞINA alınır; başlıkta zaten geçen "Dün/Bugün" öneki etiketten düşer (Buğra, 13 Ara 10:55).
-    Sığmazsa flex-wrap ile başlığın altına iner — başlık yine tek satır kalır."""
+    """Etiket SABİT yerde: sağ üstteki "ARENA BÜLTEN" yazısının hemen altında, sağa yaslı (Buğra, 13 Ara 10:59).
+    Zaman önekleri ("Dün gece · ", "Bugün · ") silinir — yalnız organizasyon adı kalır; organizasyon logoları etiketin İÇİNDE.
+    Başlık satırındaki organizasyon logosu kaldırılır: sağ üstte hep yalnız "Arena Bülten"."""
+    doc = re.sub(r'<img class="cmpl"[^>]*>', '', doc)
+    km0 = re.search(r'<div class="kicker"[^>]*>(.*?)</div>', doc)
+    if km0:   # etiketle aynı bilgiyi tekrarlayan küçük lig yazısı (lbl) kalkar
+        doc = re.sub(r'<div class="lbl"[^>]*>(.*?)</div>', lambda m: "" if m.group(1) and m.group(1).lower() in km0.group(1).lower() else m.group(0), doc)
     km = re.search(r'<div class="kicker"[^>]*>(.*?)</div>', doc)
-    tm = re.search(r'<div class="main[^"]*">(<h[12][^>]*>(.*?)</h[12]>)', doc)
-    if not (km and tm): return doc
-    ilk = tm.group(2).split()[0].lower() if tm.group(2).split() else ""
-    kt = km.group(1)
-    parca = kt.split(" · ", 1)
-    if len(parca) == 2 and parca[0].split()[0].lower() == ilk: kt = parca[1]
-    kick = km.group(0).replace(km.group(1), kt, 1).replace('class="kicker"', 'class="kicker ky"', 1)
+    if not km: return doc
+    parca = [x for x in km.group(1).split(" · ") if x.strip().lower() not in ZAMAN]
+    if not parca: return doc.replace(km.group(0), "", 1)
+    ic = ""
+    for k, p in enumerate(parca):
+        if k: ic += '<span class="kay">·</span>'
+        for j, ad in enumerate(re.split(r"\s+ve\s+", p)):
+            u = _comp_svg(RN.html.unescape(ad))
+            if j: ic += '<span class="kay">ve</span>'
+            ic += (f'<img class="klg" src="{u}">' if u else "") + f"<span>{ad}</span>"
+    kick = re.sub(r'(<div class="kicker)"([^>]*>).*?</div>', lambda m: f'{m.group(1)} ky"{m.group(2)}{ic}</div>', km.group(0), count=1)
     doc = doc.replace(km.group(0), "", 1)
-    sira = f'<div class="bsira">{tm.group(1)}{kick}</div>'
-    doc = doc.replace(tm.group(1), sira, 1)
-    css = ".bsira{display:flex;flex-wrap:wrap;align-items:center;column-gap:30px;row-gap:18px;margin:26px 0 34px}.kicker{text-shadow:none!important}.bsira h1,.bsira h2{white-space:nowrap;margin:0}.kicker.ky{margin-top:0!important;align-self:center}"
+    doc = re.sub(r'(<div class="hd">.*?</div>)', lambda m: m.group(1) + kick, doc, count=1, flags=re.S)
+    css = (".kicker.ky{align-self:flex-end;margin-top:16px!important;display:flex;align-items:center;gap:12px;text-shadow:none}"
+           ".klg{height:40px;width:auto;max-width:90px;object-fit:contain;background:#fff;border-radius:6px;padding:4px 6px}"
+           ".kay{opacity:.7}")
     return doc.replace("</style>", css + "</style>", 1)
 
 def sayfa_no(doc, i, n):
@@ -222,6 +259,7 @@ def main(spec_path, out):
         if kose == "bulten":
             sl_all = spec["slides"]
             for i, sl in enumerate(sl_all, 1):
+                sl = bulten_hazirla(sl)
                 W, H, doc = (bulten_ozel(sl, i, len(sl_all)) if sl.get('type') in ('bkapak', 'bolum') else RN.slide_html(sl, i, i, len(sl_all)))
                 doc = sayfa_no(kicker_yana(doc) if sl.get('type') not in ('bkapak', 'bolum') else doc, i, len(sl_all))
                 pg = b.new_page(viewport={"width": W, "height": H}); pg.set_content(mavi(doc)); pg.wait_for_timeout(200)
