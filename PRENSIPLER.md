@@ -3,7 +3,8 @@
 **ANA KURAL (Buğra, 13 Ara 2026):** Görsel referans = docs/onayli-tasarimlar/ (şablonlar). docs/marka-sistemi.md genel yönlendirmedir; çelişirse onaylı şablon geçerlidir.
 - ONAYLI ŞABLONLARLA ÇALIŞ (Buğra, 13 Ara 02:01): postlar ve hikâyeler docs/onayli-tasarimlar/ görselleriyle aynı şablonlarla üretilir (pipeline/izgara.py, pipeline/render.py). İçerik her gün yenilenir, şablon değişmez; Buğra yeni tasarım isteyene kadar başka akım/şablon denenmez.
 - "… yayında" duyuru hikâyesi YOK (Buğra, 13 Ara 10:45): köşeler doğrudan post olarak çıkar.
-- ARENA BÜLTEN YAPISI (Buğra, 13 Ara 10:45): ana kapak (Arena Bülten başlığı + çizgiyle ikiye bölünmüş 01 Dünün Özeti / 02 Günün Menüsü) → 01 bölüm ayıracı → dünün haberleri → 02 bölüm ayıracı → bugünün maçları; her sayfada Kaydır + sayfa no. Ayrıntı: gorevler/arena-bulten.md.
+- ARENA BÜLTEN YAPISI (Buğra, 13 Ara 10:45): ana kapak (tek satır "Arena Bülten" + açık tonlu Dünün Özeti / koyu tonlu Günün Menüsü panelleri; 01/02 numarası YOK) → 01 bölüm ayıracı → dünün haberleri → 02 bölüm ayıracı → bugünün maçları; her sayfada Kaydır + sayfa no. Ayrıntı: gorevler/arena-bulten.md.
+- BAŞLIKLAR TEK SATIR (Buğra, tekrar hatırlattı 13 Ara 10:49): hiçbir başlık 2 satıra düşmez; sığmıyorsa kısalt ya da puntoyu küçült. Yazılar arka plan çizimiyle (saha çizgileri vb.) üst üste binmez, ferah olur; sıkışık/iç içe düzen yok.
 - Fotoğraf: yalnız serbest lisanslı arşiv (Wikimedia Commons vb.); kaynak satırında fotoğrafçı + lisans (ör. "Fotoğraf: X / Wikimedia Commons, CC BY-SA 4.0"). Haber sitesi/ajans fotoğrafı yok, sahte/üretilmiş fotoğraf yok.
 
 
