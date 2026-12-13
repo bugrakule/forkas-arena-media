@@ -23,7 +23,7 @@ def mavi(doc):
     doc = re.sub("#EFE6D2", BL, doc, flags=re.I).replace("@@B", PA)
     doc = re.sub("#2B2B2B", PA, doc, flags=re.I)
     doc = doc.replace("rgba(30,58,138", "rgba(239,230,210")
-    fix = f".kicker{{color:{PA}!important}}.ft,.ft .src{{color:{PA}!important;opacity:.9}}"
+    fix = f".kicker[style]{{color:{PA}!important}}.kicker:not([style]){{background:{GR}!important;color:{BL}!important}}.ft,.ft .src{{color:{PA}!important;opacity:.9}}"
     return doc.replace("</style>", fix + "</style>", 1)
 
 # ---------------- DEV EKRAN: İsviçre stili ----------------
