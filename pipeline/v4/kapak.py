@@ -61,11 +61,11 @@ def bulten(c):
 .panel i{{position:absolute;left:46px;top:330px;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:18px;letter-spacing:.5em;color:rgba(255,255,255,.55)}}
 .date{{left:64px;top:148px;display:flex;align-items:center;gap:14px;color:#fff;font-weight:800;font-size:21px;letter-spacing:.22em}}
 .date b{{background:{GREEN};color:{INK};padding:5px 10px;letter-spacing:.16em}}
-.ttl{{left:64px;top:214px;font-family:Anton;font-size:84px;line-height:1;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.5)}}
-.hero{{left:0;right:0;top:{384 if hero == 'skor' else 410}px;text-align:center;font-family:Anton;font-size:{400 if hero == 'skor' else 300}px;line-height:.86;letter-spacing:-.02em;
+.ttl{{left:64px;top:176px;font-family:Anton;font-size:88px;line-height:1;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.5)}}
+.hero{{left:0;right:0;top:{370 if hero == 'skor' else 396}px;text-align:center;font-family:Anton;font-size:{400 if hero == 'skor' else 300}px;line-height:.86;letter-spacing:-.02em;
  background:linear-gradient(176deg,#fff 0,#e9eef8 38%,#9fb0cf 52%,#fff 64%,#c9d3e6 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}}
 .hero em{{font-style:normal;background:linear-gradient(176deg,#7dffb4,{GREEN} 55%,#0f8a47);-webkit-background-clip:text;color:transparent;margin:0 .03em}}
-.hl{{left:0;right:0;top:330px;text-align:center;color:{GREEN};font-weight:800;font-size:20px;letter-spacing:.3em}}
+.hl{{left:0;right:0;top:306px;text-align:center;color:{GREEN};font-weight:800;font-size:20px;letter-spacing:.3em}}
 .tm{{top:772px;display:flex;align-items:center;gap:18px}}
 .tm span{{font-family:Anton;font-size:38px;color:#fff;letter-spacing:.04em;white-space:nowrap}}
 .band{{left:0;right:0;top:902px;height:118px;background:linear-gradient(90deg,{NAVY_D},{BULTEN});border-top:5px solid {GREEN};display:flex;align-items:center;padding:0 64px;gap:24px;overflow:hidden}}
@@ -81,8 +81,7 @@ def bulten(c):
 """
     tcr = "".join(logo_slot(t, 74) if k == 0 else f'<div style="margin-left:-14px">{logo_slot(t, 74)}</div>' for k, t in enumerate((tk or {}).get("crests", [])))
     body = f"""<div class="a bg"></div><div class="a sh"></div>
-{V.hd("BÜLTEN", GREEN, "#fff", esc(c.get('tag', '')), "#fff", NAVY_D, c.get('comps', []))}
-<div class="a date nw"><b>BÜLTEN</b>{esc(c['date'])}</div>
+{V.hd("BÜLTEN", GREEN, "#fff", esc(c.get('tag', '')), "#fff", NAVY_D, c.get('comps', []), [(esc(c['date']), GREEN, INK)])}
 <div class="a ttl nw one">{esc(c['title'])}</div>
 {f'<div class="a hl nw">{esc(c["hero_label"])}</div>' if c.get('hero_label') else ''}
 <div class="a hero nw">{big}</div>
@@ -145,11 +144,11 @@ def ekran(c):
 .ht{{right:0;top:0;width:520px;height:560px;opacity:.22;background-image:radial-gradient(circle,#fff 32%,transparent 34%);background-size:14px 14px;-webkit-mask-image:linear-gradient(225deg,#000 0,transparent 70%)}}
 .lbl{{left:64px;top:172px;display:flex;align-items:center;gap:16px;color:#fff;font-weight:800;font-size:20px;letter-spacing:.24em}}
 .lbl b{{background:{GREEN};color:{INK};padding:6px 12px}}
-.num{{left:34px;top:208px;font-family:Anton;font-size:{fs}px;line-height:.82;letter-spacing:-.045em;background:{doku};-webkit-background-clip:text;color:transparent;
+.num{{left:34px;top:176px;font-family:Anton;font-size:{fs}px;line-height:.82;letter-spacing:-.045em;background:{doku};-webkit-background-clip:text;color:transparent;
  filter:drop-shadow(14px 22px 0 rgba(10,20,48,.92)) drop-shadow(0 30px 40px rgba(0,0,0,.35))}}
-.unit{{left:{640 if L <= 2 else 64}px;top:{236 if L <= 2 else 600}px;color:#fff;font-family:Anton;font-size:92px;line-height:.92}}
+.unit{{left:{640 if L <= 2 else 64}px;top:{210 if L <= 2 else 570}px;color:#fff;font-family:Anton;font-size:92px;line-height:.92}}
 .unit span{{display:block;white-space:nowrap}}.unit .g{{color:{GREEN}}}
-.rng{{left:640px;top:{440 if L <= 2 else 612}px;color:rgba(255,255,255,.82);font-family:'IBM Plex Mono';font-weight:600;font-size:21px;line-height:1.5}}
+.rng{{left:640px;top:{414 if L <= 2 else 582}px;color:rgba(255,255,255,.82);font-family:'IBM Plex Mono';font-weight:600;font-size:21px;line-height:1.5}}
 .line{{left:64px;top:820px;width:620px;color:{INK};font-size:42px;line-height:1.18;font-weight:700;letter-spacing:-.01em}}
 .meta{{left:730px;top:826px;width:290px;color:{BULTEN};font-weight:800;font-size:19px;letter-spacing:.12em;line-height:1.6;border-left:4px solid {GREEN};padding-left:18px}}
 .cap{{left:64px;top:1036px;color:{INK};font-weight:800;font-size:18px;letter-spacing:.22em}}
@@ -159,8 +158,7 @@ def ekran(c):
 .M{{font-family:'IBM Plex Mono'}}
 """
     body = f"""<div class="a bg"></div><div class="a blk"></div><div class="a blk2"></div><div class="a ht"></div>
-{V.hd("DEV EKRAN", GREEN, "#fff", esc(c.get('tag', '')), "#fff", NAVY_D, c.get('comps', []))}
-<div class="a lbl nw"><b>ÖZEL DOSYA</b>GÜNÜN RAKAMI</div>
+{V.hd("DEV EKRAN", GREEN, "#fff", esc(c.get('tag', '')), "#fff", NAVY_D, c.get('comps', []), [("GÜNÜN RAKAMI", GREEN, INK)])}
 <div class="a num nw">{esc(n)}</div>
 <div class="a unit"><span class=one>{esc(u[0])}</span><span class="g one">{esc(u[1])}</span></div>
 <div class="a rng nw">{c.get('range', '')}</div>
@@ -200,31 +198,30 @@ def perde(c):
     st = c.get("stamp", ["", "", ""])
     css = f"""{SIG_CSS}
 .bg{{inset:0;background:url({T['arsiv']}) center/cover}}
-.blok{{left:0;top:250px;width:760px;height:620px;background:{PERDE};opacity:.78;clip-path:polygon(0 0,100% 6%,94% 100%,0 100%)}}
-.blok2{{left:0;top:250px;width:760px;height:620px;background:url({T['arsiv']}) center/cover;mix-blend-mode:multiply;opacity:.55;clip-path:polygon(0 0,100% 6%,94% 100%,0 100%)}}
+.blok{{left:0;top:220px;width:760px;height:620px;background:{PERDE};opacity:.78;clip-path:polygon(0 0,100% 6%,94% 100%,0 100%)}}
+.blok2{{left:0;top:220px;width:760px;height:620px;background:url({T['arsiv']}) center/cover;mix-blend-mode:multiply;opacity:.55;clip-path:polygon(0 0,100% 6%,94% 100%,0 100%)}}
 .vig{{inset:0;background:radial-gradient(ellipse at 30% 40%,transparent 35%,rgba(3,24,14,.55) 100%)}}
 .lbl{{left:64px;top:176px;display:flex;align-items:center;gap:16px;color:{CREAM};font-weight:800;font-size:21px;letter-spacing:.26em}}
 .lbl b{{border:2px solid {CREAM};padding:6px 12px}}
-.yr{{left:40px;top:290px;font-family:Anton;font-size:{400 if len(str(c['year'])) <= 4 else 280}px;line-height:.82;letter-spacing:-.03em;background:linear-gradient(180deg,#F4EBD6,#E2D4B2);
+.yr{{left:40px;top:250px;font-family:Anton;font-size:{400 if len(str(c['year'])) <= 4 else 280}px;line-height:.82;letter-spacing:-.03em;background:linear-gradient(180deg,#F4EBD6,#E2D4B2);
  -webkit-background-clip:text;color:transparent;filter:drop-shadow(10px 14px 0 rgba(6,40,24,.9)) drop-shadow(0 30px 40px rgba(0,0,0,.5))}}
-.ev{{left:64px;top:700px;font-family:Anton;font-size:74px;line-height:1;color:{GREEN_D};background:{CREAM};padding:6px 16px 4px;box-shadow:8px 8px 0 rgba(6,40,24,.85)}}
-.line{{left:64px;top:860px;width:620px;color:{CREAM};font-family:'TeX Gyre Bonum',serif;font-size:44px;line-height:1.14;text-shadow:0 4px 20px rgba(0,0,0,.45)}}
-.stamp{{left:734px;top:780px;width:270px;height:270px;border-radius:50%;border:5px solid rgba(244,235,214,.85);color:rgba(244,235,214,.9);display:flex;flex-direction:column;
+.ev{{left:64px;top:660px;font-family:Anton;font-size:74px;line-height:1;color:{GREEN_D};background:{CREAM};padding:6px 16px 4px;box-shadow:8px 8px 0 rgba(6,40,24,.85)}}
+.line{{left:64px;top:800px;width:620px;color:{CREAM};font-family:'TeX Gyre Bonum',serif;font-size:44px;line-height:1.14;text-shadow:0 4px 20px rgba(0,0,0,.45)}}
+.stamp{{left:734px;top:760px;width:270px;height:270px;border-radius:50%;border:5px solid rgba(244,235,214,.85);color:rgba(244,235,214,.9);display:flex;flex-direction:column;
  align-items:center;justify-content:center;transform:rotate(-12deg);text-align:center;box-shadow:inset 0 0 0 15px rgba(244,235,214,.4)}}
 .stamp small{{font-weight:800;font-size:17px;letter-spacing:.3em}}.stamp b{{font-family:Anton;font-size:62px;line-height:1;margin:6px 0}}
 .date{{left:0;right:0;top:1100px;height:92px;background:{CREAM};color:{GREEN_D};display:flex;align-items:center;justify-content:space-between;padding:0 64px}}
 .date span{{font-family:Anton;font-size:50px;white-space:nowrap}}.date em{{font-style:normal;font-weight:800;font-size:18px;letter-spacing:.22em;white-space:nowrap}}
 """
     body = f"""<div class="a bg"></div>{_motif(c.get('motif', 'kupur'))}<div class="a blok"></div><div class="a blok2"></div><div class="a vig"></div>
-{V.hd("PERDE ARKASI", CREAM, CREAM, esc(c.get('tag', '')), CREAM, GREEN_D, c.get('comps', []))}
-<div class="a lbl nw"><b>ARŞİV</b>BİLİYOR MUYDUN?</div>
+{V.hd("PERDE ARKASI", CREAM, CREAM, esc(c.get('tag', '')), CREAM, GREEN_D, c.get('comps', []), [("ARŞİV", "transparent;box-shadow:inset 0 0 0 2px " + CREAM, CREAM)])}
 <div class="a yr nw">{esc(c['year'])}</div>
 <div class="a ev nw one">{esc(c['event'])}</div>
 <div class="a line">{esc(c['line'])}</div>
 <div class="a stamp"><small>{esc(st[0])}</small><b>{esc(st[1])}</b><small>{esc(st[2])}</small></div>
 {f'<img class=a src="{CR(c["crest"])}" style="left:880px;top:1100px;width:0;height:0">' if False else ''}
 <div class="a date"><span class=one>{esc(c['date'])}</span><em>{esc(c.get('date_right', ''))}</em></div>
-<div class=src style="color:{CREAM}">Kaynak: {esc(c.get('source', ''))}</div>{imza("PERDE ARKASI", CREAM)}"""
+<div class=src style="color:{CREAM}">Kaynak: {esc(c.get('source', ''))}</div>{imza("PERDE ARKASI · BİLİYOR MUYDUN?", CREAM)}"""
     return page(body, css, GREEN_D, ("1", ".07"))
 
 

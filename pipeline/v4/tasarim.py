@@ -40,17 +40,29 @@ body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:'I
 .hd .lg{width:60px;height:60px;flex:none;border-radius:50%}
 .hd .bb{display:flex;flex-direction:column;line-height:1.02;white-space:nowrap;flex:none;font-weight:800;font-size:25px;letter-spacing:.15em}
 .hd .bb small{font-size:19px;letter-spacing:.26em;margin-top:6px;font-weight:700}
-.hd .tg{margin-left:auto;display:flex;align-items:center;gap:12px;white-space:nowrap;font-weight:800;font-size:20px;letter-spacing:.14em;text-transform:uppercase;padding:9px 16px 9px 10px}
+.hd .tgs{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+.hd .tg.ch{padding:9px 14px}
+.hd .tg{display:flex;align-items:center;gap:12px;white-space:nowrap;font-weight:800;font-size:20px;letter-spacing:.14em;text-transform:uppercase;padding:9px 16px 9px 10px}
 .hd .tg img{height:34px;width:auto;background:#fff;border-radius:5px;padding:3px 5px}
 .ft{position:absolute;left:64px;right:64px;bottom:44px;display:flex;justify-content:space-between;align-items:center;font-size:17px;font-weight:600;letter-spacing:.06em;z-index:40}
 .dots{display:flex;gap:7px}.dots i{width:9px;height:9px;border-radius:50%;border:2px solid currentColor;opacity:.55}.dots i.on{background:currentColor;opacity:1}
 """
 
-FIT_JS = """() => {const b=document.querySelector('.hd .bb'),k=document.querySelector('.hd .tg');if(!b||!k)return;
- let fs=parseFloat(getComputedStyle(k).fontSize);const g=()=>k.getBoundingClientRect().left-b.getBoundingClientRect().right;
- while(g()<80&&fs>13){fs-=1;k.style.fontSize=fs+'px';k.querySelectorAll('img').forEach(i=>i.style.height=Math.round(fs*1.6)+'px');}}"""
+FIT_JS = """() => {
+ /* tek satırlık başlıklar sığmazsa küçülür (kenara 64px) */
+ document.querySelectorAll('.one').forEach(e=>{let fs=parseFloat(getComputedStyle(e).fontSize);const lim=window.innerWidth-60;
+   while(e.getBoundingClientRect().right>lim&&fs>20){fs-=2;e.style.fontSize=fs+'px';}});
+const b=document.querySelector('.hd .bb'),k=document.querySelector('.hd .tgs');if(!b||!k)return;
+ const ts=[...k.querySelectorAll('.tg')];let fs=parseFloat(getComputedStyle(ts[0]).fontSize);const g=()=>k.getBoundingClientRect().left-b.getBoundingClientRect().right;
+ while(g()<80&&fs>12){fs-=1;ts.forEach(t=>{t.style.fontSize=fs+'px';t.style.padding=Math.round(fs*.42)+'px '+Math.round(fs*.7)+'px'});k.querySelectorAll('img').forEach(i=>i.style.height=Math.round(fs*1.6)+'px');}}"""
 
 CHECK_JS = """() => {const out=[];
+ /* TEKRAR: manşet, etiket, kicker, künye aynı bilgiyi tekrarlamaz (Buğra, 13 Ara 19:55) */
+ {const stop=new Set(['bugün','dün','gece','hafta','akşam','maçı','maçlar','sonuç','sonuçlar','günün','ilk','için','olan','olarak','ile','değil']);
+  const tok=t=>(t.toLocaleLowerCase('tr').match(/[a-zçğıöşü]{4,}/g)||[]).filter(w=>!stop.has(w)).map(w=>w.slice(0,6));
+  const seen={};document.querySelectorAll('.ttl,.kick,.hd .tg,.match,.ev,.hl,.dosya,.lbl,.date em').forEach(e=>{if(!e.offsetParent&&getComputedStyle(e).position!=='fixed')return;
+   new Set(tok(e.textContent)).forEach(w=>{(seen[w]=seen[w]||new Set()).add(e)});});
+  Object.entries(seen).forEach(([w,s])=>{if(s.size>1)out.push('tekrar: '+w);});}
  /* ÇAKIŞMA: okunabilirlik için metin blokları birbirine binmez (Buğra, 13 Ara 17:09) — alt alta/yan yana en az 18px boşluk */
  const sel='.ttl,.kick,.date,.hl,.hero,.score,.tm,.team,.band,.bar,.tick,.sub,.row,.info,.more,.vs,.mid,.line,.meta,.unit,.num,.rng,.mins,.yr,.ev,.stamp,.lbl,.dosya,.match,.card,.cap,.folio,.src,.sig,.its,.rows,.hd .bb,.hd .tg';
  const els=[...document.querySelectorAll(sel)].filter(e=>e.offsetParent!==null&&e.textContent.trim());
@@ -80,10 +92,13 @@ def comps_for(tag):
     return out[:2]
 
 
-def hd(kose, kose_col, txt_col, tag="", tag_bg="", tag_col="", comps=()):
+def hd(kose, kose_col, txt_col, tag="", tag_bg="", tag_col="", comps=(), chips=()):
+    """chips: [(metin, zemin, yazı)] — ikincil etiketler (ARŞİV, tarih, ÖZEL DOSYA…) sağ üstte etiketin YANINDA (Buğra, 13 Ara 19:55)."""
     comps = list(comps) or comps_for(tag)
     imgs = "".join(f'<img src="{COMP(c)}">' for c in comps)
     t = f'<div class=tg style="background:{tag_bg};color:{tag_col}">{imgs}<span>{tag}</span></div>' if tag else ""
+    ch = "".join(f'<div class="tg ch" style="background:{b};color:{c}"><span>{x}</span></div>' for x, b, c in chips)
+    t = f'<div class=tgs>{ch}{t}</div>' if (t or ch) else ""
     return (f'<div class=hd style="color:{txt_col}"><img class=lg src="{LOGO}">'
             f'<div class=bb>FORKAS ARENA<small style="color:{kose_col}">{kose}</small></div>{t}</div>')
 

@@ -34,12 +34,23 @@ def page(body, css, bg, grain=("1", ".06")):
             f"<body style=\"background:{bg}\">{body}{GRAIN.format(c=grain[0], o=grain[1])}</body></html>")
 
 
+def foto(s):
+    """Telifsiz fotoğraf katmanı (spec "foto": brand/foto/<dosya>, "foto_kaynak": atıf). Lacivert ikili ton + alttan karartma;
+    yazılar fotoğrafın üstüne binmesin diye üst/alt degrade. Gerçek kişi fotoğrafı yalnız serbest lisansla ve atıfla."""
+    f = s.get("foto")
+    if not f: return ""
+    u = V.uri(V.R / "brand" / "foto" / f)
+    return (f'<div class=a style="inset:0;background:url({u}) center/cover;filter:grayscale(1) contrast(1.15) brightness(.8)"></div>'
+            f'<div class=a style="inset:0;background:linear-gradient(180deg,rgba(11,31,77,.92) 0,rgba(23,59,130,.55) 35%,rgba(23,59,130,.45) 55%,rgba(6,14,40,.96) 80%);mix-blend-mode:multiply"></div>'
+            f'<div class=a style="inset:0;background:linear-gradient(180deg,rgba(6,14,40,.55) 0,transparent 30%,transparent 55%,rgba(6,14,40,.85) 85%)"></div>')
+
+
 def head(s, kose_col=GREEN, txt="#fff", tag_bg="#fff", tag_col=NAVY2):
     return hd(s.get("kose", "GÜNDEM"), kose_col, txt, esc(s.get("tag", "")), tag_bg, tag_col, s.get("comps", []))
 
 
 def foot(s, col="#fff"):
-    return f'<div class=ft style="color:{col}"><span style="opacity:.72">Kaynak: {esc(s.get("source", ""))}</span><span style="font-weight:800;letter-spacing:.2em;opacity:.8">@FORKASARENA</span></div>'
+    return f'<div class=ft style="color:{col}"><span style="opacity:.72">Kaynak: {esc(s.get("source", ""))}{(" · Foto: " + esc(s["foto_kaynak"])) if s.get("foto_kaynak") else ""}</span><span style="font-weight:800;letter-spacing:.2em;opacity:.8">@FORKASARENA</span></div>'
 
 
 def kick(s, col=GREEN, top=196):
@@ -68,7 +79,7 @@ def sonuc(s):
 .chip b{{font-family:'IBM Plex Mono';font-size:28px;color:{INK};background:{GREEN};padding:3px 10px;border-radius:3px}}
 .nt{{left:64px;right:64px;top:1640px;color:#fff;font-size:40px;font-weight:700;line-height:1.25}}
 """
-    body = f"""<div class="a bg"></div><div class="a sh"></div>{head(s)}{kick(s)}
+    body = f"""<div class="a bg"></div>{foto(s)}<div class="a sh"></div>{head(s)}{kick(s)}
 <div class="a ttl one" style="left:64px">{esc(s['title'])}</div>
 <div class="a score nw">{hs}<em>–</em>{as_}</div>
 <div class="a tms"><div class=tm>{crest(h, 190, '#fff')}<span>{esc(h.upper())}</span></div><div class=tm>{crest(a, 190, '#fff')}<span>{esc(a.upper())}</span></div></div>
@@ -102,7 +113,7 @@ def flas(s):
 .ex{{left:64px;right:64px;top:1640px;background:#fff;color:{INK};padding:22px 26px;font-size:30px;font-weight:800;clip-path:polygon(0 0,100% 0,98.5% 100%,0 100%)}}
 .ex small{{display:block;font-size:17px;letter-spacing:.2em;color:{NAVY};margin-bottom:6px}}
 """
-    body = f"""<div class="a bg"></div><div class="a ghost nw">{esc(s.get('ghost', ''))}</div>{head(s)}
+    body = f"""<div class="a bg"></div>{foto(s)}<div class="a ghost nw">{esc(s.get('ghost', ''))}</div>{head(s)}
 <div class="a flash nw"><b>{esc(s.get('flash', 'SON DAKİKA'))}</b><span>{esc(s.get('kicker', ''))}</span></div>
 <div class="a ttl one">{esc(s['title'])}</div>
 <div class="a num nw">{esc(s['number'])}</div>
@@ -138,7 +149,7 @@ def macOnu(s):
 .pts{{left:64px;right:64px;top:1630px;display:flex;flex-direction:column;gap:12px}}
 .pts .p{{background:#fff;color:{INK};font-size:30px;font-weight:800;padding:16px 22px;clip-path:polygon(0 0,100% 0,98.5% 100%,0 100%)}}
 """
-    body = f"""<div class="a bg"></div><div class="a L"></div><div class="a Rr"></div><div class="a C"></div>
+    body = f"""<div class="a bg"></div>{foto(s)}<div class="a L"></div><div class="a Rr"></div><div class="a C"></div>
 <img class="a gh" src="{CR(h)}" style="left:-260px;top:520px;width:720px"><img class="a gh" src="{CR(a)}" style="right:-260px;top:880px;width:720px">
 {head(s)}{kick(s)}<div class="a ttl one">{esc(s['title'])}</div>
 <div class="a vs"><div class=tm>{crest(h, 200, '#fff')}<span>{esc(h.upper())}</span></div>
@@ -173,7 +184,7 @@ def liste(s):
 """
     if len(s["matches"]) <= 2:   # az maç: şeritler büyür, sayfa boş kalmaz
         css += ".rows .row{max-height:520px}.row .sd{font-size:46px;flex-direction:column;justify-content:center;gap:22px}.row .sd.r{flex-direction:column-reverse}.row .sd img{width:150px!important;height:150px!important}.row .sc{font-size:120px}.row .gl{font-size:28px;padding-bottom:24px}"
-    body = f"""<div class="a bg"></div>{head(s)}{kick(s)}<div class="a ttl one">{esc(s['title'])}</div><div class="a rows">{rows}</div>{foot(s)}"""
+    body = f"""<div class="a bg"></div>{foto(s)}{head(s)}{kick(s)}<div class="a ttl one">{esc(s['title'])}</div><div class="a rows">{rows}</div>{foot(s)}"""
     return page(body, css, "#081a44")
 
 
@@ -195,7 +206,7 @@ def arsiv(s):
 .date span{{font-family:Anton;font-size:58px;white-space:nowrap}}
 """
     st = s.get("stamp", ["", "", ""])
-    body = f"""<div class="a bg"></div><img class="a clip" src="{T['kupur']}"><div class="a tape" style="left:720px;top:236px;transform:rotate(-6deg)"></div>
+    body = f"""<div class="a bg"></div>{foto(s)}<img class="a clip" src="{T['kupur']}"><div class="a tape" style="left:720px;top:236px;transform:rotate(-6deg)"></div>
 <div class="a net"></div><div class=a style="inset:0;background:radial-gradient(ellipse at 30% 40%,transparent 30%,rgba(3,24,14,.55) 100%)"></div>
 {head(s, CREAM, CREAM, CREAM, '#0d3a24')}{kick(s, CREAM)}
 <div class="a ttl one">{esc(s['title'])}</div><div class="a yr nw">{esc(s['year'])}</div>

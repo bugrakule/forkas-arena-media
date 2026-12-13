@@ -1,0 +1,54 @@
+{
+ "pages": [
+  {
+   "type": "master",
+   "kose": "perde",
+   "name": "kapak",
+   "motif": "kupa",
+   "tag": "Türkiye Kupası",
+   "year": "1974",
+   "event": "REKABETİN İLK MAÇI",
+   "line": "Fenerbahçe ile Trabzonspor ilk kez 13 Şubat 1974'te Türkiye Kupası'nda karşılaştı.",
+   "stamp": [
+    "İLK MAÇ",
+    "0-0",
+    "TRABZON"
+   ],
+   "date": "13 ŞUBAT 1974 · TRABZON",
+   "date_right": "ÇEYREK FİNAL",
+   "source": "Habertürk, Türkgün"
+  },
+  {
+   "type": "perde_ic",
+   "name": "dosya",
+   "tag": "Türkiye Kupası",
+   "kicker": "",
+   "title": "İLK MAÇTAN BUGÜNE",
+   "match": {
+    "h": "Trabzonspor",
+    "a": "Fenerbahçe",
+    "s": "0-0",
+    "note": "13.02.1974 · H. AVNİ AKER"
+   },
+   "items": [
+    [
+     "0-0",
+     "İlk maç Hüseyin Avni Aker'de golsüz bitti."
+    ],
+    [
+     "KUPA",
+     "Rekabet Türkiye Kupası çeyrek finaliyle başladı."
+    ],
+    [
+     "5-3",
+     "En gollü maçı 1990'da Trabzonspor Kadıköy'de kazandı."
+    ],
+    [
+     "19.00",
+     "Yeni sayfa bu akşam Kadıköy'de yazılıyor."
+    ]
+   ],
+   "source": "Habertürk, Türkgün, NTV, A Spor"
+  }
+ ]
+}

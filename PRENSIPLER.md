@@ -4,6 +4,9 @@
 - KÖŞE ADI: "BÜLTEN" (Arena Bülten değil) — başlıkta, tarih kutusunda, imzada (Buğra, 13 Ara 17:09).
 - OKUNURLUK: üst üste / alt alta gelen yazılar arasında en az 18px boşluk; v4 CHECK_JS "çakışma" uyarısı kalmadan yayın yok (Buğra, 13 Ara 17:09).
 - LOGOLAR: organizasyon logosu (UFC, Olimpiyat, UEFA, EuroLeague, FIFA, Grand Slam…) bulunan her yerde kullanılır; yoksa KAYNAKLAR.md prosedürüyle GitHub açık repolarından bul-çek-koy; hiç bulunamazsa koyma (Buğra, 13 Ara 17:10). Açık lisanslı görsel bulunursa tasarımda kullan (atıfla).
+- ETİKETLER BAŞLIK SATIRINDA (Buğra, 13 Ara 19:55): ikincil etiketler (ARŞİV, tarih, GÜNÜN RAKAMI…) sağ üstte organizasyon etiketinin YANINDA durur (tasarim.hd chips); başlığın üstüne ayrı etiket satırı açılmaz.
+- TEKRAR YOK (Buğra, 13 Ara 19:55): manşet, etiket, kicker, künye/şerit ve tarih bandı aynı bilgiyi tekrarlamaz (ör. manşette ve etikette "Derbi Arşivi", altında bir daha "FB–TS"). v4 CHECK_JS "tekrar" uyarısı kalmadan yayın yok. Her yeni post bu düsturla hazırlanır.
+- FOTOĞRAF: telifsiz havuzlardan (Unsplash, Pexels, Pixabay, Wikimedia) maça/olaya uygun arka plan fotoğrafı kullanılır (brand/foto/README.md); ağ izni yoksa Buğra'nın eklediği fotoğraflar.
 - LOGO: yeşil zemin YÜZÜK gibi yuvarlak (brand/logo-yuvarlak.svg), kare değil (Buğra, 13 Ara 16:57).
 - "… yayında" duyuru hikâyesi YOK (Buğra, 13 Ara 10:45): köşeler doğrudan post olarak çıkar.
 - ARENA BÜLTEN YAPISI (Buğra, 13 Ara 10:45): ana kapak (tek satır "Arena Bülten" + açık tonlu Dünün Özeti / koyu tonlu Günün Menüsü panelleri; 01/02 numarası YOK) → 01 bölüm ayıracı → dünün haberleri → 02 bölüm ayıracı → bugünün maçları; her sayfada Kaydır + sayfa no. Ayrıntı: gorevler/arena-bulten.md.
