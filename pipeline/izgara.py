@@ -33,7 +33,7 @@ def _mavi(doc):
     doc = re.sub("#EFE6D2", BL, doc, flags=re.I).replace("@@B", PA)
     doc = re.sub("#2B2B2B", PA, doc, flags=re.I)
     doc = doc.replace("rgba(30,58,138", "rgba(239,230,210")
-    fix = f".kicker[style]{{color:{PA}!important}}.kicker:not([style]){{background:{GR}!important;color:{BL}!important}}.ft,.ft .src{{color:{PA}!important;opacity:.9}}.bgart{{opacity:.55}}"
+    fix = f".kicker[style]:not(.kd){{color:{PA}!important}}.kicker:not([style]),.kicker.kd{{background:{GR}!important;color:{BL}!important}}.ft,.ft .src{{color:{PA}!important;opacity:.9}}.bgart{{opacity:.55}}"
     return doc.replace("</style>", fix + "</style>", 1)
 
 # ---- Bülten kapak + bölüm ayıracı (Buğra, 13 Ara): kapak → 01 Dünün Özeti → … → 02 Günün Menüsü → …
@@ -134,13 +134,29 @@ def kicker_yana(doc):
             u = _comp_svg(RN.html.unescape(ad))
             if j: ic += '<span class="kay">ve</span>'
             ic += (f'<img class="klg" src="{u}">' if u else "") + f"<span>{ad}</span>"
-    kick = re.sub(r'(<div class="kicker)"([^>]*>).*?</div>', lambda m: f'{m.group(1)} ky"{m.group(2)}{ic}</div>', km.group(0), count=1)
+    kd = "" if "style=" in km.group(0) else " kd"   # temasız (varsayılan) etiket: yeşil zemin, lacivert yazı
+    kick = re.sub(r'(<div class="kicker)"([^>]*>).*?</div>', lambda m: f'{m.group(1)} ky{kd}"{m.group(2)}{ic}</div>', km.group(0), count=1)
     doc = doc.replace(km.group(0), "", 1)
-    doc = re.sub(r'(<div class="hd">.*?</div>)', lambda m: m.group(1) + kick, doc, count=1, flags=re.S)
-    css = (".kicker.ky{align-self:flex-end;margin-top:16px!important;display:flex;align-items:center;gap:12px;text-shadow:none}"
+    doc = re.sub(r'(<div class="hd">.*?)(</div>)', lambda m: m.group(1) + kick + m.group(2), doc, count=1, flags=re.S)
+    css = (".kicker.ky{margin:0 0 0 auto!important;display:flex;align-items:center;gap:12px;text-shadow:none;white-space:nowrap;flex:none}"
            ".klg{height:40px;width:auto;max-width:90px;object-fit:contain;background:#fff;border-radius:6px;padding:4px 6px}"
            ".kay{opacity:.7}")
     return doc.replace("</style>", css + "</style>", 1)
+
+def standart_hd(doc, kose="Arena Bülten"):
+    """STANDART BAŞLIK (Buğra, 13 Ara 11:52): sol üstte logo + FORKAS ARENA, hemen altında köşe adı;
+    sağ üstte yalnız etiket (lig vb.), aynı satırda. Sağdaki köşe adı yazısı kalkar."""
+    doc = re.sub(r'<span class="tag">.*?</span>', '', doc, count=1)
+    doc = doc.replace('<span class="brand">FORKAS ARENA</span>',
+                      f'<span class="brand bb">FORKAS ARENA<small>{RN.esc(kose)}</small></span>', 1)
+    css = (".hd{align-items:center!important;gap:18px}.hd svg{flex:none}.bb{display:flex;flex-direction:column;line-height:1.05;white-space:nowrap;flex:none}"
+           ".bb small{font-size:22px;letter-spacing:.22em;color:#2ECC71;margin-top:6px;text-transform:uppercase}")
+    return doc.replace("</style>", css + "</style>", 1)
+
+SIGDIR_JS = """() => { const k = document.querySelector('.kicker.ky'); const hd = document.querySelector('.hd'); if (!k || !hd) return;
+  let fs = parseFloat(getComputedStyle(k).fontSize);
+  while (hd.scrollWidth > hd.clientWidth + 1 && fs > 15) { fs -= 1; k.style.fontSize = fs + 'px';
+    k.querySelectorAll('.klg').forEach(i => i.style.height = Math.round(fs * 1.5) + 'px'); } }"""
 
 def sayfa_no(doc, i, n):
     """Her bülten sayfasına: Kaydır → + 02 / 07 + noktalar (Buğra, 13 Ara)."""
@@ -148,6 +164,21 @@ def sayfa_no(doc, i, n):
     dots = "".join(f'<i class="{"on" if k == i else ""}"></i>' for k in range(1, n + 1))
     pg = ('<span class="sw">Kaydır →</span>' if i < n else '') + f'<span class="sw" style="margin-left:18px">{i:02d} / {n:02d}</span><span class="dots">{dots}</span>'
     return re.sub(r'(<div class="ft">.*?)(</div></div></body>)', lambda m: m.group(1) + pg + m.group(2), doc, count=1, flags=re.S)
+
+def std_hd(kose, tag, renk, alt, etiket_zemin, etiket_yazi, font):
+    """Standart başlık: sol üst logo + FORKAS ARENA, altında köşe adı; sağ üstte (varsa) etiket, aynı satırda."""
+    u = _comp_svg(tag) if tag else None
+    lg = f'<img class=shd-l src="{u}">' if u else ''
+    et = (f'<span class=shd-t style="background:{etiket_zemin};color:{etiket_yazi}">{lg}{tag}</span>') if tag else ''
+    return (f'<div class=shd style="color:{renk};font-family:{font}"><img src="{LOGO}">'
+            f'<span class=shd-b>FORKAS ARENA<small style="color:{alt}">{kose}</small></span>{et}</div>')
+
+SHD_CSS = (".shd{position:absolute;top:66px;left:80px;right:80px;display:flex;align-items:center;gap:18px;z-index:3}"
+           ".shd img{width:58px;height:58px;border-radius:50%;flex:none}"
+           ".shd-b{display:flex;flex-direction:column;font-weight:800;font-size:26px;letter-spacing:.14em;line-height:1.05;white-space:nowrap}"
+           ".shd-b small{font-size:22px;letter-spacing:.22em;margin-top:6px}"
+           ".shd-l{height:34px!important;width:auto!important;border-radius:5px!important;background:#fff;padding:3px 5px;margin-right:12px;vertical-align:middle}"
+           ".shd-t{margin-left:auto;display:flex;align-items:center;white-space:nowrap;font-weight:800;font-size:24px;letter-spacing:.12em;text-transform:uppercase;padding:10px 20px}")
 
 # ---------------- DEV EKRAN: İsviçre stili ----------------
 def ekran(p, i, n):
@@ -168,8 +199,9 @@ body{{width:1080px;height:1350px;overflow:hidden;position:relative;background:#F
 .meta{{position:absolute;left:640px;top:1010px;right:80px;font-weight:600;font-size:22px;line-height:1.5;letter-spacing:.04em;text-transform:uppercase;color:{BL}}}
 .ft{{position:absolute;left:80px;right:80px;bottom:56px;display:flex;font-weight:600;font-size:22px;letter-spacing:.04em}}
 .ft span:last-child{{margin-left:auto}}
+{SHD_CSS}
 </style></head><body><div class=grid>{cols}</div>
-<div class=hd><div class=t>DEV<br>EKRAN</div><div class=m><img src="{LOGO}"><br>FORKAS ARENA<br>GÜNÜN RAKAMI · NO. {p.get('no','001')}</div></div>
+{std_hd('DEV EKRAN', p.get('tag', ''), INK, BL, BL, '#fff', "'Inter Display',Inter,sans-serif")}
 <div class=rule style="top:300px"></div>
 <div class=sq></div><div class=num>{p['number']}</div>
 <div class=unit>{p['unit'].replace(' ', '<br>', 1)}</div>
@@ -218,10 +250,11 @@ svg.bg{{position:absolute;inset:0}}
 .ft .s{{font-family:Bitter,serif;font-weight:600;letter-spacing:0;font-size:24px}}
 .ft .n{{margin-left:auto;display:flex;gap:10px;align-items:center}}.ft .n span{{opacity:.35}}.ft .n span.on{{opacity:1}}
 {inner[1]}
+{SHD_CSS}
 </style></head><body><svg class=bg width=1080 height=1350>{sunburst(540, 1350)}{svg_extra}
-{fan(40, 40, 0)}{fan(1040, 40, 90)}</svg>
-<div class=hd><img src="{LOGO}"><span class=b>FORKAS ARENA</span></div>
-<div class=ttl>{p.get('_ttl','PERDE ARKASI')}</div><div class=sub>{p.get('_sub','BİLİYOR MUYDUN?')}</div>
+</svg>
+{std_hd('PERDE ARKASI', p.get('tag', ''), BL, BL, BL, PA, "'TeX Gyre Adventor',sans-serif")}
+{('<div class=ttl>' + p['_ttl'] + '</div>') if p.get('_ttl') else ''}<div class=sub style="top:{272 if p.get('_ttl') else 200}px">{p.get('_sub','BİLİYOR MUYDUN?')}</div>
 {inner[0]}
 <div class=ft><span class=s>{('Kaynak: ' + p['source']) if p.get('source') else ''}</span><span class=n>{dots}{kay}</span></div></body></html>"""
 
@@ -261,9 +294,9 @@ def main(spec_path, out):
             for i, sl in enumerate(sl_all, 1):
                 sl = bulten_hazirla(sl)
                 W, H, doc = (bulten_ozel(sl, i, len(sl_all)) if sl.get('type') in ('bkapak', 'bolum') else RN.slide_html(sl, i, i, len(sl_all)))
-                doc = sayfa_no(kicker_yana(doc) if sl.get('type') not in ('bkapak', 'bolum') else doc, i, len(sl_all))
+                doc = sayfa_no(standart_hd(kicker_yana(doc) if sl.get('type') not in ('bkapak', 'bolum') else doc), i, len(sl_all))
                 pg = b.new_page(viewport={"width": W, "height": H}); pg.set_content(mavi(doc)); pg.wait_for_timeout(200)
-                pg.evaluate(RN.FIT_JS)
+                pg.evaluate(RN.FIT_JS); pg.evaluate(SIGDIR_JS)
                 for w in pg.evaluate(RN.CHECK_JS.replace("%(AIR)s", "90")): print(f"UYARI {i}: {w}")
                 f = out / f"{i:02d}-bulten.jpg"; pg.screenshot(path=str(f), type="jpeg", quality=92); pg.close(); print(f)
         else:
