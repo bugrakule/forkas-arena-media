@@ -29,7 +29,7 @@ def imza(kose, col, no=None):
 
 SIG_CSS = """.sig{position:absolute;left:64px;right:64px;top:1262px;height:44px;display:flex;justify-content:space-between;align-items:center;
  font-size:17px;font-weight:700;letter-spacing:.18em;border-top:1px solid currentColor;padding-top:14px;z-index:40}
-.sig b{font-weight:800}.src{position:absolute;left:64px;top:1230px;font-size:15px;font-weight:600;letter-spacing:.04em;opacity:.7;z-index:40}"""
+.sig b{font-weight:800}.src{position:absolute;left:64px;top:1220px;font-size:15px;font-weight:600;letter-spacing:.04em;opacity:.7;z-index:40}"""
 
 
 def logo_slot(team, size, ring="#fff"):
@@ -59,20 +59,20 @@ def bulten(c):
 .sh{{inset:0;background:linear-gradient(180deg,rgba(6,14,40,.35) 0,rgba(6,14,40,0) 22%,rgba(6,14,40,.2) 46%,rgba(8,20,58,.95) 66%)}}
 .panel{{left:0;top:0;width:118px;height:1350px;background:{BULTEN};}}
 .panel i{{position:absolute;left:46px;top:330px;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:18px;letter-spacing:.5em;color:rgba(255,255,255,.55)}}
-.date{{left:64px;top:160px;display:flex;align-items:center;gap:14px;color:#fff;font-weight:800;font-size:21px;letter-spacing:.22em}}
+.date{{left:64px;top:148px;display:flex;align-items:center;gap:14px;color:#fff;font-weight:800;font-size:21px;letter-spacing:.22em}}
 .date b{{background:{GREEN};color:{INK};padding:5px 10px;letter-spacing:.16em}}
-.ttl{{left:64px;top:206px;font-family:Anton;font-size:86px;line-height:1;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.5)}}
-.hero{{left:0;right:0;top:{364 if hero == 'skor' else 396}px;text-align:center;font-family:Anton;font-size:{420 if hero == 'skor' else 310}px;line-height:.86;letter-spacing:-.02em;
+.ttl{{left:64px;top:214px;font-family:Anton;font-size:84px;line-height:1;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.5)}}
+.hero{{left:0;right:0;top:{384 if hero == 'skor' else 410}px;text-align:center;font-family:Anton;font-size:{400 if hero == 'skor' else 300}px;line-height:.86;letter-spacing:-.02em;
  background:linear-gradient(176deg,#fff 0,#e9eef8 38%,#9fb0cf 52%,#fff 64%,#c9d3e6 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}}
 .hero em{{font-style:normal;background:linear-gradient(176deg,#7dffb4,{GREEN} 55%,#0f8a47);-webkit-background-clip:text;color:transparent;margin:0 .03em}}
-.hl{{left:0;right:0;top:318px;text-align:center;color:{GREEN};font-weight:800;font-size:20px;letter-spacing:.3em}}
-.tm{{top:762px;display:flex;align-items:center;gap:18px}}
+.hl{{left:0;right:0;top:330px;text-align:center;color:{GREEN};font-weight:800;font-size:20px;letter-spacing:.3em}}
+.tm{{top:772px;display:flex;align-items:center;gap:18px}}
 .tm span{{font-family:Anton;font-size:38px;color:#fff;letter-spacing:.04em;white-space:nowrap}}
 .band{{left:0;right:0;top:902px;height:118px;background:linear-gradient(90deg,{NAVY_D},{BULTEN});border-top:5px solid {GREEN};display:flex;align-items:center;padding:0 64px;gap:24px;overflow:hidden}}
 .band .l{{font-size:19px;font-weight:800;letter-spacing:.2em;color:{GREEN};white-space:nowrap}}
 .chip{{display:flex;align-items:baseline;gap:10px;color:#fff;font-size:27px;font-weight:700}}
 .chip b{{font-family:'IBM Plex Mono';font-size:22px;color:{INK};background:{GREEN};padding:3px 9px;border-radius:3px}}
-.tick{{left:0;right:0;top:1060px;height:150px;background:{GREEN};color:{INK};display:flex;align-items:center;padding:0 64px;gap:26px;clip-path:polygon(0 18%,100% 0,100% 100%,0 100%)}}
+.tick{{left:0;right:0;top:1046px;height:150px;background:{GREEN};color:{INK};display:flex;align-items:center;padding:0 64px;gap:26px;clip-path:polygon(0 18%,100% 0,100% 100%,0 100%)}}
 .tick .t{{font-family:Anton;font-size:84px;line-height:1;padding-top:16px;white-space:nowrap}}
 .tick .m{{display:flex;flex-direction:column;gap:6px;padding-top:18px;min-width:0}}
 .tick small{{font-size:18px;font-weight:800;letter-spacing:.22em;white-space:nowrap}}
@@ -81,8 +81,8 @@ def bulten(c):
 """
     tcr = "".join(logo_slot(t, 74) if k == 0 else f'<div style="margin-left:-14px">{logo_slot(t, 74)}</div>' for k, t in enumerate((tk or {}).get("crests", [])))
     body = f"""<div class="a bg"></div><div class="a sh"></div>
-{V.hd("ARENA BÜLTEN", GREEN, "#fff", esc(c.get('tag', '')), "#fff", NAVY_D, c.get('comps', []))}
-<div class="a date nw"><b>ARENA BÜLTEN</b>{esc(c['date'])}</div>
+{V.hd("BÜLTEN", GREEN, "#fff", esc(c.get('tag', '')), "#fff", NAVY_D, c.get('comps', []))}
+<div class="a date nw"><b>BÜLTEN</b>{esc(c['date'])}</div>
 <div class="a ttl nw one">{esc(c['title'])}</div>
 {f'<div class="a hl nw">{esc(c["hero_label"])}</div>' if c.get('hero_label') else ''}
 <div class="a hero nw">{big}</div>
@@ -90,7 +90,7 @@ def bulten(c):
 <div class="a tm" style="right:64px"><span>{esc(a.upper())}</span>{logo_slot(a, 96)}</div>
 <div class="a band"><span class=l>{esc(c.get('band_label', 'GOLLER'))}</span>{chips}</div>
 {f'''<div class="a tick"><span class=t>{esc(tk['time'])}</span><div class=m><small>{esc(tk['label'])}</small><span class=one>{esc(tk['text'])}</span></div><div class=cr>{tcr}</div></div>''' if tk else ''}
-<div class=src style="color:#fff">Kaynak: {esc(c.get('source', ''))}</div>{imza("ARENA BÜLTEN", "#fff", c.get('no'))}"""
+<div class=src style="color:#fff">Kaynak: {esc(c.get('source', ''))}</div>{imza("BÜLTEN", "#fff", c.get('no'))}"""
     return page(body, css, NAVY_D, ("1", ".06"))
 
 
@@ -209,10 +209,10 @@ def perde(c):
  -webkit-background-clip:text;color:transparent;filter:drop-shadow(10px 14px 0 rgba(6,40,24,.9)) drop-shadow(0 30px 40px rgba(0,0,0,.5))}}
 .ev{{left:64px;top:700px;font-family:Anton;font-size:74px;line-height:1;color:{GREEN_D};background:{CREAM};padding:6px 16px 4px;box-shadow:8px 8px 0 rgba(6,40,24,.85)}}
 .line{{left:64px;top:860px;width:620px;color:{CREAM};font-family:'TeX Gyre Bonum',serif;font-size:44px;line-height:1.14;text-shadow:0 4px 20px rgba(0,0,0,.45)}}
-.stamp{{left:724px;top:820px;width:270px;height:270px;border-radius:50%;border:5px solid rgba(244,235,214,.85);color:rgba(244,235,214,.9);display:flex;flex-direction:column;
+.stamp{{left:734px;top:780px;width:270px;height:270px;border-radius:50%;border:5px solid rgba(244,235,214,.85);color:rgba(244,235,214,.9);display:flex;flex-direction:column;
  align-items:center;justify-content:center;transform:rotate(-12deg);text-align:center;box-shadow:inset 0 0 0 15px rgba(244,235,214,.4)}}
 .stamp small{{font-weight:800;font-size:17px;letter-spacing:.3em}}.stamp b{{font-family:Anton;font-size:62px;line-height:1;margin:6px 0}}
-.date{{left:0;right:0;top:1130px;height:92px;background:{CREAM};color:{GREEN_D};display:flex;align-items:center;justify-content:space-between;padding:0 64px}}
+.date{{left:0;right:0;top:1100px;height:92px;background:{CREAM};color:{GREEN_D};display:flex;align-items:center;justify-content:space-between;padding:0 64px}}
 .date span{{font-family:Anton;font-size:50px;white-space:nowrap}}.date em{{font-style:normal;font-weight:800;font-size:18px;letter-spacing:.22em;white-space:nowrap}}
 """
     body = f"""<div class="a bg"></div>{_motif(c.get('motif', 'kupur'))}<div class="a blok"></div><div class="a blok2"></div><div class="a vig"></div>

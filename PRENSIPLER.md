@@ -1,6 +1,9 @@
 # Forkas Arena – çekirdek prensipler (bağlayıcı)
 
 **ANA KURAL (Buğra onayı, 13 Ara 16:55):** Görsel referans = v4 sanat yönetimi — docs/v4-sanat-yonetimi.md ve posts/onizleme-v4/. Postlar: `pipeline/v4/tasarim.py --spec`; hikâyeler: `pipeline/v4/hikaye.py`. İçerik her gün yenilenir, sanat yönetimi sabit. Eski şablonlar (docs/onayli-tasarimlar/, izgara.py, render.py) yalnız arşiv.
+- KÖŞE ADI: "BÜLTEN" (Arena Bülten değil) — başlıkta, tarih kutusunda, imzada (Buğra, 13 Ara 17:09).
+- OKUNURLUK: üst üste / alt alta gelen yazılar arasında en az 18px boşluk; v4 CHECK_JS "çakışma" uyarısı kalmadan yayın yok (Buğra, 13 Ara 17:09).
+- LOGOLAR: organizasyon logosu (UFC, Olimpiyat, UEFA, EuroLeague, FIFA, Grand Slam…) bulunan her yerde kullanılır; yoksa KAYNAKLAR.md prosedürüyle GitHub açık repolarından bul-çek-koy; hiç bulunamazsa koyma (Buğra, 13 Ara 17:10). Açık lisanslı görsel bulunursa tasarımda kullan (atıfla).
 - LOGO: yeşil zemin YÜZÜK gibi yuvarlak (brand/logo-yuvarlak.svg), kare değil (Buğra, 13 Ara 16:57).
 - "… yayında" duyuru hikâyesi YOK (Buğra, 13 Ara 10:45): köşeler doğrudan post olarak çıkar.
 - ARENA BÜLTEN YAPISI (Buğra, 13 Ara 10:45): ana kapak (tek satır "Arena Bülten" + açık tonlu Dünün Özeti / koyu tonlu Günün Menüsü panelleri; 01/02 numarası YOK) → 01 bölüm ayıracı → dünün haberleri → 02 bölüm ayıracı → bugünün maçları; her sayfada Kaydır + sayfa no. Ayrıntı: gorevler/arena-bulten.md.

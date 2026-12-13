@@ -54,7 +54,7 @@ def sonuc(s):
     css = f"""
 .bg{{inset:0;background:url({T['stad']}) center top/auto 1920px}}
 .sh{{inset:0;background:linear-gradient(180deg,rgba(5,12,34,.35) 0,rgba(5,12,34,0) 18%,rgba(5,12,34,.25) 42%,rgba(5,12,34,.96) 62%)}}
-.ttl{{left:64px;top:236px;font-size:110px;color:#fff}}
+.ttl{{left:64px;top:262px;font-size:106px;color:#fff}}
 .score{{left:0;right:0;top:420px;text-align:center;font-family:Anton;font-size:520px;line-height:.86;letter-spacing:-.02em;
  background:linear-gradient(176deg,#fff 0,#e9eef8 38%,#9fb0cf 52%,#fff 64%,#c9d3e6 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}}
 .score em{{font-style:normal;background:linear-gradient(176deg,#7dffb4,{GREEN} 55%,#0f8a47);-webkit-background-clip:text;color:transparent;margin:0 .03em}}
@@ -125,7 +125,7 @@ def macOnu(s):
 .Rr{{inset:0;background:linear-gradient(118deg,transparent 50.2%,{acc} 50.2%)}}
 .C{{inset:0;background:linear-gradient(118deg,transparent 49.4%,{GREEN} 49.5% 50.5%,transparent 50.6%)}}
 .gh{{opacity:.2}}
-.ttl{{left:64px;top:236px;font-size:120px;color:#fff}}
+.ttl{{left:64px;top:262px;font-size:112px;color:#fff}}
 .vs{{left:0;right:0;top:520px;display:flex;flex-direction:column;align-items:center;gap:34px}}
 .tm{{display:flex;align-items:center;gap:28px}}
 .tm span{{font-family:Anton;font-size:84px;color:#fff;white-space:nowrap}}
@@ -160,7 +160,7 @@ def liste(s):
                  f'<div class="sd r"><span>{esc(m["a"])}</span>{crest(m["a"], 76)}</div>{g}</div>')
     css = f"""
 .bg{{inset:0;background:url({T['yayin']}) center/cover}}
-.ttl{{left:64px;top:236px;font-size:130px;color:#fff}}
+.ttl{{left:64px;top:262px;font-size:124px;color:#fff}}
 .rows{{left:40px;right:40px;top:440px;bottom:200px;display:flex;flex-direction:column;gap:26px}}
 .rows .row{{flex:1;max-height:300px}}
 .row{{display:grid;grid-template-columns:1fr 210px 1fr;align-items:center;min-height:170px;background:linear-gradient(90deg,rgba(6,16,44,.86),rgba(18,44,104,.78));
@@ -184,7 +184,7 @@ def arsiv(s):
 .tape{{width:160px;height:46px;background:rgba(240,228,190,.72)}}
 .yr{{left:46px;top:420px;font-family:Anton;font-size:440px;line-height:.82;letter-spacing:-.03em;background:linear-gradient(180deg,#F4EBD6,#E2D4B2);-webkit-background-clip:text;color:transparent;
  filter:drop-shadow(10px 14px 0 rgba(6,40,24,.85)) drop-shadow(0 30px 40px rgba(0,0,0,.5))}}
-.ttl{{left:64px;top:236px;font-size:110px;color:{CREAM}}}
+.ttl{{left:64px;top:262px;font-size:106px;color:{CREAM}}}
 .line{{left:64px;right:120px;top:900px;color:{CREAM};font-family:'TeX Gyre Bonum',serif;font-size:56px;line-height:1.14}}
 .stamp{{left:700px;top:1250px;width:300px;height:300px;border-radius:50%;border:5px solid rgba(244,235,214,.82);color:rgba(244,235,214,.86);
  display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);text-align:center;box-shadow:inset 0 0 0 15px rgba(244,235,214,.4)}}

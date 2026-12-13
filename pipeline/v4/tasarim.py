@@ -50,11 +50,38 @@ FIT_JS = """() => {const b=document.querySelector('.hd .bb'),k=document.querySel
  let fs=parseFloat(getComputedStyle(k).fontSize);const g=()=>k.getBoundingClientRect().left-b.getBoundingClientRect().right;
  while(g()<80&&fs>13){fs-=1;k.style.fontSize=fs+'px';k.querySelectorAll('img').forEach(i=>i.style.height=Math.round(fs*1.6)+'px');}}"""
 
-CHECK_JS = """() => {const out=[];document.querySelectorAll('.one').forEach(e=>{if(e.scrollWidth>e.clientWidth+2)out.push('taşıyor: '+e.textContent.slice(0,30));
+CHECK_JS = """() => {const out=[];
+ /* ÇAKIŞMA: okunabilirlik için metin blokları birbirine binmez (Buğra, 13 Ara 17:09) — alt alta/yan yana en az 18px boşluk */
+ const sel='.ttl,.kick,.date,.hl,.hero,.score,.tm,.team,.band,.bar,.tick,.sub,.row,.info,.more,.vs,.mid,.line,.meta,.unit,.num,.rng,.mins,.yr,.ev,.stamp,.lbl,.dosya,.match,.card,.cap,.folio,.src,.sig,.its,.rows,.hd .bb,.hd .tg';
+ const els=[...document.querySelectorAll(sel)].filter(e=>e.offsetParent!==null&&e.textContent.trim());
+ const box=e=>{const r=e.getBoundingClientRect();let t=r.top,b=r.bottom;
+   if(['hero','score','num','yr'].some(c=>e.classList.contains(c))){const fs=parseFloat(getComputedStyle(e).fontSize);t=r.top+(r.height-fs*.74)/2;b=t+fs*.74;}
+   return {l:r.left,r:r.right,t,b};};
+ for(let i=0;i<els.length;i++)for(let j=i+1;j<els.length;j++){const A=els[i],B=els[j];if(A.contains(B)||B.contains(A))continue;
+   if(['num','yr','hero'].some(c=>A.classList.contains(c)||B.classList.contains(c))&&!['unit','ttl','hl','tm','team','line','ev','kick','dosya','lbl','date'].some(c=>A.classList.contains(c)||B.classList.contains(c)))continue;
+   if((A.classList.contains('num')&&B.classList.contains('unit'))||(B.classList.contains('num')&&A.classList.contains('unit')))continue;
+   const a=box(A),b=box(B),g=18;
+   if(a.l<b.r&&b.l<a.r&&a.t<b.b+g&&b.t<a.b+g)out.push('çakışma: '+(A.className.split(' ').pop())+' × '+(B.className.split(' ').pop()));}
+document.querySelectorAll('.one').forEach(e=>{if(e.scrollWidth>e.clientWidth+2)out.push('taşıyor: '+e.textContent.slice(0,30));
  const lh=parseFloat(getComputedStyle(e).lineHeight)||parseFloat(getComputedStyle(e).fontSize)*1.2; if(e.getBoundingClientRect().height>lh*1.6)out.push('2 satır: '+e.textContent.slice(0,30));});return out;}"""
 
 
+COMP_AUTO = [("süper lig", "super-lig"), ("premier", "premier-league"), ("şampiyonlar ligi", "sampiyonlar-ligi"), ("avrupa ligi", "avrupa-ligi"),
+             ("uefa kupası", "uefa-kupasi"), ("süper kupa", "uefa-super-kupa"), ("uluslar ligi", "uluslar-ligi"), ("la liga", "la-liga"), ("serie a", "serie-a"),
+             ("bundesliga", "bundesliga"), ("ligue 1", "ligue-1"), ("ufc", "ufc"), ("olimpiyat", "olimpiyat"), ("dünya kupası", "fifa"), ("fifa", "fifa"),
+             ("euroleague", "euroleague"), ("nba", "nba"), ("formula 1", "formula-1"), ("f1", "formula-1"), ("wimbledon", "wimbledon"), ("roland garros", "roland-garros")]
+
+
+def comps_for(tag):
+    """Etiketten organizasyon logosu (yoksa boş). Logo bulunan her yerde kullanılır (Buğra, 13 Ara 17:10)."""
+    t = str(tag).lower(); out = []
+    for k, f in COMP_AUTO:
+        if k in t and f not in out and (R / "brand" / "logos" / "comp" / f"{f}.svg").exists(): out.append(f)
+    return out[:2]
+
+
 def hd(kose, kose_col, txt_col, tag="", tag_bg="", tag_col="", comps=()):
+    comps = list(comps) or comps_for(tag)
     imgs = "".join(f'<img src="{COMP(c)}">' for c in comps)
     t = f'<div class=tg style="background:{tag_bg};color:{tag_col}">{imgs}<span>{tag}</span></div>' if tag else ""
     return (f'<div class=hd style="color:{txt_col}"><img class=lg src="{LOGO}">'
@@ -86,9 +113,9 @@ def bulten_kapak(p, i=1, n=3):
     css = f"""
 .bg{{inset:0;background:url({T['stad']}) center/cover}}
 .shade{{inset:0;background:linear-gradient(180deg,rgba(5,12,34,.35) 0%,rgba(5,12,34,0) 22%,rgba(5,12,34,.2) 50%,rgba(5,12,34,.95) 70%)}}
-.kick{{left:64px;top:176px;display:flex;align-items:center;gap:14px;color:{GREEN};font-weight:800;font-size:22px;letter-spacing:.22em}}
+.kick{{left:64px;top:160px;display:flex;align-items:center;gap:14px;color:{GREEN};font-weight:800;font-size:22px;letter-spacing:.22em}}
 .kick b{{width:44px;height:4px;background:{GREEN}}}
-.ttl{{left:64px;top:212px;font-size:96px;line-height:1;color:#fff;letter-spacing:.005em;text-shadow:0 6px 30px rgba(0,0,0,.5)}}
+.ttl{{left:64px;top:214px;font-size:92px;line-height:1;color:#fff;letter-spacing:.005em;text-shadow:0 6px 30px rgba(0,0,0,.5)}}
 .score{{left:0;right:0;top:350px;text-align:center;font-size:450px;line-height:.86;letter-spacing:-.02em;
   background:linear-gradient(176deg,#ffffff 0%,#e9eef8 38%,#9fb0cf 52%,#ffffff 64%,#c9d3e6 100%);-webkit-background-clip:text;color:transparent;
   filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}}
@@ -113,7 +140,7 @@ def bulten_kapak(p, i=1, n=3):
     crs = "".join(crest(t, 76, "#fff", "" if k == 0 else "margin-left:-14px") for k, t in enumerate(tk.get("crests", [])))
     body = f"""<div class="a bg"></div><div class="a shade"></div>
 
-{hd("ARENA BÜLTEN", GREEN, "#fff", p.get("tag",""), "#fff", NAVY2, p.get("comps",[]))}
+{hd("BÜLTEN", GREEN, "#fff", p.get("tag",""), "#fff", NAVY2, p.get("comps",[]))}
 <div class="a kick nw"><b></b>{p["kicker"]}</div>
 <div class="a ttl A nw one">{p["title"]}</div>
 <div class="a score A nw">{hs}<em>–</em>{as_}</div>
@@ -140,7 +167,7 @@ def bulten_dun(p=None, i=2, n=3):
     css = f"""
 .bg{{inset:0;background:url({T['yayin']}) center/cover}}
 .big{{right:-60px;top:120px;font-size:430px;line-height:.8;color:rgba(255,255,255,.04);letter-spacing:-.02em}}
-.ttl{{left:64px;top:170px;font-size:118px;line-height:1;color:#fff}}
+.ttl{{left:64px;top:164px;font-size:118px;line-height:1;color:#fff}}
 .sub{{left:68px;top:300px;color:{GREEN};font-weight:800;font-size:21px;letter-spacing:.24em}}
 .rows{{left:40px;right:40px;top:372px;display:flex;flex-direction:column;gap:30px}}
 .row{{position:relative;display:grid;grid-template-columns:1fr 200px 1fr;align-items:center;min-height:150px;
@@ -154,7 +181,7 @@ def bulten_dun(p=None, i=2, n=3):
 .sc{{height:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:{NAVY2};color:#fff;font-size:64px;line-height:1}}
 .row.h .sc{{background:{INK};font-size:96px}}
 .sc em{{font-style:normal;color:{GREEN}}}
-.gl{{grid-column:1/-1;display:flex;justify-content:space-between;padding:0 22px 16px;font-family:'IBM Plex Mono';font-size:21px;color:rgba(255,255,255,.75);gap:20px}}
+.gl{{grid-column:1/-1;display:flex;justify-content:space-between;padding:0 22px 16px;font-family:'IBM Plex Mono';font-size:23px;font-weight:600;color:rgba(255,255,255,.9);gap:20px}}
 .row.h .gl{{color:{NAVY}}}
 .cl{{position:absolute;right:28px;top:-1px;height:30px}}
 """
@@ -168,7 +195,7 @@ def bulten_dun(p=None, i=2, n=3):
                  f'<div class="side r"><span class=n>{a}</span>{crest(a, s)}</div>{gl}</div>')
     body = f"""<div class="a bg"></div>
 <div class="a big A nw">{p.get("week","")}</div>
-{hd("ARENA BÜLTEN", GREEN, "#fff", p.get("tag",""), "#fff", NAVY2, p.get("comps",[]))}
+{hd("BÜLTEN", GREEN, "#fff", p.get("tag",""), "#fff", NAVY2, p.get("comps",[]))}
 <div class="a ttl A nw one">{p.get("title","DÜN GECE")}</div>
 <div class="a sub nw">{p.get("sub","SONUÇLAR · GOLLER")}</div>
 <div class="a rows">{rows}</div>
@@ -190,14 +217,14 @@ def bulten_bugun(p=None, i=3, n=3):
 .r{{left:0;top:0;width:1080px;height:1350px;background:linear-gradient(115deg,transparent 50.2%,rgba(110,18,40,.55) 50.2%)}}
 .cut{{left:0;top:0;width:1080px;height:1350px;background:linear-gradient(115deg,transparent 49.4%,{GREEN} 49.5% 50.5%,transparent 50.6%)}}
 .ghost{{opacity:.20;filter:saturate(.8)}}
-.kick{{left:64px;top:170px;color:{GREEN};font-weight:800;font-size:22px;letter-spacing:.22em}}
-.ttl{{left:64px;top:206px;font-size:112px;line-height:1;color:#fff}}
+.kick{{left:64px;top:150px;color:{GREEN};font-weight:800;font-size:22px;letter-spacing:.22em}}
+.ttl{{left:64px;top:200px;font-size:104px;line-height:1;color:#fff}}
 .vs{{left:0;right:0;top:450px;display:flex;justify-content:space-between;align-items:center;padding:0 40px}}
 .tm{{display:flex;flex-direction:column;align-items:center;gap:18px;width:300px}}
 .tm span{{color:#fff;font-size:40px;letter-spacing:.06em}}
 .mid{{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff}}
-.mid .t{{font-size:150px;line-height:.9;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.6)}}
-.mid small{{font-weight:800;font-size:20px;letter-spacing:.26em;color:{GREEN}}}
+.mid .t{{font-size:124px;line-height:.9;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.6)}}
+.mid small{{font-weight:800;font-size:20px;letter-spacing:.26em;color:{GREEN};margin-bottom:14px}}
 .info{{left:64px;right:64px;top:880px;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(6,14,40,.82);
   border-top:5px solid {GREEN};backdrop-filter:blur(2px)}}
 .info div{{padding:22px 20px;border-right:1px solid rgba(255,255,255,.12)}}.info div:last-child{{border-right:0}}
@@ -214,7 +241,7 @@ def bulten_bugun(p=None, i=3, n=3):
     body = f"""<div class="a bg"></div><div class="a l"></div><div class="a r"></div><div class="a cut"></div>
 <img class="a ghost" src="{CR(h)}" style="left:-210px;top:360px;width:640px">
 <img class="a ghost" src="{CR(a)}" style="right:-210px;top:330px;width:640px">
-{hd("ARENA BÜLTEN", GREEN, "#fff", p.get("tag",""), "#fff", NAVY2, p.get("comps",[]))}
+{hd("BÜLTEN", GREEN, "#fff", p.get("tag",""), "#fff", NAVY2, p.get("comps",[]))}
 <div class="a kick nw">{p.get("kicker","")}</div>
 <div class="a ttl A nw one">{p["title"]}</div>
 <div class="a vs"><div class=tm>{crest(h, 200, "#fff")}<span class="A nw">{h.upper()}</span></div>
@@ -307,7 +334,7 @@ def perde_kapak(p=None, i=1, n=2):
 .yr{{left:46px;top:300px;font-size:430px;line-height:.82;letter-spacing:-.03em;
   background:linear-gradient(180deg,rgba(244,235,214,.98),rgba(226,212,178,.98)),url({T['kupur']});-webkit-background-clip:text;color:transparent;
   filter:drop-shadow(10px 14px 0 rgba(6,40,24,.85)) drop-shadow(0 30px 40px rgba(0,0,0,.5))}}
-.kick{{left:64px;top:186px;display:flex;align-items:center;gap:16px;color:{CREAM};font-weight:800;font-size:21px;letter-spacing:.26em}}
+.kick{{left:64px;top:160px;display:flex;align-items:center;gap:16px;color:{CREAM};font-weight:800;font-size:21px;letter-spacing:.26em}}
 .kick b{{border:2px solid {CREAM};padding:6px 12px}}
 .line{{left:64px;top:730px;width:600px;color:{CREAM};font-size:48px;line-height:1.12;text-shadow:0 4px 20px rgba(0,0,0,.4)}}
 .stamp{{left:712px;top:800px;width:280px;height:280px;border-radius:50%;border:5px solid rgba(244,235,214,.82);color:rgba(244,235,214,.86);
@@ -354,8 +381,8 @@ def perde_ic(p=None, i=2, n=2):
     css = f"""
 .bg{{inset:0;background:url({T['arsiv']}) center/cover;filter:brightness(.9)}}
 .net{{inset:0;background:url({T['filek']}) center/cover;opacity:.05;mix-blend-mode:screen}}
-.kick{{left:64px;top:182px;color:{CREAM};font-weight:800;font-size:21px;letter-spacing:.26em}}
-.ttl{{left:56px;top:214px;font-size:150px;line-height:1;color:{CREAM};text-shadow:8px 10px 0 rgba(4,30,18,.8)}}
+.kick{{left:64px;top:156px;color:{CREAM};font-weight:800;font-size:21px;letter-spacing:.26em}}
+.ttl{{left:56px;top:206px;font-size:150px;line-height:1;color:{CREAM};text-shadow:8px 10px 0 rgba(4,30,18,.8)}}
 .match{{left:64px;right:64px;top:400px;height:84px;display:flex;align-items:center;gap:18px;background:rgba(244,235,214,.94);color:#0d3a24;padding:0 22px;
   box-shadow:0 14px 30px rgba(0,0,0,.35)}}
 .match span{{font-size:30px;font-weight:800}}
@@ -418,7 +445,7 @@ def bolum(p, i, n):
  clip-path:polygon(0 0,100% 0,98.5% 100%,0 100%)}}
 """
     body = f"""<div class="a bg"></div><div class="a tn"></div>
-{hd("ARENA BÜLTEN", GREEN, "#fff")}
+{hd("BÜLTEN", GREEN, "#fff")}
 <div class="a ttl A nw one">{p['baslik']}</div><div class="a rl"></div><div class="a its">{items}</div>
 {ft(p.get("source",""), i, n, "#fff")}"""
     return page(body, css, "#081a44")

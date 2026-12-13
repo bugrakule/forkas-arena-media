@@ -11,6 +11,13 @@
 | (otomatik) | Çok branşlı kulüpler: "Fenerbahçe Beko", "Galatasaray MCT Technic"… → kulübün ana arması (lib/) | — | — |
 | (kök) | Elle eklenenler: <slug>.png/svg | kullanıcı / araştırma | — |
 
+## Eklenenler (13 Ara 2026, Buğra: "ufc, olimpiyat gibi logoları unutma")
+| comp/ dosyası | Kaynak | Lisans / not |
+|---|---|---|
+| ufc.svg (#D20A0A), fifa.svg (#326295) | github.com/simple-icons/simple-icons | CC0 (marka logoları sahiplerine aittir) |
+| olimpiyat.svg, uefa-kupasi.svg (2000 dönemi UEFA Kupası logosu — tarihî hikâyelerde), uefa-super-kupa.svg, euroleague.svg, wimbledon.svg, roland-garros.svg | github.com/detain/svg-logos | — |
+Bilerek ALINMAYANLAR: detain/svg-logos içindeki eski UFC (90'lar) ve eski ATP Tour logoları (güncel değil); "eczacibasi.svg" holding logosu (voleybol kulübü logosu değil).
+
 ## Eksik logo prosedürü (her görevde)
 1. Render öncesi spec'teki her takım/kurum/organizasyon için logo var mı bak (render.py logo_uri).
 2. Yoksa araştır: önce GitHub'da açık repo ara (WebSearch "github <takım/lig> logo png svg"), bulursan add_repo → sparse/shallow clone → doğru dosyayı brand/logos/ altına kopyala, bu tabloya satır ekle.

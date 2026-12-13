@@ -9,15 +9,15 @@ Kapak = carousel'in 1. sayfası. Ölçü 1080 × 1350 px (4:5). Kapakta sabit ki
 | Katman | Koordinat (x, y, w×h) | Değer |
 |---|---|---|
 | Logo | 64, 58 · 60×60 | brand/logo-yuvarlak.svg. Renkleri sabit; yeşil zemin yuvarlak halka. |
-| Marka + köşe adı | 140, 56 | "FORKAS ARENA" Inter Display 800 25px .15em. Altında köşe adı 19px .26em. |
-| Etiket (organizasyon) | sağa yaslı, y 56–120 | Inter 800 20px .14em BÜYÜK HARF, içinde organizasyon logosu (34px). Markayla arasında en az 80px boşluk; sığmazsa etiket küçülür. |
+| Marka + köşe adı (BÜLTEN / DEV EKRAN / PERDE ARKASI) | 140, 56 | "FORKAS ARENA" Inter Display 800 25px .15em. Altında köşe adı 19px .26em. |
+| Etiket (organizasyon) — logo etiket metninden otomatik (tasarim.comps_for: UFC, Olimpiyat, UEFA Kupası, EuroLeague, FIFA, Wimbledon…) | sağa yaslı, y 56–120 | Inter 800 20px .14em BÜYÜK HARF, içinde organizasyon logosu (34px). Markayla arasında en az 80px boşluk; sığmazsa etiket küçülür. |
 | Kaynak satırı | 64, 1230 | Inter 600 15px, %70 opak. |
 | İmza bandı | 64–1016, 1262–1306 | Üstte 1px çizgi. Solda "@FORKASARENA · KÖŞE", sağda "KAYDIR →" (Bülten'de "NO. x ·" öneki olabilir). Inter 700 17px .18em. |
 | Güvenli alan | 64px yan boşluk; 0–1350 arası | Profil ızgarası 4:5 olduğu için kırpılma yok. Asıl odak 140–1060 arasında. |
 | Film greni | tam sayfa | SVG feTurbulence, overlay, opaklık .06–.07. |
 
 **Fontlar:** manşet ve rakam Anton · etiket ve gövde Inter Display (700/800) · veri IBM Plex Mono · arşiv metni TeX Gyre Bonum.
-**Kurallar:** başlıklar tek satır (`CHECK_JS` "2 satır / taşıyor" uyarısı verir, düzeltilmeden yayınlanmaz). Yazıların arkasında bulanık hale yok. Gerçek kişi fotoğrafı yok.
+**Kurallar:** metin blokları arasında en az 18px boşluk (`CHECK_JS` "çakışma" uyarısı); başlıklar tek satır (`CHECK_JS` "2 satır / taşıyor" uyarısı verir, düzeltilmeden yayınlanmaz). Yazıların arkasında bulanık hale yok. Gerçek kişi fotoğrafı yok.
 
 ---
 
@@ -27,7 +27,7 @@ Kapak = carousel'in 1. sayfası. Ölçü 1080 × 1350 px (4:5). Kapakta sabit ki
 | Katman | Koordinat | Değer |
 |---|---|---|
 | Zemin | tam sayfa | Sahne görseli + lacivert degrade (alt %34'ü #081438 / .95). |
-| Tarih alanı | 64, 160 | Yeşil kutu içinde "ARENA BÜLTEN", yanında tarih. Inter 800 21px .22em. |
+| Tarih alanı | 64, 160 | Yeşil kutu içinde "BÜLTEN", yanında tarih. Inter 800 21px .22em. |
 | Bilgi bandı | 0, 902 · 1080×118 | Degrade #0B1F4D → #1E3A8A, üstte 5px #22C66B çizgi. |
 | Bugün şeridi | 0, 1060 · 1080×150 | #22C66B, sol üst köşesi eğik kesik. |
 
