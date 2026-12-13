@@ -171,6 +171,8 @@ def liste(s):
 .sc em{{color:{GREEN}}}.sc.tm{{font-size:58px;color:{GREEN}}}
 .gl{{grid-column:1/-1;display:flex;justify-content:space-between;padding:0 22px 16px;font-family:'IBM Plex Mono';font-size:22px;color:rgba(255,255,255,.75)}}
 """
+    if len(s["matches"]) <= 2:   # az maç: şeritler büyür, sayfa boş kalmaz
+        css += ".rows .row{max-height:520px}.row .sd{font-size:46px;flex-direction:column;justify-content:center;gap:22px}.row .sd.r{flex-direction:column-reverse}.row .sd img{width:150px!important;height:150px!important}.row .sc{font-size:120px}.row .gl{font-size:28px;padding-bottom:24px}"
     body = f"""<div class="a bg"></div>{head(s)}{kick(s)}<div class="a ttl one">{esc(s['title'])}</div><div class="a rows">{rows}</div>{foot(s)}"""
     return page(body, css, "#081a44")
 
