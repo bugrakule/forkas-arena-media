@@ -48,8 +48,50 @@ def logo_slot(team, size, ring="#fff"):
 #   DEĞİŞKEN: sahne (futbol/voleybol/basketbol/genel) · manşet (64,204; Anton 96; tek satır) · kahraman alanı
 #             (y330–740: skor ya da saat) · takımlar (y760) · bilgi bandı (y902) · bugün şeridi (y1060) · etiket
 # =====================================================================================
+def bulten_ozet(c):
+    """Bülten kapağı, ÖZET modu (Buğra, 13 Ara 21:55): tek maç skoru yerine genel manşet + küçük puntoda günün önemli olayları.
+    events[]: {logos[], label, t, d} — logo yalnız kütüphanede varsa (uydurma/monogram yok). En çok 5 olay; satırlar sayfayı doldurur."""
+    tk = c.get("ticker"); evs = c.get("events", [])[:5]
+    def lg(t, s): return crest(t, s, "#fff") if CR(t) else ""
+    rows = "".join(
+        f'<div class=ev><div class=lg>{"".join(lg(t, 64) for t in e.get("logos", []))}</div>'
+        f'<div class=tx><small class=nw>{esc(e.get("label", ""))}</small><b class="nw one">{esc(e["t"])}</b>'
+        f'{f"<span class=nw>{esc(e[chr(100)])}</span>" if e.get("d") else ""}</div></div>' for e in evs)
+    css = f"""{SIG_CSS}
+.bg{{inset:0;background:url({SAHNE[c.get('sahne', 'futbol')]}) center/cover}}
+.sh{{inset:0;background:linear-gradient(180deg,rgba(6,14,40,.45) 0,rgba(6,14,40,.55) 22%,rgba(8,20,58,.88) 40%,rgba(8,20,58,.96) 100%)}}
+.date{{left:64px;top:148px;display:flex;align-items:center;gap:14px;color:#fff;font-weight:800;font-size:21px;letter-spacing:.22em}}
+.ttl{{left:64px;top:176px;font-family:Anton;font-size:104px;line-height:1;color:#fff}}
+.hl{{left:64px;top:306px;color:{GREEN};font-weight:800;font-size:22px;letter-spacing:.26em}}
+.evs{{left:64px;right:64px;top:358px;bottom:{330 if tk else 150}px;display:flex;flex-direction:column;gap:20px}}
+.ev{{flex:1;display:flex;align-items:center;gap:22px;padding:0 28px;background:rgba(6,14,40,.78);border-left:8px solid {GREEN};min-height:0}}
+.ev .lg{{display:flex;gap:10px;flex:none}}
+.ev .tx{{display:flex;flex-direction:column;gap:6px;min-width:0}}
+.ev small{{color:{GREEN};font-weight:800;font-size:18px;letter-spacing:.2em;text-transform:uppercase}}
+.ev b{{color:#fff;font-weight:800;font-size:36px;line-height:1.1}}
+.ev span{{color:rgba(255,255,255,.78);font-weight:600;font-size:23px;overflow:hidden;text-overflow:ellipsis}}
+.tick{{left:0;right:0;top:1046px;height:150px;background:{GREEN};color:{INK};display:flex;align-items:center;padding:0 64px;gap:26px;clip-path:polygon(0 18%,100% 0,100% 100%,0 100%)}}
+.tick .t{{font-family:Anton;font-size:84px;line-height:1;padding-top:16px;white-space:nowrap}}
+.tick .m{{display:flex;flex-direction:column;gap:6px;padding-top:18px;min-width:0}}
+.tick small{{font-size:18px;font-weight:800;letter-spacing:.22em;white-space:nowrap}}
+.tick span{{font-size:28px;font-weight:800;white-space:nowrap}}
+.tick .cr{{margin-left:auto;display:flex;padding-top:16px;flex:none;gap:8px}}
+"""
+    tcr = "".join(lg(t, 74) for t in (tk or {}).get("crests", []))
+    body = f"""<div class="a bg"></div><div class="a sh"></div>
+{V.hd("BÜLTEN", GREEN, "#fff", esc(c.get('tag', '')), "#fff", NAVY_D, c.get('comps', []), [(esc(c['date']), GREEN, INK)])}
+<div class="a ttl nw one">{esc(c['title'])}</div>
+{f'<div class="a hl nw">{esc(c["hero_label"])}</div>' if c.get('hero_label') else ''}
+<div class="a evs">{rows}</div>
+{f'''<div class="a tick"><span class=t>{esc(tk['time'])}</span><div class=m><small>{esc(tk['label'])}</small><span class=one>{esc(tk['text'])}</span></div><div class=cr>{tcr}</div></div>''' if tk else ''}
+<div class=src style="color:#fff">Kaynak: {esc(c.get('source', ''))}</div>{imza("BÜLTEN", "#fff", c.get('no'))}"""
+    return page(body, css, NAVY_D, ("1", ".06"))
+
+
 def bulten(c):
     hero = c.get("hero", "skor")
+    if hero == "ozet":
+        return bulten_ozet(c)
     h, a = c["home"], c["away"]
     big = (lambda s: f'{esc(s.split("-")[0])}<em>–</em>{esc(s.split("-")[1])}')(c["score"]) if hero == "skor" else esc(c["time"])
     chips = "".join(f'<span class="chip nw">{esc(g.rsplit(" ", 1)[0])} <b>{esc(g.rsplit(" ", 1)[1])}</b></span>' for g in c.get("chips", []))

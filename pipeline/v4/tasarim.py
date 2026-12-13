@@ -116,6 +116,7 @@ def page(body, css="", bg="#000", grain=("1", ".05")):
 
 
 def crest(team, s, ring=None, extra=""):
+    if not team or not CR(team): return ""   # logo yoksa boş daire çizme (PRENSİPLER: bulunamazsa koyma)
     st = f"background:{ring};border-radius:50%;padding:{int(s * .13)}px;box-shadow:0 10px 30px rgba(0,0,0,.45);" if ring else ""
     return f'<img src="{CR(team)}" style="width:{s}px;height:{s}px;object-fit:contain;flex:none;{st}{extra}">'
 
@@ -447,21 +448,43 @@ def render_spec(spec_path, out):
 
 
 def bolum(p, i, n):
-    """Bölüm ayıracı (Dünün Özeti / Günün Menüsü): stadyum zemini, tek satır dev başlık, içerik şeritleri (logolu). ton a=açık, b=koyu."""
-    tone = "rgba(30,64,150,.55)" if p.get("ton", "a") == "a" else "rgba(4,10,30,.78)"
-    items = "".join(f'<div class=it>{"".join(crest(t, 52) for t in (x.get("logo", []) if isinstance(x, dict) else []))}<span>{x["t"] if isinstance(x, dict) else x}</span></div>'
-                    for x in p.get("icerik", []))
+    """Bölüm ayıracı (Dünün Özeti / Günün Menüsü). Buğra, 13 Ara 21:55: sayfa verimli kullanılır (satırlar sayfayı doldurur),
+    başlık diğer sayfalarla aynı (Anton, BÜYÜK HARF, beyaz, tek satır), her satırda logo (takım/organizasyon; yalnız kütüphanede varsa).
+    icerik[]: {"t": ana satır, "logo": [..], "label": küçük yeşil üst satır, "d": küçük ayrıntı} — ton a=açık, b=koyu."""
+    tone = "rgba(30,64,150,.62)" if p.get("ton", "a") == "a" else "rgba(4,10,30,.80)"
+    def lg(t): return crest(t, 60, "#fff") if CR(t) else ""
+    items = "".join(
+        f'<div class=it><div class=lgs>{"".join(lg(t) for t in (x.get("logo", []) if isinstance(x, dict) else []))}</div><div class=tx>'
+        + (f'<small class=nw>{x["label"]}</small>' if isinstance(x, dict) and x.get("label") else "")
+        + f'<b class="nw one">{x["t"] if isinstance(x, dict) else x}</b>'
+        + (f'<span class=nw>{x["d"]}</span>' if isinstance(x, dict) and x.get("d") else "") + '</div></div>'
+        for x in p.get("icerik", []))
+    k = len(p.get("icerik", []))
+    rh = 124 if k >= 5 else 200 if k >= 3 else 240               # az satırda satırlar büyür, blok dikeyde ortalanır (boş yarım sayfa yok)
+    blk = 150 + 40 + k * rh + (k - 1) * 20
+    y0 = 206 if k >= 5 else max(206, 170 + (1200 - 170 - blk) // 2)
     css = f"""
 .bg{{inset:0;background:url({T['stad2']}) center/cover}}.tn{{inset:0;background:{tone}}}
-.ttl{{left:64px;top:520px;font-size:150px;line-height:1;color:#fff;text-shadow:8px 8px 0 {GREEN}}}
-.rl{{left:64px;top:700px;width:200px;height:10px;background:{GREEN}}}
-.its{{left:64px;right:64px;top:760px;display:flex;flex-direction:column;gap:16px}}
-.it{{display:flex;align-items:center;gap:16px;padding:18px 24px;background:rgba(6,14,40,.82);border-left:10px solid {GREEN};color:#fff;font-size:32px;font-weight:800;
- clip-path:polygon(0 0,100% 0,98.5% 100%,0 100%)}}
+.ttl{{top:{y0}px !important}}.kick{{top:{y0 - 56}px !important}}
+.its{{top:{y0 + 152}px !important;bottom:auto !important;height:{k * rh + (k - 1) * 20}px;gap:20px !important}}
+.it{{max-height:none !important}}
+.it b{{font-size:{36 if k >= 5 else 44}px !important}}.it span{{font-size:{23 if k >= 5 else 27}px !important}}
+.kick{{left:64px;top:168px;display:flex;align-items:center;gap:14px;color:{GREEN};font-weight:800;font-size:22px;letter-spacing:.22em}}
+.kick b{{width:44px;height:4px;background:{GREEN}}}
+.ttl{{left:64px;top:206px;font-size:112px;line-height:1;color:#fff}}
+.its{{left:64px;right:64px;top:358px;bottom:150px;display:flex;flex-direction:column;gap:14px}}
+.it{{flex:1;max-height:190px;display:flex;align-items:center;gap:22px;padding:0 28px;background:rgba(6,14,40,.84);border-left:10px solid {GREEN};
+ clip-path:polygon(0 0,100% 0,98.5% 100%,0 100%);min-height:0}}
+.it .lgs{{display:flex;gap:10px;flex:none}}
+.it .tx{{display:flex;flex-direction:column;gap:6px;min-width:0}}
+.it small{{color:{GREEN};font-weight:800;font-size:18px;letter-spacing:.2em;text-transform:uppercase}}
+.it b{{color:#fff;font-weight:800;font-size:36px;line-height:1.1}}
+.it span{{color:rgba(255,255,255,.78);font-weight:600;font-size:23px;overflow:hidden;text-overflow:ellipsis}}
 """
     body = f"""<div class="a bg"></div><div class="a tn"></div>
-{hd("BÜLTEN", GREEN, "#fff")}
-<div class="a ttl A nw one">{p['baslik']}</div><div class="a rl"></div><div class="a its">{items}</div>
+{hd("BÜLTEN", GREEN, "#fff", p.get("tag", ""), "#fff", NAVY2, p.get("comps", []))}
+{f'<div class="a kick nw"><b></b>{p["kicker"]}</div>' if p.get("kicker") else ""}
+<div class="a ttl A nw one">{p['baslik'].replace('i', 'İ').replace('ı', 'I').upper()}</div><div class="a its">{items}</div>
 {ft(p.get("source",""), i, n, "#fff")}"""
     return page(body, css, "#081a44")
 

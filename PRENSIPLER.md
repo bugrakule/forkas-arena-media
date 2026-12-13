@@ -6,6 +6,10 @@
 - LOGOLAR: organizasyon logosu (UFC, Olimpiyat, UEFA, EuroLeague, FIFA, Grand Slam…) bulunan her yerde kullanılır; yoksa KAYNAKLAR.md prosedürüyle GitHub açık repolarından bul-çek-koy; hiç bulunamazsa koyma (Buğra, 13 Ara 17:10). Açık lisanslı görsel bulunursa tasarımda kullan (atıfla).
 - ETİKETLER BAŞLIK SATIRINDA (Buğra, 13 Ara 19:55): ikincil etiketler (ARŞİV, tarih, GÜNÜN RAKAMI…) sağ üstte organizasyon etiketinin YANINDA durur (tasarim.hd chips); başlığın üstüne ayrı etiket satırı açılmaz.
 - TEKRAR YOK (Buğra, 13 Ara 19:55): manşet, etiket, kicker, künye/şerit ve tarih bandı aynı bilgiyi tekrarlamaz (ör. manşette ve etikette "Derbi Arşivi", altında bir daha "FB–TS"). v4 CHECK_JS "tekrar" uyarısı kalmadan yayın yok. Her yeni post bu düsturla hazırlanır.
+- HER SATIRDA LOGO (Buğra, 13 Ara 21:55): liste/özet satırlarında her takımın ve organizasyonun (UFC, FIVB…) logosu durur; voleybol kulüpleri dahil eksik logo unutulmaz (KAYNAKLAR.md prosedürü; bulunamazsa raporda bildir).
+- SAYFAYI VERİMLİ KULLAN (Buğra, 13 Ara 21:55): yarısı boş sayfa yok; az satırda satırlar büyür ve blok ortalanır, çok satırda sayfa dolar (tasarim.bolum).
+- BÜLTEN KAPAĞI GENEL (Buğra, 13 Ara 21:55): kapakta tek maçın dev skoru yok; genel manşet + küçük puntoda günün önemli olayları (logo, üst etiket, ana satır, ayrıntı) — kapak.py hero "ozet", alan events[].
+- BÖLÜM BAŞLIKLARI (Buğra, 13 Ara 21:57): "Günün Özeti / Günün Menüsü" diğer sayfalarla aynı yazı sisteminde: Anton, BÜYÜK HARF, beyaz, tek satır, üstünde yeşil kicker.
 - FOTOĞRAF: telifsiz havuzlardan (Unsplash, Pexels, Pixabay, Wikimedia) maça/olaya uygun arka plan fotoğrafı kullanılır (brand/foto/README.md); ağ izni yoksa Buğra'nın eklediği fotoğraflar.
 - LOGO: yeşil zemin YÜZÜK gibi yuvarlak (brand/logo-yuvarlak.svg), kare değil (Buğra, 13 Ara 16:57).
 - "… yayında" duyuru hikâyesi YOK (Buğra, 13 Ara 10:45): köşeler doğrudan post olarak çıkar.
