@@ -10,17 +10,38 @@
     {
      "baslik": "Dünün Özeti",
      "ozet": [
-      "Eyüpspor 0-4 Galatasaray",
-      "City 3-3 Chelsea",
-      "Voleybolda Türk finali"
+      {
+       "t": "Eyüpspor 0-4 Galatasaray",
+       "logo": [
+        "Galatasaray"
+       ]
+      },
+      {
+       "t": "City 3-3 Chelsea",
+       "logo": [
+        "Manchester City",
+        "Chelsea"
+       ]
+      },
+      {
+       "t": "Voleybolda Türk finali"
+      }
      ],
      "sayfa": "Sayfa 2–5"
     },
     {
      "baslik": "Günün Menüsü",
      "ozet": [
-      "Fenerbahçe – Trabzonspor 19.00",
-      "Süper Lig'de 3 maç daha"
+      {
+       "t": "FB – TS · 19.00",
+       "logo": [
+        "Fenerbahçe",
+        "Trabzonspor"
+       ]
+      },
+      {
+       "t": "Süper Lig'de 3 maç daha"
+      }
      ],
      "sayfa": "Sayfa 6–7"
     }
@@ -32,9 +53,22 @@
    "no": "01",
    "baslik": "Dünün Özeti",
    "icerik": [
-    "Manşet: Eyüpspor 0-4 Galatasaray",
-    "Süper Lig ve Premier Lig",
-    "Voleybol: Dünya Şampiyonası"
+    {
+     "t": "Manşet: Eyüp 0-4 GS",
+     "logo": [
+      "Galatasaray"
+     ]
+    },
+    {
+     "t": "Süper Lig ve Premier Lig",
+     "logo": [
+      "Manchester City",
+      "Chelsea"
+     ]
+    },
+    {
+     "t": "Voleybol: Dünya Şampiyonası"
+    }
    ],
    "source": "TFF, NTV, Sabah, Milliyet",
    "ton": "a"
@@ -167,8 +201,16 @@
    "no": "02",
    "baslik": "Günün Menüsü",
    "icerik": [
-    "Derbi: Fenerbahçe – Trabzonspor",
-    "Süper Lig'de günün diğer maçları"
+    {
+     "t": "Derbi: FB – TS 19.00",
+     "logo": [
+      "Fenerbahçe",
+      "Trabzonspor"
+     ]
+    },
+    {
+     "t": "Süper Lig'de günün diğer maçları"
+    }
    ],
    "source": "TFF, NTV, Sabah, Milliyet",
    "ton": "b"

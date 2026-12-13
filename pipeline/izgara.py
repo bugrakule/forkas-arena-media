@@ -19,50 +19,69 @@ LOGO = "data:image/svg+xml;base64," + base64.b64encode((R / "brand/logo.svg").re
 
 # ---------------- ARENA BÜLTEN: retro motor, mavi kâğıt ----------------
 def mavi(doc):
+    # Logo renkleri sabit: Forkas işareti palet değişiminden korunur (Buğra, 13 Ara)
+    korunan = []
+    def _sakla(m):
+        korunan.append(m.group(0)); return f"@@LOGO{len(korunan)-1}@@"
+    doc = re.sub(r'<svg viewBox="0 0 1080 1080".*?</svg>', _sakla, doc, flags=re.S)
+    doc = _mavi(doc)
+    for k, v in enumerate(korunan): doc = doc.replace(f"@@LOGO{k}@@", v)
+    return doc
+
+def _mavi(doc):
     doc = re.sub("#1E3A8A", "@@B", doc, flags=re.I)
     doc = re.sub("#EFE6D2", BL, doc, flags=re.I).replace("@@B", PA)
     doc = re.sub("#2B2B2B", PA, doc, flags=re.I)
     doc = doc.replace("rgba(30,58,138", "rgba(239,230,210")
-    fix = f".kicker[style]{{color:{PA}!important}}.kicker:not([style]){{background:{GR}!important;color:{BL}!important}}.ft,.ft .src{{color:{PA}!important;opacity:.9}}.bgart{{opacity:.3}}"
+    fix = f".kicker[style]{{color:{PA}!important}}.kicker:not([style]){{background:{GR}!important;color:{BL}!important}}.ft,.ft .src{{color:{PA}!important;opacity:.9}}.bgart{{opacity:.75}}.main{{text-shadow:0 0 6px {BL},0 0 12px {BL},0 0 18px {BL}}}"
     return doc.replace("</style>", fix + "</style>", 1)
 
 # ---- Bülten kapak + bölüm ayıracı (Buğra, 13 Ara): kapak → 01 Dünün Özeti → … → 02 Günün Menüsü → …
 BK_CSS = """<style>
-.bgart{display:none}
 .bk{flex:1;display:flex;flex-direction:column;min-height:0}
 .bk-t{font-family:Anton,Impact,sans-serif;font-size:170px;line-height:1;white-space:nowrap;color:#1E3A8A;text-transform:uppercase;text-shadow:7px 7px 0 #2ECC71}
-.bk-d{font-family:'Archivo Black',Inter,sans-serif;font-size:26px;letter-spacing:.2em;text-transform:uppercase;color:#1E3A8A;margin-top:22px}
-.bk-two{flex:1;display:flex;gap:0;margin-top:48px;border-top:6px solid #2ECC71}
-.bk-c{flex:1;padding:40px 34px;display:flex;flex-direction:column}
-.bk-c.a{background:#2A4CA6}.bk-c.b{background:#142C66}
-.bk-h{font-family:'Archivo Black',Inter,sans-serif;font-size:40px;line-height:1;white-space:nowrap;text-transform:uppercase;color:#1E3A8A}
-.bk-l{width:70px;height:6px;background:#2ECC71;margin:22px 0 10px}
-.bk-p{font-family:Bitter,serif;font-weight:600;font-size:34px;line-height:1.3;color:#2B2B2B;padding:16px 0;border-bottom:2px solid rgba(255,255,255,.14)}
-.bk-s{margin-top:auto;font-family:'Archivo Black',Inter,sans-serif;font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:#2ECC71}
+.bk-d{align-self:flex-start;font-family:'Archivo Black',Inter,sans-serif;font-size:26px;letter-spacing:.2em;text-transform:uppercase;color:#1E3A8A;margin-top:20px}
+.bk-two{display:flex;gap:34px;margin-top:auto;padding:0 10px 12px 0}
+.bk-c{flex:1;padding:0 28px 28px;display:flex;flex-direction:column;box-shadow:10px 10px 0 #2ECC71;border:4px solid #1E3A8A}
+.bk-c.a{background:rgba(52,92,190,.88)}.bk-c.b{background:rgba(12,30,78,.92)}
+.bk-h{align-self:flex-start;margin:-26px 0 18px -6px;font-family:'Archivo Black',Inter,sans-serif;font-size:32px;line-height:1;white-space:nowrap;text-transform:uppercase;padding:12px 18px;transform:rotate(-2deg);background:#2ECC71;color:#0B1D2A}
+.bk-c.b .bk-h{background:#1E3A8A;color:#0B1D2A}
+.bk-p{display:flex;align-items:center;gap:12px;font-family:Bitter,serif;font-weight:600;font-size:32px;line-height:1.25;color:#2B2B2B;padding:16px 0;border-bottom:2px dashed rgba(255,255,255,.25)}
+.lg{display:flex;gap:4px;flex:none}.lg img{width:44px;height:44px;object-fit:contain}
+.bk-s{margin-top:auto;padding-top:22px;font-family:'Archivo Black',Inter,sans-serif;font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:#2ECC71}
 .bl{flex:1;display:flex;flex-direction:column;justify-content:center}
-.bl-h{font-family:Anton,Impact,sans-serif;font-size:140px;line-height:1;white-space:nowrap;text-transform:uppercase;color:#1E3A8A;text-shadow:7px 7px 0 #2ECC71}
-.bl-r{width:180px;height:10px;background:#2ECC71;margin:40px 0 24px}
-.bl-i{font-family:'Archivo Black',Inter,sans-serif;font-size:30px;line-height:1.4;text-transform:uppercase;color:#1E3A8A}
-.bl-i span{display:block;border-bottom:3px solid rgba(255,255,255,.18);padding:18px 0}
+.bl-h{align-self:flex-start;font-family:Anton,Impact,sans-serif;font-size:136px;line-height:1;white-space:nowrap;text-transform:uppercase;color:#1E3A8A;text-shadow:7px 7px 0 #2ECC71}
+.bl-r{width:180px;height:10px;background:#2ECC71;margin:36px 0 30px}
+.bl-i{display:flex;flex-direction:column;gap:16px}
+.bl-i span{display:flex;align-items:center;gap:16px;font-family:'Archivo Black',Inter,sans-serif;font-size:28px;line-height:1.3;text-transform:uppercase;color:#1E3A8A;padding:16px 22px;border-left:10px solid #2ECC71}
+.ton-a .bl-i span{background:rgba(52,92,190,.9)}.ton-b .bl-i span{background:rgba(12,30,78,.92)}
 body.ton-a{background:#2A4CA6!important}body.ton-b{background:#142C66!important}
 </style>"""
 
-def bulten_ozel(sl, i, n):
-    """Kapak ve bölüm ayıracı: saha çizimi yok, başlıklar TEK SATIR, açık (Dünün Özeti) / koyu (Günün Menüsü) ton."""
+def _madde(x, cls):
+    """x: "metin" ya da {"t": metin, "logo": [takım, …]} — logolar küçük, metnin solunda."""
     esc = RN.esc
+    if isinstance(x, str): x = {"t": x}
+    imgs = "".join(f'<img src="{u}">' for u in (RN.logo_uri(t) for t in x.get("logo", [])) if u)
+    return f'<{cls[0]} class="{cls[1]}">' + (f'<span class="lg">{imgs}</span>' if imgs else "") + f'{esc(x["t"])}</{cls[0]}>'
+
+def bulten_ozel(sl, i, n):
+    """Kapak ve bölüm ayıracı: arka plan çizimi DURUR (taktik tahtası), yazılar dolu panellerde; başlıklar TEK SATIR;
+    açık ton = Dünün Özeti, koyu ton = Günün Menüsü; takım logoları küçük."""
     base = {"type": "story", "format": "post", "title": ".", "tag": "Arena Bülten", "tag_sabit": True,
-            "source": sl.get("source", ""), "name": sl.get("name", "")}
+            "source": sl.get("source", ""), "name": sl.get("name", ""), "bg": sl.get("bg", "taktik")}
     W, H, doc = RN.slide_html(base, i, i, n)
+    esc = RN.esc
     if sl["type"] == "bkapak":
         cols = ""
         for k, c in enumerate(sl["bolumler"]):
             oz = c["ozet"] if isinstance(c["ozet"], list) else [c["ozet"]]
-            cols += (f'<div class="bk-c {"ab"[k]}"><div class="bk-h">{esc(c["baslik"])}</div><div class="bk-l"></div>'
-                     + "".join(f'<div class="bk-p">{esc(x)}</div>' for x in oz) + f'<div class="bk-s">{esc(c["sayfa"])}</div></div>')
+            cols += (f'<div class="bk-c {"ab"[k]}"><div class="bk-h">{esc(c["baslik"])}</div>'
+                     + "".join(_madde(x, ("div", "bk-p")) for x in oz) + f'<div class="bk-s">{esc(c["sayfa"])}</div></div>')
         main = (f'<div class="main"><div class="bk"><div class="bk-t">Arena Bülten</div><div class="bk-d">{esc(sl["tarih"])}</div>'
                 f'<div class="bk-two">{cols}</div></div></div>')
     else:
-        items = "".join(f"<span>{esc(x)}</span>" for x in sl.get("icerik", []))
+        items = "".join(_madde(x, ("span", "")) for x in sl.get("icerik", []))
         main = f'<div class="main"><div class="bl"><div class="bl-h">{esc(sl["baslik"])}</div><div class="bl-r"></div><div class="bl-i">{items}</div></div></div>'
         doc = doc.replace("<body>", f'<body class="ton-{sl.get("ton", "a")}">', 1)
     doc = re.sub(r'<div class="main[^"]*">.*?(?=<div class="ft">)', lambda m: main, doc, count=1, flags=re.S)
