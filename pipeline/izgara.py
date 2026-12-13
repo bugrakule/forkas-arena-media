@@ -33,7 +33,7 @@ def _mavi(doc):
     doc = re.sub("#EFE6D2", BL, doc, flags=re.I).replace("@@B", PA)
     doc = re.sub("#2B2B2B", PA, doc, flags=re.I)
     doc = doc.replace("rgba(30,58,138", "rgba(239,230,210")
-    fix = f".kicker[style]{{color:{PA}!important}}.kicker:not([style]){{background:{GR}!important;color:{BL}!important}}.ft,.ft .src{{color:{PA}!important;opacity:.9}}.bgart{{opacity:.75}}.main{{text-shadow:0 0 6px {BL},0 0 12px {BL},0 0 18px {BL}}}"
+    fix = f".kicker[style]{{color:{PA}!important}}.kicker:not([style]){{background:{GR}!important;color:{BL}!important}}.ft,.ft .src{{color:{PA}!important;opacity:.9}}.bgart{{opacity:.55}}"
     return doc.replace("</style>", fix + "</style>", 1)
 
 # ---- Bülten kapak + bölüm ayıracı (Buğra, 13 Ara): kapak → 01 Dünün Özeti → … → 02 Günün Menüsü → …
@@ -55,6 +55,7 @@ BK_CSS = """<style>
 .bl-i{display:flex;flex-direction:column;gap:16px}
 .bl-i span{display:flex;align-items:center;gap:16px;font-family:'Archivo Black',Inter,sans-serif;font-size:28px;line-height:1.3;text-transform:uppercase;color:#1E3A8A;padding:16px 22px;border-left:10px solid #2ECC71}
 .ton-a .bl-i span{background:rgba(52,92,190,.9)}.ton-b .bl-i span{background:rgba(12,30,78,.92)}
+body .bk *,body .bl *{text-shadow:none}.bk-t,.bl-h{text-shadow:7px 7px 0 #2ECC71!important}
 body.ton-a{background:#2A4CA6!important}body.ton-b{background:#142C66!important}
 </style>"""
 
@@ -86,6 +87,23 @@ def bulten_ozel(sl, i, n):
         doc = doc.replace("<body>", f'<body class="ton-{sl.get("ton", "a")}">', 1)
     doc = re.sub(r'<div class="main[^"]*">.*?(?=<div class="ft">)', lambda m: main, doc, count=1, flags=re.S)
     return W, H, doc.replace("</head>", BK_CSS + "</head>", 1)
+
+def kicker_yana(doc):
+    """Etiket (kicker) başlığın SAĞINA alınır; başlıkta zaten geçen "Dün/Bugün" öneki etiketten düşer (Buğra, 13 Ara 10:55).
+    Sığmazsa flex-wrap ile başlığın altına iner — başlık yine tek satır kalır."""
+    km = re.search(r'<div class="kicker"[^>]*>(.*?)</div>', doc)
+    tm = re.search(r'<div class="main[^"]*">(<h[12][^>]*>(.*?)</h[12]>)', doc)
+    if not (km and tm): return doc
+    ilk = tm.group(2).split()[0].lower() if tm.group(2).split() else ""
+    kt = km.group(1)
+    parca = kt.split(" · ", 1)
+    if len(parca) == 2 and parca[0].split()[0].lower() == ilk: kt = parca[1]
+    kick = km.group(0).replace(km.group(1), kt, 1).replace('class="kicker"', 'class="kicker ky"', 1)
+    doc = doc.replace(km.group(0), "", 1)
+    sira = f'<div class="bsira">{tm.group(1)}{kick}</div>'
+    doc = doc.replace(tm.group(1), sira, 1)
+    css = ".bsira{display:flex;flex-wrap:wrap;align-items:center;column-gap:30px;row-gap:18px;margin:26px 0 34px}.kicker{text-shadow:none!important}.bsira h1,.bsira h2{white-space:nowrap;margin:0}.kicker.ky{margin-top:0!important;align-self:center}"
+    return doc.replace("</style>", css + "</style>", 1)
 
 def sayfa_no(doc, i, n):
     """Her bülten sayfasına: Kaydır → + 02 / 07 + noktalar (Buğra, 13 Ara)."""
@@ -205,7 +223,7 @@ def main(spec_path, out):
             sl_all = spec["slides"]
             for i, sl in enumerate(sl_all, 1):
                 W, H, doc = (bulten_ozel(sl, i, len(sl_all)) if sl.get('type') in ('bkapak', 'bolum') else RN.slide_html(sl, i, i, len(sl_all)))
-                doc = sayfa_no(doc, i, len(sl_all))
+                doc = sayfa_no(kicker_yana(doc) if sl.get('type') not in ('bkapak', 'bolum') else doc, i, len(sl_all))
                 pg = b.new_page(viewport={"width": W, "height": H}); pg.set_content(mavi(doc)); pg.wait_for_timeout(200)
                 pg.evaluate(RN.FIT_JS)
                 for w in pg.evaluate(RN.CHECK_JS.replace("%(AIR)s", "90")): print(f"UYARI {i}: {w}")
