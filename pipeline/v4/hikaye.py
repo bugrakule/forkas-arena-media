@@ -1,0 +1,218 @@
+"""Forkas Arena v4 — STORY formatları (1080×1920), v4 sanat yönetimiyle (Buğra onayı 13 Ara 16:55).
+Türler (spec "type"):
+  sonuc   — maç sonucu: gece stadyumu, metalik dev skor, armalar, gol bandı
+  flas    — son dakika / olay (dövüş, transfer, rekor): yayın paneli, dev rakam+birim, künye paneli
+  macOnu  — maç önü / derbi günü: çapraz bölünme, taşan soluk armalar, saat, bilgi paneli
+  liste   — toplu sonuçlar / günün maçları: eğik yayın şeritleri
+  arsiv   — tarihte bugün / perde arkası anı: arşiv yeşili, kupür, kâğıttan kesik yıl, damga
+Kullanım: python3 pipeline/v4/hikaye.py spec.json çıktı_klasörü
+spec: {"slides":[{...}]}  — ortak alanlar: name, type, tag, comps[], kicker, title (TEK SATIR), source"""
+import json, pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import tasarim as V
+from tasarim import T, CR, NAVY, NAVY2, INK, GREEN, CREAM, crest, hd
+from playwright.sync_api import sync_playwright
+
+W, H = 1080, 1920
+GRAIN = V.GRAIN.replace("width=1080 height=1350", f"width={W} height={H}").replace("width=1080 height=1350", f"width={W} height={H}")
+
+CSS0 = V.BASE_CSS.replace("width:1080px;height:1350px", f"width:{W}px;height:{H}px") + """
+.hd{top:96px}.ft{bottom:84px}
+.kick{display:flex;align-items:center;gap:14px;font-weight:800;font-size:24px;letter-spacing:.24em;white-space:nowrap}
+.kick b{width:48px;height:4px}
+.ttl{font-family:Anton,Impact,sans-serif;line-height:1;white-space:nowrap}
+.e{font-style:normal}
+"""
+
+
+def esc(t):
+    return str(t).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def page(body, css, bg, grain=("1", ".06")):
+    return (f"<!doctype html><html lang=tr><head><meta charset=utf-8><style>{CSS0}{css}</style></head>"
+            f"<body style=\"background:{bg}\">{body}{GRAIN.format(c=grain[0], o=grain[1])}</body></html>")
+
+
+def head(s, kose_col=GREEN, txt="#fff", tag_bg="#fff", tag_col=NAVY2):
+    return hd(s.get("kose", "GÜNDEM"), kose_col, txt, esc(s.get("tag", "")), tag_bg, tag_col, s.get("comps", []))
+
+
+def foot(s, col="#fff"):
+    return f'<div class=ft style="color:{col}"><span style="opacity:.72">Kaynak: {esc(s.get("source", ""))}</span><span style="font-weight:800;letter-spacing:.2em;opacity:.8">@FORKASARENA</span></div>'
+
+
+def kick(s, col=GREEN, top=196):
+    return f'<div class="a kick" style="left:64px;top:{top}px;color:{col}"><b style="background:{col}"></b>{esc(s.get("kicker", ""))}</div>'
+
+
+# ---------------------------------------------------------------- sonuc
+def sonuc(s):
+    h, a = s["home"], s["away"]; hs, as_ = s["score"].split("-")
+    goals = s.get("goals", [])  # ["Batrakov 17'", ...]
+    chips = "".join(f'<span class="chip nw">{esc(g.rsplit(" ", 1)[0])} <b>{esc(g.rsplit(" ", 1)[1])}</b></span>' for g in goals)
+    css = f"""
+.bg{{inset:0;background:url({T['stad']}) center top/auto 1920px}}
+.sh{{inset:0;background:linear-gradient(180deg,rgba(5,12,34,.35) 0,rgba(5,12,34,0) 18%,rgba(5,12,34,.25) 42%,rgba(5,12,34,.96) 62%)}}
+.ttl{{left:64px;top:236px;font-size:110px;color:#fff}}
+.score{{left:0;right:0;top:420px;text-align:center;font-family:Anton;font-size:520px;line-height:.86;letter-spacing:-.02em;
+ background:linear-gradient(176deg,#fff 0,#e9eef8 38%,#9fb0cf 52%,#fff 64%,#c9d3e6 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}}
+.score em{{font-style:normal;background:linear-gradient(176deg,#7dffb4,{GREEN} 55%,#0f8a47);-webkit-background-clip:text;color:transparent;margin:0 .03em}}
+.tms{{left:64px;right:64px;top:990px;display:flex;justify-content:space-between}}
+.tm{{display:flex;flex-direction:column;align-items:center;gap:20px;width:440px}}
+.tm span{{font-family:Anton;font-size:52px;color:#fff;white-space:nowrap;letter-spacing:.02em}}
+.gb{{left:0;right:0;top:1380px;padding:34px 64px;background:linear-gradient(90deg,rgba(11,31,77,.96),rgba(23,59,130,.92));border-top:6px solid {GREEN};
+ display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center}}
+.gb .l{{width:100%;font-weight:800;font-size:21px;letter-spacing:.24em;color:{GREEN}}}
+.chip{{display:flex;align-items:baseline;gap:10px;color:#fff;font-size:36px;font-weight:700}}
+.chip b{{font-family:'IBM Plex Mono';font-size:28px;color:{INK};background:{GREEN};padding:3px 10px;border-radius:3px}}
+.nt{{left:64px;right:64px;top:1640px;color:#fff;font-size:40px;font-weight:700;line-height:1.25}}
+"""
+    body = f"""<div class="a bg"></div><div class="a sh"></div>{head(s)}{kick(s)}
+<div class="a ttl one" style="left:64px">{esc(s['title'])}</div>
+<div class="a score nw">{hs}<em>–</em>{as_}</div>
+<div class="a tms"><div class=tm>{crest(h, 190, '#fff')}<span>{esc(h.upper())}</span></div><div class=tm>{crest(a, 190, '#fff')}<span>{esc(a.upper())}</span></div></div>
+{f'<div class="a gb"><span class=l>GOLLER</span>{chips}</div>' if goals else ''}
+{f'<div class="a nt">{esc(s["text"])}</div>' if s.get('text') else ''}{foot(s)}"""
+    return page(body, css, "#050c22")
+
+
+# ---------------------------------------------------------------- flas
+def flas(s):
+    rows = "".join(f'<div class=r><small>{esc(k)}</small><b>{esc(v)}</b></div>' for k, v in s.get("info", []))
+    extra = s.get("extra")  # alt şerit: ikinci olay
+    css = f"""
+.bg{{inset:0;background:url({T['yayin']}) center/cover}}
+.ghost{{right:-80px;top:180px;font-family:Anton;font-size:900px;line-height:.8;color:rgba(255,255,255,.045);letter-spacing:-.04em}}
+.flash{{left:64px;top:196px;display:flex;align-items:center;gap:16px}}
+.flash b{{background:#E5203A;color:#fff;font-weight:800;font-size:24px;letter-spacing:.2em;padding:8px 16px}}
+.flash span{{color:{GREEN};font-weight:800;font-size:24px;letter-spacing:.24em}}
+.ttl{{left:56px;top:252px;font-size:150px;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.5)}}
+.num{{left:40px;top:430px;font-family:Anton;font-size:640px;line-height:.82;letter-spacing:-.04em;
+ background:linear-gradient(176deg,#fff 0,#e6ecf8 40%,#8ea2c8 54%,#fff 66%,#c7d1e6 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(14px 20px 0 rgba(5,12,34,.9))}}
+.unit{{left:64px;top:980px;display:flex;align-items:center;gap:22px}}
+.unit span{{font-family:Anton;font-size:96px;line-height:1;color:{GREEN};white-space:nowrap}}
+.unit i{{flex:none;width:120px;height:10px;background:{GREEN}}}
+.line{{left:64px;right:64px;top:1112px;color:#fff;font-size:44px;line-height:1.22;font-weight:700}}
+.pan{{left:64px;right:64px;top:1330px;display:grid;grid-template-columns:1fr 1fr;background:rgba(6,14,40,.84);border-top:6px solid {GREEN}}}
+.pan .r{{padding:24px 26px;border-right:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}}
+.pan .r:nth-child(2n){{border-right:0}}
+.pan small{{display:block;font-weight:800;font-size:18px;letter-spacing:.22em;color:{GREEN};margin-bottom:10px}}
+.pan b{{display:block;color:#fff;font-size:32px;font-weight:800;white-space:nowrap}}
+.ex{{left:64px;right:64px;top:1640px;background:#fff;color:{INK};padding:22px 26px;font-size:30px;font-weight:800;clip-path:polygon(0 0,100% 0,98.5% 100%,0 100%)}}
+.ex small{{display:block;font-size:17px;letter-spacing:.2em;color:{NAVY};margin-bottom:6px}}
+"""
+    body = f"""<div class="a bg"></div><div class="a ghost nw">{esc(s.get('ghost', ''))}</div>{head(s)}
+<div class="a flash nw"><b>{esc(s.get('flash', 'SON DAKİKA'))}</b><span>{esc(s.get('kicker', ''))}</span></div>
+<div class="a ttl one">{esc(s['title'])}</div>
+<div class="a num nw">{esc(s['number'])}</div>
+<div class="a unit"><i></i><span class=one>{esc(s['unit'])}</span></div>
+<div class="a line">{esc(s['line'])}</div>
+<div class="a pan">{rows}</div>
+{f'<div class="a ex"><small>{esc(extra[0])}</small>{esc(extra[1])}</div>' if extra else ''}{foot(s)}"""
+    return page(body, css, "#081a44")
+
+
+# ---------------------------------------------------------------- macOnu
+def macOnu(s):
+    h, a = s["home"], s["away"]
+    info = "".join(f'<div><small>{esc(k)}</small><b>{esc(v)}</b></div>' for k, v in s.get("info", []))
+    pts = "".join(f'<div class=p>{esc(p)}</div>' for p in s.get("points", []))
+    acc = s.get("away_color", "rgba(110,18,40,.55)")
+    css = f"""
+.bg{{inset:0;background:url({T['stad2']}) center top/auto 1920px}}
+.L{{inset:0;background:linear-gradient(118deg,rgba(14,28,80,.88) 0 49.8%,transparent 50%)}}
+.Rr{{inset:0;background:linear-gradient(118deg,transparent 50.2%,{acc} 50.2%)}}
+.C{{inset:0;background:linear-gradient(118deg,transparent 49.4%,{GREEN} 49.5% 50.5%,transparent 50.6%)}}
+.gh{{opacity:.2}}
+.ttl{{left:64px;top:236px;font-size:120px;color:#fff}}
+.vs{{left:0;right:0;top:520px;display:flex;flex-direction:column;align-items:center;gap:34px}}
+.tm{{display:flex;align-items:center;gap:28px}}
+.tm span{{font-family:Anton;font-size:84px;color:#fff;white-space:nowrap}}
+.t{{font-family:Anton;font-size:230px;line-height:.9;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.6)}}
+.inf{{left:64px;right:64px;top:1360px;display:grid;grid-template-columns:1fr 1fr;background:rgba(6,14,40,.84);border-top:6px solid {GREEN}}}
+.inf div{{padding:22px 26px;border-right:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}}
+.inf div:nth-child(2n){{border-right:0}}
+.inf small{{display:block;font-weight:800;font-size:18px;letter-spacing:.22em;color:{GREEN};margin-bottom:10px}}
+.inf b{{display:block;color:#fff;font-size:32px;font-weight:800;white-space:nowrap}}
+.pts{{left:64px;right:64px;top:1630px;display:flex;flex-direction:column;gap:12px}}
+.pts .p{{background:#fff;color:{INK};font-size:30px;font-weight:800;padding:16px 22px;clip-path:polygon(0 0,100% 0,98.5% 100%,0 100%)}}
+"""
+    body = f"""<div class="a bg"></div><div class="a L"></div><div class="a Rr"></div><div class="a C"></div>
+<img class="a gh" src="{CR(h)}" style="left:-260px;top:520px;width:720px"><img class="a gh" src="{CR(a)}" style="right:-260px;top:880px;width:720px">
+{head(s)}{kick(s)}<div class="a ttl one">{esc(s['title'])}</div>
+<div class="a vs"><div class=tm>{crest(h, 200, '#fff')}<span>{esc(h.upper())}</span></div>
+ <span class=t>{esc(s.get('time', ''))}</span>
+ <div class=tm><span>{esc(a.upper())}</span>{crest(a, 200, '#fff')}</div></div>
+<div class="a inf">{info}</div><div class="a pts">{pts}</div>{foot(s)}"""
+    return page(body, css, "#081a44")
+
+
+# ---------------------------------------------------------------- liste
+def liste(s):
+    rows = ""
+    for m in s["matches"]:
+        sc = m.get("s", "")
+        mid = (f'<div class="sc">{esc(sc.split("-")[0])}<em class=e>–</em>{esc(sc.split("-")[1])}</div>' if "-" in sc
+               else f'<div class="sc tm">{esc(sc or m.get("t", ""))}</div>')
+        g = f'<div class=gl><span>{esc(" · ".join(m.get("hg", [])))}</span><span>{esc(" · ".join(m.get("ag", [])))}</span></div>' if m.get("hg") or m.get("ag") else ""
+        rows += (f'<div class=row><div class=sd>{crest(m["h"], 76)}<span>{esc(m["h"])}</span></div>{mid}'
+                 f'<div class="sd r"><span>{esc(m["a"])}</span>{crest(m["a"], 76)}</div>{g}</div>')
+    css = f"""
+.bg{{inset:0;background:url({T['yayin']}) center/cover}}
+.ttl{{left:64px;top:236px;font-size:130px;color:#fff}}
+.rows{{left:40px;right:40px;top:440px;bottom:200px;display:flex;flex-direction:column;gap:26px}}
+.rows .row{{flex:1;max-height:300px}}
+.row{{display:grid;grid-template-columns:1fr 210px 1fr;align-items:center;min-height:170px;background:linear-gradient(90deg,rgba(6,16,44,.86),rgba(18,44,104,.78));
+ border-left:8px solid {GREEN};clip-path:polygon(0 0,100% 0,98% 100%,0 100%);box-shadow:0 18px 40px rgba(0,0,0,.35)}}
+.sd{{display:flex;align-items:center;gap:16px;padding:0 22px;color:#fff;font-size:36px;font-weight:800;white-space:nowrap;min-width:0}}
+.sd.r{{justify-content:flex-end}}
+.sc{{height:100%;display:flex;align-items:center;justify-content:center;background:{NAVY2};color:#fff;font-family:Anton;font-size:72px}}
+.sc em{{color:{GREEN}}}.sc.tm{{font-size:58px;color:{GREEN}}}
+.gl{{grid-column:1/-1;display:flex;justify-content:space-between;padding:0 22px 16px;font-family:'IBM Plex Mono';font-size:22px;color:rgba(255,255,255,.75)}}
+"""
+    body = f"""<div class="a bg"></div>{head(s)}{kick(s)}<div class="a ttl one">{esc(s['title'])}</div><div class="a rows">{rows}</div>{foot(s)}"""
+    return page(body, css, "#081a44")
+
+
+# ---------------------------------------------------------------- arsiv
+def arsiv(s):
+    css = f"""
+.bg{{inset:0;background:url({T['arsiv']}) center/cover}}
+.net{{inset:0;background:url({T['filek']}) center/cover;opacity:.05;mix-blend-mode:screen}}
+.clip{{left:560px;top:250px;width:470px;transform:rotate(5deg);filter:drop-shadow(0 26px 30px rgba(0,0,0,.55))}}
+.tape{{width:160px;height:46px;background:rgba(240,228,190,.72)}}
+.yr{{left:46px;top:420px;font-family:Anton;font-size:440px;line-height:.82;letter-spacing:-.03em;background:linear-gradient(180deg,#F4EBD6,#E2D4B2);-webkit-background-clip:text;color:transparent;
+ filter:drop-shadow(10px 14px 0 rgba(6,40,24,.85)) drop-shadow(0 30px 40px rgba(0,0,0,.5))}}
+.ttl{{left:64px;top:236px;font-size:110px;color:{CREAM}}}
+.line{{left:64px;right:120px;top:900px;color:{CREAM};font-family:'TeX Gyre Bonum',serif;font-size:56px;line-height:1.14}}
+.stamp{{left:700px;top:1250px;width:300px;height:300px;border-radius:50%;border:5px solid rgba(244,235,214,.82);color:rgba(244,235,214,.86);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);text-align:center;box-shadow:inset 0 0 0 15px rgba(244,235,214,.4)}}
+.stamp small{{font-weight:800;font-size:19px;letter-spacing:.3em}}.stamp b{{font-family:Anton;font-size:70px;line-height:1;margin:6px 0}}
+.date{{left:0;right:0;top:1640px;height:110px;background:{CREAM};color:#0d3a24;display:flex;align-items:center;padding:0 64px}}
+.date span{{font-family:Anton;font-size:58px;white-space:nowrap}}
+"""
+    st = s.get("stamp", ["", "", ""])
+    body = f"""<div class="a bg"></div><img class="a clip" src="{T['kupur']}"><div class="a tape" style="left:720px;top:236px;transform:rotate(-6deg)"></div>
+<div class="a net"></div><div class=a style="inset:0;background:radial-gradient(ellipse at 30% 40%,transparent 30%,rgba(3,24,14,.55) 100%)"></div>
+{head(s, CREAM, CREAM, CREAM, '#0d3a24')}{kick(s, CREAM)}
+<div class="a ttl one">{esc(s['title'])}</div><div class="a yr nw">{esc(s['year'])}</div>
+<div class="a line">{esc(s['line'])}</div>
+<div class="a stamp"><small>{esc(st[0])}</small><b>{esc(st[1])}</b><small>{esc(st[2])}</small></div>
+{f'<img class=a src="{CR(s["crest"])}" style="left:64px;top:1420px;width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))">' if s.get('crest') else ''}
+<div class="a date"><span>{esc(s.get('date', ''))}</span></div>{foot(s, CREAM)}"""
+    return page(body, css, "#0a3a22")
+
+
+TURLER = {"sonuc": sonuc, "flas": flas, "macOnu": macOnu, "liste": liste, "arsiv": arsiv}
+
+if __name__ == "__main__":
+    spec = json.load(open(sys.argv[1])); out = pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        for i, s in enumerate(spec["slides"], 1):
+            pg = b.new_page(viewport={"width": W, "height": H}); pg.set_content(TURLER[s["type"]](s)); pg.wait_for_timeout(300)
+            pg.evaluate(V.FIT_JS)
+            for w in pg.evaluate(V.CHECK_JS): print(f"UYARI {s.get('name', i)}: {w}")
+            f = out / f"{s.get('name', f'{i:02d}')}.jpg"; pg.screenshot(path=str(f), type="jpeg", quality=92); pg.close(); print(f)
+        b.close()

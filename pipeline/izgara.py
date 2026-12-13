@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 
 R = pathlib.Path(__file__).resolve().parent.parent
 BL, GR, PA, NV, INK = "#1E3A8A", "#2ECC71", "#EFE6D2", "#0B1D2A", "#2B2B2B"
-LOGO = "data:image/svg+xml;base64," + base64.b64encode((R / "brand/logo.svg").read_bytes()).decode()
+LOGO = "data:image/svg+xml;base64," + base64.b64encode((R / "brand/logo-yuvarlak.svg").read_bytes()).decode()
 
 # ---------------- ARENA BÜLTEN: retro motor, mavi kâğıt ----------------
 def mavi(doc):

@@ -21,7 +21,7 @@ def uri(p, mime=None):
 T = {k: uri(D / f) for k, f in {"stad": "stadyum-gece.jpg", "stad2": "stadyum-gece-2.jpg", "yayin": "yayin-lacivert.jpg",
                                  "kagit": "kagit-beyaz.jpg", "arsiv": "arsiv-yesil.jpg", "kupur": "kupur.png",
                                  "file": "file-beyaz.png", "filek": "file-krem.png", "cim": "cim.jpg"}.items()}
-LOGO = uri(R / "brand" / "logo.svg")
+LOGO = uri(R / "brand" / "logo-yuvarlak.svg")  # yeşil zemin yüzük gibi yuvarlak (Buğra, 13 Ara 16:57)
 COMP = lambda n: uri(R / "brand" / "logos" / "comp" / f"{n}.svg")
 CR = lambda t: RN.logo_uri(t)
 
@@ -37,7 +37,7 @@ body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:'I
 .nw{white-space:nowrap}
 /* STANDART BAŞLIK: sol üst logo + FORKAS ARENA + köşe adı; sağ üst etiket, aynı satır, arada ≥80px */
 .hd{position:absolute;left:64px;right:64px;top:56px;height:64px;display:flex;align-items:center;gap:16px;z-index:40}
-.hd .lg{width:60px;height:60px;flex:none}
+.hd .lg{width:60px;height:60px;flex:none;border-radius:50%}
 .hd .bb{display:flex;flex-direction:column;line-height:1.02;white-space:nowrap;flex:none;font-weight:800;font-size:25px;letter-spacing:.15em}
 .hd .bb small{font-size:19px;letter-spacing:.26em;margin-top:6px;font-weight:700}
 .hd .tg{margin-left:auto;display:flex;align-items:center;gap:12px;white-space:nowrap;font-weight:800;font-size:20px;letter-spacing:.14em;text-transform:uppercase;padding:9px 16px 9px 10px}
