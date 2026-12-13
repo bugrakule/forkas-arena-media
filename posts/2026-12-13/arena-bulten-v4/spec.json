@@ -1,0 +1,227 @@
+{
+  "pages": [
+    {
+      "type": "master",
+      "kose": "bulten",
+      "name": "kapak",
+      "sahne": "futbol",
+      "date": "13 ARALIK 2026 · PAZAR",
+      "title": "KADIKÖY'DE GERİ DÖNÜŞ",
+      "hero": "skor",
+      "hero_label": "15. HAFTA · DERBİ",
+      "home": "Fenerbahçe",
+      "away": "Trabzonspor",
+      "score": "3-1",
+      "band_label": "GOLLER",
+      "chips": [
+        "Salah 10'",
+        "Skriniar 44'",
+        "Muriqi 46'",
+        "Greenwood 51'"
+      ],
+      "ticker": {
+        "time": "02.00",
+        "label": "GECE · HT SPOR",
+        "text": "Türk finali: Eczacıbaşı – VakıfBank",
+        "crests": [
+          "Eczacıbaşı",
+          "VakıfBank"
+        ]
+      },
+      "tag": "Süper Lig",
+      "comps": [
+        "super-lig"
+      ],
+      "source": "beIN SPORTS, Cumhuriyet, NTV",
+      "no": "2"
+    },
+    {
+      "type": "bolum",
+      "ton": "a",
+      "name": "gunun-ozeti",
+      "baslik": "Günün Özeti",
+      "icerik": [
+        {
+          "t": "Fenerbahçe 3-1 Trabzonspor",
+          "logo": [
+            "Fenerbahçe",
+            "Trabzonspor"
+          ]
+        },
+        {
+          "t": "Rizespor 2-0 Başakşehir · Göztepe 3-1 Konyaspor"
+        },
+        {
+          "t": "Dün: Eyüpspor 0-4 Galatasaray",
+          "logo": [
+            "Galatasaray"
+          ]
+        },
+        {
+          "t": "UFC 335: Lopes, Oliveira'yı 58 saniyede nakavt etti"
+        }
+      ],
+      "source": "beIN SPORTS, AA, Milliyet, ESPN"
+    },
+    {
+      "type": "dun",
+      "name": "bugun-super-lig",
+      "title": "PAZAR SONUÇLARI",
+      "sub": "SONUÇLAR · GOLLER",
+      "week": "15. HAFTA",
+      "tag": "Süper Lig",
+      "comps": [
+        "super-lig"
+      ],
+      "matches": [
+        {
+          "h": "Fenerbahçe",
+          "a": "Trabzonspor",
+          "s": "3-1",
+          "hg": [
+            "Skriniar 44'",
+            "Muriqi 46'",
+            "Greenwood 51'"
+          ],
+          "ag": [
+            "Salah 10'"
+          ]
+        },
+        {
+          "h": "Çaykur Rizespor",
+          "a": "Başakşehir",
+          "s": "2-0",
+          "hg": [
+            "Sanuç 30'",
+            "Borrelli 60'"
+          ]
+        },
+        {
+          "h": "Göztepe",
+          "a": "Konyaspor",
+          "s": "3-1",
+          "hg": [
+            "Juan 24'",
+            "Henrique 61'",
+            "Juan 77'"
+          ],
+          "ag": [
+            "Jevtovic 46'"
+          ]
+        }
+      ],
+      "source": "beIN SPORTS, AA, Milliyet, Haberler.com"
+    },
+    {
+      "type": "dun",
+      "name": "dun-gece",
+      "title": "DÜN GECE",
+      "sub": "SONUÇLAR · GOLLER",
+      "week": "12 ARALIK",
+      "tag": "Süper Lig ve Premier Lig",
+      "comps": [
+        "super-lig",
+        "premier-league"
+      ],
+      "manset": false,
+      "matches": [
+        {
+          "h": "Eyüpspor",
+          "a": "Galatasaray",
+          "s": "0-4",
+          "ag": [
+            "Batrakov 17'",
+            "Eren 32'",
+            "Sara 34'",
+            "Nhaga 83'"
+          ]
+        },
+        {
+          "h": "Alanyaspor",
+          "a": "Samsunspor",
+          "s": "1-2",
+          "hg": [
+            "Makouta 59'"
+          ],
+          "ag": [
+            "Sekongo 31'",
+            "Bayo 45'"
+          ]
+        },
+        {
+          "h": "Erzurumspor",
+          "a": "Kasımpaşa",
+          "s": "0-1",
+          "ag": [
+            "Hajradinovic 8'"
+          ]
+        },
+        {
+          "h": "Manchester City",
+          "a": "Chelsea",
+          "s": "3-3",
+          "hg": [
+            "Haaland 52'",
+            "Ndiaye 62'",
+            "Colwill 84' (k.k.)"
+          ],
+          "ag": [
+            "Colwill 20'",
+            "Rogers 74'",
+            "Palmer 78'"
+          ]
+        }
+      ],
+      "source": "Hürriyet, Fanatik, HT Spor"
+    },
+    {
+      "type": "bolum",
+      "ton": "b",
+      "name": "gunun-menusu",
+      "baslik": "Günün Menüsü",
+      "icerik": [
+        {
+          "t": "02.00 · Eczacıbaşı – VakıfBank · HT Spor",
+          "logo": [
+            "Eczacıbaşı",
+            "VakıfBank"
+          ]
+        },
+        {
+          "t": "Kulüpler Dünya Şampiyonası finali, Sao Paulo"
+        }
+      ],
+      "source": "NTV Spor, Habertürk, Milliyet"
+    },
+    {
+      "type": "bugun",
+      "name": "dunya-finali",
+      "kicker": "FİNAL · 14 ARALIK PAZARTESİ",
+      "title": "TÜRK FİNALİ",
+      "home": "Eczacıbaşı",
+      "away": "VakıfBank",
+      "time": "02.00",
+      "tag": "Kulüpler Dünya Şampiyonası",
+      "comps": [],
+      "info": [
+        [
+          "Kanal",
+          "HT Spor"
+        ],
+        [
+          "Yer",
+          "Sao Paulo, Brezilya"
+        ],
+        [
+          "Yarı final",
+          "Eczacıbaşı 3-1 Bauru"
+        ],
+        [
+          "Yarı final",
+          "VakıfBank 3-0 Osasco"
+        ]
+      ],
+      "source": "NTV Spor, Habertürk, Milliyet"
+    }
+  ]
+}
