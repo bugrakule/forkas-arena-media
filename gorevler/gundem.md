@@ -5,5 +5,6 @@ Sonraki çalıştırma: 07:07, 09:07, 11:07, 13:07, 15:07, 17:07, 19:07, 21:07, 
 Yalnızca HİKÂYE (Buğra, 12 Ara): ızgarada günde tam 3 post var; Gündem post ATMAZ. Tarihi anlar dahil her şey hikâye; ertesi sabah Arena Bülten'e girer.
 - Son 2 saatte çıkan spor haberlerini tara (seriler.json › gundem_kaynaklari; açılmazsa arama sonuçlarındaki haber sayfaları). Ağırlık Türk sporu; dünyadan büyük olaylar. Paylaşılmışları alma (log son kayıtlar).
 - _otomatik.md › 3 önceliğiyle seç; tarama başına 0–3 hikâye, birden çoksa ~5 dk arayla. Kayda değer yoksa paylaşma.
-- Hikâye türleri ve örnekleri: docs/hikaye-turleri.md.
+- HİKÂYE TASARIMI v4 (Buğra, 13 Ara 16:55): `python3 pipeline/v4/hikaye.py spec.json out/` (1080×1920). Türler: sonuc (maç sonucu), flas (son dakika / olay / dövüş / rekor — dev rakam + künye), macOnu (maç önü / derbi günü), liste (toplu sonuç / günün maçları), arsiv (tarihte bugün). Alanlar ve örnekler: pipeline/v4/hikaye.py başı + posts/onizleme-v4/hikaye/spec.json. Eski render.py hikâyeleri kullanılmaz.
+- KAÇIRMA (Buğra, 13 Ara 16:55 — Diego Lopes'in tek yumrukla nakavtı kaçırıldı): her taramada Türkiye dışı büyük olaylar için ayrıca ara: UFC/MMA ve boks (ana kart, unvan maçı, nakavt), NBA, F1, tenis (Grand Slam/finaller), EuroLeague, Avrupa'nın büyük ligleri, olimpik sporlar. Gece biten Amerika etkinliklerini (UFC, NBA, boks) 07:07 ve 09:07 taramasında özellikle kontrol et.
 - 01:07 çalıştırmasında raporun ve bildirimin sonuna ekle: "Günün işleri bitti — /compact çalıştırabilirsin." (Claude /compact komutunu kendisi çalıştıramaz.)

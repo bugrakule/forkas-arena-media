@@ -10,7 +10,7 @@ Köşe adları, renkleri ve kapak düzeni değişmez. Sabitleme yok. Bir gün ek
 
 ## 1. Akış (her görev)
 1. Sonraki çalıştırmayı kur (_ortak 0).
-2. Tara → §3 ile seç → render.py (UYARI kalmayana kadar) → PNG'lere bak.
+2. Tara → §3 ile seç → v4 (hikâye: pipeline/v4/hikaye.py; post: pipeline/v4/tasarim.py --spec) → UYARI kalmayana kadar düzelt → JPG'lere bak.
 3. Yayın sırası: post → ilgili hikâyeler. "… yayında" duyuru hikâyesi YOK (Buğra, 13 Ara). POSTLAR YALNIZCA 3 KÖŞE (aşağıda §0). Birden çok hikâye ~5 dk arayla (bash `sleep 300`).
 4. log'a işle, commit + push.
 5. Rapor: sohbette maddeli liste (her paylaşım bir madde: tür + başlık; elenenler tek madde; kaynaklar son satır) + HER ÇALIŞMADA tek başına anlaşılır PushNotification (<200 karakter).

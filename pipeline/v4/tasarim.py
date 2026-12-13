@@ -81,7 +81,8 @@ def crest(team, s, ring=None, extra=""):
 # =====================================================================================
 # 1 · ARENA BÜLTEN — KAPAK  "Gece manşeti": stadyum ışığı, dev metalik skor, yayın alt-bandı
 # =====================================================================================
-def bulten_kapak():
+def bulten_kapak(p, i=1, n=3):
+    h, a = p['home'], p['away']; hs, as_ = p['score'].split('-'); tk = p.get('ticker', {})
     css = f"""
 .bg{{inset:0;background:url({T['stad']}) center/cover}}
 .shade{{inset:0;background:linear-gradient(180deg,rgba(5,12,34,.35) 0%,rgba(5,12,34,0) 22%,rgba(5,12,34,.2) 50%,rgba(5,12,34,.95) 70%)}}
@@ -108,31 +109,34 @@ def bulten_kapak():
 .tick .cr{{margin-left:auto;display:flex;padding-top:16px;flex:none}}
 .tick .m{{min-width:0}}
 """
+    chips = "".join(f'<span class="chip nw">{g.rsplit(" ",1)[0]} <b>{g.rsplit(" ",1)[1]}</b></span>' for g in p.get("goals", []))
+    crs = "".join(crest(t, 76, "#fff", "" if k == 0 else "margin-left:-14px") for k, t in enumerate(tk.get("crests", [])))
     body = f"""<div class="a bg"></div><div class="a shade"></div>
 
-{hd("ARENA BÜLTEN", GREEN, "#fff", "Süper Lig", "#fff", NAVY2, ["super-lig"])}
-<div class="a kick nw"><b></b>13 ARALIK 2026 · PAZAR</div>
-<div class="a ttl A nw one">DÜN GECE SÜPER LİG</div>
-<div class="a score A nw">0<em>–</em>4</div>
-<div class="a team" style="left:64px">{crest("Eyüpspor", 96, "#fff")}<span class="A nw">EYÜPSPOR</span></div>
-<div class="a team" style="right:64px"><span class="A nw">GALATASARAY</span>{crest("Galatasaray", 96, "#fff")}</div>
-<div class="a bar"><span class="lbl nw">GOLLER</span>
-  <span class="chip nw">Batrakov <b>17'</b></span><span class="chip nw">Eren <b>32'</b></span><span class="chip nw">Sara <b>34'</b></span><span class="chip nw">Nhaga <b>83'</b></span></div>
-<div class="a tick"><span class="t A nw">19.00</span>
-  <div class=m><small class=nw>BU AKŞAM · KADIKÖY</small><span class="nw one" style="font-size:28px">Bu akşam 19.00'da Kadıköy'de derbi var.</span></div>
-  <div class=cr>{crest("Fenerbahçe", 76, "#fff")}{crest("Trabzonspor", 76, "#fff", "margin-left:-14px")}</div></div>
-{ft("Hürriyet, Fanatik, HT Spor", 1, 3, "#fff")}"""
+{hd("ARENA BÜLTEN", GREEN, "#fff", p.get("tag",""), "#fff", NAVY2, p.get("comps",[]))}
+<div class="a kick nw"><b></b>{p["kicker"]}</div>
+<div class="a ttl A nw one">{p["title"]}</div>
+<div class="a score A nw">{hs}<em>–</em>{as_}</div>
+<div class="a team" style="left:64px">{crest(h, 96, "#fff")}<span class="A nw">{h.upper()}</span></div>
+<div class="a team" style="right:64px"><span class="A nw">{a.upper()}</span>{crest(a, 96, "#fff")}</div>
+<div class="a bar"><span class="lbl nw">GOLLER</span>{chips}</div>
+<div class="a tick"><span class="t A nw">{tk.get("time","")}</span>
+  <div class=m><small class=nw>{tk.get("label","")}</small><span class="nw one" style="font-size:28px">{tk.get("text","")}</span></div>
+  <div class=cr>{crs}</div></div>
+{ft(p.get("source",""), i, n, "#fff")}"""
     return page(body, css, "#050c22", ("1", ".06"))
 
 
 # =====================================================================================
 # 2 · ARENA BÜLTEN — DÜN GECE  "Yayın skor tabelası": eğik skor şeritleri, manşet maç büyük
 # =====================================================================================
-def bulten_dun():
-    ms = [("Eyüpspor", "Galatasaray", "0", "4", [], ["Batrakov 17'", "Eren 32'", "Sara 34'", "Nhaga 83'"], "super-lig"),
+def bulten_dun(p=None, i=2, n=3):
+    ms0 = [("Eyüpspor", "Galatasaray", "0", "4", [], ["Batrakov 17'", "Eren 32'", "Sara 34'", "Nhaga 83'"], "super-lig"),
           ("Alanyaspor", "Samsunspor", "1", "2", ["Makouta 59'"], ["Sekongo 31'", "Bayo 45'"], "super-lig"),
           ("Erzurumspor", "Kasımpaşa", "0", "1", [], ["Hajradinovic 8'"], "super-lig"),
           ("Liverpool", "Leeds United", "0", "0", [], [], "premier-league")]
+    ms = [(m["h"], m["a"], m["s"].split("-")[0], m["s"].split("-")[1], m.get("hg", []), m.get("ag", []), "") for m in p["matches"]] if p else ms0
+    p = p or {"tag": "Süper Lig ve Premier Lig", "comps": ["super-lig", "premier-league"], "title": "DÜN GECE", "sub": "SONUÇLAR · GOLLER", "source": "Hürriyet, Fanatik, NBC Sports", "week": "15"}
     css = f"""
 .bg{{inset:0;background:url({T['yayin']}) center/cover}}
 .big{{right:-60px;top:120px;font-size:430px;line-height:.8;color:rgba(255,255,255,.04);letter-spacing:-.02em}}
@@ -156,26 +160,30 @@ def bulten_dun():
 """
     rows = ""
     for k, (h, a, hs, as_, hg, ag, comp) in enumerate(ms):
-        cls = "row h" if k == 0 else "row"
-        s = 100 if k == 0 else 80
+        cls = "row h" if (k == 0 and p.get("manset", True)) else "row"
+        s = 100 if cls == "row h" else 80
         gl = f'<div class=gl><span>{" · ".join(hg)}</span><span>{" · ".join(ag)}</span></div>' if (hg or ag) else ""
         rows += (f'<div class="{cls}"><div class=side>{crest(h, s)}<span class=n>{h}</span></div>'
                  f'<div class="sc A">{hs}<em>–</em>{as_}</div>'
                  f'<div class="side r"><span class=n>{a}</span>{crest(a, s)}</div>{gl}</div>')
     body = f"""<div class="a bg"></div>
-<div class="a big A nw">15</div>
-{hd("ARENA BÜLTEN", GREEN, "#fff", "Süper Lig ve Premier Lig", "#fff", NAVY2, ["super-lig", "premier-league"])}
-<div class="a ttl A nw one">DÜN GECE</div>
-<div class="a sub nw">SONUÇLAR · GOLLER</div>
+<div class="a big A nw">{p.get("week","")}</div>
+{hd("ARENA BÜLTEN", GREEN, "#fff", p.get("tag",""), "#fff", NAVY2, p.get("comps",[]))}
+<div class="a ttl A nw one">{p.get("title","DÜN GECE")}</div>
+<div class="a sub nw">{p.get("sub","SONUÇLAR · GOLLER")}</div>
 <div class="a rows">{rows}</div>
-{ft("Hürriyet, Fanatik, NBC Sports", 2, 3, "#fff")}"""
+{ft(p.get("source",""), i, n, "#fff")}"""
     return page(body, css, "#081a44", ("1", ".05"))
 
 
 # =====================================================================================
 # 3 · ARENA BÜLTEN — BUGÜN  "Maç önü grafiği": taşan dev armalar, çapraz bölünme, bilgi paneli
 # =====================================================================================
-def bulten_bugun():
+def bulten_bugun(p=None, i=3, n=3):
+    p = p or {"tag": "Süper Lig 15. hafta", "comps": ["super-lig"], "kicker": "BUGÜN · DERBİ", "title": "KADIKÖY'DE DERBİ", "home": "Fenerbahçe", "away": "Trabzonspor", "time": "19.00",
+              "info": [["SAAT", "19.00"], ["KANAL", "beIN SPORTS 1"], ["STAT", "Chobani Stadyumu"], ["HAKEM", "A. Buğra Taşkınsoy"]],
+              "more": [{"t": "16.00", "h": "Göztepe", "a": "Konyaspor", "k": "beIN SPORTS MAX 1"}], "source": "TFF, beIN SPORTS"}
+    h, a = p["home"], p["away"]
     css = f"""
 .bg{{inset:0;background:url({T['stad2']}) center/cover}}
 .l{{left:0;top:0;width:1080px;height:1350px;background:linear-gradient(115deg,rgba(14,28,80,.88) 0 49.8%,transparent 50%)}}
@@ -190,42 +198,50 @@ def bulten_bugun():
 .mid{{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff}}
 .mid .t{{font-size:150px;line-height:.9;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.6)}}
 .mid small{{font-weight:800;font-size:20px;letter-spacing:.26em;color:{GREEN}}}
-.info{{left:64px;right:64px;top:900px;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(6,14,40,.82);
+.info{{left:64px;right:64px;top:880px;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(6,14,40,.82);
   border-top:5px solid {GREEN};backdrop-filter:blur(2px)}}
 .info div{{padding:22px 20px;border-right:1px solid rgba(255,255,255,.12)}}.info div:last-child{{border-right:0}}
 .info small{{display:block;font-weight:800;font-size:16px;letter-spacing:.22em;color:{GREEN};margin-bottom:10px}}
 .info b{{display:block;color:#fff;font-size:25px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
-.more{{left:64px;right:64px;top:1096px;display:flex;align-items:center;gap:20px;background:#fff;color:{INK};padding:20px 24px;
+.more{{left:64px;right:64px;display:flex;align-items:center;gap:20px;background:#fff;color:{INK};padding:20px 24px;
   clip-path:polygon(0 0,100% 0,98.5% 100%,0 100%)}}
 .more .h{{font-size:46px;line-height:1;color:{NAVY}}}
 .more span{{font-size:26px;font-weight:800}}
 .more em{{font-style:normal;margin-left:auto;font-size:17px;font-weight:800;letter-spacing:.14em;color:{NAVY}}}
 """
+    info = "".join(f'<div><small>{k.upper()}</small><b>{v}</b></div>' for k, v in p.get("info", []))
+    more = "".join(f'<div class="a more" style="top:{1096 + j * 96}px"><span class="h A nw">{m["t"]}</span>{crest(m["h"], 54)}<span class=nw>{m["h"]} – {m["a"]}</span>{crest(m["a"], 54)}<em class=nw>{m.get("k","")}</em></div>' for j, m in enumerate(p.get("more", [])[:2]))
     body = f"""<div class="a bg"></div><div class="a l"></div><div class="a r"></div><div class="a cut"></div>
-<img class="a ghost" src="{CR('Fenerbahçe')}" style="left:-210px;top:360px;width:640px">
-<img class="a ghost" src="{CR('Trabzonspor')}" style="right:-210px;top:330px;width:640px">
-{hd("ARENA BÜLTEN", GREEN, "#fff", "Süper Lig 15. hafta", "#fff", NAVY2, ["super-lig"])}
-<div class="a kick nw">BUGÜN · DERBİ</div>
-<div class="a ttl A nw one">KADIKÖY'DE DERBİ</div>
-<div class="a vs"><div class=tm>{crest("Fenerbahçe", 200, "#fff")}<span class="A nw">FENERBAHÇE</span></div>
-  <div class=mid><small class=nw>BAŞLAMA</small><span class="t A nw">19.00</span></div>
-  <div class=tm>{crest("Trabzonspor", 200, "#fff")}<span class="A nw">TRABZONSPOR</span></div></div>
-<div class="a info"><div><small>SAAT</small><b>19.00</b></div><div><small>KANAL</small><b>beIN SPORTS 1</b></div>
-  <div><small>STAT</small><b>Chobani Stadyumu</b></div><div><small>HAKEM</small><b>A. Buğra Taşkınsoy</b></div></div>
-<div class="a more"><span class="h A nw">16.00</span>{crest("Göztepe", 54)}<span class=nw>Göztepe – Konyaspor</span>{crest("Konyaspor", 54)}<em class=nw>beIN SPORTS MAX 1</em></div>
-{ft("TFF, beIN SPORTS", 3, 3, "#fff")}"""
+<img class="a ghost" src="{CR(h)}" style="left:-210px;top:360px;width:640px">
+<img class="a ghost" src="{CR(a)}" style="right:-210px;top:330px;width:640px">
+{hd("ARENA BÜLTEN", GREEN, "#fff", p.get("tag",""), "#fff", NAVY2, p.get("comps",[]))}
+<div class="a kick nw">{p.get("kicker","")}</div>
+<div class="a ttl A nw one">{p["title"]}</div>
+<div class="a vs"><div class=tm>{crest(h, 200, "#fff")}<span class="A nw">{h.upper()}</span></div>
+  <div class=mid><small class=nw>BAŞLAMA</small><span class="t A nw">{p.get("time","")}</span></div>
+  <div class=tm>{crest(a, 200, "#fff")}<span class="A nw">{a.upper()}</span></div></div>
+<div class="a info">{info}</div>
+{more}
+{ft(p.get("source",""), i, n, "#fff")}"""
     return page(body, css, "#081a44", ("1", ".05"))
 
 
 # =====================================================================================
 # 4 · DEV EKRAN  "Derginin özel istatistik dosyası": çim dokulu dev 17, dakika çizelgesi, baskı detayları
 # =====================================================================================
-def dev_ekran():
-    goals = [(17, "Batrakov"), (32, "Eren"), (34, "Sara"), (83, "Nhaga")]
+def dev_ekran(p=None, i=1, n=1):
+    p = p or {"no": "001", "date": "13.12.2026", "tag": "Süper Lig", "comps": ["super-lig"], "number": "17", "unit": ["DAKİKADA", "3 GOL"],
+              "range": "17' → 34'<br>EYÜPSPOR 0-4 GALATASARAY", "line": "Galatasaray'ın ilk üç golü 17. ile 34. dakika arasında geldi.",
+              "meta": "SÜPER LİG · 15. HAFTA<br>EYÜPSPOR 0-4 GALATASARAY", "crests": ["Eyüpspor", "Galatasaray"],
+              "timeline": {"label": "MAÇIN 90 DAKİKASI · GOLLER", "goals": [[17, "Batrakov"], [32, "Eren"], [34, "Sara"], [83, "Nhaga"]], "hot": [17, 34], "hot_label": "17 DK"},
+              "source": "Hürriyet, haber.com"}
+    tl = p.get("timeline") or {}
+    goals = [tuple(g) for g in tl.get("goals", [])]
+    hot_a, hot_b = (tl.get("hot") or [0, 0])
     x0, x1 = 64, 1016
     X = lambda m: x0 + (x1 - x0) * m / 90
     marks = "".join(
-        f'<div class=a style="left:{X(m) - 2}px;top:0;width:4px;height:70px;background:{INK if m != 83 else "#9aa4b8"}"></div>'
+        f'<div class=a style="left:{X(m) - 2}px;top:0;width:4px;height:70px;background:{INK if hot_a <= m <= hot_b else "#9aa4b8"}"></div>'
         f'<div class="a M nw" style="left:{X(m) - 40}px;top:{78 if k % 2 == 0 else 104}px;width:80px;text-align:center;font-size:17px;font-weight:600;color:{INK}">{m}\' {n}</div>'
         for k, (m, n) in enumerate(goals))
     ticks = "".join(f'<div class=a style="left:{X(m)}px;top:{28 if m % 45 else 18}px;width:1px;height:{16 if m % 45 else 36}px;background:{INK};opacity:.5"></div>'
@@ -257,27 +273,31 @@ def dev_ekran():
 .reg::before{{left:15px;top:-8px;width:2px;height:48px}}.reg::after{{top:15px;left:-8px;height:2px;width:48px}}
 .folio{{right:64px;top:1036px;color:{INK};font-family:'IBM Plex Mono';font-size:17px;opacity:.7}}
 """
-    hot = f'<div class="a tlhot" style="left:{X(17)}px;width:{X(34) - X(17)}px"></div>'
+    hot = f'<div class="a tlhot" style="left:{X(hot_a)}px;width:{X(hot_b) - X(hot_a)}px"></div>' if hot_b > hot_a else ""
+    u = p["unit"] if isinstance(p["unit"], list) else [p["unit"], ""]
     body = f"""<div class="a bg"></div><div class="a blk"></div><div class="a blk2"></div><div class="a halft"></div>
-{hd("DEV EKRAN", GREEN, "#fff", "Süper Lig", "#fff", NAVY2, ["super-lig"])}
+{hd("DEV EKRAN", GREEN, "#fff", p.get("tag",""), "#fff", NAVY2, p.get("comps",[]))}
 <div class="a dosya nw"><b>ÖZEL DOSYA</b>GÜNÜN RAKAMI</div>
-<div class="a num A nw">17</div>
-<div class="a unit A"><span>DAKİKADA</span><span class=g>3 GOL</span></div>
-<div class="a mins M nw">17' → 34'<br>EYÜPSPOR 0-4 GALATASARAY</div>
-<div class="a line">Galatasaray'ın ilk üç golü 17. ile 34. dakika arasında geldi.</div>
-<div class="a meta">SÜPER LİG · 15. HAFTA<br>EYÜPSPOR 0-4 GALATASARAY<div style="display:flex;gap:10px;margin-top:12px">{crest("Eyüpspor", 46)}{crest("Galatasaray", 46)}</div></div>
-<div class="a tlcap nw">MAÇIN 90 DAKİKASI · GOLLER</div><div class="a folio nw">NO. 001 · 13.12.2026</div>
-<div class="a tl"><div class="a tlbar"></div>{hot}{ticks}{marks}
-  <div class="a M nw" style="left:{X(17)}px;width:{X(34) - X(17)}px;top:-26px;text-align:center;font-size:16px;font-weight:700;color:{GREEN}">17 DK</div></div>
+<div class="a num A nw" style="font-size:{700 if len(p['number']) <= 2 else (520 if len(p['number']) == 3 else 400)}px">{p['number']}</div>
+<div class="a unit A" style="left:{640 if len(p['number']) <= 2 else 64}px;top:{236 if len(p['number']) <= 2 else 600}px"><span class=one>{u[0]}</span><span class="g one">{u[1]}</span></div>
+<div class="a mins M nw" style="{'' if len(p['number']) <= 2 else 'left:640px;top:612px'}">{p.get('range','')}</div>
+<div class="a line">{p['line']}</div>
+<div class="a meta">{p.get('meta','')}<div style="display:flex;gap:10px;margin-top:12px">{"".join(crest(t, 46) for t in p.get("crests", []))}</div></div>
+<div class="a folio nw">NO. {p.get('no','001')} · {p.get('date','')}</div>
+{f"""<div class="a tlcap nw">{tl.get('label','')}</div><div class="a tl"><div class="a tlbar"></div>{hot}{ticks}{marks}
+  <div class="a M nw" style="left:{X(hot_a)}px;width:{X(hot_b) - X(hot_a)}px;top:-26px;text-align:center;font-size:16px;font-weight:700;color:{GREEN}">{tl.get('hot_label','')}</div></div>""" if goals else ""}
 <div class="a reg" style="left:20px;top:760px"></div><div class="a reg" style="right:20px;top:760px"></div>
-{ft("Hürriyet, haber.com", 1, 1, INK)}"""
+{ft(p.get("source",""), i, n, INK)}"""
     return page(body, css, "#f3f1ea", ("0", ".07"))
 
 
 # =====================================================================================
 # 5 · PERDE ARKASI — KAPAK  "Arşivden çıkan hikâye": eski gazete kupürü, kâğıttan kesilmiş 2000, file, damga
 # =====================================================================================
-def perde_kapak():
+def perde_kapak(p=None, i=1, n=2):
+    p = p or {"tag": "UEFA Kupası", "kicker": "BİLİYOR MUYDUN?", "year": "2000", "line": "Galatasaray, UEFA Kupası'nı kazanan ilk Türk takımı oldu.",
+              "stamp": ["FİNAL", "17.05", "KOPENHAG"], "crest": "Galatasaray", "date": "17 MAYIS 2000 · KOPENHAG", "date_right": "UEFA KUPASI FİNALİ", "source": "UEFA arşivi"}
+    st = p.get("stamp", ["", "", ""])
     css = f"""
 .bg{{inset:0;background:url({T['arsiv']}) center/cover}}
 .net{{inset:0;background:url({T['filek']}) center/cover;opacity:.06;mix-blend-mode:screen}}
@@ -304,23 +324,26 @@ def perde_kapak():
 <div class="a tape" style="left:720px;top:110px;transform:rotate(-6deg)"></div><div class="a tape" style="left:930px;top:770px;transform:rotate(14deg)"></div>
 <div class="a net"></div>
 <div class="a" style="inset:0;background:radial-gradient(ellipse at 30% 40%,transparent 30%,rgba(3,24,14,.55) 100%)"></div>
-{hd("PERDE ARKASI", CREAM, CREAM, "UEFA Kupası", CREAM, "#0d3a24")}
-<div class="a kick nw"><b>ARŞİV</b>BİLİYOR MUYDUN?</div>
-<div class="a yr A nw">2000</div>
-<div class="a line S">Galatasaray, UEFA Kupası'nı kazanan ilk Türk takımı oldu.</div>
-<div class="a stamp"><small>FİNAL</small><b class=A>17.05</b><small>KOPENHAG</small></div>
-<img class=a src="{CR('Galatasaray')}" style="left:64px;top:1010px;width:110px;height:110px;object-fit:contain;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))">
-<div class="a date"><span class="A nw">17 MAYIS 2000 · KOPENHAG</span><em class=nw>UEFA KUPASI FİNALİ</em></div>
-{ft("UEFA arşivi", 1, 2, CREAM)}"""
+{hd("PERDE ARKASI", CREAM, CREAM, p.get("tag",""), CREAM, "#0d3a24", p.get("comps",[]))}
+<div class="a kick nw"><b>ARŞİV</b>{p.get("kicker","BİLİYOR MUYDUN?")}</div>
+<div class="a yr A nw" style="font-size:{430 if len(str(p['year'])) <= 4 else 300}px">{p['year']}</div>
+<div class="a line S">{p['line']}</div>
+<div class="a stamp"><small>{st[0]}</small><b class=A>{st[1]}</b><small>{st[2]}</small></div>
+{f"""<img class=a src="{CR(p['crest'])}" style="left:64px;top:1010px;width:110px;height:110px;object-fit:contain;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))">""" if p.get('crest') and CR(p['crest']) else ""}
+<div class="a date"><span class="A nw one">{p.get('date','')}</span><em class=nw>{p.get('date_right','')}</em></div>
+{ft(p.get("source",""), i, n, CREAM)}"""
     return page(body, css, "#0a3a22", ("1", ".07"))
 
 
 # =====================================================================================
 # 6 · PERDE ARKASI — İÇ  "Maç dosyası": arşiv kartları asimetrik, maç künyesi şeridi
 # =====================================================================================
-def perde_ic():
-    items = [("0-0", "Arsenal'le 120 dakikada gol çıkmadı."), ("4-1", "Galatasaray kupayı penaltılarla aldı."),
+def perde_ic(p=None, i=2, n=2):
+    items0 = [("0-0", "Arsenal'le 120 dakikada gol çıkmadı."), ("4-1", "Galatasaray kupayı penaltılarla aldı."),
              ("UZATMA", "Hagi uzatmada kırmızı kart gördü."), ("POPESCU", "Son penaltıyı Popescu gole çevirdi.")]
+    p = p or {"tag": "UEFA Kupası", "kicker": "UEFA KUPASI FİNALİ", "title": "KOPENHAG", "match": {"h": "Galatasaray", "a": "Arsenal", "s": "0-0", "note": "17.05.2000 · PEN. 4-1"},
+              "items": items0, "source": "UEFA arşivi"}
+    items = [tuple(x) for x in p["items"]][:4]
     pos = [(64, 536, -2.2), (556, 572, 1.6), (64, 902, 1.2), (556, 938, -1.8)]
     cards = ""
     for k, ((big, txt), (x, y, r)) in enumerate(zip(items, pos)):
@@ -344,19 +367,70 @@ def perde_ic():
 .card .tx{{font-size:30px;line-height:1.22}}
 .pin{{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a8a,#a5121b);box-shadow:0 4px 6px rgba(0,0,0,.5)}}
 """
+    m = p.get("match")
+    match = (f'<div class="a match">{crest(m["h"], 58) if CR(m["h"]) else ""}<span class=nw>{m["h"]}</span><span class="A nw" style="font-size:40px">{m.get("s","")}</span>'
+             f'<span class=nw>{m["a"]}</span>{crest(m["a"], 58) if CR(m["a"]) else ""}<em class=nw>{m.get("note","")}</em></div>') if m else ""
     pins = "".join(f'<div class="a pin" style="left:{x + 216}px;top:{y - 12}px"></div>' for x, y, _ in pos)
     body = f"""<div class="a bg"></div><div class="a net"></div>
-{hd("PERDE ARKASI", CREAM, CREAM, "UEFA Kupası", CREAM, "#0d3a24")}
-<div class="a kick nw">UEFA KUPASI FİNALİ</div>
-<div class="a ttl A nw one">KOPENHAG</div>
-<div class="a match">{crest("Galatasaray", 58)}<span class=nw>Galatasaray</span><span class="A nw" style="font-size:40px">0-0</span><span class=nw>Arsenal</span>{crest("Arsenal", 58)}<em class=nw>17.05.2000 · PEN. 4-1</em></div>
+{hd("PERDE ARKASI", CREAM, CREAM, p.get("tag",""), CREAM, "#0d3a24", p.get("comps",[]))}
+<div class="a kick nw">{p.get("kicker","")}</div>
+<div class="a ttl A nw one">{p["title"]}</div>
+{match}
 {cards}{pins}
-{ft("UEFA arşivi", 2, 2, CREAM)}"""
+{ft(p.get("source",""), i, n, CREAM)}"""
     return page(body, css, "#0a3a22", ("1", ".07"))
+
+
+TUR = {"kapak": bulten_kapak, "dun": bulten_dun, "bugun": bulten_bugun, "ekran": dev_ekran, "perde_kapak": perde_kapak, "perde_ic": perde_ic}
+
+
+def render_spec(spec_path, out):
+    """Spec modu: {"pages":[{"type":"kapak|dun|bugun|bolum|ekran|perde_kapak|perde_ic", "name":..., ...}]} → out/NN-name.jpg"""
+    import json
+    S = json.load(open(spec_path)); out = pathlib.Path(out); out.mkdir(parents=True, exist_ok=True)
+    pages = S["pages"]; n = len(pages); files = []
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        for i, p in enumerate(pages, 1):
+            fn = TUR[p["type"]] if p["type"] != "bolum" else bolum
+            pg = b.new_page(viewport={"width": 1080, "height": 1350}); pg.set_content(fn(p, i, n)); pg.wait_for_timeout(300)
+            pg.evaluate(FIT_JS)
+            for w in pg.evaluate(CHECK_JS): print(f"UYARI {i}: {w}")
+            f = out / f"{i:02d}-{p.get('name', p['type'])}.jpg"; pg.screenshot(path=str(f), type="jpeg", quality=92); pg.close(); print(f); files.append(f)
+        b.close()
+    return files
+
+
+def bolum(p, i, n):
+    """Bölüm ayıracı (Dünün Özeti / Günün Menüsü): stadyum zemini, tek satır dev başlık, içerik şeritleri (logolu). ton a=açık, b=koyu."""
+    tone = "rgba(30,64,150,.55)" if p.get("ton", "a") == "a" else "rgba(4,10,30,.78)"
+    items = "".join(f'<div class=it>{"".join(crest(t, 52) for t in (x.get("logo", []) if isinstance(x, dict) else []))}<span>{x["t"] if isinstance(x, dict) else x}</span></div>'
+                    for x in p.get("icerik", []))
+    css = f"""
+.bg{{inset:0;background:url({T['stad2']}) center/cover}}.tn{{inset:0;background:{tone}}}
+.ttl{{left:64px;top:520px;font-size:150px;line-height:1;color:#fff;text-shadow:8px 8px 0 {GREEN}}}
+.rl{{left:64px;top:700px;width:200px;height:10px;background:{GREEN}}}
+.its{{left:64px;right:64px;top:760px;display:flex;flex-direction:column;gap:16px}}
+.it{{display:flex;align-items:center;gap:16px;padding:18px 24px;background:rgba(6,14,40,.82);border-left:10px solid {GREEN};color:#fff;font-size:32px;font-weight:800;
+ clip-path:polygon(0 0,100% 0,98.5% 100%,0 100%)}}
+"""
+    body = f"""<div class="a bg"></div><div class="a tn"></div>
+{hd("ARENA BÜLTEN", GREEN, "#fff")}
+<div class="a ttl A nw one">{p['baslik']}</div><div class="a rl"></div><div class="a its">{items}</div>
+{ft(p.get("source",""), i, n, "#fff")}"""
+    return page(body, css, "#081a44")
 
 
 PAGES = [("01-bulten-kapak", bulten_kapak), ("02-bulten-dun-gece", bulten_dun), ("03-bulten-bugun", bulten_bugun),
          ("04-dev-ekran", dev_ekran), ("05-perde-kapak", perde_kapak), ("06-perde-ic", perde_ic)]
+
+SAMPLE_KAPAK = {"tag": "Süper Lig", "comps": ["super-lig"], "kicker": "13 ARALIK 2026 · PAZAR", "title": "DÜN GECE SÜPER LİG",
+                "home": "Eyüpspor", "away": "Galatasaray", "score": "0-4", "goals": ["Batrakov 17'", "Eren 32'", "Sara 34'", "Nhaga 83'"],
+                "ticker": {"time": "19.00", "label": "BU AKŞAM · KADIKÖY", "text": "Bu akşam 19.00'da Kadıköy'de derbi var.", "crests": ["Fenerbahçe", "Trabzonspor"]},
+                "source": "Hürriyet, Fanatik, HT Spor"}
+
+if __name__ == "__main__" and len(sys.argv) > 2 and sys.argv[1] == "--spec":
+    render_spec(sys.argv[2], sys.argv[3]); sys.exit(0)
 
 if __name__ == "__main__":
     out = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else R / "posts" / "onizleme-v4"); out.mkdir(parents=True, exist_ok=True)
@@ -365,7 +439,7 @@ if __name__ == "__main__":
         b = pw.chromium.launch()
         for name, fn in PAGES:
             if only and not any(o in name for o in only): continue
-            pg = b.new_page(viewport={"width": 1080, "height": 1350}); pg.set_content(fn()); pg.wait_for_timeout(300)
+            pg = b.new_page(viewport={"width": 1080, "height": 1350}); pg.set_content(fn(SAMPLE_KAPAK) if fn is bulten_kapak else fn()); pg.wait_for_timeout(300)
             pg.evaluate(FIT_JS)
             for w in pg.evaluate(CHECK_JS): print(f"UYARI {name}: {w}")
             pg.screenshot(path=str(out / f"{name}.jpg"), type="jpeg", quality=92); pg.close(); print(out / f"{name}.jpg")
