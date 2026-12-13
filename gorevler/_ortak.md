@@ -10,7 +10,7 @@ Türkçe konuş. Görevler Buğra ile olan tek sohbette send_later hatırlatmala
    Log'u tamamen okuma: `jq -c '.paylasimlar[-15:]' log/paylasilanlar.json` (ya da tarihle grep).
 2. Teyit: her bilgi açılan bir kaynak sayfasında açıkça geçer; önemli bilgi iki kaynakla. Uydurma yok. Maçta gün, saat (TSİ), kanal; kanal bulunamazsa yazma.
 3. Metin: haber dili ve açıklama yapısı PRENSIPLER 10–11.
-4. Görsel (v4, 13 Ara 16:55): postlar `pipeline/v4/tasarim.py --spec spec.json out/`, hikâyeler `pipeline/v4/hikaye.py spec.json out/`. UYARI (taşma / 2 satır) kalmayana kadar düzelt; çıktı JPG'lerine bakıp PRENSIPLER kontrolünü uygula. Eski render.py/izgara.py kullanılmaz.
+4. Görsel (v4, 13 Ara 16:55): postlar `pipeline/v4/tasarim.py --spec spec.json out/`, hikâyeler `pipeline/v4/hikaye.py spec.json out/`. UYARI (taşma / 2 satır) kalmayana kadar düzelt; çıktı JPG'lerine bakıp PRENSIPLER kontrolünü uygula. Eski render.py/izgara.py kullanılmaz. Etikete organizasyonu, comps[]'e logosunu yaz. Eksik logoyu KAYNAKLAR.md prosedürüyle ekle (önce GitHub açık repoları); eklenemeyeni raporda bildir.
 5. Yayın: Windsor.ai (ToolSearch ile yükle), connector instagram, hesap 17841473778064797; post create_carousel_post (image_urls, caption), hikâye create_story (image_url), Reel create_video_post (video_url, cover_url, share_to_feed true, caption). Görsel linki https://raw.githubusercontent.com/bugrakule/forkas-arena-media/main/<yol> (JPEG). is_ai_generated gönderme.
 6. log/paylasilanlar.json › paylasimlar'a ekle (tarih, saat, seri, tur, konu, dosya, media_id), commit + push.
 7. Yapacak iş yoksa tek satır not + bildirim (_otomatik › 1.6); 0. adım yine yapılmış olmalı.
