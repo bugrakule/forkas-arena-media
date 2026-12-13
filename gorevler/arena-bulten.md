@@ -3,6 +3,7 @@ Hatırlatma metni: `[Forkas Arena · Arena Bülten] gorevler/_ortak.md ve gorevl
 Sonraki çalıştırma: yarın 10:00 (her gün aynı saat; ızgara sırası mavi → beyaz → yeşil).
 
 Dünün Özeti + Günün Menüsü tek gönderide (Buğra, 12 Ara). TASARIM v4 (Buğra onayı 13 Ara 16:55 — "premium sports broadcast", lacivert): `python3 pipeline/v4/tasarim.py --spec spec.json out/`. Şartname: docs/v4-sanat-yonetimi.md; örnek: posts/onizleme-v4/.
+- MASTER KAPAK (Buğra, 13 Ara 17:02): carousel'in 1. sayfası `{"type":"master","kose":"bulten", …}` — alanlar docs/kapak-sistemi.md §1. Sahne/doku/motif içeriğin sporuna göre seçilir.
 - Tara: DÜNÜN önemli sonuçları (önce Türk takımları tüm branşlarda, Süper Lig, Avrupa kupaları, milli takımlar; sonra Avrupa'nın büyük maçları, NBA/EuroLeague, voleybol, tenis, F1, DÖVÜŞ SPORLARI (UFC/MMA, boks), satranç) ve BUGÜNÜN maçları (saat TSİ + kanal). Her bilgi iki kaynak. Amedspor kuralı (_otomatik 3b).
 - YAPI (spec "pages"; 4–9 sayfa):
   1. `{"type":"kapak"}` — GECE MANŞETİ: dünün en çarpıcı sonucu metalik dev skorla. Alanlar: tag, comps[], kicker (tarih), title (TEK SATIR, ör. "DÜN GECE SÜPER LİG"), home, away, score, goals[], ticker {time,label,text,crests[]} = bugünün büyük maçı (yeşil şerit).

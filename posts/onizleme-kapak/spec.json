@@ -1,0 +1,180 @@
+{
+ "covers": [
+  {
+   "name": "1a-bulten-futbol",
+   "kose": "bulten",
+   "sahne": "futbol",
+   "tag": "Süper Lig",
+   "comps": [
+    "super-lig"
+   ],
+   "date": "13 ARALIK 2026 · PAZAR",
+   "title": "EYÜP'TE DÖRT GOLLÜ GECE",
+   "hero": "skor",
+   "hero_label": "DÜN GECE · 15. HAFTA",
+   "home": "Eyüpspor",
+   "away": "Galatasaray",
+   "score": "0-4",
+   "band_label": "GOLLER",
+   "chips": [
+    "Batrakov 17'",
+    "Eren 32'",
+    "Sara 34'",
+    "Nhaga 83'"
+   ],
+   "ticker": {
+    "time": "19.00",
+    "label": "BU AKŞAM · KADIKÖY",
+    "text": "Fenerbahçe – Trabzonspor derbisi",
+    "crests": [
+     "Fenerbahçe",
+     "Trabzonspor"
+    ]
+   },
+   "source": "Hürriyet, Fanatik, TFF"
+  },
+  {
+   "name": "1b-bulten-voleybol",
+   "kose": "bulten",
+   "sahne": "voleybol",
+   "tag": "Kulüpler Dünya Şampiyonası",
+   "date": "13 ARALIK 2026 · PAZAR",
+   "title": "DÜNYADA TÜRK FİNALİ",
+   "hero": "saat",
+   "hero_label": "FİNAL · PAZARTESİ",
+   "time": "02.00",
+   "home": "Eczacıbaşı",
+   "away": "VakıfBank",
+   "band_label": "YARI FİNAL",
+   "chips": [
+    "Eczacıbaşı 3-1",
+    "VakıfBank 3-0"
+   ],
+   "ticker": {
+    "time": "22.00",
+    "label": "BU AKŞAM · ÜÇÜNCÜLÜK",
+    "text": "Bauru – Osasco",
+    "crests": []
+   },
+   "source": "TVF, NTV"
+  },
+  {
+   "name": "2a-ekran-dakika",
+   "kose": "ekran",
+   "doku": "cim",
+   "tag": "Süper Lig",
+   "comps": [
+    "super-lig"
+   ],
+   "no": "001",
+   "date": "13.12.2026",
+   "number": "17",
+   "unit": [
+    "DAKİKADA",
+    "3 GOL"
+   ],
+   "range": "17' → 34'<br>EYÜPSPOR 0-4 GALATASARAY",
+   "line": "Galatasaray'ın ilk üç golü 17. ile 34. dakika arasında geldi.",
+   "meta": "SÜPER LİG · 15. HAFTA<br>EYÜPSPOR 0-4 GALATASARAY",
+   "crests": [
+    "Eyüpspor",
+    "Galatasaray"
+   ],
+   "grafik": {
+    "tur": "zaman_cizelgesi",
+    "etiket": "MAÇIN 90 DAKİKASI · GOLLER",
+    "toplam": 90,
+    "vurgu": [
+     17,
+     34
+    ],
+    "vurgu_etiket": "17 DK",
+    "isaretler": [
+     [
+      17,
+      "Batrakov"
+     ],
+     [
+      32,
+      "Eren"
+     ],
+     [
+      34,
+      "Sara"
+     ],
+     [
+      83,
+      "Nhaga"
+     ]
+    ]
+   },
+   "source": "Hürriyet, haber.com"
+  },
+  {
+   "name": "2b-ekran-saniye",
+   "kose": "ekran",
+   "doku": "metal",
+   "tag": "UFC 335",
+   "no": "002",
+   "date": "14.12.2026",
+   "number": "58",
+   "unit": [
+    "SANİYEDE",
+    "NAKAVT"
+   ],
+   "range": "1. RAUNT · 0:58<br>LOPES – OLIVEIRA",
+   "line": "Diego Lopes, Charles Oliveira'yı ilk rauntta tek yumrukla nakavt etti.",
+   "meta": "UFC 335 · BMF UNVANI<br>LAS VEGAS",
+   "grafik": {
+    "tur": "saat",
+    "etiket": "1. RAUNT · 5 DAKİKANIN İLK 58 SANİYESİ",
+    "deger": 58,
+    "toplam": 300,
+    "metin": "0:58",
+    "bolumler": [
+     "0:00",
+     "1:00",
+     "2:00",
+     "3:00",
+     "4:00",
+     "5:00"
+    ]
+   },
+   "source": "CBS Sports, TNT Sports"
+  },
+  {
+   "name": "3a-perde-kupa",
+   "kose": "perde",
+   "motif": "kupa",
+   "tag": "UEFA Kupası",
+   "year": "2000",
+   "event": "KOPENHAG FİNALİ",
+   "line": "Galatasaray, UEFA Kupası'nı kazanan ilk Türk takımı oldu.",
+   "stamp": [
+    "FİNAL",
+    "17.05",
+    "KOPENHAG"
+   ],
+   "date": "17 MAYIS 2000 · KOPENHAG",
+   "date_right": "UEFA KUPASI FİNALİ",
+   "source": "UEFA arşivi"
+  },
+  {
+   "name": "3b-perde-halter",
+   "kose": "perde",
+   "motif": "halter",
+   "tag": "Olimpiyat",
+   "year": "1988",
+   "event": "CEP HERKÜLÜ SEUL'DE",
+   "line": "Naim Süleymanoğlu, Seul'de 6 dünya rekoru kırarak olimpiyat şampiyonu oldu.",
+   "stamp": [
+    "TOPLAM",
+    "342,5",
+    "KİLO"
+   ],
+   "date": "20 EYLÜL 1988 · SEUL",
+   "date_right": "HALTER · 60 KG",
+   "source": "Olympedia, AA"
+  }
+ ]
+}

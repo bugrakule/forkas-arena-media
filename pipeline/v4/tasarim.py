@@ -392,8 +392,11 @@ def render_spec(spec_path, out):
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         for i, p in enumerate(pages, 1):
-            fn = TUR[p["type"]] if p["type"] != "bolum" else bolum
-            pg = b.new_page(viewport={"width": 1080, "height": 1350}); pg.set_content(fn(p, i, n)); pg.wait_for_timeout(300)
+            if p["type"] == "master":   # MASTER KAPAK (docs/kapak-sistemi.md) — carousel'in 1. sayfası
+                import kapak; doc = kapak.html(p)
+            else:
+                doc = (TUR[p["type"]] if p["type"] != "bolum" else bolum)(p, i, n)
+            pg = b.new_page(viewport={"width": 1080, "height": 1350}); pg.set_content(doc); pg.wait_for_timeout(300)
             pg.evaluate(FIT_JS)
             for w in pg.evaluate(CHECK_JS): print(f"UYARI {i}: {w}")
             f = out / f"{i:02d}-{p.get('name', p['type'])}.jpg"; pg.screenshot(path=str(f), type="jpeg", quality=92); pg.close(); print(f); files.append(f)

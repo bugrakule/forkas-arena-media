@@ -3,6 +3,7 @@ Hatırlatma metni: `[Forkas Arena · Perde Arkası] gorevler/_ortak.md ve gorevl
 Sonraki çalıştırma: yarın 19:00.
 
 Bilgi / tarih / hikâye ("biliyor muydun?"). Maç sonucuna bağlı DEĞİL. TASARIM v4 (Buğra onayı 13 Ara 16:55 — "premium sports documentary / archival", yeşil arşiv): `python3 pipeline/v4/tasarim.py --spec spec.json out/`. Sayfalar: `{"type":"perde_kapak", tag, comps[], kicker, year, line, stamp[3], crest, date, date_right, source}` + `{"type":"perde_ic", tag, kicker, title, match{h,a,s,note} (isteğe bağlı), items[[büyük,cümle]×4], source}`. Örnek: posts/onizleme-v4/05–06.
+- MASTER KAPAK (Buğra, 13 Ara 17:02): carousel'in 1. sayfası `{"type":"master","kose":"perde", …}` — alanlar docs/kapak-sistemi.md §3. Sahne/doku/motif içeriğin sporuna göre seçilir.
 - Konu öncelik sırası: (1) "bugün tarihte" — bugünün tarihine denk gelen büyük spor anı; (2) günün/haftanın gündemine bağlanan tarihî arka plan (derbi günü derbinin ilk maçı, final haftası eski finaller); (3) kuyruktan (config/perde-kuyruk.json) bir konu. Tüm sporlar; Türk sporu ağırlıklı ama dünya hikâyeleri de girer.
 - Doğruluk: tarih/skor/isim iki kaynakla (UEFA/FIFA/TFF/federasyon arşivleri, ansiklopedik kaynaklar). Söylence ve doğrulanmamış anekdot yok.
 - Sayfalar (2–3): 1) perde_kapak — year (yıl ya da kilit rakam), line (kurallı tek cümle), date ("TARİH · ŞEHİR"); 2) perde_ic — title (kısa yer/olay adı, TEK SATIR), kicker (organizasyon), items 4 [büyük etiket, tek cümle]; isteğe bağlı 3. sayfa ikinci perde_ic.

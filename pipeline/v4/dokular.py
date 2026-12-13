@@ -237,3 +237,63 @@ if __name__ == "__main__":
     file("file-krem.png", col=(236, 224, 190))
     cim("cim.jpg")
     print("ok", sorted(p.name for p in OUT.iterdir()))
+
+
+# ---------- 8) Kapalı salon (voleybol/basketbol): parlak zemin, perspektif çizgiler, file bandı, tavan ışıkları ----------
+def salon(name, seed=71, floor=(28, 70, 150), court=(214, 110, 40), net=True):
+    r = np.random.default_rng(seed)
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+    top = 760
+    base = np.array([4, 9, 26], np.float32) * np.ones((H, W, 1), np.float32)
+    # tavan ışık sıraları (bokeh)
+    L = np.zeros((H, W), np.float32)
+    for row in range(4):
+        yy = 90 + row * 120; n = 7 + row * 2
+        for k in range(n):
+            xx = int((k + .5) * W / n + r.normal(0, 8)); rad = 10 - row * 2
+            cv2.circle(L, (xx, yy), max(3, rad), 1, -1, cv2.LINE_AA)
+    L = cv2.GaussianBlur(L, (0, 0), 6) * 2.2 + cv2.GaussianBlur(L, (0, 0), 30) * 3
+    base += L[..., None] * np.array([150, 175, 230])
+    base += (radial(H, W, W / 2, 300, 900, 520) ** 2)[..., None] * np.array([30, 50, 110])
+    # tribün silüeti
+    st = (y > top - 260) & (y < top)
+    base[st] = base[st] * .5 + np.array([10, 18, 44]) * .5
+    bok = np.zeros((H, W), np.float32)
+    for _ in range(700):
+        cv2.circle(bok, (int(r.integers(0, W)), int(r.integers(top - 250, top))), int(r.integers(1, 4)), float(r.uniform(.3, 1)), -1, cv2.LINE_AA)
+    base += cv2.GaussianBlur(bok, (0, 0), 2)[..., None] * np.array([150, 170, 230]) * .45
+    # parlak zemin: dış alan mavi, saha turuncu (perspektif yamuk)
+    fl = y >= top
+    py_ = np.clip((y - top) / (H - top), 0, 1)
+    halfw = 260 + py_ * 900
+    inside = np.abs(x - W / 2) < halfw
+    col = np.where(inside[..., None], np.array(court, np.float32), np.array(floor, np.float32))
+    wood = (np.sin(x / (4 + py_ * 16) + noise(H, W, 60, 2, seed) * 3) * .5 + .5) * .08 + .92
+    floorimg = col * wood[..., None] * (.45 + .75 * py_[..., None])
+    # yansıma: tavan ışıklarının zeminde uzayan yansıması
+    refl = cv2.GaussianBlur(np.flipud(L), (0, 0), sigmaX=6, sigmaY=40)
+    refl = np.roll(refl, top * 2 - H, axis=0)
+    floorimg += refl[..., None] * np.array([120, 130, 160]) * .5
+    lines = np.zeros((H, W), np.float32)
+    for side in (-1, 1):
+        cv2.line(lines, (int(W / 2 + side * 260), top), (int(W / 2 + side * 1160), H), 1, 4, cv2.LINE_AA)
+    cv2.line(lines, (int(W / 2 - 330), top + 70), (int(W / 2 + 330), top + 70), 1, 4, cv2.LINE_AA)
+    cv2.line(lines, (int(W / 2 - 560), top + 300), (int(W / 2 + 560), top + 300), 1, 5, cv2.LINE_AA)
+    floorimg += (lines * fl)[..., None] * np.array([235, 235, 230]) * .8
+    base = np.where(fl[..., None], floorimg, base)
+    if net:  # file bandı: saha ortasında, üst kenar beyaz bant
+        ny = top + 40
+        mesh = np.zeros((H, W), np.float32)
+        for xx in range(0, W, 14): cv2.line(mesh, (xx, ny - 200), (xx, ny), 1, 1, cv2.LINE_AA)
+        for yy in range(ny - 200, ny, 14): cv2.line(mesh, (0, yy), (W, yy), 1, 1, cv2.LINE_AA)
+        base = base * (1 - mesh[..., None] * .35) + mesh[..., None] * np.array([30, 36, 50]) * .35
+        base[ny - 214:ny - 196, :] = np.array([235, 235, 230])
+        cv2.line(base, (0, ny), (W, ny), (60, 60, 70), 3, cv2.LINE_AA)
+    vig = radial(H, W, W / 2, H * .45, W * 1.05, H * .85) ** .55
+    base *= (.3 + .7 * vig)[..., None]
+    save(name, grain(base, 7, seed))
+
+
+if __name__ == "__main__" and True:
+    salon("salon-voleybol.jpg")
+    salon("salon-basketbol.jpg", 73, floor=(26, 46, 110), court=(190, 128, 72), net=False)
