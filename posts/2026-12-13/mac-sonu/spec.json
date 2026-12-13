@@ -1,0 +1,26 @@
+{
+  "slides": [
+    {
+      "name": "01-fb-ts",
+      "type": "sonuc",
+      "kose": "GÜNDEM",
+      "tag": "Süper Lig",
+      "comps": [
+        "super-lig"
+      ],
+      "kicker": "MAÇ SONUCU · 15. HAFTA",
+      "title": "KADIKÖY'DE GERİ DÖNÜŞ",
+      "home": "Fenerbahçe",
+      "away": "Trabzonspor",
+      "score": "3-1",
+      "goals": [
+        "Salah 10'",
+        "Skriniar 44'",
+        "Muriqi 46'",
+        "Greenwood 51'"
+      ],
+      "source": "beIN SPORTS, Cumhuriyet, NTV",
+      "text": "Trabzonspor 10. dakikada Salah ile öne geçti; Fenerbahçe 44–51. dakikalar arasında üç gol buldu."
+    }
+  ]
+}
