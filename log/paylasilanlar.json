@@ -1,729 +1,738 @@
 {
- "paylasilanlar": [
-  {
-   "tarih": "2026-12-06",
-   "seri": "Lansman",
-   "konu": "Yakında (animasyonlu Reels)",
-   "tur": "reels",
-   "media_id": "18109136243152799",
-   "dosya": "posts/2026-12-06/yakinda-reels/yakinda.mp4"
-  },
-  {
-   "tarih": "2026-12-07",
-   "seri": "Bu Hafta",
-   "konu": "7-13 Aralık spor takvimi (Avrupa kupaları, Süper Lig 15. hafta, FB-TS derbisi, EuroLeague 16. hafta, UFC 335)",
-   "tur": "carousel",
-   "media_id": "17932186323429045",
-   "dosya": "posts/2026-12-07/bu-hafta/"
-  },
-  {
-   "tarih": "2026-12-07",
-   "seri": "Bu Hafta",
-   "konu": "Bu Hafta duyuru hikâyesi",
-   "tur": "story",
-   "media_id": "18147581644721119",
-   "dosya": "posts/2026-12-07/bu-hafta-hikaye/01-duyuru.jpg"
-  },
-  {
-   "tarih": "2026-12-07",
-   "seri": "Bu akşam",
-   "konu": "Kasımpaşa – Göztepe, Süper Lig 14. hafta, 20.00",
-   "tur": "story",
-   "media_id": "18444937987179490",
-   "dosya": "posts/2026-12-07/hikaye/02-bu-aksam.jpg"
-  },
-  {
-   "tarih": "2026-12-07",
-   "seri": "Haftanın Rakamları",
-   "konu": "Süper Lig 14. hafta: Beşiktaş 6 gol, Vlahovic 13 gol, zirvede 1 puan, Trabzonspor 8 gol yedi",
-   "tur": "carousel",
-   "media_id": "18662079064013176",
-   "dosya": "posts/2026-12-07/post/"
-  },
-  {
-   "tarih": "2026-12-07",
-   "seri": "Haftanın Rakamları",
-   "konu": "Haftanın Rakamları duyuru hikâyesi",
-   "tur": "story",
-   "media_id": "18390949117226230",
-   "dosya": "posts/2026-12-07/hikaye/01-duyuru.jpg"
-  },
-  {
-   "tarih": "2026-12-07",
-   "seri": "Gündem",
-   "konu": "EURO 2028 elemeleri I Grubu takvimi (1/2)",
-   "tur": "story",
-   "media_id": "18123741640757398",
-   "dosya": "posts/2026-12-07/gundem-1615/01a-euro2028.jpg"
-  },
-  {
-   "tarih": "2026-12-07",
-   "seri": "Gündem",
-   "konu": "EURO 2028 elemeleri I Grubu takvimi (2/2)",
-   "tur": "story",
-   "media_id": "18104943803540742",
-   "dosya": "posts/2026-12-07/gundem-1615/01b-euro2028.jpg"
-  },
-  {
-   "tarih": "2026-12-07",
-   "seri": "Gündem",
-   "konu": "Beşiktaş: Vlahovic ve Murillo sakatlığı (adduktor longus)",
-   "tur": "story",
-   "media_id": "18191310916369935",
-   "dosya": "posts/2026-12-07/gundem-1615/02-besiktas.jpg"
-  },
-  {
-   "tarih": "2026-12-07",
-   "seri": "Gündem",
-   "konu": "Osimhen Almanya'ya gidiyor (Yener İnce açıklaması)",
-   "tur": "story",
-   "media_id": "18193779670410687",
-   "dosya": "posts/2026-12-07/gundem-1615/03-osimhen.jpg"
-  },
-  {
-   "tarih": "2026-12-07",
-   "seri": "Gündem",
-   "konu": "Turkcell Süper Kupa 2026 yarı final ve final adresleri (ATV, A Spor)",
-   "tur": "story",
-   "media_id": "17964650331260361",
-   "dosya": "posts/2026-12-07/gundem-1615/04-super-kupa.jpg"
-  },
-  {
-   "tarih": "2026-12-07",
-   "seri": "Gündem",
-   "konu": "EURO 2028 elemeleri I Grubu takvimi (post)",
-   "tur": "carousel",
-   "media_id": "17899551171616949",
-   "dosya": "posts/2026-12-07/gundem-euro2028-post/"
-  },
-  {
-   "tarih": "2026-12-07",
-   "seri": "Gündem",
-   "konu": "Turkcell Süper Kupa 2026 yarı final ve final adresleri, ATV/A Spor (post)",
-   "tur": "image",
-   "media_id": "18111486205958944",
-   "dosya": "posts/2026-12-07/gundem-super-kupa-post/01-super-kupa.jpg"
-  },
-  {
-   "tarih": "2026-12-07",
-   "seri": "Gündem",
-   "konu": "Kasımpaşa 1-1 Göztepe (Süper Lig 14. hafta)",
-   "tur": "story",
-   "media_id": "18118943225142545",
-   "dosya": "posts/2026-12-07/gundem-2230/01-kasimpasa-goztepe.jpg"
-  },
-  {
-   "tarih": "2026-12-07",
-   "seri": "Gündem",
-   "konu": "Beşiktaş Fuzul, Bandırma'yı 87-80 yendi (Basketbol Süper Ligi 10. hafta)",
-   "tur": "story",
-   "media_id": "18054153344815333",
-   "dosya": "posts/2026-12-07/gundem-2230/02-besiktas-fuzul.jpg"
-  },
-  {
-   "tarih": "2026-12-07",
-   "seri": "Gündem",
-   "konu": "A Milli Kadın Hentbol: İspanya'ya 40-12 yenildi, ana turu kaçırdı",
-   "tur": "story",
-   "media_id": "18085774646346149",
-   "dosya": "posts/2026-12-07/gundem-2230/03-kadin-hentbol.jpg"
-  },
-  {
-   "tarih": "2026-12-07",
-   "seri": "Gündem",
-   "konu": "Alperen Şengün ilk yarı kariyer rekoru (23 sayı), 35 sayı vs Suns",
-   "tur": "story",
-   "media_id": "17999939727104953",
-   "dosya": "posts/2026-12-07/gundem-2230/04-alperen.jpg"
-  },
-  {
-   "tarih": "2026-12-08",
-   "seri": "Sporda Bugün",
-   "konu": "8 Aralık programı: Şampiyonlar Ligi 6. maç (AEK Atina – Galatasaray, TRT 1), Kulüpler Dünya Şampiyonası (VakıfBank, Eczacıbaşı), EuroCup (Bahçeşehir Koleji)",
-   "tur": "carousel",
-   "media_id": "18117628148144002",
-   "dosya": "posts/2026-12-08/sporda-bugun/"
-  },
-  {
-   "tarih": "2026-12-08",
-   "seri": "Sporda Bugün",
-   "konu": "Sporda Bugün duyuru hikâyesi",
-   "tur": "story",
-   "media_id": "18110124365341823",
-   "dosya": "posts/2026-12-08/sporda-bugun-hikaye/01-duyuru.jpg"
-  },
-  {
-   "tarih": "2026-12-08",
-   "seri": "Bu akşam",
-   "konu": "AEK Atina – Galatasaray, Şampiyonlar Ligi 6. maç, 23.00, TRT 1",
-   "tur": "story",
-   "media_id": "18121050833591854",
-   "dosya": "posts/2026-12-08/sporda-bugun-hikaye/02-bu-aksam.jpg"
-  }
- ],
- "paylasimlar": [
-  {
-   "tarih": "2026-12-08",
-   "saat": "13:50",
-   "gorev": "gundem-1307",
-   "tur": "story",
-   "konu": "Fatih Terim UEFA teknik gözlemci, Como-PSG (20 Ocak 2027)",
-   "media_id": "18487469701119157",
-   "kaynak": [
-    "aa.com.tr",
-    "ajansspor.com",
-    "yenicaggazetesi.com"
-   ]
-  },
-  {
-   "tarih": "2026-12-08",
-   "saat": "17:30",
-   "gorev": "gundem-1607",
-   "tur": "story",
-   "konu": "Alperen Şengün Batı'da haftanın oyuncusu",
-   "media_id": "18244109563328643",
-   "dosya": "posts/2026-12-08/gundem-1607/01-alperen.jpg"
-  },
-  {
-   "tarih": "2026-12-08",
-   "saat": "17:30",
-   "gorev": "gundem-1607",
-   "tur": "story",
-   "konu": "Dünya Satranç Şampiyonası 6-5, Gukesh 11. oyunu kazandı",
-   "media_id": "18353764489283589",
-   "dosya": "posts/2026-12-08/gundem-1607/02-satranc.jpg"
-  },
-  {
-   "tarih": "2026-12-08",
-   "saat": "17:30",
-   "gorev": "gundem-1607",
-   "tur": "story",
-   "konu": "Barcelona-Man City ŞL 6. maç",
-   "media_id": "17998483203112986",
-   "dosya": "posts/2026-12-08/gundem-1607/03-barca-city.jpg"
-  },
-  {
-   "tarih": "2026-12-08",
-   "saat": "17:30",
-   "gorev": "gundem-1607",
-   "tur": "story",
-   "konu": "EURO 2028 elemeleri I Grubu rakipleri",
-   "media_id": "17878498737596976",
-   "dosya": "posts/2026-12-08/gundem-1607/04-euro2028.jpg"
-  },
-  {
-   "tarih": "2026-12-09",
-   "saat": "10:07",
-   "seri": "Dünün Özeti",
-   "tur": "post",
-   "konu": "8 Aralık sonuçları: AEK 3-3 GS, ŞL gecesi, Türk takımları, Sindarov 7-5, gündem",
-   "media_id": "18060241640584793",
-   "dosya": "posts/2026-12-09/dunun-ozeti/"
-  },
-  {
-   "tarih": "2026-12-09",
-   "saat": "10:12",
-   "gorev": "gundem-1007",
-   "tur": "story",
-   "konu": "Buruk: köy liginde miyiz, Barış Alper cezalı",
-   "media_id": "17917397634579429",
-   "dosya": "posts/2026-12-09/gundem-1007/01-buruk.jpg"
-  },
-  {
-   "tarih": "2026-12-09",
-   "saat": "10:12",
-   "gorev": "gundem-1007",
-   "tur": "story",
-   "konu": "Agbadou ayak bileği kırığı, 3 ay",
-   "media_id": "18117820991144009",
-   "dosya": "posts/2026-12-09/gundem-1007/02-agbadou.jpg"
-  },
-  {
-   "tarih": "2026-12-09",
-   "saat": "10:12",
-   "gorev": "gundem-1007",
-   "tur": "story",
-   "konu": "Kühbauer Greenwood övgüsü, LASK-FB",
-   "media_id": "18028988324930888",
-   "dosya": "posts/2026-12-09/gundem-1007/03-kuhbauer.jpg"
-  },
-  {
-   "tarih": "2026-12-09",
-   "saat": "10:12",
-   "gorev": "gundem-1007",
-   "tur": "story",
-   "konu": "Trabzonspor-Jablonec, Leverkusen-Beşiktaş",
-   "media_id": "18166286779495696",
-   "dosya": "posts/2026-12-09/gundem-1007/04-persembe.jpg"
-  },
-  {
-   "tarih": "2026-12-09",
-   "saat": "10:12",
-   "gorev": "gundem-1007",
-   "tur": "story",
-   "konu": "Spor Toto, Halkbank CEV Kupası",
-   "media_id": "18135807844690486",
-   "dosya": "posts/2026-12-09/gundem-1007/05-cev-kupasi.jpg"
-  },
-  {
-   "tarih": "2026-12-09",
-   "saat": "10:12",
-   "gorev": "gundem-1007",
-   "tur": "story",
-   "konu": "VakıfBank-Al Ahly",
-   "media_id": "18135931804765749",
-   "dosya": "posts/2026-12-09/gundem-1007/06-vakifbank.jpg"
-  },
-  {
-   "tarih": "2026-12-09",
-   "saat": "10:33",
-   "seri": "Dünün Özeti",
-   "tur": "story",
-   "konu": "Dünün Özeti yayında duyurusu",
-   "media_id": "18124257823967709",
-   "dosya": "posts/2026-12-09/duyuru-hikaye/01-dunun-ozeti-yayinda.jpg"
-  },
-  {
-   "tarih": "2026-12-09",
-   "saat": "10:33",
-   "seri": "Günün Menüsü",
-   "tur": "post",
-   "konu": "9 Aralık programı: LASK-FB, ŞL gecesi, voleybol, basketbol",
-   "media_id": "18035222159919693",
-   "dosya": "posts/2026-12-09/gunun-menusu/"
-  },
-  {
-   "tarih": "2026-12-09",
-   "saat": "10:33",
-   "seri": "Günün Menüsü",
-   "tur": "story",
-   "konu": "Günün Menüsü yayında duyurusu",
-   "media_id": "18137435698666143",
-   "dosya": "posts/2026-12-09/duyuru-hikaye/02-gunun-menusu-yayinda.jpg"
-  },
-  {
-   "tarih": "2026-12-09",
-   "saat": "13:11",
-   "gorev": "gundem-1307",
-   "tur": "story",
-   "konu": "Bayern evinde ŞL'de ilk kez 5 gol yedi",
-   "media_id": "18003437538103092",
-   "dosya": "posts/2026-12-09/gundem-1307/01-bayern.jpg"
-  },
-  {
-   "tarih": "2026-12-09",
-   "saat": "13:11",
-   "gorev": "gundem-1307",
-   "tur": "story",
-   "konu": "ŞL 6. maç günü programı",
-   "media_id": "18222860359360737",
-   "dosya": "posts/2026-12-09/gundem-1307/02-sl-bu-aksam.jpg"
-  },
-  {
-   "tarih": "2026-12-09",
-   "saat": "19:30",
-   "tur": "story",
-   "konu": "ŞL 6. hafta 35 gol",
-   "dosya": "posts/2026-12-09/gundem-1907/01-35-gol.jpg",
-   "media_id": "18376905688215535",
-   "durum": "silindi (kullanıcı, v2 ile değiştirildi)"
-  },
-  {
-   "tarih": "2026-12-09",
-   "saat": "19:30",
-   "tur": "story",
-   "konu": "ŞL 6. hafta 35 gol",
-   "dosya": "posts/2026-12-09/gundem-1907/02-goller-1.jpg",
-   "media_id": "18090498236708935",
-   "durum": "silindi (kullanıcı, v2 ile değiştirildi)"
-  },
-  {
-   "tarih": "2026-12-09",
-   "saat": "19:30",
-   "tur": "story",
-   "konu": "ŞL 6. hafta 35 gol",
-   "dosya": "posts/2026-12-09/gundem-1907/03-goller-2.jpg",
-   "media_id": "18100705304152161",
-   "durum": "silindi (kullanıcı, v2 ile değiştirildi)"
-  },
-  {
-   "tarih": "2026-12-09",
-   "saat": "19:43",
-   "tur": "story",
-   "konu": "ŞL 6. hafta 35 gol (v2)",
-   "dosya": "posts/2026-12-09/gundem-1907/v2/01-35-gol.jpg",
-   "media_id": "18136237726831934"
-  },
-  {
-   "tarih": "2026-12-09",
-   "saat": "19:43",
-   "tur": "story",
-   "konu": "ŞL 6. hafta 35 gol (v2)",
-   "dosya": "posts/2026-12-09/gundem-1907/v2/02-goller-1.jpg",
-   "media_id": "18100432364695306"
-  },
-  {
-   "tarih": "2026-12-09",
-   "saat": "19:43",
-   "tur": "story",
-   "konu": "ŞL 6. hafta 35 gol (v2)",
-   "dosya": "posts/2026-12-09/gundem-1907/v2/03-goller-2.jpg",
-   "media_id": "18120704444147996"
-  },
-  {
-   "tarih": "2026-12-09",
-   "saat": "22:21",
-   "seri": "Gündem",
-   "tur": "story",
-   "konu": "Fenerbahçe Tarfin Cumhurbaşkanlığı Kupası şampiyonu",
-   "dosya": "posts/2026-12-09/gundem-2207/01-fb-kupa.jpg",
-   "media_id": "17982004047150315"
-  },
-  {
-   "tarih": "2026-12-09",
-   "saat": "22:21",
-   "seri": "Gündem",
-   "tur": "story",
-   "konu": "Ziraat Bankkart 3-0 Montpellier",
-   "dosya": "posts/2026-12-09/gundem-2207/02-ziraat.jpg",
-   "media_id": "18401779276203415"
-  },
-  {
-   "tarih": "2026-12-09",
-   "saat": "22:21",
-   "seri": "Gündem",
-   "tur": "story",
-   "konu": "Trabzonspor 81-84 Rytas",
-   "dosya": "posts/2026-12-09/gundem-2207/03-trabzon-basket.jpg",
-   "media_id": "18121992815121249"
-  },
-  {
-   "tarih": "2026-12-10",
-   "saat": "09:32",
-   "seri": "Dünün Özeti",
-   "tur": "post",
-   "konu": "Temsilcilerimiz 9 Aralık (2 sayfa)",
-   "dosya": "posts/2026-12-10/dunun-ozeti/",
-   "media_id": "18125120707981946",
-   "durum": "hatalı (FB 8 puan yazıyordu) – kullanıcı uygulamadan silecek; yerine v2"
-  },
-  {
-   "tarih": "2026-12-10",
-   "saat": "09:32",
-   "seri": "Gecenin sonuçları",
-   "tur": "story",
-   "konu": "ŞL 6. maç günü çarşamba sonuçları",
-   "dosya": "posts/2026-12-10/gecenin-sonuclari/01-avrupada-gece.jpg",
-   "media_id": "18103748084078054"
-  },
-  {
-   "tarih": "2026-12-10",
-   "saat": "09:32",
-   "seri": "Gecenin sonuçları",
-   "tur": "story",
-   "konu": "Arsenal 2-4 Real Madrid",
-   "dosya": "posts/2026-12-10/gecenin-sonuclari/02-arsenal-real.jpg",
-   "media_id": "17984158601918173"
-  },
-  {
-   "tarih": "2026-12-10",
-   "saat": "09:32",
-   "seri": "Dünün Özeti",
-   "tur": "story",
-   "konu": "Temsilcilerimiz yayında duyurusu",
-   "dosya": "posts/2026-12-10/duyuru-hikaye/01-temsilcilerimiz-yayinda.jpg",
-   "media_id": "17895117891458804"
-  },
-  {
-   "tarih": "2026-12-10",
-   "saat": "10:28",
-   "seri": "Dünün Özeti",
-   "tur": "post",
-   "konu": "Temsilcilerimiz 9 Aralık – düzeltilmiş (FB 9 puan)",
-   "dosya": "posts/2026-12-10/dunun-ozeti/v2/",
-   "media_id": "18658787728057735"
-  },
-  {
-   "tarih": "2026-12-10",
-   "saat": "10:28",
-   "seri": "Günün Menüsü",
-   "tur": "post",
-   "konu": "10 Aralık: Leverkusen–BJK, Konferans, EuroLeague (4 sayfa)",
-   "dosya": "posts/2026-12-10/gunun-menusu/",
-   "media_id": "18183297286449629"
-  },
-  {
-   "tarih": "2026-12-10",
-   "saat": "10:28",
-   "seri": "Günün Menüsü",
-   "tur": "story",
-   "konu": "Günün Menüsü yayında duyurusu",
-   "dosya": "posts/2026-12-10/duyuru-menu/01-gunun-menusu-yayinda.jpg",
-   "media_id": "17991943544881315"
-  },
-  {
-   "tarih": "2026-12-10",
-   "saat": "13:39",
-   "seri": "Gündem",
-   "tur": "story",
-   "konu": "Osimhen bonservisi tamamen ödendi (Özbek, Divan Kurulu)",
-   "dosya": "posts/2026-12-10/gundem-1307/01-osimhen-bonservis.jpg",
-   "media_id": "18091600961706042"
-  },
-  {
-   "tarih": "2026-12-11",
-   "saat": "09:32",
-   "seri": "Dünün Özeti",
-   "tur": "post",
-   "konu": "Temsilcilerimiz 10 Aralık (4 sayfa)",
-   "dosya": "posts/2026-12-11/dunun-ozeti/",
-   "media_id": "18238194931324962"
-  },
-  {
-   "tarih": "2026-12-11",
-   "saat": "09:32",
-   "seri": "Dünün Özeti",
-   "tur": "hikaye",
-   "konu": "Sindarov 19. dünya şampiyonu",
-   "dosya": "posts/2026-12-11/gecenin-sonuclari/01-satranc-sindarov.jpg",
-   "media_id": "17987765912901076"
-  },
-  {
-   "tarih": "2026-12-11",
-   "saat": "09:32",
-   "seri": "Dünün Özeti",
-   "tur": "hikaye",
-   "konu": "Avrupa Ligi 6. maç günü perşembe sonuçları",
-   "dosya": "posts/2026-12-11/gecenin-sonuclari/02-avrupa-ligi-gece.jpg",
-   "media_id": "18164635138568966"
-  },
-  {
-   "tarih": "2026-12-11",
-   "saat": "09:32",
-   "seri": "Dünün Özeti",
-   "tur": "hikaye",
-   "konu": "Temsilcilerimiz yayında duyurusu",
-   "dosya": "posts/2026-12-11/duyuru-hikaye/01-temsilcilerimiz-yayinda.jpg",
-   "media_id": "18041484131897976"
-  },
-  {
-   "tarih": "2026-12-11",
-   "saat": "10:09",
-   "seri": "Günün Menüsü",
-   "tur": "post",
-   "konu": "11 Aralık: Fury–Joshua, Çorum–Amed, Dubai–BJK (4 sayfa)",
-   "dosya": "posts/2026-12-11/gunun-menusu/",
-   "media_id": "18087790601343881"
-  },
-  {
-   "tarih": "2026-12-11",
-   "saat": "10:09",
-   "seri": "Günün Menüsü",
-   "tur": "hikaye",
-   "konu": "Günün Menüsü yayında duyurusu",
-   "dosya": "posts/2026-12-11/duyuru-menu/01-gunun-menusu-yayinda.jpg",
-   "media_id": "18429929953157542"
-  },
-  {
-   "tarih": "2026-12-11",
-   "saat": "10:14",
-   "seri": "Gündem",
-   "tur": "hikaye",
-   "konu": "Trossard 27' sakatlık, Italiano: 2026'yı kapattı",
-   "dosya": "posts/2026-12-11/gundem-1007/01-trossard.jpg",
-   "media_id": "18119182424148995"
-  },
-  {
-   "tarih": "2026-12-11",
-   "saat": "10:14",
-   "seri": "Gündem",
-   "tur": "hikaye",
-   "konu": "NBA Kupası finali Spurs–Celtics 04.00",
-   "dosya": "posts/2026-12-11/gundem-1007/02-nba-kupasi.jpg",
-   "media_id": "18123816242099775"
-  },
-  {
-   "tarih": "2026-12-11",
-   "saat": "19:12",
-   "seri": "Gündem",
-   "tur": "hikaye",
-   "konu": "UEFA gelirleri: Türk takımlarına 96 milyon euro",
-   "dosya": "posts/2026-12-11/gundem-1907/01-uefa-gelir.jpg",
-   "media_id": "18118664747144610"
-  },
-  {
-   "tarih": "2026-12-11",
-   "saat": "22:10",
-   "seri": "Gündem",
-   "tur": "hikaye",
-   "konu": "Çorum FK 0-4 Amedspor",
-   "dosya": "posts/2026-12-11/gundem-2207/01-corum-amed.jpg",
-   "media_id": "17909473233355413",
-   "durum": "Buğra sildi (12 Aralık): Amedspor'u öven başlık istenmiyor"
-  },
-  {
-   "tarih": "2026-12-11",
-   "saat": "22:15",
-   "seri": "Gündem",
-   "tur": "hikaye",
-   "konu": "Dubai 103-82 Beşiktaş Fuzul",
-   "dosya": "posts/2026-12-11/gundem-2207/02-dubai-bjk.jpg",
-   "media_id": "17919586107477033"
-  },
-  {
-   "tarih": "2026-12-12",
-   "saat": "08:50",
-   "seri": "Dünün Özeti",
-   "tur": "hikaye",
-   "konu": "Joshua, Fury'yi hakem kararıyla yendi (WBA)",
-   "dosya": "posts/2026-12-12/gecenin-sonuclari/01-joshua-fury.jpg",
-   "media_id": "18085613768371687"
-  },
-  {
-   "tarih": "2026-12-12",
-   "saat": "08:55",
-   "seri": "Dünün Özeti",
-   "tur": "hikaye",
-   "konu": "NBA Kupası: Celtics 94-84 Spurs",
-   "dosya": "posts/2026-12-12/gecenin-sonuclari/02-nba-kupasi.jpg",
-   "media_id": "18107281952364504"
-  },
-  {
-   "tarih": "2026-12-12",
-   "saat": "11:52",
-   "seri": "Günün Menüsü",
-   "tur": "carousel",
-   "konu": "Eyüpspor–GS, Eczacıbaşı–Bauru, VakıfBank–Osasco",
-   "dosya": "posts/2026-12-12/gunun-menusu",
-   "media_id": "18119897690120947"
-  },
-  {
-   "tarih": "2026-12-12",
-   "saat": "11:52",
-   "seri": "Günün Menüsü",
-   "tur": "story",
-   "konu": "Günün Menüsü yayında duyurusu",
-   "dosya": "posts/2026-12-12/duyuru-menu",
-   "media_id": "17918038089476085"
-  },
-  {
-   "tarih": "2026-12-12",
-   "saat": "16:10",
-   "seri": "Gündem",
-   "tur": "story",
-   "konu": "Salah Fenerbahçe derbisi kamp kadrosunda",
-   "dosya": "posts/2026-12-12/gundem-1607",
-   "media_id": "17958292863303641"
-  },
-  {
-   "tarih": "2026-12-12",
-   "saat": "21:08",
-   "seri": "Maç sonu",
-   "tur": "story",
-   "konu": "Eyüpspor 0-4 Galatasaray",
-   "dosya": "posts/2026-12-12/mac-sonu-eyup-gs",
-   "media_id": "17908678341608517"
-  },
-  {
-   "tarih": "2026-12-12",
-   "saat": "23:10",
-   "seri": "Gündem",
-   "tur": "story",
-   "konu": "Manchester City 3-3 Chelsea",
-   "dosya": "posts/2026-12-12/gundem-2307",
-   "media_id": "18480819085190733"
-  },
-  {
-   "tarih": "2026-12-13",
-   "saat": "07:12",
-   "seri": "Gündem",
-   "tur": "story",
-   "konu": "Dünyada Türk finali: Eczacıbaşı–VakıfBank (FIVB Kulüpler Dünya Şampiyonası)",
-   "dosya": "posts/2026-12-13/gundem-0707",
-   "media_id": "18161993161519853"
-  },
-  {
-   "tarih": "2026-12-13",
-   "saat": "10:00",
-   "seri": "arena-bulten",
-   "tur": "carousel",
-   "konu": "Arena Bülten: Eyüp 0-4 GS, dün gece, Türk finali, FB–TS",
-   "dosya": "posts/2026-12-13/arena-bulten",
-   "media_id": "18138165970668631"
-  },
-  {
-   "tarih": "2026-12-13",
-   "saat": "10:00",
-   "seri": "arena-bulten",
-   "tur": "story",
-   "konu": "Arena Bülten yayında",
-   "dosya": "posts/2026-12-13/arena-bulten-hikaye",
-   "media_id": "17927331588451203"
-  },
-  {
-   "tarih": "2026-12-13",
-   "saat": "13:00",
-   "seri": "Dev Ekran",
-   "tur": "post",
-   "no": "001",
-   "konu": "Dev Ekran 001: 17 dakikada 3 gol (Eyüp 0-4 GS)",
-   "dosya": "posts/2026-12-13/dev-ekran",
-   "media_id": "18103210220419315"
-  },
-  {
-   "tarih": "2026-12-13",
-   "saat": "13:10",
-   "seri": "gundem",
-   "tur": "story",
-   "konu": "Kadıköy'de derbi günü: FB–TS 19.00, hakem Taşkınsoy, Emre Belözoğlu cezalı",
-   "dosya": "posts/2026-12-13/gundem-1307",
-   "media_id": "18139457674776598"
-  },
-  {
-   "tarih": "2026-12-13",
-   "saat": "17:00",
-   "seri": "gundem",
-   "tur": "story",
-   "konu": "UFC 335: Diego Lopes, Oliveira'yı 58 saniyede tek yumrukla nakavt etti (BMF)",
-   "dosya": "posts/2026-12-13/gundem-1700",
-   "media_id": "18652500331018726"
-  },
-  {
-   "tarih": "2026-12-13",
-   "saat": "17:35",
-   "seri": "gundem",
-   "tur": "story",
-   "konu": "Kadıköy'de derbi (v4 maç önü): FB–TS 19.00, beIN SPORTS 1, hakem Taşkınsoy",
-   "dosya": "posts/2026-12-13/gundem-1735",
-   "media_id": "18113998039924353"
-  },
-  {
-   "tarih": "2026-12-13",
-   "saat": "18:02",
-   "seri": "tanitim",
-   "tur": "carousel",
-   "hesap": "forkasapp",
-   "konu": "YAYINDAYIZ! tanıtım carousel'i (5 sayfa) @forkasapp hesabında",
-   "dosya": "posts/tanitim-yayindayiz",
-   "media_id": "18100402316679993"
-  },
-  {
-   "tarih": "2026-12-13",
-   "saat": "19:00",
-   "seri": "Perde Arkası",
-   "tur": "post",
-   "konu": "FB–TS rekabetinin ilk maçı: 13 Şubat 1974, Trabzon, 0-0 (Türkiye Kupası)",
-   "dosya": "posts/2026-12-13/perde-arkasi",
-   "media_id": "18094943333692796"
-  },
-  {
-   "tarih": "2026-12-13",
-   "saat": "19:10",
-   "seri": "gundem",
-   "tur": "story",
-   "konu": "Günün sonuçları: Rizespor 2-0 Başakşehir, Göztepe 3-1 Konyaspor",
-   "dosya": "posts/2026-12-13/gundem-1907",
-   "media_id": "18183859465398723"
-  }
- ]
+  "paylasilanlar": [
+    {
+      "tarih": "2026-12-06",
+      "seri": "Lansman",
+      "konu": "Yakında (animasyonlu Reels)",
+      "tur": "reels",
+      "media_id": "18109136243152799",
+      "dosya": "posts/2026-12-06/yakinda-reels/yakinda.mp4"
+    },
+    {
+      "tarih": "2026-12-07",
+      "seri": "Bu Hafta",
+      "konu": "7-13 Aralık spor takvimi (Avrupa kupaları, Süper Lig 15. hafta, FB-TS derbisi, EuroLeague 16. hafta, UFC 335)",
+      "tur": "carousel",
+      "media_id": "17932186323429045",
+      "dosya": "posts/2026-12-07/bu-hafta/"
+    },
+    {
+      "tarih": "2026-12-07",
+      "seri": "Bu Hafta",
+      "konu": "Bu Hafta duyuru hikâyesi",
+      "tur": "story",
+      "media_id": "18147581644721119",
+      "dosya": "posts/2026-12-07/bu-hafta-hikaye/01-duyuru.jpg"
+    },
+    {
+      "tarih": "2026-12-07",
+      "seri": "Bu akşam",
+      "konu": "Kasımpaşa – Göztepe, Süper Lig 14. hafta, 20.00",
+      "tur": "story",
+      "media_id": "18444937987179490",
+      "dosya": "posts/2026-12-07/hikaye/02-bu-aksam.jpg"
+    },
+    {
+      "tarih": "2026-12-07",
+      "seri": "Haftanın Rakamları",
+      "konu": "Süper Lig 14. hafta: Beşiktaş 6 gol, Vlahovic 13 gol, zirvede 1 puan, Trabzonspor 8 gol yedi",
+      "tur": "carousel",
+      "media_id": "18662079064013176",
+      "dosya": "posts/2026-12-07/post/"
+    },
+    {
+      "tarih": "2026-12-07",
+      "seri": "Haftanın Rakamları",
+      "konu": "Haftanın Rakamları duyuru hikâyesi",
+      "tur": "story",
+      "media_id": "18390949117226230",
+      "dosya": "posts/2026-12-07/hikaye/01-duyuru.jpg"
+    },
+    {
+      "tarih": "2026-12-07",
+      "seri": "Gündem",
+      "konu": "EURO 2028 elemeleri I Grubu takvimi (1/2)",
+      "tur": "story",
+      "media_id": "18123741640757398",
+      "dosya": "posts/2026-12-07/gundem-1615/01a-euro2028.jpg"
+    },
+    {
+      "tarih": "2026-12-07",
+      "seri": "Gündem",
+      "konu": "EURO 2028 elemeleri I Grubu takvimi (2/2)",
+      "tur": "story",
+      "media_id": "18104943803540742",
+      "dosya": "posts/2026-12-07/gundem-1615/01b-euro2028.jpg"
+    },
+    {
+      "tarih": "2026-12-07",
+      "seri": "Gündem",
+      "konu": "Beşiktaş: Vlahovic ve Murillo sakatlığı (adduktor longus)",
+      "tur": "story",
+      "media_id": "18191310916369935",
+      "dosya": "posts/2026-12-07/gundem-1615/02-besiktas.jpg"
+    },
+    {
+      "tarih": "2026-12-07",
+      "seri": "Gündem",
+      "konu": "Osimhen Almanya'ya gidiyor (Yener İnce açıklaması)",
+      "tur": "story",
+      "media_id": "18193779670410687",
+      "dosya": "posts/2026-12-07/gundem-1615/03-osimhen.jpg"
+    },
+    {
+      "tarih": "2026-12-07",
+      "seri": "Gündem",
+      "konu": "Turkcell Süper Kupa 2026 yarı final ve final adresleri (ATV, A Spor)",
+      "tur": "story",
+      "media_id": "17964650331260361",
+      "dosya": "posts/2026-12-07/gundem-1615/04-super-kupa.jpg"
+    },
+    {
+      "tarih": "2026-12-07",
+      "seri": "Gündem",
+      "konu": "EURO 2028 elemeleri I Grubu takvimi (post)",
+      "tur": "carousel",
+      "media_id": "17899551171616949",
+      "dosya": "posts/2026-12-07/gundem-euro2028-post/"
+    },
+    {
+      "tarih": "2026-12-07",
+      "seri": "Gündem",
+      "konu": "Turkcell Süper Kupa 2026 yarı final ve final adresleri, ATV/A Spor (post)",
+      "tur": "image",
+      "media_id": "18111486205958944",
+      "dosya": "posts/2026-12-07/gundem-super-kupa-post/01-super-kupa.jpg"
+    },
+    {
+      "tarih": "2026-12-07",
+      "seri": "Gündem",
+      "konu": "Kasımpaşa 1-1 Göztepe (Süper Lig 14. hafta)",
+      "tur": "story",
+      "media_id": "18118943225142545",
+      "dosya": "posts/2026-12-07/gundem-2230/01-kasimpasa-goztepe.jpg"
+    },
+    {
+      "tarih": "2026-12-07",
+      "seri": "Gündem",
+      "konu": "Beşiktaş Fuzul, Bandırma'yı 87-80 yendi (Basketbol Süper Ligi 10. hafta)",
+      "tur": "story",
+      "media_id": "18054153344815333",
+      "dosya": "posts/2026-12-07/gundem-2230/02-besiktas-fuzul.jpg"
+    },
+    {
+      "tarih": "2026-12-07",
+      "seri": "Gündem",
+      "konu": "A Milli Kadın Hentbol: İspanya'ya 40-12 yenildi, ana turu kaçırdı",
+      "tur": "story",
+      "media_id": "18085774646346149",
+      "dosya": "posts/2026-12-07/gundem-2230/03-kadin-hentbol.jpg"
+    },
+    {
+      "tarih": "2026-12-07",
+      "seri": "Gündem",
+      "konu": "Alperen Şengün ilk yarı kariyer rekoru (23 sayı), 35 sayı vs Suns",
+      "tur": "story",
+      "media_id": "17999939727104953",
+      "dosya": "posts/2026-12-07/gundem-2230/04-alperen.jpg"
+    },
+    {
+      "tarih": "2026-12-08",
+      "seri": "Sporda Bugün",
+      "konu": "8 Aralık programı: Şampiyonlar Ligi 6. maç (AEK Atina – Galatasaray, TRT 1), Kulüpler Dünya Şampiyonası (VakıfBank, Eczacıbaşı), EuroCup (Bahçeşehir Koleji)",
+      "tur": "carousel",
+      "media_id": "18117628148144002",
+      "dosya": "posts/2026-12-08/sporda-bugun/"
+    },
+    {
+      "tarih": "2026-12-08",
+      "seri": "Sporda Bugün",
+      "konu": "Sporda Bugün duyuru hikâyesi",
+      "tur": "story",
+      "media_id": "18110124365341823",
+      "dosya": "posts/2026-12-08/sporda-bugun-hikaye/01-duyuru.jpg"
+    },
+    {
+      "tarih": "2026-12-08",
+      "seri": "Bu akşam",
+      "konu": "AEK Atina – Galatasaray, Şampiyonlar Ligi 6. maç, 23.00, TRT 1",
+      "tur": "story",
+      "media_id": "18121050833591854",
+      "dosya": "posts/2026-12-08/sporda-bugun-hikaye/02-bu-aksam.jpg"
+    }
+  ],
+  "paylasimlar": [
+    {
+      "tarih": "2026-12-08",
+      "saat": "13:50",
+      "gorev": "gundem-1307",
+      "tur": "story",
+      "konu": "Fatih Terim UEFA teknik gözlemci, Como-PSG (20 Ocak 2027)",
+      "media_id": "18487469701119157",
+      "kaynak": [
+        "aa.com.tr",
+        "ajansspor.com",
+        "yenicaggazetesi.com"
+      ]
+    },
+    {
+      "tarih": "2026-12-08",
+      "saat": "17:30",
+      "gorev": "gundem-1607",
+      "tur": "story",
+      "konu": "Alperen Şengün Batı'da haftanın oyuncusu",
+      "media_id": "18244109563328643",
+      "dosya": "posts/2026-12-08/gundem-1607/01-alperen.jpg"
+    },
+    {
+      "tarih": "2026-12-08",
+      "saat": "17:30",
+      "gorev": "gundem-1607",
+      "tur": "story",
+      "konu": "Dünya Satranç Şampiyonası 6-5, Gukesh 11. oyunu kazandı",
+      "media_id": "18353764489283589",
+      "dosya": "posts/2026-12-08/gundem-1607/02-satranc.jpg"
+    },
+    {
+      "tarih": "2026-12-08",
+      "saat": "17:30",
+      "gorev": "gundem-1607",
+      "tur": "story",
+      "konu": "Barcelona-Man City ŞL 6. maç",
+      "media_id": "17998483203112986",
+      "dosya": "posts/2026-12-08/gundem-1607/03-barca-city.jpg"
+    },
+    {
+      "tarih": "2026-12-08",
+      "saat": "17:30",
+      "gorev": "gundem-1607",
+      "tur": "story",
+      "konu": "EURO 2028 elemeleri I Grubu rakipleri",
+      "media_id": "17878498737596976",
+      "dosya": "posts/2026-12-08/gundem-1607/04-euro2028.jpg"
+    },
+    {
+      "tarih": "2026-12-09",
+      "saat": "10:07",
+      "seri": "Dünün Özeti",
+      "tur": "post",
+      "konu": "8 Aralık sonuçları: AEK 3-3 GS, ŞL gecesi, Türk takımları, Sindarov 7-5, gündem",
+      "media_id": "18060241640584793",
+      "dosya": "posts/2026-12-09/dunun-ozeti/"
+    },
+    {
+      "tarih": "2026-12-09",
+      "saat": "10:12",
+      "gorev": "gundem-1007",
+      "tur": "story",
+      "konu": "Buruk: köy liginde miyiz, Barış Alper cezalı",
+      "media_id": "17917397634579429",
+      "dosya": "posts/2026-12-09/gundem-1007/01-buruk.jpg"
+    },
+    {
+      "tarih": "2026-12-09",
+      "saat": "10:12",
+      "gorev": "gundem-1007",
+      "tur": "story",
+      "konu": "Agbadou ayak bileği kırığı, 3 ay",
+      "media_id": "18117820991144009",
+      "dosya": "posts/2026-12-09/gundem-1007/02-agbadou.jpg"
+    },
+    {
+      "tarih": "2026-12-09",
+      "saat": "10:12",
+      "gorev": "gundem-1007",
+      "tur": "story",
+      "konu": "Kühbauer Greenwood övgüsü, LASK-FB",
+      "media_id": "18028988324930888",
+      "dosya": "posts/2026-12-09/gundem-1007/03-kuhbauer.jpg"
+    },
+    {
+      "tarih": "2026-12-09",
+      "saat": "10:12",
+      "gorev": "gundem-1007",
+      "tur": "story",
+      "konu": "Trabzonspor-Jablonec, Leverkusen-Beşiktaş",
+      "media_id": "18166286779495696",
+      "dosya": "posts/2026-12-09/gundem-1007/04-persembe.jpg"
+    },
+    {
+      "tarih": "2026-12-09",
+      "saat": "10:12",
+      "gorev": "gundem-1007",
+      "tur": "story",
+      "konu": "Spor Toto, Halkbank CEV Kupası",
+      "media_id": "18135807844690486",
+      "dosya": "posts/2026-12-09/gundem-1007/05-cev-kupasi.jpg"
+    },
+    {
+      "tarih": "2026-12-09",
+      "saat": "10:12",
+      "gorev": "gundem-1007",
+      "tur": "story",
+      "konu": "VakıfBank-Al Ahly",
+      "media_id": "18135931804765749",
+      "dosya": "posts/2026-12-09/gundem-1007/06-vakifbank.jpg"
+    },
+    {
+      "tarih": "2026-12-09",
+      "saat": "10:33",
+      "seri": "Dünün Özeti",
+      "tur": "story",
+      "konu": "Dünün Özeti yayında duyurusu",
+      "media_id": "18124257823967709",
+      "dosya": "posts/2026-12-09/duyuru-hikaye/01-dunun-ozeti-yayinda.jpg"
+    },
+    {
+      "tarih": "2026-12-09",
+      "saat": "10:33",
+      "seri": "Günün Menüsü",
+      "tur": "post",
+      "konu": "9 Aralık programı: LASK-FB, ŞL gecesi, voleybol, basketbol",
+      "media_id": "18035222159919693",
+      "dosya": "posts/2026-12-09/gunun-menusu/"
+    },
+    {
+      "tarih": "2026-12-09",
+      "saat": "10:33",
+      "seri": "Günün Menüsü",
+      "tur": "story",
+      "konu": "Günün Menüsü yayında duyurusu",
+      "media_id": "18137435698666143",
+      "dosya": "posts/2026-12-09/duyuru-hikaye/02-gunun-menusu-yayinda.jpg"
+    },
+    {
+      "tarih": "2026-12-09",
+      "saat": "13:11",
+      "gorev": "gundem-1307",
+      "tur": "story",
+      "konu": "Bayern evinde ŞL'de ilk kez 5 gol yedi",
+      "media_id": "18003437538103092",
+      "dosya": "posts/2026-12-09/gundem-1307/01-bayern.jpg"
+    },
+    {
+      "tarih": "2026-12-09",
+      "saat": "13:11",
+      "gorev": "gundem-1307",
+      "tur": "story",
+      "konu": "ŞL 6. maç günü programı",
+      "media_id": "18222860359360737",
+      "dosya": "posts/2026-12-09/gundem-1307/02-sl-bu-aksam.jpg"
+    },
+    {
+      "tarih": "2026-12-09",
+      "saat": "19:30",
+      "tur": "story",
+      "konu": "ŞL 6. hafta 35 gol",
+      "dosya": "posts/2026-12-09/gundem-1907/01-35-gol.jpg",
+      "media_id": "18376905688215535",
+      "durum": "silindi (kullanıcı, v2 ile değiştirildi)"
+    },
+    {
+      "tarih": "2026-12-09",
+      "saat": "19:30",
+      "tur": "story",
+      "konu": "ŞL 6. hafta 35 gol",
+      "dosya": "posts/2026-12-09/gundem-1907/02-goller-1.jpg",
+      "media_id": "18090498236708935",
+      "durum": "silindi (kullanıcı, v2 ile değiştirildi)"
+    },
+    {
+      "tarih": "2026-12-09",
+      "saat": "19:30",
+      "tur": "story",
+      "konu": "ŞL 6. hafta 35 gol",
+      "dosya": "posts/2026-12-09/gundem-1907/03-goller-2.jpg",
+      "media_id": "18100705304152161",
+      "durum": "silindi (kullanıcı, v2 ile değiştirildi)"
+    },
+    {
+      "tarih": "2026-12-09",
+      "saat": "19:43",
+      "tur": "story",
+      "konu": "ŞL 6. hafta 35 gol (v2)",
+      "dosya": "posts/2026-12-09/gundem-1907/v2/01-35-gol.jpg",
+      "media_id": "18136237726831934"
+    },
+    {
+      "tarih": "2026-12-09",
+      "saat": "19:43",
+      "tur": "story",
+      "konu": "ŞL 6. hafta 35 gol (v2)",
+      "dosya": "posts/2026-12-09/gundem-1907/v2/02-goller-1.jpg",
+      "media_id": "18100432364695306"
+    },
+    {
+      "tarih": "2026-12-09",
+      "saat": "19:43",
+      "tur": "story",
+      "konu": "ŞL 6. hafta 35 gol (v2)",
+      "dosya": "posts/2026-12-09/gundem-1907/v2/03-goller-2.jpg",
+      "media_id": "18120704444147996"
+    },
+    {
+      "tarih": "2026-12-09",
+      "saat": "22:21",
+      "seri": "Gündem",
+      "tur": "story",
+      "konu": "Fenerbahçe Tarfin Cumhurbaşkanlığı Kupası şampiyonu",
+      "dosya": "posts/2026-12-09/gundem-2207/01-fb-kupa.jpg",
+      "media_id": "17982004047150315"
+    },
+    {
+      "tarih": "2026-12-09",
+      "saat": "22:21",
+      "seri": "Gündem",
+      "tur": "story",
+      "konu": "Ziraat Bankkart 3-0 Montpellier",
+      "dosya": "posts/2026-12-09/gundem-2207/02-ziraat.jpg",
+      "media_id": "18401779276203415"
+    },
+    {
+      "tarih": "2026-12-09",
+      "saat": "22:21",
+      "seri": "Gündem",
+      "tur": "story",
+      "konu": "Trabzonspor 81-84 Rytas",
+      "dosya": "posts/2026-12-09/gundem-2207/03-trabzon-basket.jpg",
+      "media_id": "18121992815121249"
+    },
+    {
+      "tarih": "2026-12-10",
+      "saat": "09:32",
+      "seri": "Dünün Özeti",
+      "tur": "post",
+      "konu": "Temsilcilerimiz 9 Aralık (2 sayfa)",
+      "dosya": "posts/2026-12-10/dunun-ozeti/",
+      "media_id": "18125120707981946",
+      "durum": "hatalı (FB 8 puan yazıyordu) – kullanıcı uygulamadan silecek; yerine v2"
+    },
+    {
+      "tarih": "2026-12-10",
+      "saat": "09:32",
+      "seri": "Gecenin sonuçları",
+      "tur": "story",
+      "konu": "ŞL 6. maç günü çarşamba sonuçları",
+      "dosya": "posts/2026-12-10/gecenin-sonuclari/01-avrupada-gece.jpg",
+      "media_id": "18103748084078054"
+    },
+    {
+      "tarih": "2026-12-10",
+      "saat": "09:32",
+      "seri": "Gecenin sonuçları",
+      "tur": "story",
+      "konu": "Arsenal 2-4 Real Madrid",
+      "dosya": "posts/2026-12-10/gecenin-sonuclari/02-arsenal-real.jpg",
+      "media_id": "17984158601918173"
+    },
+    {
+      "tarih": "2026-12-10",
+      "saat": "09:32",
+      "seri": "Dünün Özeti",
+      "tur": "story",
+      "konu": "Temsilcilerimiz yayında duyurusu",
+      "dosya": "posts/2026-12-10/duyuru-hikaye/01-temsilcilerimiz-yayinda.jpg",
+      "media_id": "17895117891458804"
+    },
+    {
+      "tarih": "2026-12-10",
+      "saat": "10:28",
+      "seri": "Dünün Özeti",
+      "tur": "post",
+      "konu": "Temsilcilerimiz 9 Aralık – düzeltilmiş (FB 9 puan)",
+      "dosya": "posts/2026-12-10/dunun-ozeti/v2/",
+      "media_id": "18658787728057735"
+    },
+    {
+      "tarih": "2026-12-10",
+      "saat": "10:28",
+      "seri": "Günün Menüsü",
+      "tur": "post",
+      "konu": "10 Aralık: Leverkusen–BJK, Konferans, EuroLeague (4 sayfa)",
+      "dosya": "posts/2026-12-10/gunun-menusu/",
+      "media_id": "18183297286449629"
+    },
+    {
+      "tarih": "2026-12-10",
+      "saat": "10:28",
+      "seri": "Günün Menüsü",
+      "tur": "story",
+      "konu": "Günün Menüsü yayında duyurusu",
+      "dosya": "posts/2026-12-10/duyuru-menu/01-gunun-menusu-yayinda.jpg",
+      "media_id": "17991943544881315"
+    },
+    {
+      "tarih": "2026-12-10",
+      "saat": "13:39",
+      "seri": "Gündem",
+      "tur": "story",
+      "konu": "Osimhen bonservisi tamamen ödendi (Özbek, Divan Kurulu)",
+      "dosya": "posts/2026-12-10/gundem-1307/01-osimhen-bonservis.jpg",
+      "media_id": "18091600961706042"
+    },
+    {
+      "tarih": "2026-12-11",
+      "saat": "09:32",
+      "seri": "Dünün Özeti",
+      "tur": "post",
+      "konu": "Temsilcilerimiz 10 Aralık (4 sayfa)",
+      "dosya": "posts/2026-12-11/dunun-ozeti/",
+      "media_id": "18238194931324962"
+    },
+    {
+      "tarih": "2026-12-11",
+      "saat": "09:32",
+      "seri": "Dünün Özeti",
+      "tur": "hikaye",
+      "konu": "Sindarov 19. dünya şampiyonu",
+      "dosya": "posts/2026-12-11/gecenin-sonuclari/01-satranc-sindarov.jpg",
+      "media_id": "17987765912901076"
+    },
+    {
+      "tarih": "2026-12-11",
+      "saat": "09:32",
+      "seri": "Dünün Özeti",
+      "tur": "hikaye",
+      "konu": "Avrupa Ligi 6. maç günü perşembe sonuçları",
+      "dosya": "posts/2026-12-11/gecenin-sonuclari/02-avrupa-ligi-gece.jpg",
+      "media_id": "18164635138568966"
+    },
+    {
+      "tarih": "2026-12-11",
+      "saat": "09:32",
+      "seri": "Dünün Özeti",
+      "tur": "hikaye",
+      "konu": "Temsilcilerimiz yayında duyurusu",
+      "dosya": "posts/2026-12-11/duyuru-hikaye/01-temsilcilerimiz-yayinda.jpg",
+      "media_id": "18041484131897976"
+    },
+    {
+      "tarih": "2026-12-11",
+      "saat": "10:09",
+      "seri": "Günün Menüsü",
+      "tur": "post",
+      "konu": "11 Aralık: Fury–Joshua, Çorum–Amed, Dubai–BJK (4 sayfa)",
+      "dosya": "posts/2026-12-11/gunun-menusu/",
+      "media_id": "18087790601343881"
+    },
+    {
+      "tarih": "2026-12-11",
+      "saat": "10:09",
+      "seri": "Günün Menüsü",
+      "tur": "hikaye",
+      "konu": "Günün Menüsü yayında duyurusu",
+      "dosya": "posts/2026-12-11/duyuru-menu/01-gunun-menusu-yayinda.jpg",
+      "media_id": "18429929953157542"
+    },
+    {
+      "tarih": "2026-12-11",
+      "saat": "10:14",
+      "seri": "Gündem",
+      "tur": "hikaye",
+      "konu": "Trossard 27' sakatlık, Italiano: 2026'yı kapattı",
+      "dosya": "posts/2026-12-11/gundem-1007/01-trossard.jpg",
+      "media_id": "18119182424148995"
+    },
+    {
+      "tarih": "2026-12-11",
+      "saat": "10:14",
+      "seri": "Gündem",
+      "tur": "hikaye",
+      "konu": "NBA Kupası finali Spurs–Celtics 04.00",
+      "dosya": "posts/2026-12-11/gundem-1007/02-nba-kupasi.jpg",
+      "media_id": "18123816242099775"
+    },
+    {
+      "tarih": "2026-12-11",
+      "saat": "19:12",
+      "seri": "Gündem",
+      "tur": "hikaye",
+      "konu": "UEFA gelirleri: Türk takımlarına 96 milyon euro",
+      "dosya": "posts/2026-12-11/gundem-1907/01-uefa-gelir.jpg",
+      "media_id": "18118664747144610"
+    },
+    {
+      "tarih": "2026-12-11",
+      "saat": "22:10",
+      "seri": "Gündem",
+      "tur": "hikaye",
+      "konu": "Çorum FK 0-4 Amedspor",
+      "dosya": "posts/2026-12-11/gundem-2207/01-corum-amed.jpg",
+      "media_id": "17909473233355413",
+      "durum": "Buğra sildi (12 Aralık): Amedspor'u öven başlık istenmiyor"
+    },
+    {
+      "tarih": "2026-12-11",
+      "saat": "22:15",
+      "seri": "Gündem",
+      "tur": "hikaye",
+      "konu": "Dubai 103-82 Beşiktaş Fuzul",
+      "dosya": "posts/2026-12-11/gundem-2207/02-dubai-bjk.jpg",
+      "media_id": "17919586107477033"
+    },
+    {
+      "tarih": "2026-12-12",
+      "saat": "08:50",
+      "seri": "Dünün Özeti",
+      "tur": "hikaye",
+      "konu": "Joshua, Fury'yi hakem kararıyla yendi (WBA)",
+      "dosya": "posts/2026-12-12/gecenin-sonuclari/01-joshua-fury.jpg",
+      "media_id": "18085613768371687"
+    },
+    {
+      "tarih": "2026-12-12",
+      "saat": "08:55",
+      "seri": "Dünün Özeti",
+      "tur": "hikaye",
+      "konu": "NBA Kupası: Celtics 94-84 Spurs",
+      "dosya": "posts/2026-12-12/gecenin-sonuclari/02-nba-kupasi.jpg",
+      "media_id": "18107281952364504"
+    },
+    {
+      "tarih": "2026-12-12",
+      "saat": "11:52",
+      "seri": "Günün Menüsü",
+      "tur": "carousel",
+      "konu": "Eyüpspor–GS, Eczacıbaşı–Bauru, VakıfBank–Osasco",
+      "dosya": "posts/2026-12-12/gunun-menusu",
+      "media_id": "18119897690120947"
+    },
+    {
+      "tarih": "2026-12-12",
+      "saat": "11:52",
+      "seri": "Günün Menüsü",
+      "tur": "story",
+      "konu": "Günün Menüsü yayında duyurusu",
+      "dosya": "posts/2026-12-12/duyuru-menu",
+      "media_id": "17918038089476085"
+    },
+    {
+      "tarih": "2026-12-12",
+      "saat": "16:10",
+      "seri": "Gündem",
+      "tur": "story",
+      "konu": "Salah Fenerbahçe derbisi kamp kadrosunda",
+      "dosya": "posts/2026-12-12/gundem-1607",
+      "media_id": "17958292863303641"
+    },
+    {
+      "tarih": "2026-12-12",
+      "saat": "21:08",
+      "seri": "Maç sonu",
+      "tur": "story",
+      "konu": "Eyüpspor 0-4 Galatasaray",
+      "dosya": "posts/2026-12-12/mac-sonu-eyup-gs",
+      "media_id": "17908678341608517"
+    },
+    {
+      "tarih": "2026-12-12",
+      "saat": "23:10",
+      "seri": "Gündem",
+      "tur": "story",
+      "konu": "Manchester City 3-3 Chelsea",
+      "dosya": "posts/2026-12-12/gundem-2307",
+      "media_id": "18480819085190733"
+    },
+    {
+      "tarih": "2026-12-13",
+      "saat": "07:12",
+      "seri": "Gündem",
+      "tur": "story",
+      "konu": "Dünyada Türk finali: Eczacıbaşı–VakıfBank (FIVB Kulüpler Dünya Şampiyonası)",
+      "dosya": "posts/2026-12-13/gundem-0707",
+      "media_id": "18161993161519853"
+    },
+    {
+      "tarih": "2026-12-13",
+      "saat": "10:00",
+      "seri": "arena-bulten",
+      "tur": "carousel",
+      "konu": "Arena Bülten: Eyüp 0-4 GS, dün gece, Türk finali, FB–TS",
+      "dosya": "posts/2026-12-13/arena-bulten",
+      "media_id": "18138165970668631"
+    },
+    {
+      "tarih": "2026-12-13",
+      "saat": "10:00",
+      "seri": "arena-bulten",
+      "tur": "story",
+      "konu": "Arena Bülten yayında",
+      "dosya": "posts/2026-12-13/arena-bulten-hikaye",
+      "media_id": "17927331588451203"
+    },
+    {
+      "tarih": "2026-12-13",
+      "saat": "13:00",
+      "seri": "Dev Ekran",
+      "tur": "post",
+      "no": "001",
+      "konu": "Dev Ekran 001: 17 dakikada 3 gol (Eyüp 0-4 GS)",
+      "dosya": "posts/2026-12-13/dev-ekran",
+      "media_id": "18103210220419315"
+    },
+    {
+      "tarih": "2026-12-13",
+      "saat": "13:10",
+      "seri": "gundem",
+      "tur": "story",
+      "konu": "Kadıköy'de derbi günü: FB–TS 19.00, hakem Taşkınsoy, Emre Belözoğlu cezalı",
+      "dosya": "posts/2026-12-13/gundem-1307",
+      "media_id": "18139457674776598"
+    },
+    {
+      "tarih": "2026-12-13",
+      "saat": "17:00",
+      "seri": "gundem",
+      "tur": "story",
+      "konu": "UFC 335: Diego Lopes, Oliveira'yı 58 saniyede tek yumrukla nakavt etti (BMF)",
+      "dosya": "posts/2026-12-13/gundem-1700",
+      "media_id": "18652500331018726"
+    },
+    {
+      "tarih": "2026-12-13",
+      "saat": "17:35",
+      "seri": "gundem",
+      "tur": "story",
+      "konu": "Kadıköy'de derbi (v4 maç önü): FB–TS 19.00, beIN SPORTS 1, hakem Taşkınsoy",
+      "dosya": "posts/2026-12-13/gundem-1735",
+      "media_id": "18113998039924353"
+    },
+    {
+      "tarih": "2026-12-13",
+      "saat": "18:02",
+      "seri": "tanitim",
+      "tur": "carousel",
+      "hesap": "forkasapp",
+      "konu": "YAYINDAYIZ! tanıtım carousel'i (5 sayfa) @forkasapp hesabında",
+      "dosya": "posts/tanitim-yayindayiz",
+      "media_id": "18100402316679993"
+    },
+    {
+      "tarih": "2026-12-13",
+      "saat": "19:00",
+      "seri": "Perde Arkası",
+      "tur": "post",
+      "konu": "FB–TS rekabetinin ilk maçı: 13 Şubat 1974, Trabzon, 0-0 (Türkiye Kupası)",
+      "dosya": "posts/2026-12-13/perde-arkasi",
+      "media_id": "18094943333692796"
+    },
+    {
+      "tarih": "2026-12-13",
+      "saat": "19:10",
+      "seri": "gundem",
+      "tur": "story",
+      "konu": "Günün sonuçları: Rizespor 2-0 Başakşehir, Göztepe 3-1 Konyaspor",
+      "dosya": "posts/2026-12-13/gundem-1907",
+      "media_id": "18183859465398723"
+    },
+    {
+      "tarih": "2026-12-13",
+      "saat": "21:24",
+      "seri": "Maç sonu",
+      "tur": "story",
+      "konu": "Fenerbahçe 3-1 Trabzonspor (Salah 10; Skriniar 44, Muriqi 46, Greenwood 51)",
+      "dosya": "posts/2026-12-13/mac-sonu",
+      "media_id": "18178109545457224"
+    }
+  ]
 }
