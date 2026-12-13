@@ -126,7 +126,7 @@ def macOnu(s):
 .C{{inset:0;background:linear-gradient(118deg,transparent 49.4%,{GREEN} 49.5% 50.5%,transparent 50.6%)}}
 .gh{{opacity:.2}}
 .ttl{{left:64px;top:262px;font-size:112px;color:#fff}}
-.vs{{left:0;right:0;top:520px;display:flex;flex-direction:column;align-items:center;gap:34px}}
+.vs{{left:0;right:0;top:500px;display:flex;flex-direction:column;align-items:center;gap:60px}}
 .tm{{display:flex;align-items:center;gap:28px}}
 .tm span{{font-family:Anton;font-size:84px;color:#fff;white-space:nowrap}}
 .t{{font-family:Anton;font-size:230px;line-height:.9;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.6)}}
