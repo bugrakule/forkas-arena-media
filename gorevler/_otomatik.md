@@ -11,7 +11,7 @@ Köşe adları, renkleri ve kapak düzeni değişmez. Sabitleme yok. Bir gün ek
 ## 1. Akış (her görev)
 1. Sonraki çalıştırmayı kur (_ortak 0).
 2. Tara → §3 ile seç → render.py (UYARI kalmayana kadar) → PNG'lere bak.
-3. Yayın sırası: post → ilgili hikâyeler → "… yayında" duyuru hikâyesi. POSTLAR YALNIZCA 3 KÖŞE (aşağıda §0). Birden çok hikâye ~5 dk arayla (bash `sleep 300`).
+3. Yayın sırası: post → ilgili hikâyeler. "… yayında" duyuru hikâyesi YOK (Buğra, 13 Ara). POSTLAR YALNIZCA 3 KÖŞE (aşağıda §0). Birden çok hikâye ~5 dk arayla (bash `sleep 300`).
 4. log'a işle, commit + push.
 5. Rapor: sohbette maddeli liste (her paylaşım bir madde: tür + başlık; elenenler tek madde; kaynaklar son satır) + HER ÇALIŞMADA tek başına anlaşılır PushNotification (<200 karakter).
    Örnek: "Forkas · 13:07 Gündem: 6 haber tarandı, 2 paylaşım. Hikâye: X. Post: Y" · "Forkas · 16:07 Gündem: kayda değer haber yok, paylaşım yapılmadı"
@@ -43,7 +43,7 @@ Alınmaz (sıradan halleri): alt lig maçları, sıradan transfer söylentileri,
 Kalıcı, yorum çekecek, profilde durması gereken → POST. Hızlı bilgilendirme → HİKÂYE. Çok önemli → önce anında hikâye, ardından post.
 | İçerik | Format |
 |---|---|
-| Arena Bülten (dün + bugün) | Post 10:00 + "yayında" hikâyesi |
+| Arena Bülten (dün + bugün) | Post 10:00 (yayında hikâyesi yok) |
 | Dev Ekran (günün rakamı) | Post 13:00 |
 | Perde Arkası (bilgi/tarih) | Post 19:00 |
 | Tek haber, sakatlık, açıklama, kriz | Hikâye |

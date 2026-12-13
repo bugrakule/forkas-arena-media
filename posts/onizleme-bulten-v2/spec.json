@@ -1,0 +1,197 @@
+{
+ "kose": "bulten",
+ "slides": [
+  {
+   "type": "bkapak",
+   "name": "kapak",
+   "tarih": "13 Aralık 2026 · Pazar",
+   "source": "TFF, NTV, Sabah, Milliyet",
+   "bolumler": [
+    {
+     "no": "01",
+     "baslik": "Dünün Özeti",
+     "ozet": "Eyüp 0-4 GS · City 3-3 Chelsea · Voleybolda Türk finali",
+     "sayfa": "Sayfa 2–5"
+    },
+    {
+     "no": "02",
+     "baslik": "Günün Menüsü",
+     "ozet": "FB–TS 19.00 · Süper Lig'de 4 maç",
+     "sayfa": "Sayfa 6–7"
+    }
+   ]
+  },
+  {
+   "type": "bolum",
+   "name": "b1",
+   "no": "01",
+   "baslik": "Dünün Özeti",
+   "icerik": [
+    "Manşet: Eyüpspor 0-4 Galatasaray",
+    "Süper Lig ve Premier Lig",
+    "Voleybol: Kulüpler Dünya Şampiyonası"
+   ],
+   "source": "TFF, NTV, Sabah, Milliyet"
+  },
+  {
+   "name": "01",
+   "type": "story",
+   "format": "post",
+   "sport": "futbol",
+   "tag": "Arena Bülten",
+   "tag_sabit": true,
+   "title": "Manşet",
+   "comp": "Dün gece · Süper Lig",
+   "home": "Eyüpspor",
+   "away": "Galatasaray",
+   "score": "0-4",
+   "away_goals": [
+    "Batrakov 17'",
+    "Eren 32'",
+    "Sara 34'",
+    "Nhaga 83'"
+   ],
+   "source": "Hürriyet, Fanatik, HT Spor",
+   "text": "Galatasaray deplasmanda farklı kazandı, liderliğini korudu."
+  },
+  {
+   "name": "02",
+   "type": "goals",
+   "sport": "futbol",
+   "tag": "Arena Bülten",
+   "tag_sabit": true,
+   "kicker": "Dün · Süper Lig ve Premier Lig",
+   "title": "Dün gece",
+   "matches": [
+    {
+     "h": "Eyüpspor",
+     "a": "Galatasaray",
+     "s": "0-4",
+     "ag": [
+      "Batrakov 17'",
+      "Eren 32'",
+      "Sara 34'",
+      "Nhaga 83'"
+     ]
+    },
+    {
+     "h": "Alanyaspor",
+     "a": "Samsunspor",
+     "s": "1-2",
+     "hg": [
+      "Makouta 59'"
+     ],
+     "ag": [
+      "Sekongo 31'",
+      "Bayo 45'"
+     ]
+    },
+    {
+     "h": "Erzurumspor",
+     "a": "Kasımpaşa",
+     "s": "0-1",
+     "ag": [
+      "Hajradinovic 8'"
+     ]
+    },
+    {
+     "h": "Manchester City",
+     "a": "Chelsea",
+     "s": "3-3",
+     "hg": [
+      "Haaland 52'",
+      "Ndiaye 62'",
+      "Colwill 84' (k.k.)"
+     ],
+     "ag": [
+      "Colwill 20'",
+      "Rogers 74'",
+      "Palmer 78'"
+     ]
+    }
+   ],
+   "source": "Hürriyet, Fotospor, NTV, ESPN"
+  },
+  {
+   "name": "03",
+   "type": "compact",
+   "sport": "futbol",
+   "tag": "Arena Bülten",
+   "tag_sabit": true,
+   "kicker": "Dün gece · Kulüpler Dünya Şampiyonası",
+   "title": "Dünyada Türk finali",
+   "groups": [
+    {
+     "day": "Yarı final",
+     "items": [
+      [
+       "3-1",
+       "Eczacıbaşı – Bauru",
+       "23-25 · 25-22 · 25-18 · 25-12"
+      ],
+      [
+       "3-0",
+       "VakıfBank – Osasco",
+       "25-19 · 25-20 · 25-14"
+      ]
+     ]
+    },
+    {
+     "day": "Final haftası",
+     "items": [
+      [
+       "22.00",
+       "Bauru – Osasco",
+       "Üçüncülük maçı · bu akşam"
+      ],
+      [
+       "Pzt 02.00",
+       "Eczacıbaşı – VakıfBank",
+       "Sao Paulo"
+      ]
+     ]
+    }
+   ],
+   "source": "Sabah, Milliyet, TSA",
+   "text": "Final 14 Aralık Pazartesi 02.00'de Sao Paulo'da oynanacak."
+  },
+  {
+   "type": "bolum",
+   "name": "b2",
+   "no": "02",
+   "baslik": "Günün Menüsü",
+   "icerik": [
+    "Derbi: Fenerbahçe – Trabzonspor",
+    "Süper Lig'de günün diğer maçları"
+   ],
+   "source": "TFF, NTV, Sabah, Milliyet"
+  },
+  {
+   "name": "04",
+   "type": "spotlight",
+   "sport": "futbol",
+   "tag": "Arena Bülten",
+   "tag_sabit": true,
+   "kicker": "Bugün · Süper Lig 15. hafta",
+   "comp": "Süper Lig",
+   "home": "Fenerbahçe",
+   "away": "Trabzonspor",
+   "info": [
+    [
+     "Saat",
+     "19.00"
+    ],
+    [
+     "Kanal",
+     "beIN SPORTS 1"
+    ]
+   ],
+   "points": [
+    "13.30 · Kocaelispor – Gençlerbirliği",
+    "16.00 · Çaykur Rizespor – Başakşehir",
+    "16.00 · Göztepe – Konyaspor"
+   ],
+   "source": "TFF, NTV, Milli Gazete"
+  }
+ ]
+}

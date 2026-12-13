@@ -26,6 +26,51 @@ def mavi(doc):
     fix = f".kicker[style]{{color:{PA}!important}}.kicker:not([style]){{background:{GR}!important;color:{BL}!important}}.ft,.ft .src{{color:{PA}!important;opacity:.9}}"
     return doc.replace("</style>", fix + "</style>", 1)
 
+# ---- Bülten kapak + bölüm ayıracı (Buğra, 13 Ara): kapak → 01 Dünün Özeti → … → 02 Günün Menüsü → …
+BK_CSS = """<style>
+.bk{flex:1;display:flex;flex-direction:column;justify-content:center}
+.bk-t{font-family:Anton,Impact,sans-serif;font-size:210px;line-height:.92;color:#1E3A8A;text-transform:uppercase;text-shadow:8px 8px 0 #2ECC71}
+.bk-d{font-family:'Archivo Black',Inter,sans-serif;font-size:28px;letter-spacing:.2em;text-transform:uppercase;color:#1E3A8A;margin-top:26px}
+.bk-rule{height:8px;background:#1E3A8A;margin:44px 0 0}
+.bk-two{display:flex}
+.bk-c{flex:1;padding:30px 30px 0 0}.bk-c + .bk-c{border-left:4px dashed #1E3A8A;padding-left:34px}
+.bk-n{font-family:Anton,Impact,sans-serif;font-size:72px;line-height:1;color:#2ECC71;-webkit-text-stroke:3px #1E3A8A}
+.bk-h{font-family:'Archivo Black',Inter,sans-serif;font-size:40px;line-height:1.1;text-transform:uppercase;color:#1E3A8A;margin-top:10px}
+.bk-p{font-family:Bitter,serif;font-weight:600;font-size:27px;line-height:1.4;color:#2B2B2B;margin-top:14px}
+.bk-s{font-family:'Archivo Black',Inter,sans-serif;font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:#1E3A8A;margin-top:16px;opacity:.8}
+.bl{flex:1;display:flex;flex-direction:column;justify-content:center}
+.bl-n{font-family:Anton,Impact,sans-serif;font-size:300px;line-height:.85;color:#2ECC71;-webkit-text-stroke:5px #1E3A8A}
+.bl-h{font-family:Anton,Impact,sans-serif;font-size:150px;line-height:.95;text-transform:uppercase;color:#1E3A8A;margin-top:20px}
+.bl-r{width:180px;height:10px;background:#2ECC71;margin:36px 0}
+.bl-i{font-family:'Archivo Black',Inter,sans-serif;font-size:32px;line-height:1.5;text-transform:uppercase;color:#1E3A8A}
+.bl-i span{display:block;border-bottom:3px dashed #1E3A8A;padding:10px 0}
+</style>"""
+
+def sayfa_no(doc, i, n):
+    """Her bülten sayfasına: Kaydır → + 02 / 07 + noktalar (Buğra, 13 Ara)."""
+    doc = re.sub(r'<span class="sw">.*?</span>|<span class="dots">.*?</span>', '', doc, flags=re.S)
+    dots = "".join(f'<i class="{"on" if k == i else ""}"></i>' for k in range(1, n + 1))
+    pg = ('<span class="sw">Kaydır →</span>' if i < n else '') + f'<span class="sw" style="margin-left:18px">{i:02d} / {n:02d}</span><span class="dots">{dots}</span>'
+    return re.sub(r'(<div class="ft">.*?)(</div></div></body>)', lambda m: m.group(1) + pg + m.group(2), doc, count=1, flags=re.S)
+
+def bulten_ozel(sl, i, n):
+    esc = RN.esc
+    base = {"type": "story", "format": "post", "title": ".", "tag": "Arena Bülten", "tag_sabit": True,
+            "source": sl.get("source", ""), "name": sl.get("name", "")}
+    if sl.get("kicker"): base["kicker"] = sl["kicker"]
+    W, H, doc = RN.slide_html(base, i, i, n)
+    if sl["type"] == "bkapak":
+        cols = "".join(f'<div class="bk-c"><div class="bk-n">{esc(c["no"])}</div><div class="bk-h">{esc(c["baslik"])}</div>'
+                       f'<div class="bk-p">{esc(c["ozet"])}</div><div class="bk-s">{esc(c["sayfa"])}</div></div>' for c in sl["bolumler"])
+        main = (f'<div class="main"><div class="bk"><div class="bk-t">Arena<br>Bülten</div><div class="bk-d">{esc(sl["tarih"])}</div>'
+                f'<div class="bk-rule"></div><div class="bk-two">{cols}</div></div></div>')
+    else:
+        items = "".join(f"<span>{esc(x)}</span>" for x in sl.get("icerik", []))
+        main = (f'<div class="main"><div class="bl"><div class="bl-n">{esc(sl["no"])}</div><div class="bl-h">{esc(sl["baslik"])}</div>'
+                f'<div class="bl-r"></div><div class="bl-i">{items}</div></div></div>')
+    doc = re.sub(r'<div class="main[^"]*">.*?(?=<div class="ft">)', lambda m: main, doc, count=1, flags=re.S)
+    return W, H, doc.replace("</head>", BK_CSS + "</head>", 1)
+
 # ---------------- DEV EKRAN: İsviçre stili ----------------
 def ekran(p, i, n):
     cols = "".join(f'<i style="left:{80 + k * 80}px"></i>' for k in range(12))
@@ -136,7 +181,8 @@ def main(spec_path, out):
         if kose == "bulten":
             sl_all = spec["slides"]
             for i, sl in enumerate(sl_all, 1):
-                W, H, doc = RN.slide_html(sl, i, i, len(sl_all))
+                W, H, doc = (bulten_ozel(sl, i, len(sl_all)) if sl.get('type') in ('bkapak', 'bolum') else RN.slide_html(sl, i, i, len(sl_all)))
+                doc = sayfa_no(doc, i, len(sl_all))
                 pg = b.new_page(viewport={"width": W, "height": H}); pg.set_content(mavi(doc)); pg.wait_for_timeout(200)
                 pg.evaluate(RN.FIT_JS)
                 for w in pg.evaluate(RN.CHECK_JS.replace("%(AIR)s", "90")): print(f"UYARI {i}: {w}")
