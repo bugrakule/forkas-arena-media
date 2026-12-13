@@ -460,7 +460,7 @@ def bolum(p, i, n):
         + (f'<span class=nw>{x["d"]}</span>' if isinstance(x, dict) and x.get("d") else "") + '</div></div>'
         for x in p.get("icerik", []))
     k = len(p.get("icerik", []))
-    rh = 124 if k >= 5 else 200 if k >= 3 else 240               # az satırda satırlar büyür, blok dikeyde ortalanır (boş yarım sayfa yok)
+    rh = 124 if k >= 5 else 200 if k == 4 else 250              # az satırda satırlar büyür, blok dikeyde ortalanır (boş yarım sayfa yok)
     blk = 150 + 40 + k * rh + (k - 1) * 20
     y0 = 206 if k >= 5 else max(206, 170 + (1200 - 170 - blk) // 2)
     css = f"""
