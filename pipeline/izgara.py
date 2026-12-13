@@ -153,10 +153,14 @@ def standart_hd(doc, kose="Arena Bülten"):
            ".bb small{font-size:22px;letter-spacing:.22em;color:#2ECC71;margin-top:6px;text-transform:uppercase}")
     return doc.replace("</style>", css + "</style>", 1)
 
-SIGDIR_JS = """() => { const k = document.querySelector('.kicker.ky'); const hd = document.querySelector('.hd'); if (!k || !hd) return;
-  let fs = parseFloat(getComputedStyle(k).fontSize);
-  while (hd.scrollWidth > hd.clientWidth + 1 && fs > 15) { fs -= 1; k.style.fontSize = fs + 'px';
-    k.querySelectorAll('.klg').forEach(i => i.style.height = Math.round(fs * 1.5) + 'px'); } }"""
+SIGDIR_JS = """() => {   // marka bloğu ile etiket arasında EN AZ ~80 px (bir kelimelik) boşluk kalır; gerekirse etiket küçülür
+  const pairs = [['.bb', '.kicker.ky'], ['.shd-b', '.shd-t']];
+  for (const [bs, ks] of pairs) { const b = document.querySelector(bs), k = document.querySelector(ks); if (!b || !k) continue;
+    let fs = parseFloat(getComputedStyle(k).fontSize);
+    const gap = () => k.getBoundingClientRect().left - b.getBoundingClientRect().right;
+    const hd = k.parentElement;
+    while ((gap() < 80 || hd.scrollWidth > hd.clientWidth + 1) && fs > 14) { fs -= 1; k.style.fontSize = fs + 'px';
+      k.querySelectorAll('.klg, .shd-l').forEach(i => i.style.setProperty('height', Math.round(fs * 1.45) + 'px', 'important')); } } }"""
 
 def sayfa_no(doc, i, n):
     """Her bülten sayfasına: Kaydır → + 02 / 07 + noktalar (Buğra, 13 Ara)."""
@@ -303,7 +307,7 @@ def main(spec_path, out):
             pages = spec["pages"]
             for i, p in enumerate(pages):
                 doc = ekran(p, i, len(pages)) if kose == "ekran" else (perde_cover if p["type"] == "cover" else perde_facts)(p, i, len(pages))
-                pg = b.new_page(viewport={"width": 1080, "height": 1350}); pg.set_content(doc); pg.wait_for_timeout(250)
+                pg = b.new_page(viewport={"width": 1080, "height": 1350}); pg.set_content(doc); pg.wait_for_timeout(250); pg.evaluate(SIGDIR_JS)
                 for w in pg.evaluate(CHECK): print(f"UYARI {i+1}: {w}")
                 f = out / f"{i+1:02d}-{kose}.jpg"; pg.screenshot(path=str(f), type="jpeg", quality=92); pg.close(); print(f)
         b.close()
