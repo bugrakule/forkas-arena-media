@@ -217,7 +217,44 @@ def arsiv(s):
     return page(body, css, "#0a3a22")
 
 
-TURLER = {"sonuc": sonuc, "flas": flas, "macOnu": macOnu, "liste": liste, "arsiv": arsiv}
+# ---------------------------------------------------------------- puan (puan durumu)
+def puan(s):
+    """table: [{"t":takım,"o":oynanan,"g","b","m","av","p"}] sıralı; isteğe bağlı "zone": {"ust":[1,2], "alt":[16,17,18]}"""
+    rows = s["table"]; n = len(rows)
+    z = s.get("zone", {}); ust = set(z.get("ust", [1])); alt = set(z.get("alt", []))
+    rh = min(74, (1920 - 470 - 230) // max(n, 1) - 4)
+    fs = 30 if n > 14 else 36
+    hdr = ('<div class="r h"><span class=n>#</span><span class=tt>TAKIM</span><span>O</span><span>G</span><span>B</span>'
+           '<span>M</span><span>AV</span><span class=pp>P</span></div>')
+    body_rows = ""
+    for i, r in enumerate(rows, 1):
+        cls = " u" if i in ust else (" d" if i in alt else "")
+        hl = " hl" if r.get("vurgu") else ""
+        body_rows += (f'<div class="r{cls}{hl}"><span class=n>{i}</span><span class=tt>{crest(r["t"], rh - 22)}<em>{esc(r["t"])}</em></span>'
+                      f'<span>{esc(r.get("o",""))}</span><span>{esc(r.get("g",""))}</span><span>{esc(r.get("b",""))}</span>'
+                      f'<span>{esc(r.get("m",""))}</span><span>{esc(r.get("av",""))}</span><span class=pp>{esc(r["p"])}</span></div>')
+    css = f"""
+.bg{{inset:0;background:url({T['yayin']}) center/cover}}
+.ttl{{left:64px;top:262px;font-size:112px;color:#fff}}
+.tb{{left:40px;right:40px;top:410px;display:flex;flex-direction:column;gap:4px}}
+.r{{display:grid;grid-template-columns:72px 1fr 52px 52px 52px 52px 76px 84px;align-items:center;height:{rh}px;
+ background:linear-gradient(90deg,rgba(6,16,44,.88),rgba(18,44,104,.80));border-left:8px solid transparent;color:#fff;font-size:{fs}px;font-weight:700}}
+.r span{{text-align:center;font-variant-numeric:tabular-nums}}
+.r .n{{font-family:Anton;font-size:{fs + 2}px;color:rgba(255,255,255,.8)}}
+.r .tt{{display:flex;align-items:center;gap:14px;text-align:left;min-width:0;font-weight:800}}
+.r .tt em{{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.r .pp{{font-family:Anton;font-size:{fs + 6}px;background:{NAVY2};height:100%;display:flex;align-items:center;justify-content:center}}
+.r.h{{height:46px;background:none;font-size:18px;font-weight:800;letter-spacing:.18em;color:{GREEN}}}
+.r.h .pp,.r.h .n{{background:none;font-family:inherit;font-size:18px;color:{GREEN}}}
+.r.u{{border-left-color:{GREEN}}}.r.d{{border-left-color:#E5484D}}
+.r.hl{{background:linear-gradient(90deg,rgba(34,197,94,.30),rgba(18,44,104,.85))}}
+"""
+    body = f"""<div class="a bg"></div>{head(s)}{kick(s)}<div class="a ttl one">{esc(s['title'])}</div>
+<div class="a tb">{hdr}{body_rows}</div>{foot(s)}"""
+    return page(body, css, "#081a44")
+
+
+TURLER = {"sonuc": sonuc, "flas": flas, "macOnu": macOnu, "liste": liste, "arsiv": arsiv, "puan": puan}
 
 if __name__ == "__main__":
     spec = json.load(open(sys.argv[1])); out = pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
