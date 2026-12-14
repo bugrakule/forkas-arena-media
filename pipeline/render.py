@@ -428,7 +428,7 @@ LOGO_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 def _slug(t):
     tr = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
     return re.sub(r"[^a-z0-9]+", "-", t.translate(tr).lower()).strip("-")
-LOGO_ALIAS = {
+LOGO_ALIAS = {"Amedspor": "amed-sk", "Amed Sportif Faaliyetler": "amed-sk", 
  "H. Beer-Sheva": "hapoel-beer-sheva", "Hapoel Beer-Sheva": "hapoel-beer-sheva",
  "Milan": "ac-milan", "Inter": "inter-milan", "Plzen": "fc-viktoria-plzen", "OFI": "ofi-crete",
  "Bayern": "bayern-munich", "Slavia Prag": "sk-slavia-prague", "AEK": "aek-athens", "Barcelona": "fc-barcelona",

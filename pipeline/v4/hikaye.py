@@ -249,6 +249,13 @@ def puan(s):
 .r.u{{border-left-color:{GREEN}}}.r.d{{border-left-color:#E5484D}}
 .r.hl{{background:linear-gradient(90deg,rgba(34,197,94,.30),rgba(18,44,104,.85))}}
 """
+    if not any(r.get("g") for r in rows):   # yalnız puan: doğrulanmayan sütun gösterilmez
+        css += ".r{grid-template-columns:72px 1fr 120px!important}"
+        hdr = '<div class="r h"><span class=n>#</span><span class=tt>TAKIM</span><span class=pp>PUAN</span></div>'
+        body_rows = "".join(
+            f'<div class="r{" u" if i in ust else (" d" if i in alt else "")}{" hl" if r.get("vurgu") else ""}"><span class=n>{i}</span>'
+            f'<span class=tt>{crest(r["t"], rh - 22)}<em>{esc(r["t"])}</em></span><span class=pp>{esc(r["p"])}</span></div>'
+            for i, r in enumerate(rows, 1))
     body = f"""<div class="a bg"></div>{head(s)}{kick(s)}<div class="a ttl one">{esc(s['title'])}</div>
 <div class="a tb">{hdr}{body_rows}</div>{foot(s)}"""
     return page(body, css, "#081a44")
