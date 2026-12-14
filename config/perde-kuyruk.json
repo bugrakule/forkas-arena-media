@@ -1,12 +1,50 @@
-{"not":"Konu başlıkları; ayrıntılar yayın günü iki kaynakla doğrulanır. Kullanılan konuya \"kullanildi\": \"YYYY-MM-DD\" eklenir.",
- "konular":[
-  {"konu":"Galatasaray'ın 2000 UEFA Kupası zaferi (Kopenhag, Arsenal)","spor":"futbol"},
-  {"konu":"Galatasaray'ın 2000 UEFA Süper Kupası (Monako, Real Madrid, altın gol)","spor":"futbol"},
-  {"konu":"Türkiye'nin 2002 Dünya Kupası üçüncülüğü ve Hakan Şükür'ün 11. saniye golü","spor":"futbol"},
-  {"konu":"EURO 2008'de Türkiye'nin geri dönüşleri ve yarı final","spor":"futbol"},
-  {"konu":"Naim Süleymanoğlu'nun 1988 Seul altını","spor":"halter"},
-  {"konu":"2010 FIBA Dünya Şampiyonası: Türkiye'nin İstanbul'daki gümüşü","spor":"basketbol"},
-  {"konu":"Fenerbahçe'nin 2017 EuroLeague şampiyonluğu (İstanbul Dörtlü Final)","spor":"basketbol"},
-  {"konu":"Anadolu Efes'in 2021 EuroLeague şampiyonluğu (Köln)","spor":"basketbol"},
-  {"konu":"VakıfBank'ın kadın voleybolunda Avrupa ve dünya kulüp şampiyonlukları","spor":"voleybol"}
- ]}
+{
+ "not": "Konu başlıkları; ayrıntılar yayın günü iki kaynakla doğrulanır. Kullanılan konuya \"kullanildi\": \"YYYY-MM-DD\" eklenir.",
+ "konular": [
+  {
+   "konu": "Galatasaray'ın 2000 UEFA Kupası zaferi (Kopenhag, Arsenal)",
+   "spor": "futbol"
+  },
+  {
+   "konu": "Galatasaray'ın 2000 UEFA Süper Kupası (Monako, Real Madrid, altın gol)",
+   "spor": "futbol"
+  },
+  {
+   "konu": "Türkiye'nin 2002 Dünya Kupası üçüncülüğü ve Hakan Şükür'ün 11. saniye golü",
+   "spor": "futbol"
+  },
+  {
+   "konu": "EURO 2008'de Türkiye'nin geri dönüşleri ve yarı final",
+   "spor": "futbol"
+  },
+  {
+   "konu": "Naim Süleymanoğlu'nun 1988 Seul altını",
+   "spor": "halter"
+  },
+  {
+   "konu": "2010 FIBA Dünya Şampiyonası: Türkiye'nin İstanbul'daki gümüşü",
+   "spor": "basketbol"
+  },
+  {
+   "konu": "Fenerbahçe'nin 2017 EuroLeague şampiyonluğu (İstanbul Dörtlü Final)",
+   "spor": "basketbol"
+  },
+  {
+   "konu": "Anadolu Efes'in 2021 EuroLeague şampiyonluğu (Köln)",
+   "spor": "basketbol"
+  },
+  {
+   "konu": "VakıfBank'ın kadın voleybolunda Avrupa ve dünya kulüp şampiyonlukları",
+   "spor": "voleybol",
+   "kullanildi": "2026-12-14"
+  },
+  {
+   "konu": "Hidayet Türkoğlu'nun NBA'deki En Çok Gelişme Gösteren Oyuncu ödülü (2008)",
+   "spor": "basketbol"
+  },
+  {
+   "konu": "Türkiye'nin 1954 Dünya Kupası'na katılımı ve İspanya'yla kura",
+   "spor": "futbol"
+  }
+ ]
+}

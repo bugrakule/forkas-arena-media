@@ -1,0 +1,48 @@
+{
+ "pages": [
+  {
+   "type": "master",
+   "kose": "perde",
+   "name": "kapak",
+   "motif": "kupa",
+   "tag": "Voleybol",
+   "year": "12",
+   "event": "KUPA DOLABI",
+   "line": "VakıfBank, 2011'den bu yana 7 Avrupa ve 5 dünya şampiyonluğu kazandı.",
+   "stamp": [
+    "AVRUPA 7",
+    "DÜNYA 5",
+    "15 YIL"
+   ],
+   "date": "2011–2026 · İSTANBUL",
+   "date_right": "CEV · FIVB",
+   "source": "NTV, Sabah, Fotomaç, Dünya"
+  },
+  {
+   "type": "perde_ic",
+   "name": "dosya",
+   "tag": "Arşiv",
+   "kicker": "VAKIFBANK · SULTANLAR",
+   "title": "ZİRVEDEKİ 15 YIL",
+   "items": [
+    [
+     "2011",
+     "İlk CEV Şampiyonlar Ligi kupası bu sezon geldi."
+    ],
+    [
+     "2013",
+     "Aynı yıl hem Avrupa'nın hem dünyanın zirvesine çıktı."
+    ],
+    [
+     "2017–18",
+     "İki sezon üst üste Avrupa ve dünya kupalarını birlikte kazandı."
+    ],
+    [
+     "2026",
+     "Mayısta 7. Avrupa, dün gece 5. dünya şampiyonluğu."
+    ]
+   ],
+   "source": "NTV, Sabah, Fotomaç, Dünya"
+  }
+ ]
+}
