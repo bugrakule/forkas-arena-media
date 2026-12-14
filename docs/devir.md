@@ -7,8 +7,8 @@ Yeni oturum (Default ortamı) otomasyonu devralır.
 2. Instagram: Windsor bağlayıcısı, hesap forkasarena 17841473778064797 (forkasapp 17841462772682832 yalnız istenirse).
 3. Zamanlanmış görevler — TEKRARLAYAN olarak kur (her çalışma yeni oturum, Default ortam), Europe/Istanbul:
    - Bülten her gün 10:00 → "[Forkas Arena · Bülten] gorevler/_ortak.md ve gorevler/arena-bulten.md talimatlarını uygula."
-   - Dev Ekran her gün 13:00 → "[Forkas Arena · Dev Ekran] gorevler/_ortak.md ve gorevler/dev-ekran.md talimatlarını uygula."
-   - Perde Arkası her gün 19:00 → "[Forkas Arena · Perde Arkası] gorevler/_ortak.md ve gorevler/perde-arkasi.md talimatlarını uygula."
+   - Dev Ekran her gün 19:00 (14 Ara itibarıyla) → "[Forkas Arena · Dev Ekran] gorevler/_ortak.md ve gorevler/dev-ekran.md talimatlarını uygula."
+   - Perde Arkası her gün 14:00 (14 Ara itibarıyla) → "[Forkas Arena · Perde Arkası] gorevler/_ortak.md ve gorevler/perde-arkasi.md talimatlarını uygula."
    - Gündem taraması 07:07, 09:07, 11:07, 13:07, 15:07, 17:07, 19:07, 21:07, 23:07, 01:07 → "[Forkas Arena · Gündem] gorevler/_ortak.md ve gorevler/gundem.md talimatlarını uygula."
    - Maç sonu kontrolleri (büyük 4 / milli takım) ve 31 Ara yılbaşı hazırlığı: görev dosyalarına göre tek seferlik.
    Her çalışma başında repo klonlanır/çekilir; tekrarlayan kurulumda "sonraki çalışmayı planla" adımı ATLANIR.

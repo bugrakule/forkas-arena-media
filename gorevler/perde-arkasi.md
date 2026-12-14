@@ -1,6 +1,6 @@
-# PERDE ARKASI — yeşil sütun (her gün 19:00, kaydırmalı post)
+# PERDE ARKASI — yeşil sütun (her gün 14:00, kaydırmalı post)
 Hatırlatma metni: `[Forkas Arena · Perde Arkası] gorevler/_ortak.md ve gorevler/perde-arkasi.md talimatlarını uygula.`
-Sonraki çalıştırma: yarın 19:00.
+Sonraki çalıştırma: yarın 14:00.
 
 Bilgi / tarih / hikâye ("biliyor muydun?"). Maç sonucuna bağlı DEĞİL. TASARIM v4 (Buğra onayı 13 Ara 16:55 — "premium sports documentary / archival", yeşil arşiv): `python3 pipeline/v4/tasarim.py --spec spec.json out/`. Sayfalar: `{"type":"perde_kapak", tag, comps[], kicker, year, line, stamp[3], crest, date, date_right, source}` + `{"type":"perde_ic", tag, kicker, title, match{h,a,s,note} (isteğe bağlı), items[[büyük,cümle]×4], source}`. Örnek: posts/onizleme-v4/05–06.
 - MASTER KAPAK (Buğra, 13 Ara 17:02): carousel'in 1. sayfası `{"type":"master","kose":"perde", …}` — alanlar docs/kapak-sistemi.md §3. Sahne/doku/motif içeriğin sporuna göre seçilir.
