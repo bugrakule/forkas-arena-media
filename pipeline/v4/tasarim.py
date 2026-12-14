@@ -162,7 +162,7 @@ def bulten_kapak(p, i=1, n=3):
 <div class="a score A nw">{hs}<em>–</em>{as_}</div>
 <div class="a team" style="left:64px">{crest(h, 96, "#fff")}<span class="A nw">{h.upper()}</span></div>
 <div class="a team" style="right:64px"><span class="A nw">{a.upper()}</span>{crest(a, 96, "#fff")}</div>
-<div class="a bar"><span class="lbl nw">GOLLER</span>{chips}</div>
+<div class="a bar"><span class="lbl nw">{p.get("bar_label","GOLLER")}</span>{"".join(f'<span class="chip nw">{c}</span>' for c in p["bar"]) if p.get("bar") else chips}</div>
 <div class="a tick"><span class="t A nw">{tk.get("time","")}</span>
   <div class=m><small class=nw>{tk.get("label","")}</small><span class="nw one" style="font-size:28px">{tk.get("text","")}</span></div>
   <div class=cr>{crs}</div></div>

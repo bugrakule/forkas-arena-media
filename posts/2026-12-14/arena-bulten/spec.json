@@ -1,0 +1,138 @@
+{
+ "pages": [
+  {
+   "type": "master",
+   "kose": "bulten",
+   "name": "kapak",
+   "hero": "ozet",
+   "sahne": "futbol",
+   "date": "14 ARALIK 2026 · PAZARTESİ",
+   "title": "SPOR GÜNDEMİ",
+   "hero_label": "GECE OYNANAN DEV MAÇLAR",
+   "tag": "",
+   "comps": [],
+   "events": [
+    {
+     "logos": [],
+     "label": "Kulüpler Dünya Şampiyonası · Sao Paulo",
+     "t": "VakıfBank 3-0 Eczacıbaşı",
+     "d": "Türk finalinde set vermeden 5. kez zirvede"
+    },
+    {
+     "logos": [
+      "Lazio",
+      "Roma"
+     ],
+     "label": "Serie A · Roma derbisi",
+     "t": "Lazio 2-1 Roma",
+     "d": "Zaccagni'nin penaltısı derbiyi lidere verdi"
+    },
+    {
+     "logos": [
+      "Crystal Palace",
+      "Manchester United"
+     ],
+     "label": "Premier Lig",
+     "t": "Crystal Palace 2-1 Man. United",
+     "d": "Mateta'nın iki golü, United dipte"
+    }
+   ],
+   "ticker": {
+    "time": "20.00",
+    "label": "BU AKŞAM · BEIN SPORTS 1",
+    "text": "Gaziantep FK – Beşiktaş",
+    "crests": [
+     "Gaziantep FK",
+     "Beşiktaş"
+    ]
+   },
+   "source": "Fotomaç, Posta, TNT Sports, ESPN",
+   "no": "2"
+  },
+  {
+   "type": "bolum",
+   "ton": "a",
+   "name": "gunun-ozeti",
+   "baslik": "Günün Özeti",
+   "kicker": "13-14 ARALIK · GECE",
+   "icerik": [
+    {
+     "t": "VakıfBank 3-0 Eczacıbaşı",
+     "logo": [],
+     "label": "Kulüpler Dünya Şampiyonası · Final",
+     "d": "VakıfBank 5. kez dünya şampiyonu"
+    },
+    {
+     "t": "Lazio 2-1 Roma",
+     "logo": [
+      "Lazio",
+      "Roma"
+     ],
+     "label": "Serie A · 15. hafta",
+     "d": "Noslin 4', Zaccagni 73' pen. · Malen 31'"
+    },
+    {
+     "t": "Crystal Palace 2-1 Man. United",
+     "logo": [
+      "Crystal Palace",
+      "Manchester United"
+     ],
+     "label": "Premier Lig",
+     "d": "Mateta 35', 59' · Mbeumo 81'"
+    }
+   ],
+   "source": "Fotomaç, Posta, TNT Sports, ESPN, Sky Sports"
+  },
+  {
+   "type": "kapak",
+   "name": "turk-finali",
+   "tag": "Kulüpler Dünya Şampiyonası",
+   "comps": [],
+   "kicker": "FİNAL · SAO PAULO",
+   "title": "TÜRK DERBİSİNDE NET ZAFER",
+   "home": "VakıfBank",
+   "away": "Eczacıbaşı",
+   "score": "3-0",
+   "goals": [],
+   "ticker": {
+    "time": "5.",
+    "label": "KEZ ZİRVEDE",
+    "text": "2013, 2017, 2018, 2021 ve 2026",
+    "crests": []
+   },
+   "source": "Fotomaç, Posta",
+   "bar_label": "KUPAYA GİDEN YOL",
+   "bar": [
+    "Yarı finalde Osasco <b>3-0</b>"
+   ]
+  },
+  {
+   "type": "bolum",
+   "ton": "b",
+   "name": "yakinda",
+   "baslik": "Yakında",
+   "kicker": "ÖNÜMÜZDEKİ GÜNLER",
+   "icerik": [
+    {
+     "t": "20.00 · Gaziantep FK – Beşiktaş",
+     "logo": [
+      "Gaziantep FK",
+      "Beşiktaş"
+     ],
+     "label": "Bu akşam · Süper Lig 15. hafta",
+     "d": "beIN SPORTS 1 · Haftanın kapanış maçı"
+    },
+    {
+     "t": "23.00 · Kızılyıldız – Trabzonspor",
+     "logo": [
+      "Red Star Belgrade",
+      "Trabzonspor"
+     ],
+     "label": "Perşembe · Konferans Ligi",
+     "d": "TRT 1 · Belgrad · Lig aşamasının 6. maç günü"
+    }
+   ],
+   "source": "NTV Spor, Habertürk, NTV, Sabah"
+  }
+ ]
+}
