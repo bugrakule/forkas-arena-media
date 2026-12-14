@@ -805,6 +805,25 @@
       "konu": "Bülten 14 Ara (erken, Buğra isteğiyle): Spor Gündemi kapağı; Günün Özeti (VakıfBank 3-0 Eczacıbaşı, Lazio 2-1 Roma, Palace 2-1 United); Türk finali sonuç sayfası; Yakında (Gaziantep FK–Beşiktaş 20.00, Kızılyıldız–Trabzonspor Per 23.00)",
       "dosya": "posts/2026-12-14/arena-bulten",
       "media_id": "17913341217606520"
+    },
+    {
+      "tarih": "2026-12-14",
+      "saat": "10:05",
+      "seri": "Dev Ekran",
+      "tur": "post",
+      "no": "001",
+      "konu": "Dev Ekran 001 yeniden (eski post Buğra'ca silindi): 17 dakikada 3 gol (Eyüp 0-4 GS), v4 tasarım",
+      "dosya": "posts/2026-12-14/dev-ekran-tekrar/02-ekran.jpg",
+      "media_id": "18142592488643486"
+    },
+    {
+      "tarih": "2026-12-14",
+      "saat": "10:06",
+      "seri": "Arena Bülten",
+      "tur": "post",
+      "konu": "Bülten 14 Ara yeniden (09:48'deki Buğra'ca silindi, Dev Ekran'dan sonra aynı post)",
+      "dosya": "posts/2026-12-14/arena-bulten",
+      "media_id": "18136716862774689"
     }
   ]
 }
