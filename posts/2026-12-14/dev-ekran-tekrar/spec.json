@@ -1,0 +1,4 @@
+{"pages":[
+{"type":"master","kose":"ekran","name":"kapak","no":"001","date":"13.12.2026","tag":"Süper Lig","comps":["super-lig"],"number":"17","unit":["DAKİKADA","3 GOL"],"range":"17' → 34'<br>EYÜPSPOR 0-4 GALATASARAY","line":"Galatasaray'ın ilk üç golü 17. ile 34. dakika arasında geldi.","meta":"SÜPER LİG · 15. HAFTA<br>EYÜPSPOR 0-4 GALATASARAY","crests":["Eyüpspor","Galatasaray"],"source":"Hürriyet, Fanatik"},
+{"type":"ekran","name":"ekran","no":"001","date":"13.12.2026","tag":"Süper Lig","comps":["super-lig"],"number":"17","unit":["DAKİKADA","3 GOL"],"range":"17' → 34'<br>EYÜPSPOR 0-4 GALATASARAY","line":"Galatasaray'ın ilk üç golü 17. ile 34. dakika arasında geldi.","meta":"SÜPER LİG · 15. HAFTA<br>EYÜPSPOR 0-4 GALATASARAY","crests":["Eyüpspor","Galatasaray"],"timeline":{"label":"MAÇIN 90 DAKİKASI · GOLLER","goals":[[17,"Batrakov"],[32,"Eren"],[34,"Sara"],[83,"Nhaga"]],"hot":[17,34],"hot_label":"17 DK"},"source":"Hürriyet, Fanatik"}
+]}
