@@ -1,6 +1,6 @@
-# ARENA BÜLTEN — mavi sütun (her gün 10:00, kaydırmalı post)
+# ARENA BÜLTEN — mavi sütun (her gün 19:00, kaydırmalı post)
 Hatırlatma metni: `[Forkas Arena · Arena Bülten] gorevler/_ortak.md ve gorevler/arena-bulten.md talimatlarını uygula.`
-Sonraki çalıştırma: yarın 10:00 (her gün aynı saat; ızgara sırası mavi → beyaz → yeşil).
+Sonraki çalıştırma: yarın 19:00. Izgara sırası (Buğra, 15 Ara): günlük yayın Perde Arkası 10:00 → Dev Ekran 14:00 → Bülten 19:00; en son atılan sol üste geldiği için profilde soldan sağa lacivert → beyaz → yeşil okunur. Bülten 19:00: Günün Özeti = önceki Bültenden bu yana biten maçlar (dün akşam + bugün); Yakında = bu akşamdan itibaren.
 
 Dünün Özeti + Günün Menüsü tek gönderide (Buğra, 12 Ara). TASARIM v4 (Buğra onayı 13 Ara 16:55 — "premium sports broadcast", lacivert): `python3 pipeline/v4/tasarim.py --spec spec.json out/`. Şartname: docs/v4-sanat-yonetimi.md; örnek: posts/onizleme-v4/.
 - MASTER KAPAK (Buğra, 13 Ara 17:02): carousel'in 1. sayfası `{"type":"master","kose":"bulten", …}` — alanlar docs/kapak-sistemi.md §1. Sahne/doku/motif içeriğin sporuna göre seçilir.

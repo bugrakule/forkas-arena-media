@@ -56,7 +56,7 @@ Koordinatlar şablon (ölçek öncesi) koordinatıdır; ekrandaki konum = 250 + 
 
 ## 6. Profil ızgarası
 
-- Izgara 3 sütundur ve en yeni gönderi **sol üstte** durur. Sol = lacivert (Bülten), orta = beyaz (Dev Ekran), sağ = yeşil (Perde Arkası) düzeni için bir günün 3 postu **Perde Arkası → Dev Ekran → Bülten** sırasıyla yayınlanmalı (en son atılan sol üste gelir).
+- Izgara 3 sütundur ve en yeni gönderi **sol üstte** durur. Sol = lacivert (Bülten), orta = beyaz (Dev Ekran), sağ = yeşil (Perde Arkası) düzeni için bir günün 3 postu **Perde Arkası 10:00 → Dev Ekran 14:00 → Bülten 19:00** sırasıyla yayınlanır (en son atılan sol üste gelir; Buğra, 15 Ara).
 - Günde tam 3 post; fazladan/yeniden atılan her post sütunları kaydırır (silinen post da öyle). Yeniden paylaşımda üçlü bütün olarak yeniden atılır.
 - Instagram ızgarası postu 3:4 kırpar: önemli öğeler 1080×1350 tuvalin dikey ortadaki 1080×1440'ı değil, üst/alt 45px dışında kalan bölgede durur (mevcut 64px kenar bunu karşılar).
 - Son kontrol: tekil görsel + son 6 postun 3 sütunlu ızgara önizlemesi (`docs/izgara` için örnek betik: posts/*/01-*.jpg → 3:4 kırp → 3×N).
