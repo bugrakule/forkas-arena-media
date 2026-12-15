@@ -51,3 +51,8 @@ GÜNCEL SON HÂL (Buğra, 13 Ara 01:10): docs/onayli-tasarimlar/ — Bülten mav
 - KÜNYE BİLGİSİ (Buğra, 15 Ara): tarihi ya da belirli bir olayı anlatan postlarda (Dev Ekran, Perde Arkası) olayın tarihi, yeri, ligi/organizasyonu, sezonu, maçı ve skoru etiketli olarak görselde yer alır.
 - ÜST ETİKET (Buğra, 15 Ara): sağ üstteki etiket yalnız lig/organizasyon adı + logosudur ("NBA", "Süper Lig", "UEFA Kupası"). "Tarihte", "Özel" gibi ek kelimeler yazılmaz.
 - SAYFAYI ETKİN KULLAN (Buğra, 15 Ara): hiçbir post sayfasında büyük boş alan kalmaz. Boşluk varsa künye (etiketli bilgi hücreleri: tarih, yer, lig, sezon, stat, kanal, hakem, skor…) ile doldurulur; künye sayfada zaten yazan bilgiyi tekrarlamaz. Bülten'de künye kullanılmaz (birden fazla maç var); künye tek olay anlatan Dev Ekran ve Perde Arkası içindir. Şablonlar: tasarim.py `kunye` (Dev Ekran, açık zemin) ve `kunye_koyu` (Bülten/Perde, koyu zemin; `bolum` sayfasında `"kunye"` alanı).
+
+## LOGO v2 (Buğra, 15 Ara 2026)
+- A (rafine sembol) + B (yatay kilit) onaylandı. Sembol: brand/logo-yuvarlak.svg / logo.svg; kilit: brand/logo-kilit-acik.svg (açık zemin: lacivert-yeşil) ve brand/logo-kilit-koyu.svg (koyu zemin: beyaz yazı).
+- Kilitte FORKAS ve ARENA eşit genişlikte, sol-sağ hizalı. Üretim: pipeline/logo_uret.py. Eski logo brand/arsiv/.
+
