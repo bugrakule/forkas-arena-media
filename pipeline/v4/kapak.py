@@ -78,13 +78,13 @@ def bulten_ozet(c):
 .tick .cr{{margin-left:auto;display:flex;padding-top:16px;flex:none;gap:8px}}
 """
     tcr = "".join(lg(t, 74) for t in (tk or {}).get("crests", []))
-    body = f"""<div class="a bg"></div><div class="a sh"></div>
+    body = f"""<div class="a bg"></div>{foto_bg(c, "bulten")}<div class="a sh"></div>
 {V.hd("BÜLTEN", GREEN, "#fff", esc(c.get('tag', '')), "#fff", NAVY_D, c.get('comps', []), [(esc(c['date']), GREEN, INK)])}
 <div class="a ttl nw one">{esc(c['title'])}</div>
 {f'<div class="a hl nw">{esc(c["hero_label"])}</div>' if c.get('hero_label') else ''}
 <div class="a evs">{rows}</div>
 {f'''<div class="a tick"><span class=t>{esc(tk['time'])}</span><div class=m><small>{esc(tk['label'])}</small><span class=one>{esc(tk['text'])}</span></div><div class=cr>{tcr}</div></div>''' if tk else ''}
-<div class=src style="color:#fff">Kaynak: {esc(c.get('source', ''))}</div>{imza("BÜLTEN", "#fff", c.get('no'))}"""
+<div class=src style="color:#fff">Kaynak: {esc(c.get('source', ''))}{foto_atif(c)}</div>{imza("BÜLTEN", "#fff", c.get('no'))}"""
     return page(body, css, NAVY_D, ("1", ".06"))
 
 
@@ -122,7 +122,7 @@ def bulten(c):
 .tick .cr{{margin-left:auto;display:flex;padding-top:16px;flex:none}}
 """
     tcr = "".join(logo_slot(t, 74) if k == 0 else f'<div style="margin-left:-14px">{logo_slot(t, 74)}</div>' for k, t in enumerate((tk or {}).get("crests", [])))
-    body = f"""<div class="a bg"></div><div class="a sh"></div>
+    body = f"""<div class="a bg"></div>{foto_bg(c, "bulten")}<div class="a sh"></div>
 {V.hd("BÜLTEN", GREEN, "#fff", esc(c.get('tag', '')), "#fff", NAVY_D, c.get('comps', []), [(esc(c['date']), GREEN, INK)])}
 <div class="a ttl nw one">{esc(c['title'])}</div>
 {f'<div class="a hl nw">{esc(c["hero_label"])}</div>' if c.get('hero_label') else ''}
@@ -131,7 +131,7 @@ def bulten(c):
 <div class="a tm" style="right:64px"><span>{esc(TR(a))}</span>{logo_slot(a, 96)}</div>
 <div class="a band"><span class=l>{esc(c.get('band_label', 'GOLLER'))}</span>{chips}</div>
 {f'''<div class="a tick"><span class=t>{esc(tk['time'])}</span><div class=m><small>{esc(tk['label'])}</small><span class=one>{esc(tk['text'])}</span></div><div class=cr>{tcr}</div></div>''' if tk else ''}
-<div class=src style="color:#fff">Kaynak: {esc(c.get('source', ''))}</div>{imza("BÜLTEN", "#fff", c.get('no'))}"""
+<div class=src style="color:#fff">Kaynak: {esc(c.get('source', ''))}{foto_atif(c)}</div>{imza("BÜLTEN", "#fff", c.get('no'))}"""
     return page(body, css, NAVY_D, ("1", ".06"))
 
 
@@ -199,7 +199,7 @@ def ekran(c):
 .reg::before,.reg::after{{content:'';position:absolute;background:{INK}}}.reg::before{{left:15px;top:-8px;width:2px;height:48px}}.reg::after{{top:15px;left:-8px;height:2px;width:48px}}
 .M{{font-family:'IBM Plex Mono'}}
 """
-    body = f"""<div class="a bg"></div><div class="a blk"></div><div class="a blk2"></div><div class="a ht"></div>
+    body = f"""<div class="a bg"></div><div class="a blk"></div><div class="a blk2"></div>{foto_bg(c, "ekran")}<div class="a ht"></div>
 {V.hd("DEV EKRAN", GREEN, "#fff", esc(c.get('tag', '')), "#fff", NAVY_D, c.get('comps', []), [("GÜNÜN RAKAMI", GREEN, INK)])}
 <div class="a num nw">{esc(n)}</div>
 <div class="a unit"><span class=one>{esc(u[0])}</span><span class="g one">{esc(u[1])}</span></div>
@@ -209,7 +209,7 @@ def ekran(c):
 <div class="a folio nw">NO. {esc(c['no'])} · {esc(c['date'])}</div>
 {_grafik(c.get('grafik'))}
 <div class="a reg" style="left:20px;top:760px"></div><div class="a reg" style="right:20px;top:760px"></div>
-<div class=src style="color:{INK}">Kaynak: {esc(c.get('source', ''))}</div>{imza("DEV EKRAN", INK)}"""
+<div class=src style="color:{INK}">Kaynak: {esc(c.get('source', ''))}{foto_atif(c)}</div>{imza("DEV EKRAN", INK)}"""
     return page(body, css, "#f3f1ea", ("0", ".07"))
 
 
@@ -220,6 +220,45 @@ def ekran(c):
 #   DEĞİŞKEN: yıl (kâğıt kesik, Anton) · olay başlığı (64,760; tek satır) · cümle · tarih+lokasyon · damga · motif
 #             ("kupur" gazete kupürü | "halter" ağırlık diskleri | "kupa" kale filesi+kupür) · arma
 # =====================================================================================
+# ---------------------------------------------------------------- FOTOĞRAF (Buğra, 15 Ara: "görsel kullanımını atlama; boğucu olmadan")
+# c["foto"] = brand/foto/<dosya> (pipeline/foto_al.py ile, lisans .json'da), c["foto_kaynak"] atıf. Köşeye göre işlenir:
+#   perde  → arka planda soluk yeşil-sepya ton + sağda eğik ARŞİV BASKISI (beyaz kenar, bant, altyazı) kupürün yerine
+#   bulten → lacivert ikili ton, üstte/altta karartma (yazılar okunur kalır)
+#   ekran  → yalnız lacivert blok içinde, çarpma modunda
+def foto_url(c):
+    return uri(V.R / "brand" / "foto" / c["foto"]) if c.get("foto") else None
+
+
+def foto_bg(c, ton):
+    u = foto_url(c)
+    if not u: return ""
+    if ton == "perde":
+        return (f'<div class=a style="inset:0;background:url({u}) center/cover;filter:grayscale(1) sepia(.55) contrast(1.1) brightness(.7);opacity:.42;mix-blend-mode:luminosity"></div>'
+                f'<div class=a style="inset:0;background:linear-gradient(180deg,rgba(6,40,24,.55),rgba(6,40,24,.25) 40%,rgba(6,40,24,.75))"></div>')
+    if ton == "bulten":
+        return (f'<div class=a style="inset:0;background:url({u}) center/cover;filter:grayscale(1) contrast(1.15) brightness(.85)"></div>'
+                f'<div class=a style="inset:0;background:linear-gradient(180deg,rgba(11,31,77,.93) 0,rgba(23,59,130,.62) 38%,rgba(23,59,130,.55) 58%,rgba(6,14,40,.96) 86%);mix-blend-mode:multiply"></div>'
+                f'<div class=a style="inset:0;background:linear-gradient(180deg,rgba(6,14,40,.6) 0,transparent 28%,transparent 60%,rgba(6,14,40,.8))"></div>')
+    if ton == "ekran":
+        return (f'<div class=a style="left:0;top:0;width:1080px;height:640px;background:url({u}) center/cover;filter:grayscale(1) contrast(1.2);mix-blend-mode:multiply;opacity:.6;'
+                f'clip-path:polygon(0 0,100% 0,100% 82%,0 100%)"></div>')
+    return ""
+
+
+def baski(c):
+    """Perde Arkası: fotoğraf, arşivden çıkmış eğik bir baskı gibi (kupürün yerine)."""
+    u = foto_url(c); alt = esc(c.get("foto_alt", ""))
+    return (f'<div class=a style="left:560px;top:150px;width:470px;height:520px;background:#efe6cf;padding:18px 18px 64px;transform:rotate(4deg);'
+            f'box-shadow:0 30px 50px rgba(0,0,0,.55),inset 0 0 40px rgba(120,90,40,.25)">'
+            f'<div style="width:100%;height:100%;background:url({u}) center/cover;filter:grayscale(1) sepia(.45) contrast(1.15) brightness(.92)"></div>'
+            f'<div style="position:absolute;left:22px;right:22px;bottom:16px;font-family:IBM Plex Mono;font-size:16px;color:#3b2f1a;letter-spacing:.04em;white-space:nowrap;overflow:hidden">{alt}</div></div>'
+            f'<div class=a style="left:720px;top:132px;width:160px;height:44px;background:rgba(240,228,190,.75);transform:rotate(-5deg)"></div>')
+
+
+def foto_atif(c):
+    return f' · Foto: {esc(c["foto_kaynak"])}' if c.get("foto_kaynak") else ""
+
+
 def _motif(m):
     if m == "halter":
         plates = ""
@@ -255,7 +294,7 @@ def perde(c):
 .date{{left:0;right:0;top:1100px;height:92px;background:{CREAM};color:{GREEN_D};display:flex;align-items:center;justify-content:space-between;padding:0 64px}}
 .date span{{font-family:Anton;font-size:50px;white-space:nowrap}}.date em{{font-style:normal;font-weight:800;font-size:18px;letter-spacing:.22em;white-space:nowrap}}
 """
-    body = f"""<div class="a bg"></div>{_motif(c.get('motif', 'kupur'))}<div class="a blok"></div><div class="a blok2"></div><div class="a vig"></div>
+    body = f"""<div class="a bg"></div>{foto_bg(c, "perde")}{"" if c.get("foto") else _motif(c.get('motif', 'kupur'))}<div class="a blok"></div><div class="a blok2"></div><div class="a vig"></div>{baski(c) if c.get("foto") else ""}
 {V.hd("PERDE ARKASI", CREAM, CREAM, esc(c.get('tag', '')), CREAM, GREEN_D, c.get('comps', []), [("ARŞİV", "transparent;box-shadow:inset 0 0 0 2px " + CREAM, CREAM)])}
 <div class="a yr nw">{esc(c['year'])}</div>
 <div class="a ev nw one">{esc(c['event'])}</div>
@@ -263,7 +302,7 @@ def perde(c):
 <div class="a stamp"><small>{esc(st[0])}</small><b>{esc(st[1])}</b><small>{esc(st[2])}</small></div>
 {f'<img class=a src="{CR(c["crest"])}" style="left:880px;top:1100px;width:0;height:0">' if False else ''}
 <div class="a date"><span class=one>{esc(c['date'])}</span><em>{esc(c.get('date_right', ''))}</em></div>
-<div class=src style="color:{CREAM}">Kaynak: {esc(c.get('source', ''))}</div>{imza("PERDE ARKASI · BİLİYOR MUYDUN?", CREAM)}"""
+<div class=src style="color:{CREAM}">Kaynak: {esc(c.get('source', ''))}{foto_atif(c)}</div>{imza("PERDE ARKASI · BİLİYOR MUYDUN?", CREAM)}"""
     return page(body, css, GREEN_D, ("1", ".07"))
 
 

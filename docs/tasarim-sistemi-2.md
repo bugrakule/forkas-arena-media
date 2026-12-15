@@ -60,3 +60,7 @@ Koordinatlar şablon (ölçek öncesi) koordinatıdır; ekrandaki konum = 250 + 
 - Günde tam 3 post; fazladan/yeniden atılan her post sütunları kaydırır (silinen post da öyle). Yeniden paylaşımda üçlü bütün olarak yeniden atılır.
 - Instagram ızgarası postu 3:4 kırpar: önemli öğeler 1080×1350 tuvalin dikey ortadaki 1080×1440'ı değil, üst/alt 45px dışında kalan bölgede durur (mevcut 64px kenar bunu karşılar).
 - Son kontrol: tekil görsel + son 6 postun 3 sütunlu ızgara önizlemesi (`docs/izgara` için örnek betik: posts/*/01-*.jpg → 3:4 kırp → 3×N).
+
+## 7. Fotoğraf ve posta özel tasarım (Buğra, 15 Ara)
+- Fotoğraf varsayılandır: `foto`, `foto_kaynak`, `foto_alt` (spec). İşleme köşeye göre: Bülten lacivert ikili ton; Dev Ekran yalnız lacivert blokta çarpma; Perde Arkası eğik arşiv baskısı (kupürün yerine) + soluk sepya-yeşil zemin. Hikâyelerde `foto()` lacivert ikili ton.
+- Sabit DNA: logo + köşe imzası, 64px kenar, tipografi ailesi, renk kodları, kaynak + alt imza satırı. Değişken: kompozisyon, motif, fotoğraf, grafik, vurgu öğesi. Uzaktan bakınca köşenin rengi okunur; her post kendi konusunun görsel fikrini taşır.
