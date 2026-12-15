@@ -514,55 +514,109 @@ def bolum(p, i, n):
 
 
 # =====================================================================================
-# SON SAYFA — her carousel'in sabit kapanışı (Buğra, 15 Ara): başlık/açıklama yok; vurgu eylemlerde
-# (takip et, beğen, yorum, paylaş, kaydet). Format ve yazılar sabit; yalnız köşe rengi değişir. Sağ altta "via @forkasapp".
+# SON SAYFA (kapanış) — Buğra, 15 Ara revizyonu: üç eylem (BEĞEN, YORUM YAP, TAKİP ET), takip baskın.
+# Kutu/buton yok; ortak dil: üst-sol logo başlığı, Anton + Inter, yeşil çizgi ikonlar, sağ altta "via @forkasapp".
+# Köşeye göre farklı kompozisyon: bulten = lacivert editoryal liste, ekran = dev "TAKİP ET" bloğu, perde = arşiv mührü.
 # =====================================================================================
-SON_TEMA = {   # zemin, doku, metin, ton katmanı, köşe adı
-    "bulten": ("#081a44", "stad2", "#fff", "rgba(6,14,40,.78)", "BÜLTEN"),
-    "ekran":  ("#f3f1ea", None, INK, "rgba(255,255,255,0)", "DEV EKRAN"),
-    "perde":  ("#0a3a22", "arsiv", CREAM, "rgba(3,24,14,.55)", "PERDE ARKASI"),
+_IK = {
+    "kalp": '<path d="M12 20.5s-7.2-4.4-9.2-8.8C1.4 8.4 3.4 4.8 6.9 4.8c2 0 3.6 1.1 4.3 2.6h1.6c.7-1.5 2.3-2.6 4.3-2.6 3.5 0 5.5 3.6 4.1 6.9-2 4.4-9.2 8.8-9.2 8.8z"/>',
+    "yorum": '<path d="M20.5 11.2a8.3 8.3 0 0 1-12.2 7.3L3.5 20l1.4-4.5a8.3 8.3 0 1 1 15.6-4.3z"/><path d="M8.5 11.3h.01M12 11.3h.01M15.5 11.3h.01"/>',
+    "takip": '<circle cx="9.5" cy="8" r="3.8"/><path d="M2.5 20.2c.7-3.7 3.6-5.9 7-5.9s6.3 2.2 7 5.9"/><path d="M19 7.5v6M16 10.5h6"/>',
 }
-SAAT = [("perde", "PERDE ARKASI", "10:00"), ("ekran", "DEV EKRAN", "14:00"), ("bulten", "BÜLTEN", "19:00")]
-_IK = {  # sade çizgi ikonlar (24×24)
-    "BEĞEN": '<path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.6h2c.7-1.4 2.2-2.6 4.3-2.6 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/>',
-    "YORUM YAP": '<path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5A8.5 8.5 0 1 1 21 11.5z"/>',
-    "PAYLAŞ": '<path d="M22 3 9.5 13.5M22 3l-7 18-5.5-7.5L2 10z"/>',
-    "KAYDET": '<path d="M6 3h12v18l-6-5-6 5z"/>',
+SON_YAZI = {
+    "begen": ("BEĞEN", "Hoşuna gittiyse beğenini bırak."),
+    "yorum": ("YORUM YAP", "Sen ne düşünüyorsun? Yaz bize."),
+    "takip": ("TAKİP ET", "Sporun gündemini kaçırmamak için"),
 }
+
+
+def _ik(ad, w, col, sw=1.6):
+    return (f'<svg viewBox="0 0 24 24" style="width:{w}px;height:{w}px;flex:none;fill:none;stroke:{col};stroke-width:{sw};'
+            f'stroke-linecap:round;stroke-linejoin:round">{_IK[ad]}</svg>')
+
+
+def _via(col):
+    return (f'<div class=ft style="color:{col}"><span style="font-weight:800;letter-spacing:.2em;opacity:.8">@FORKASARENA</span>'
+            f'<span style="font-weight:700;opacity:.85">via @forkasapp</span></div>')
 
 
 def son(p, i, n):
-    k = p.get("kose", "bulten"); zem, dok, tx, ort, ad = SON_TEMA[k]
-    acik = k == "ekran"
-    kart_bg = INK if acik else "#fff"; kart_tx = "#fff" if acik else INK; alt_tx = "rgba(255,255,255,.7)" if acik else "#5b6475"
-    kut_bg = "#fff" if acik else "rgba(0,0,0,.32)"; kut_br = "rgba(10,20,48,.12)" if acik else "rgba(255,255,255,.14)"
-    hucre = "".join(f'<div class="sc{" on" if kk == k else ""}"><small>{s_}</small><b>{ad_}</b></div>' for kk, ad_, s_ in SAAT)
-    kut = "".join(f'<div class=ac><svg viewBox="0 0 24 24">{v}</svg><b>{a_}</b></div>' for a_, v in _IK.items())
-    css = f"""
-.bg{{inset:0;{f"background:url({T[dok]}) center/cover" if dok else f"background:{zem}"}}}.tn{{inset:0;background:{ort}}}
-{".bk{left:0;top:0;width:1080px;height:470px;background:" + NAVY + ";clip-path:polygon(0 0,100% 0,100% 84%,0 100%)}" if acik else ""}
-.card{{left:64px;right:64px;top:176px;background:{kart_bg};color:{kart_tx};padding:44px;display:flex;align-items:center;gap:32px;box-shadow:0 30px 60px rgba(0,0,0,.35)}}
-.card img{{width:170px;height:170px;border-radius:50%;flex:none;box-shadow:0 0 0 5px {kart_bg},0 0 0 9px #E1306C}}
-.card .nm{{font-size:54px;font-weight:800;line-height:1.05}}.card .nm small{{display:block;font-size:24px;font-weight:600;color:{alt_tx};margin-top:10px}}
-.card .btn{{margin-left:auto;background:{GREEN};color:{INK};font-family:Anton;font-size:54px;letter-spacing:.02em;padding:18px 34px;flex:none}}
-.bil{{left:64px;right:64px;top:450px;text-align:right;color:{"#fff" if acik else tx};font-weight:800;font-size:24px;letter-spacing:.2em;opacity:.85}}
-.acs{{left:64px;right:64px;top:540px;display:grid;grid-template-columns:1fr 1fr;gap:20px}}
-.ac{{height:220px;background:{kut_bg};border:1px solid {kut_br};border-left:10px solid {GREEN};display:flex;align-items:center;gap:30px;padding:0 36px;color:{tx}}}
-.ac svg{{width:96px;height:96px;flex:none;fill:none;stroke:{GREEN};stroke-width:2;stroke-linejoin:round;stroke-linecap:round}}
-.ac b{{font-family:Anton;font-size:64px;line-height:1;white-space:nowrap}}
-.sch{{left:64px;right:64px;top:1036px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}}
-.sc{{padding:16px 20px;border-top:5px solid {"rgba(10,20,48,.25)" if acik else "rgba(255,255,255,.3)"};color:{tx}}}
-.sc.on{{border-top-color:{GREEN};background:{"rgba(23,59,130,.08)" if acik else "rgba(255,255,255,.08)"}}}
-.sc small{{display:block;font-family:'IBM Plex Mono';font-size:21px;font-weight:600;opacity:.75}}.sc b{{display:block;font-family:Anton;font-size:42px;line-height:1.1;white-space:nowrap}}
+    k = p.get("kose", "bulten")
+    (b1, b2), (y1, y2), (t1, t2) = SON_YAZI["begen"], SON_YAZI["yorum"], SON_YAZI["takip"]
+    if k == "bulten":   # lacivert editoryal liste: 01 / 02 ince satırlar, 03 dev takip kapanışı
+        css = f"""
+.bg{{inset:0;background:url({T['stad2']}) center/cover}}.tn{{inset:0;background:linear-gradient(180deg,rgba(6,14,40,.82),rgba(6,14,40,.94) 60%,rgba(4,10,30,.98))}}
+.rw{{left:64px;right:64px;display:flex;align-items:center;gap:34px;padding:34px 0;border-bottom:1px solid rgba(255,255,255,.16)}}
+.rw .no{{font-family:'IBM Plex Mono';font-size:22px;font-weight:600;color:{GREEN};width:44px;flex:none}}
+.rw b{{display:block;font-family:Anton;font-size:84px;line-height:1;color:#fff}}
+.rw span{{display:block;font-size:28px;font-weight:600;color:rgba(255,255,255,.72);margin-top:10px}}
+.hero{{left:64px;right:64px;top:760px}}
+.hero .no{{font-family:'IBM Plex Mono';font-size:22px;font-weight:600;color:{GREEN};display:flex;align-items:center;gap:16px}}
+.hero .no i{{display:block;width:80px;height:4px;background:{GREEN}}}
+.hero .tt{{font-family:Anton;font-size:212px;line-height:.9;color:#fff;margin-top:22px;white-space:nowrap}}
+.hero .hn{{font-family:Anton;font-size:84px;line-height:1;color:{GREEN};margin-top:20px;white-space:nowrap}}
+.hero .ds{{font-size:30px;font-weight:600;color:rgba(255,255,255,.78);margin-top:16px}}
+.mk{{right:64px;top:830px;width:230px;height:230px;border-radius:50%;box-shadow:0 0 0 8px rgba(34,198,107,.9),0 0 80px rgba(34,198,107,.35)}}
 """
-    body = f"""<div class="a bg"></div><div class="a tn"></div>{'<div class="a bk"></div>' if acik else ""}
-{hd(ad, GREEN, "#fff" if acik else tx, "", "", "")}
-<div class="a card"><img src="{LOGO}"><div class=nm>forkasarena<small>Forkas Arena · Spor medyası</small></div><div class=btn>TAKİP ET</div></div>
-<div class="a bil nw">🔔 BİLDİRİMLERİ AÇ</div>
-<div class="a acs">{kut}</div>
-<div class="a sch">{hucre}</div>
-<div class=ft style="color:{tx}"><span style="font-weight:800;letter-spacing:.2em;opacity:.8">@FORKASARENA</span><span style="font-weight:700;opacity:.85">via @forkasapp</span></div>"""
-    return page(body, css, zem, ("0", ".06") if acik else ("1", ".06"))
+        body = f"""<div class="a bg"></div><div class="a tn"></div>{hd("BÜLTEN", GREEN, "#fff")}
+<div class="a rw" style="top:200px"><span class=no>01</span>{_ik("kalp", 92, GREEN)}<div><b>{b1}</b><span>{b2}</span></div></div>
+<div class="a rw" style="top:440px"><span class=no>02</span>{_ik("yorum", 92, GREEN)}<div><b>{y1}</b><span>{y2}</span></div></div>
+<img class="a mk" src="{LOGO}">
+<div class="a hero"><div class=no><i></i>03</div><div class=tt>{t1}</div><div class=hn>@FORKASARENA</div><div class=ds>{t2} takipte kal.</div></div>
+{_via("#fff")}"""
+        return page(body, css, "#081a44", ("1", ".06"))
+    if k == "ekran":    # beyaz: üstte lacivert blokta dev TAKİP ET (Dev Ekran'ın dev rakam dili), altta iki sütun
+        css = f"""
+.blk{{left:0;top:0;width:1080px;height:800px;background:{NAVY};clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}}
+.blk2{{left:0;top:0;width:1080px;height:800px;background:url({T['stad2']}) center/cover;opacity:.18;mix-blend-mode:luminosity;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}}
+.tt{{left:52px;top:190px;font-family:Anton;font-size:250px;line-height:.86;color:#fff;white-space:nowrap}}
+.tt em{{font-style:normal;color:{GREEN}}}
+.hn{{left:64px;top:430px;font-family:Anton;font-size:80px;line-height:1;color:#fff;white-space:nowrap}}
+.ds{{left:64px;top:530px;font-size:30px;font-weight:600;color:rgba(255,255,255,.8)}}
+.mk{{right:70px;top:520px;width:250px;height:250px;border-radius:50%;box-shadow:0 0 0 10px #f3f1ea,0 24px 50px rgba(10,20,48,.35)}}
+.ic{{right:84px;top:200px}}
+.cl{{top:880px;width:450px;color:{INK}}}
+.cl b{{display:block;font-family:Anton;font-size:84px;line-height:1;margin-top:26px;white-space:nowrap}}
+.cl span{{display:block;font-size:27px;font-weight:600;line-height:1.3;color:#4a5468;margin-top:12px}}
+.vr{{left:539px;top:870px;width:2px;height:300px;background:rgba(10,20,48,.14)}}
+"""
+        body = f"""<div class="a blk"></div><div class="a blk2"></div>{hd("DEV EKRAN", GREEN, "#fff")}
+<div class="a tt">TAKİP <em>ET</em></div><div class="a ic">{_ik("takip", 110, GREEN, 1.4)}</div>
+<div class="a hn">@FORKASARENA</div><div class="a ds">{t2} bizi takip et.</div>
+<img class="a mk" src="{LOGO}">
+<div class="a cl" style="left:64px">{_ik("kalp", 84, GREEN)}<b>{b1}</b><span>{b2}</span></div><div class="a vr"></div>
+<div class="a cl" style="left:600px">{_ik("yorum", 84, GREEN)}<b>{y1}</b><span>{y2}</span></div>
+{_via(INK)}"""
+        return page(body, css, "#f3f1ea", ("0", ".07"))
+    # perde: yeşil arşiv — iki el yazısı not ve döner yazılı mühür (takip)
+    css = f"""
+.bg{{inset:0;background:url({T['arsiv']}) center/cover}}.tn{{inset:0;background:radial-gradient(ellipse at 30% 30%,rgba(3,24,14,.25),rgba(3,24,14,.7))}}
+.nt{{left:64px;right:64px;display:flex;align-items:flex-start;gap:30px;color:{CREAM}}}
+.nt .r{{font-family:'TeX Gyre Bonum',serif;font-size:44px;font-style:italic;opacity:.7;width:50px;flex:none;margin-top:12px}}
+.nt b{{display:block;font-family:Anton;font-size:84px;line-height:1}}
+.nt span{{display:block;font-family:'TeX Gyre Bonum',serif;font-size:36px;font-style:italic;line-height:1.25;opacity:.9;margin-top:10px}}
+.hr{{left:64px;right:64px;height:0;border-top:2px dashed rgba(244,235,214,.35)}}
+.seal{{left:60px;top:720px;width:430px;height:430px;transform:rotate(-8deg)}}
+.seal .mk{{position:absolute;left:105px;top:105px;width:220px;height:220px;border-radius:50%}}
+.tt{{left:530px;top:770px;font-family:Anton;font-size:150px;line-height:.9;color:{CREAM};white-space:nowrap;text-shadow:8px 8px 0 rgba(6,40,24,.85)}}
+.hn{{left:534px;top:1020px;font-family:Anton;font-size:54px;color:{GREEN};white-space:nowrap}}
+.ds{{left:534px;top:1095px;right:64px;font-family:'TeX Gyre Bonum',serif;font-style:italic;font-size:32px;line-height:1.25;color:{CREAM};opacity:.9}}
+"""
+    yazi = "TAKİP ET · @FORKASARENA · TAKİP ET · @FORKASARENA · "
+    seal = (f'<div class="a seal"><svg viewBox="0 0 430 430" style="position:absolute;inset:0">'
+            f'<circle cx="215" cy="215" r="205" fill="none" stroke="{CREAM}" stroke-width="5" opacity=".85"/>'
+            f'<circle cx="215" cy="215" r="150" fill="none" stroke="{CREAM}" stroke-width="2" opacity=".6"/>'
+            f'<defs><path id="cr" d="M215,215 m-176,0 a176,176 0 1,1 352,0 a176,176 0 1,1 -352,0"/></defs>'
+            f'<text font-family="Anton" font-size="34" fill="{CREAM}" textLength="1100" lengthAdjust="spacing"><textPath href="#cr">{yazi}</textPath></text></svg>'
+            f'<img class=mk src="{LOGO}"></div>')
+    body = f"""<div class="a bg"></div><div class="a tn"></div>{hd("PERDE ARKASI", GREEN, CREAM)}
+<div class="a nt" style="top:200px"><span class=r>i.</span>{_ik("kalp", 88, GREEN)}<div><b>{b1}</b><span>{b2}</span></div></div>
+<div class="a hr" style="top:420px"></div>
+<div class="a nt" style="top:460px"><span class=r>ii.</span>{_ik("yorum", 88, GREEN)}<div><b>{y1}</b><span>{y2}</span></div></div>
+<div class="a hr" style="top:680px"></div>
+{seal}<div class="a tt">{t1}</div><div class="a hn">@FORKASARENA</div><div class="a ds">{t2} takipte kal.</div>
+{_via(CREAM)}"""
+    return page(body, css, "#0a3a22", ("1", ".07"))
 
 PAGES = [("01-bulten-kapak", bulten_kapak), ("02-bulten-dun-gece", bulten_dun), ("03-bulten-bugun", bulten_bugun),
          ("04-dev-ekran", dev_ekran), ("05-perde-kapak", perde_kapak), ("06-perde-ic", perde_ic)]
