@@ -171,8 +171,10 @@ def akis(s):
             if names and names[-1][0] == e[2]: names[-1][1].append(e[0])
             else: names.append((e[2], [e[0]]))
         txt = " · ".join(f'{esc(n)} <span class=mn>{", ".join(esc(str(m)) + "\'" for m in ms)}</span>' for n, ms in names)
+        uz = sum(len(n) + 5 * len(ms) for n, ms in names)   # uzun satır kutudan taşmasın: yazı küçülür
+        fs = 36 if uz <= 22 else 30 if uz <= 30 else 26
         rows += (f'<div class="gol {side}"><b class=nd></b><span class=tc>{crest(team, 52)}</span>'
-                 f'<span class=tn>{esc(TR(team))}</span><span class=pl>{txt}</span></div>')
+                 f'<span class=tn>{esc(TR(team))}</span><span class=pl style="font-size:{fs}px">{txt}</span></div>')
     return f'<div class="a akis"><div class=lb>{esc(s.get("akis_label", "MAÇIN AKIŞI · GOLLER"))}</div><div class=ax>{ticks}{hot}{dots}</div><div class=evs>{rows}</div></div>'
 
 

@@ -56,3 +56,7 @@ GÜNCEL SON HÂL (Buğra, 13 Ara 01:10): docs/onayli-tasarimlar/ — Bülten mav
 - A (rafine sembol) + B (yatay kilit) onaylandı. Sembol: brand/logo-yuvarlak.svg / logo.svg; kilit: brand/logo-kilit-acik.svg (açık zemin: lacivert-yeşil) ve brand/logo-kilit-koyu.svg (koyu zemin: beyaz yazı).
 - Kilitte FORKAS ve ARENA eşit genişlikte, sol-sağ hizalı. Üretim: pipeline/logo_uret.py. Eski logo brand/arsiv/.
 - KÖŞELİ LOGO YOK (Buğra, 15 Ara): logo her zaman yuvarlak; yeşil şerit topu her zaman sarar. Kare zeminli versiyon kullanılmaz (logo.svg de yuvarlak).
+
+## KİŞİ ADLARI (Buğra, 15 Ara)
+- Kişilerden samimi/ön adla söz edilmez ("Acun'un takımı" değil, "Acun Ilıcalı'nın takımı"). İlk anışta ad + soyad.
+- Maç skorunda goller ayrı kutularda tekrar tekrar takım adıyla yazılmaz; zaman çizgisinde (events) toplu gösterilir.
