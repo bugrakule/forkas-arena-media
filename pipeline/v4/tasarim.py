@@ -354,9 +354,9 @@ def dev_ekran(p=None, i=1, n=1):
     body = f"""<div class="a bg"></div>{"" if p.get("foto_blok") else foto_kat(p, "beyaz")}<div class="a blk"></div><div class="a blk2"></div>{ekran_foto_blok(p)}<div class="a halft"></div>
 {hd("DEV EKRAN", GREEN, "#fff", p.get("tag",""), "#fff", NAVY2, p.get("comps",[]))}
 <div class="a dosya nw"><b>ÖZEL DOSYA</b>GÜNÜN RAKAMI</div>
-<div class="a num A nw" style="font-size:{700 if len(p['number']) <= 2 else (520 if len(p['number']) == 3 else 400)}px">{p['number']}</div>
-<div class="a unit A" style="left:{640 if len(p['number']) <= 2 else 64}px;top:{236 if len(p['number']) <= 2 else 600}px"><span class=one>{u[0]}</span><span class="g one">{u[1]}</span></div>
-<div class="a mins M nw" style="{'' if len(p['number']) <= 2 else 'left:640px;top:612px'}">{p.get('range','')}</div>
+<div class="a num A nw" style="font-size:{640 if len(p['number']) <= 2 else (520 if len(p['number']) == 3 else 400)}px">{p['number']}</div>
+<div class="a unit A" style="left:{700 if len(p['number']) <= 2 else 64}px;top:{236 if len(p['number']) <= 2 else 600}px"><span class=one>{u[0]}</span><span class="g one">{u[1]}</span></div>
+<div class="a mins M nw" style="{'left:700px' if len(p['number']) <= 2 else 'left:640px;top:612px'}">{p.get('range','')}</div>
 <div class="a line">{p['line']}</div>
 <div class="a meta">{p.get('meta','')}<div style="display:flex;gap:10px;margin-top:12px">{"".join(crest(t, 46) for t in p.get("crests", []))}</div></div>
 <div class="a folio nw">NO. {p.get('no','001')} · {p.get('date','')}</div>
