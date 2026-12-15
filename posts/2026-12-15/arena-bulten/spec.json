@@ -1,0 +1,162 @@
+{
+ "pages": [
+  {
+   "type": "master",
+   "kose": "bulten",
+   "name": "kapak",
+   "hero": "ozet",
+   "sahne": "futbol",
+   "date": "15 ARALIK 2026 · SALI",
+   "title": "SPOR GÜNDEMİ",
+   "hero_label": "KARTAL GAZİANTEP'TEN 3 PUANLA DÖNDÜ",
+   "tag": "",
+   "comps": [],
+   "events": [
+    {
+     "logos": [
+      "Gaziantep FK",
+      "Beşiktaş"
+     ],
+     "label": "Süper Lig · 15. hafta",
+     "t": "Gaziantep FK 1-3 Beşiktaş",
+     "d": "Son 20 dakikada üç gol"
+    },
+    {
+     "logos": [
+      "Boston Celtics",
+      "San Antonio Spurs"
+     ],
+     "label": "NBA Cup · Final",
+     "t": "Celtics 94-84 Spurs",
+     "d": "Kupa Boston'ın, MVP Tatum"
+    },
+    {
+     "logos": [
+      "Galatasaray",
+      "Trabzonspor",
+      "Beşiktaş"
+     ],
+     "label": "Puan durumu · 15. hafta sonu",
+     "t": "Zirvede GS 38, TS 34, BJK 32",
+     "d": "Lider 4 puan önde"
+    }
+   ],
+   "ticker": {
+    "time": "20.15",
+    "label": "BU AKŞAM · S SPORT 2",
+    "text": "Anadolu Efes – Partizan",
+    "crests": [
+     "Anadolu Efes",
+     "Partizan"
+    ]
+   },
+   "source": "Star, Ajansspor, Yahoo Sports, Milli Gazete",
+   "no": "3",
+   "foto": "parken-gece.jpg",
+   "foto_kaynak": "Валерий Дед / Commons, CC BY 3.0"
+  },
+  {
+   "type": "bolum",
+   "ton": "a",
+   "name": "gunun-ozeti",
+   "baslik": "Günün Özeti",
+   "kicker": "14-15 ARALIK",
+   "icerik": [
+    {
+     "t": "Gaziantep FK 1-3 Beşiktaş",
+     "logo": [
+      "Gaziantep FK",
+      "Beşiktaş"
+     ],
+     "label": "Süper Lig · 15. hafta",
+     "d": "Oh 74', 78', Vlahovic 90+3' · Hansen 87'"
+    },
+    {
+     "t": "Celtics 94-84 Spurs",
+     "logo": [
+      "Boston Celtics",
+      "San Antonio Spurs"
+     ],
+     "label": "NBA Cup · Final",
+     "d": "Celtics kupayı kazandı · MVP: Jayson Tatum"
+    },
+    {
+     "t": "GS 38 · TS 34 · BJK 32",
+     "logo": [
+      "Galatasaray",
+      "Trabzonspor",
+      "Beşiktaş"
+     ],
+     "label": "Süper Lig · 15. hafta sonu puan durumu",
+     "d": "Galatasaray zirvede 4 puan farkla"
+    }
+   ],
+   "source": "Star, Ajansspor, Yahoo Sports",
+   "foto": "parken-gece.jpg",
+   "foto_kaynak": "Валерий Дед / Commons, CC BY 3.0"
+  },
+  {
+   "type": "bolum",
+   "ton": "b",
+   "name": "yakinda",
+   "baslik": "Yakında",
+   "kicker": "ÖNÜMÜZDEKİ GÜNLER",
+   "icerik": [
+    {
+     "t": "20.15 · Anadolu Efes – Partizan",
+     "logo": [
+      "Anadolu Efes",
+      "Partizan"
+     ],
+     "label": "Bu akşam · EuroLeague 17. hafta",
+     "d": "S Sport 2 · S Sport Plus"
+    },
+    {
+     "t": "23.00 · Kızılyıldız – Trabzonspor",
+     "logo": [
+      "Red Star Belgrade",
+      "Trabzonspor"
+     ],
+     "label": "Perşembe · Konferans Ligi",
+     "d": "TRT 1 · Lig aşamasının son maçı"
+    },
+    {
+     "t": "20.00 · Kasımpaşa – Fenerbahçe",
+     "logo": [
+      "Kasımpaşa",
+      "Fenerbahçe"
+     ],
+     "label": "Cuma · Süper Lig 16. hafta",
+     "d": "Haftanın açılış maçı"
+    },
+    {
+     "t": "19.00 · Galatasaray – Alanyaspor",
+     "logo": [
+      "Galatasaray",
+      "Alanyaspor"
+     ],
+     "label": "Cumartesi · Süper Lig 16. hafta",
+     "d": "Lider sahasında"
+    },
+    {
+     "t": "19.00 · Beşiktaş – Çaykur Rizespor",
+     "logo": [
+      "Beşiktaş",
+      "Çaykur Rizespor"
+     ],
+     "label": "Pazar · Süper Lig 16. hafta",
+     "d": "Haftanın Pazar kapanışı"
+    }
+   ],
+   "source": "Milli Gazete, Timeturk",
+   "foto": "parken-gece.jpg",
+   "foto_kaynak": "Валерий Дед / Commons, CC BY 3.0"
+  },
+  {
+   "type": "son",
+   "name": "son",
+   "kose": "bulten",
+   "slogan": "Spor gündeminin akşam özeti."
+  }
+ ]
+}
