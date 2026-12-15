@@ -111,6 +111,25 @@ def ft(src, i, n, col):
             f'<span style="display:flex;align-items:center;gap:14px"><span class=dots>{dots}</span>{sw}</span></div>')
 
 
+
+def foto_kat(p, ton="lacivert"):
+    """Her sayfa türünde isteğe bağlı telifsiz fotoğraf katmanı (spec "foto", "foto_kaynak"; Buğra, 15 Ara).
+    Köşenin diline göre tonlanır ve yazının okunurluğunu bozmayacak kadar geride kalır."""
+    if not p or not p.get("foto"): return ""
+    u = uri(R / "brand" / "foto" / p["foto"])
+    if ton == "beyaz":    # Dev Ekran: açık zeminde soluk gri baskı
+        return (f'<div class=a style="inset:0;background:url({u}) center/cover;filter:grayscale(1) contrast(1.1);opacity:.14;mix-blend-mode:multiply"></div>')
+    if ton == "yesil":    # Perde Arkası: sepya, yeşil zemine gömülü
+        return (f'<div class=a style="inset:0;background:url({u}) center/cover;filter:grayscale(1) sepia(.55) contrast(1.1) brightness(.7);opacity:.38;mix-blend-mode:luminosity"></div>'
+                f'<div class=a style="inset:0;background:linear-gradient(180deg,rgba(10,58,34,.55) 0,transparent 35%,transparent 60%,rgba(10,58,34,.8) 100%)"></div>')
+    return (f'<div class=a style="inset:0;background:url({u}) center/cover;filter:grayscale(1) contrast(1.15) brightness(.75);opacity:.45;mix-blend-mode:luminosity"></div>'
+            f'<div class=a style="inset:0;background:linear-gradient(180deg,rgba(6,14,40,.6) 0,rgba(6,14,40,.15) 30%,rgba(6,14,40,.25) 60%,rgba(6,14,40,.85) 100%)"></div>')
+
+
+def foto_src(p):
+    src = (p or {}).get("source", "")
+    return src + (f' · Foto: {p["foto_kaynak"]}' if p and p.get("foto_kaynak") else "")
+
 def page(body, css="", bg="#000", grain=("1", ".05")):
     return (f"<!doctype html><html lang=tr><head><meta charset=utf-8><style>{BASE_CSS}{css}</style></head>"
             f"<body style=\"background:{bg}\">{body}{GRAIN.format(c=grain[0], o=grain[1])}</body></html>")
@@ -155,7 +174,7 @@ def bulten_kapak(p, i=1, n=3):
 """
     chips = "".join(f'<span class="chip nw">{g.rsplit(" ",1)[0]} <b>{g.rsplit(" ",1)[1]}</b></span>' for g in p.get("goals", []))
     crs = "".join(crest(t, 76, "#fff", "" if k == 0 else "margin-left:-14px") for k, t in enumerate(tk.get("crests", [])))
-    body = f"""<div class="a bg"></div><div class="a shade"></div>
+    body = f"""<div class="a bg"></div>{foto_kat(p, "lacivert")}<div class="a shade"></div>
 
 {hd("BÜLTEN", GREEN, "#fff", p.get("tag",""), "#fff", NAVY2, p.get("comps",[]))}
 <div class="a kick nw"><b></b>{p["kicker"]}</div>
@@ -167,7 +186,7 @@ def bulten_kapak(p, i=1, n=3):
 <div class="a tick"><span class="t A nw">{tk.get("time","")}</span>
   <div class=m><small class=nw>{tk.get("label","")}</small><span class="nw one" style="font-size:28px">{tk.get("text","")}</span></div>
   <div class=cr>{crs}</div></div>
-{ft(p.get("source",""), i, n, "#fff")}"""
+{ft(foto_src(p), i, n, "#fff")}"""
     return page(body, css, "#050c22", ("1", ".06"))
 
 
@@ -210,13 +229,13 @@ def bulten_dun(p=None, i=2, n=3):
         rows += (f'<div class="{cls}"><div class=side>{crest(h, s)}<span class=n>{h}</span></div>'
                  f'<div class="sc A">{hs}<em>–</em>{as_}</div>'
                  f'<div class="side r"><span class=n>{a}</span>{crest(a, s)}</div>{gl}</div>')
-    body = f"""<div class="a bg"></div>
+    body = f"""<div class="a bg"></div>{foto_kat(p, "lacivert")}
 <div class="a big A nw">{p.get("week","")}</div>
 {hd("BÜLTEN", GREEN, "#fff", p.get("tag",""), "#fff", NAVY2, p.get("comps",[]))}
 <div class="a ttl A nw one">{p.get("title","DÜN GECE")}</div>
 <div class="a sub nw">{p.get("sub","SONUÇLAR · GOLLER")}</div>
 <div class="a rows">{rows}</div>
-{ft(p.get("source",""), i, n, "#fff")}"""
+{ft(foto_src(p), i, n, "#fff")}"""
     return page(body, css, "#081a44", ("1", ".05"))
 
 
@@ -255,7 +274,7 @@ def bulten_bugun(p=None, i=3, n=3):
 """
     info = "".join(f'<div><small>{TR(k)}</small><b>{v}</b></div>' for k, v in p.get("info", []))
     more = "".join(f'<div class="a more" style="top:{1096 + j * 96}px"><span class="h A nw">{m["t"]}</span>{crest(m["h"], 54)}<span class=nw>{m["h"]} – {m["a"]}</span>{crest(m["a"], 54)}<em class=nw>{m.get("k","")}</em></div>' for j, m in enumerate(p.get("more", [])[:2]))
-    body = f"""<div class="a bg"></div><div class="a l"></div><div class="a r"></div><div class="a cut"></div>
+    body = f"""<div class="a bg"></div>{foto_kat(p, "lacivert")}<div class="a l"></div><div class="a r"></div><div class="a cut"></div>
 <img class="a ghost" src="{CR(h)}" style="left:-210px;top:360px;width:640px">
 <img class="a ghost" src="{CR(a)}" style="right:-210px;top:330px;width:640px">
 {hd("BÜLTEN", GREEN, "#fff", p.get("tag",""), "#fff", NAVY2, p.get("comps",[]))}
@@ -266,7 +285,7 @@ def bulten_bugun(p=None, i=3, n=3):
   <div class=tm>{crest(a, 200, "#fff")}<span class="A nw">{TR(a)}</span></div></div>
 <div class="a info">{info}</div>
 {more}
-{ft(p.get("source",""), i, n, "#fff")}"""
+{ft(foto_src(p), i, n, "#fff")}"""
     return page(body, css, "#081a44", ("1", ".05"))
 
 
@@ -319,7 +338,7 @@ def dev_ekran(p=None, i=1, n=1):
 """
     hot = f'<div class="a tlhot" style="left:{X(hot_a)}px;width:{X(hot_b) - X(hot_a)}px"></div>' if hot_b > hot_a else ""
     u = p["unit"] if isinstance(p["unit"], list) else [p["unit"], ""]
-    body = f"""<div class="a bg"></div><div class="a blk"></div><div class="a blk2"></div><div class="a halft"></div>
+    body = f"""<div class="a bg"></div>{foto_kat(p, "beyaz")}<div class="a blk"></div><div class="a blk2"></div><div class="a halft"></div>
 {hd("DEV EKRAN", GREEN, "#fff", p.get("tag",""), "#fff", NAVY2, p.get("comps",[]))}
 <div class="a dosya nw"><b>ÖZEL DOSYA</b>GÜNÜN RAKAMI</div>
 <div class="a num A nw" style="font-size:{700 if len(p['number']) <= 2 else (520 if len(p['number']) == 3 else 400)}px">{p['number']}</div>
@@ -331,7 +350,7 @@ def dev_ekran(p=None, i=1, n=1):
 {f"""<div class="a tlcap nw">{tl.get('label','')}</div><div class="a tl"><div class="a tlbar"></div>{hot}{ticks}{marks}
   <div class="a M nw" style="left:{X(hot_a)}px;width:{X(hot_b) - X(hot_a)}px;top:-26px;text-align:center;font-size:16px;font-weight:700;color:{GREEN}">{tl.get('hot_label','')}</div></div>""" if goals else ""}
 <div class="a reg" style="left:20px;top:760px"></div><div class="a reg" style="right:20px;top:760px"></div>
-{ft(p.get("source",""), i, n, INK)}"""
+{ft(foto_src(p), i, n, INK)}"""
     return page(body, css, "#f3f1ea", ("0", ".07"))
 
 
@@ -363,7 +382,7 @@ def perde_kapak(p=None, i=1, n=2):
 .date span{{font-size:52px;line-height:1;letter-spacing:.04em}}
 .date em{{font-style:normal;font-weight:800;font-size:18px;letter-spacing:.24em}}
 """
-    body = f"""<div class="a bg"></div>
+    body = f"""<div class="a bg"></div>{foto_kat(p, "yesil")}
 <img class="a clip2" src="{T['kupur']}"><img class="a clip" src="{T['kupur']}">
 <div class="a tape" style="left:720px;top:110px;transform:rotate(-6deg)"></div><div class="a tape" style="left:930px;top:770px;transform:rotate(14deg)"></div>
 <div class="a net"></div>
@@ -375,7 +394,7 @@ def perde_kapak(p=None, i=1, n=2):
 <div class="a stamp"><small>{st[0]}</small><b class=A>{st[1]}</b><small>{st[2]}</small></div>
 {f"""<img class=a src="{CR(p['crest'])}" style="left:64px;top:1010px;width:110px;height:110px;object-fit:contain;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))">""" if p.get('crest') and CR(p['crest']) else ""}
 <div class="a date"><span class="A nw one">{p.get('date','')}</span><em class=nw>{p.get('date_right','')}</em></div>
-{ft(p.get("source",""), i, n, CREAM)}"""
+{ft(foto_src(p), i, n, CREAM)}"""
     return page(body, css, "#0a3a22", ("1", ".07"))
 
 
@@ -415,13 +434,13 @@ def perde_ic(p=None, i=2, n=2):
     match = (f'<div class="a match">{crest(m["h"], 58) if CR(m["h"]) else ""}<span class=nw>{m["h"]}</span><span class="A nw" style="font-size:40px">{m.get("s","")}</span>'
              f'<span class=nw>{m["a"]}</span>{crest(m["a"], 58) if CR(m["a"]) else ""}<em class=nw>{m.get("note","")}</em></div>') if m else ""
     pins = "".join(f'<div class="a pin" style="left:{x + 216}px;top:{y - 12}px"></div>' for x, y, _ in pos)
-    body = f"""<div class="a bg"></div><div class="a net"></div>
+    body = f"""<div class="a bg"></div>{foto_kat(p, "yesil")}<div class="a net"></div>
 {hd("PERDE ARKASI", CREAM, CREAM, p.get("tag",""), CREAM, "#0d3a24", p.get("comps",[]))}
 <div class="a kick nw">{p.get("kicker","")}</div>
 <div class="a ttl A nw one">{p["title"]}</div>
 {match}
 {cards}{pins}
-{ft(p.get("source",""), i, n, CREAM)}"""
+{ft(foto_src(p), i, n, CREAM)}"""
     return page(body, css, "#0a3a22", ("1", ".07"))
 
 
@@ -482,11 +501,11 @@ def bolum(p, i, n):
 .it b{{color:#fff;font-weight:800;font-size:36px;line-height:1.1}}
 .it span{{color:rgba(255,255,255,.78);font-weight:600;font-size:23px;overflow:hidden;text-overflow:ellipsis}}
 """
-    body = f"""<div class="a bg"></div><div class="a tn"></div>
+    body = f"""<div class="a bg"></div>{foto_kat(p, "lacivert")}<div class="a tn"></div>
 {hd("BÜLTEN", GREEN, "#fff", p.get("tag", ""), "#fff", NAVY2, p.get("comps", []))}
 {f'<div class="a kick nw"><b></b>{p["kicker"]}</div>' if p.get("kicker") else ""}
 <div class="a ttl A nw one">{TR(p['baslik'])}</div><div class="a its">{items}</div>
-{ft(p.get("source",""), i, n, "#fff")}"""
+{ft(foto_src(p), i, n, "#fff")}"""
     return page(body, css, "#081a44")
 
 

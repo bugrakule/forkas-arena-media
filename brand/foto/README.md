@@ -10,3 +10,8 @@ Story ve kapak arka planlarında `"foto": "<dosya>"`, `"foto_kaynak": "Unsplash 
 - Boğucu olmadan: Bülten lacivert ikili ton, Dev Ekran yalnız lacivert blokta, Perde Arkası eğik arşiv baskısı + soluk zemin (pipeline/v4/kapak.py foto_bg/baski).
 - Dürüst altyazı: fotoğraf olayın kendisi değilse öyle sunulmaz (ör. bugünkü Parken fotoğrafı "PARKEN · KOPENHAG" — 2000 finali değil). Spec alanları: foto, foto_kaynak, foto_alt.
 - Atıf kaynak satırına otomatik eklenir: "· Foto: <sahibi> / Wikimedia Commons, <lisans>".
+
+## Her tür için (15 Ara)
+- Postlar (tasarim.py): her sayfa türü `foto` + `foto_kaynak` alır → `foto_kat(p, ton)` katmanı + kaynak satırında atıf.
+- Hikâyeler (hikaye.py): tüm türler `foto(s, ton)` katmanını destekler; arsiv sepya-yeşil, puan "tablo" tonunda.
+- Kapaklar (kapak.py): `foto_bg` + Perde Arkası için `baski`.

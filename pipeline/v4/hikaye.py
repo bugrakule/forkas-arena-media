@@ -46,12 +46,17 @@ def page(body, css, bg, grain=("1", ".06")):
             f"<body style=\"background:{bg}\">{back}<div class=safe>{front}</div>{GRAIN.format(c=grain[0], o=grain[1])}</body></html>")
 
 
-def foto(s):
+def foto(s, ton="lacivert"):
     """Telifsiz fotoğraf katmanı (spec "foto": brand/foto/<dosya>, "foto_kaynak": atıf). Lacivert ikili ton + alttan karartma;
     yazılar fotoğrafın üstüne binmesin diye üst/alt degrade. Gerçek kişi fotoğrafı yalnız serbest lisansla ve atıfla."""
     f = s.get("foto")
     if not f: return ""
     u = V.uri(V.R / "brand" / "foto" / f)
+    if ton == "yesil":   # arsiv: sepya, yeşil zemine gömülü
+        return (f'<div class=a style="inset:0;background:url({u}) center/cover;filter:grayscale(1) sepia(.55) contrast(1.1) brightness(.7);opacity:.4;mix-blend-mode:luminosity"></div>')
+    if ton == "tablo":   # puan: tablonun arkasında, çok geride
+        return (f'<div class=a style="inset:0;background:url({u}) center/cover;filter:grayscale(1) contrast(1.1) brightness(.7);opacity:.3;mix-blend-mode:luminosity"></div>'
+                f'<div class=a style="inset:0;background:linear-gradient(180deg,rgba(6,14,40,.5) 0,rgba(6,14,40,.75) 30%,rgba(6,14,40,.75) 85%,rgba(6,14,40,.9) 100%)"></div>')
     return (f'<div class=a style="inset:0;background:url({u}) center/cover;filter:grayscale(1) contrast(1.15) brightness(.8)"></div>'
             f'<div class=a style="inset:0;background:linear-gradient(180deg,rgba(11,31,77,.92) 0,rgba(23,59,130,.55) 35%,rgba(23,59,130,.45) 55%,rgba(6,14,40,.96) 80%);mix-blend-mode:multiply"></div>'
             f'<div class=a style="inset:0;background:linear-gradient(180deg,rgba(6,14,40,.55) 0,transparent 30%,transparent 55%,rgba(6,14,40,.85) 85%)"></div>')
@@ -279,7 +284,7 @@ def arsiv(s):
 .date span{{font-family:Anton;font-size:58px;white-space:nowrap}}
 """
     st = s.get("stamp", ["", "", ""])
-    body = f"""<div class="a bg"></div>{foto(s)}<img class="a clip" src="{T['kupur']}"><div class="a tape" style="left:720px;top:236px;transform:rotate(-6deg)"></div>
+    body = f"""<div class="a bg"></div>{foto(s, "yesil")}<img class="a clip" src="{T['kupur']}"><div class="a tape" style="left:720px;top:236px;transform:rotate(-6deg)"></div>
 <div class="a net"></div><div class=a style="inset:0;background:radial-gradient(ellipse at 30% 40%,transparent 30%,rgba(3,24,14,.55) 100%)"></div>{FRONT}
 {head(s, CREAM, CREAM, CREAM, '#0d3a24')}{kick(s, CREAM)}
 <div class="a ttl one">{esc(s['title'])}</div><div class="a yr nw">{esc(s['year'])}</div>
@@ -333,7 +338,7 @@ def puan(s):
             f'<div class="r{" u" if i in ust else (" d" if i in alt else "")}"><span class=n>{i}</span>'
             f'<span class=tt>{crest(r["t"], rh - 22)}<em>{esc(r["t"])}</em></span><span class=pp>{esc(r["p"])}</span></div>'
             for i, r in enumerate(rows, 1))
-    body = f"""<div class="a bg"></div>{FRONT}{head(s)}{kick(s)}<div class="a ttl one">{esc(s['title'])}</div>
+    body = f"""<div class="a bg"></div>{foto(s, "tablo")}{FRONT}{head(s)}{kick(s)}<div class="a ttl one">{esc(s['title'])}</div>
 <div class="a tb">{hdr}{body_rows}</div>{lg}{foot(s)}"""
     return page(body, css, "#081a44")
 
