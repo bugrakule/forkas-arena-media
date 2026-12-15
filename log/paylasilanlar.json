@@ -888,7 +888,18 @@
       "no": "003",
       "konu": "Amedspor ilk Süper Lig sezonunda 15 haftada 30 puan, 4. sıra (kapanış sayfalı ilk carousel; foto: Diyarbakır Stadyumu, CC BY-SA 4.0)",
       "media_id": "18149448298609425",
-      "klasor": "posts/2026-12-15/dev-ekran"
+      "klasor": "posts/2026-12-15/dev-ekran",
+      "durum": "Buğra sildi (Amedspor istenmedi)"
+    },
+    {
+      "tarih": "2026-12-15",
+      "saat": "15:05",
+      "seri": "Dev Ekran",
+      "tur": "post",
+      "no": "003",
+      "konu": "NBA Cup finali: Celtics 94-84 Spurs, Spurs 84 sayıda kaldı; MVP Tatum (foto: Hinkle Fieldhouse, CC BY-SA 2.0; parke dokulu rakam)",
+      "media_id": "18084137255749246",
+      "klasor": "posts/2026-12-15/dev-ekran-nba"
     }
   ]
 }
