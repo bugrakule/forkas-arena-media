@@ -10,8 +10,8 @@ Tek dev rakam + altında tek cümle. TASARIM v4 (Buğra onayı 13 Ara 16:55 — 
 - Yayın: create_image_post (image_url, caption). Log: seri "Dev Ekran", tur "post", no.
 
 - KAPANIŞ SAYFASI (Buğra, 15 Ara 14:00 onayı): carousel'in SON sayfası her zaman `{"type":"son","name":"son","kose":"ekran","slogan":"…"}`. Slogan posta göre kısa, net, profesyonel tek satır (varsayılan: "Rakamların arkasındaki hikâye."). Başka hiçbir alan değişmez. Örnek: docs/izgara/son-sayfa/son-ekran.jpg.
-- AÇIKLAMA BİÇİMİ (Buğra, 15 Ara): 1. satır emojili başlık (tek cümle) → boş satır → açıklama paragrafı → boş satır → "📷 Foto: …" (fotoğraf varsa) → kaynak ve etiketler.
-- FOTOĞRAF (Buğra, 15 Ara): konunun en vurgulayıcı anının fotoğrafı aranır (PRENSİPLER › EN VURGULAYICI AN); kaynak görselde ve açıklamada yazar.
+- AÇIKLAMA BİÇİMİ (Buğra, 15 Ara): 1. satır emojili başlık (tek cümle) → boş satır → açıklama paragrafı → boş satır → kaynak ve etiketler. Fotoğraf atfı açıklamaya yazılmaz (görselin kaynak satırında var).
+- FOTOĞRAF (Buğra, 15 Ara): konunun en vurgulayıcı anının fotoğrafı aranır (PRENSİPLER › EN VURGULAYICI AN); kaynak yalnız görselin içinde (alt kaynak satırı) yazar; açıklamada tekrarlanmaz.
 - YAYIN (15 Ara): kapanış sayfası eklendiği için Dev Ekran artık carousel: create_carousel_post (image_urls: ekran + son). Eski create_image_post maddesinin yerine geçer.
 - ROTASYON (Buğra, 15 Ara): rakamın ligi/sporu bir önceki Dev Ekran'dan farklı olmalı; Amedspor'a özel içerik yok (PRENSİPLER). Doku: rakam dolgusu spora göre (`doku`: cim.jpg futbol, salon-basketbol.jpg basketbol, salon-voleybol.jpg voleybol; `doku_konum` ile kırpma).
 - TARİHİ VE İKONİK RAKAM (Buğra, 15 Ara): sıradan güncel istatistik yerine akılda kalan, efsaneleşmiş rakamlar öncelikli (ör. McGrady 35 saniyede 13 sayı, Kobe 81, Cavaliers 2016 finalinde 1-3'ten dönüş). Güncel rakam ancak gerçekten tarihi/şaşırtıcıysa seçilir. Tarihli olaylarda yıldönümüne yakın olan tercih edilir.

@@ -12,6 +12,6 @@ Bilgi / tarih / hikâye ("biliyor muydun?"). Maç sonucuna bağlı DEĞİL. TASA
 - Yayın: create_carousel_post. Log: seri "Perde Arkası", tur "post".
 
 - KAPANIŞ SAYFASI (Buğra, 15 Ara 14:00 onayı): carousel'in SON sayfası her zaman `{"type":"son","name":"son","kose":"perde","slogan":"…"}`. Slogan posta göre kısa, net, profesyonel tek satır (varsayılan: "Büyük anların bilinmeyen hikâyeleri."). Başka hiçbir alan değişmez. Örnek: docs/izgara/son-sayfa/son-perde.jpg.
-- AÇIKLAMA BİÇİMİ (Buğra, 15 Ara): 1. satır emojili başlık (tek cümle) → boş satır → açıklama paragrafı → boş satır → "📷 Foto: …" (fotoğraf varsa) → kaynak ve etiketler.
-- FOTOĞRAF (Buğra, 15 Ara): konunun en vurgulayıcı anının fotoğrafı aranır (PRENSİPLER › EN VURGULAYICI AN); kaynak görselde ve açıklamada yazar.
+- AÇIKLAMA BİÇİMİ (Buğra, 15 Ara): 1. satır emojili başlık (tek cümle) → boş satır → açıklama paragrafı → boş satır → kaynak ve etiketler. Fotoğraf atfı açıklamaya yazılmaz (görselin kaynak satırında var).
+- FOTOĞRAF (Buğra, 15 Ara): konunun en vurgulayıcı anının fotoğrafı aranır (PRENSİPLER › EN VURGULAYICI AN); kaynak yalnız görselin içinde (alt kaynak satırı) yazar; açıklamada tekrarlanmaz.
 - SAYFAYI ETKİN KULLAN (Buğra, 15 Ara): Olay künyesi (tarih, yer, organizasyon, aşama, maç, skor) görselde etiketli olarak yer alır; boş alan kalmaz. Üst etiket yalnız organizasyon adı (ör. "UEFA Kupası"), "Arşiv" yazılmaz.
