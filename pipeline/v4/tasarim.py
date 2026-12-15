@@ -117,8 +117,9 @@ def foto_kat(p, ton="lacivert"):
     Köşenin diline göre tonlanır ve yazının okunurluğunu bozmayacak kadar geride kalır."""
     if not p or not p.get("foto"): return ""
     u = uri(R / "brand" / "foto" / p["foto"])
+    bs = f'{p.get("foto_konum", "center")}/{p.get("foto_olcek", "cover")}'   # isteğe bağlı kırpma (ör. "center 0%" / "auto 190%")
     if ton == "beyaz":    # Dev Ekran: açık zeminde soluk gri baskı
-        return (f'<div class=a style="inset:0;background:url({u}) center/cover;filter:grayscale(1) contrast(1.1);opacity:.14;mix-blend-mode:multiply"></div>')
+        return (f'<div class=a style="inset:0;background:url({u}) {bs} no-repeat;filter:grayscale(1) contrast(1.1);opacity:.16;mix-blend-mode:multiply"></div>')
     if ton == "yesil":    # Perde Arkası: sepya, yeşil zemine gömülü
         return (f'<div class=a style="inset:0;background:url({u}) center/cover;filter:grayscale(1) sepia(.55) contrast(1.1) brightness(.7);opacity:.38;mix-blend-mode:luminosity"></div>'
                 f'<div class=a style="inset:0;background:linear-gradient(180deg,rgba(10,58,34,.55) 0,transparent 35%,transparent 60%,rgba(10,58,34,.8) 100%)"></div>')
