@@ -524,9 +524,9 @@ _IK = {
     "takip": '<circle cx="9.5" cy="8" r="3.8"/><path d="M2.5 20.2c.7-3.7 3.6-5.9 7-5.9s6.3 2.2 7 5.9"/><path d="M19 7.5v6M16 10.5h6"/>',
 }
 SON_YAZI = {
-    "begen": ("BEĞEN", "Hoşuna gittiyse beğenini bırak."),
-    "yorum": ("YORUM YAP", "Sen ne düşünüyorsun? Yaz bize."),
-    "takip": ("TAKİP ET", "Sporun gündemini kaçırmamak için"),
+    "begen": ("BEĞEN", ""),
+    "yorum": ("YORUM YAP", ""),
+    "takip": ("TAKİP ET", "Sporun gündemi, her gün."),
 }
 
 
@@ -559,10 +559,10 @@ def son(p, i, n):
 .mk{{right:64px;top:830px;width:230px;height:230px;border-radius:50%;box-shadow:0 0 0 8px rgba(34,198,107,.9),0 0 80px rgba(34,198,107,.35)}}
 """
         body = f"""<div class="a bg"></div><div class="a tn"></div>{hd("BÜLTEN", GREEN, "#fff")}
-<div class="a rw" style="top:200px"><span class=no>01</span>{_ik("kalp", 92, GREEN)}<div><b>{b1}</b><span>{b2}</span></div></div>
-<div class="a rw" style="top:440px"><span class=no>02</span>{_ik("yorum", 92, GREEN)}<div><b>{y1}</b><span>{y2}</span></div></div>
+<div class="a rw" style="top:200px"><span class=no>01</span>{_ik("kalp", 92, GREEN)}<div><b>{b1}</b></div></div>
+<div class="a rw" style="top:440px"><span class=no>02</span>{_ik("yorum", 92, GREEN)}<div><b>{y1}</b></div></div>
 <img class="a mk" src="{LOGO}">
-<div class="a hero"><div class=no><i></i>03</div><div class=tt>{t1}</div><div class=hn>@FORKASARENA</div><div class=ds>{t2} takipte kal.</div></div>
+<div class="a hero"><div class=no><i></i>03</div><div class=tt>{t1}</div><div class=hn>@FORKASARENA</div><div class=ds>{t2}</div></div>
 {_via("#fff")}"""
         return page(body, css, "#081a44", ("1", ".06"))
     if k == "ekran":    # beyaz: üstte lacivert blokta dev TAKİP ET (Dev Ekran'ın dev rakam dili), altta iki sütun
@@ -582,10 +582,10 @@ def son(p, i, n):
 """
         body = f"""<div class="a blk"></div><div class="a blk2"></div>{hd("DEV EKRAN", GREEN, "#fff")}
 <div class="a tt">TAKİP <em>ET</em></div><div class="a ic">{_ik("takip", 110, GREEN, 1.4)}</div>
-<div class="a hn">@FORKASARENA</div><div class="a ds">{t2} bizi takip et.</div>
+<div class="a hn">@FORKASARENA</div><div class="a ds">{t2}</div>
 <img class="a mk" src="{LOGO}">
-<div class="a cl" style="left:64px">{_ik("kalp", 84, GREEN)}<b>{b1}</b><span>{b2}</span></div><div class="a vr"></div>
-<div class="a cl" style="left:600px">{_ik("yorum", 84, GREEN)}<b>{y1}</b><span>{y2}</span></div>
+<div class="a cl" style="left:64px">{_ik("kalp", 84, GREEN)}<b>{b1}</b></div><div class="a vr"></div>
+<div class="a cl" style="left:600px">{_ik("yorum", 84, GREEN)}<b>{y1}</b></div>
 {_via(INK)}"""
         return page(body, css, "#f3f1ea", ("0", ".07"))
     # perde: yeşil arşiv — iki el yazısı not ve döner yazılı mühür (takip)
@@ -610,11 +610,11 @@ def son(p, i, n):
             f'<text font-family="Anton" font-size="34" fill="{CREAM}" textLength="1100" lengthAdjust="spacing"><textPath href="#cr">{yazi}</textPath></text></svg>'
             f'<img class=mk src="{LOGO}"></div>')
     body = f"""<div class="a bg"></div><div class="a tn"></div>{hd("PERDE ARKASI", GREEN, CREAM)}
-<div class="a nt" style="top:200px"><span class=r>i.</span>{_ik("kalp", 88, GREEN)}<div><b>{b1}</b><span>{b2}</span></div></div>
+<div class="a nt" style="top:200px"><span class=r>i.</span>{_ik("kalp", 88, GREEN)}<div><b>{b1}</b></div></div>
 <div class="a hr" style="top:420px"></div>
-<div class="a nt" style="top:460px"><span class=r>ii.</span>{_ik("yorum", 88, GREEN)}<div><b>{y1}</b><span>{y2}</span></div></div>
+<div class="a nt" style="top:460px"><span class=r>ii.</span>{_ik("yorum", 88, GREEN)}<div><b>{y1}</b></div></div>
 <div class="a hr" style="top:680px"></div>
-{seal}<div class="a tt">{t1}</div><div class="a hn">@FORKASARENA</div><div class="a ds">{t2} takipte kal.</div>
+{seal}<div class="a tt">{t1}</div><div class="a hn">@FORKASARENA</div><div class="a ds">{t2}</div>
 {_via(CREAM)}"""
     return page(body, css, "#0a3a22", ("1", ".07"))
 
