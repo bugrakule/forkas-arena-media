@@ -10,3 +10,7 @@ Bilgi / tarih / hikâye ("biliyor muydun?"). Maç sonucuna bağlı DEĞİL. TASA
 - Açıklama: PRENSIPLER 11 (giriş + sayfa başına emojili madde + 💬 soru).
 - Kuyruk: her çalışmada kuyruğu en az 7 konuda tut; kullanılanı "kullanildi": tarih ile işaretle. Aynı konu 90 gün içinde tekrar edilmez (log'a bak).
 - Yayın: create_carousel_post. Log: seri "Perde Arkası", tur "post".
+
+- KAPANIŞ SAYFASI (Buğra, 15 Ara 14:00 onayı): carousel'in SON sayfası her zaman `{"type":"son","name":"son","kose":"perde","slogan":"…"}`. Slogan posta göre kısa, net, profesyonel tek satır (varsayılan: "Büyük anların bilinmeyen hikâyeleri."). Başka hiçbir alan değişmez. Örnek: docs/izgara/son-sayfa/son-perde.jpg.
+- AÇIKLAMA BİÇİMİ (Buğra, 15 Ara): 1. satır emojili başlık (tek cümle) → boş satır → açıklama paragrafı → boş satır → "📷 Foto: …" (fotoğraf varsa) → kaynak ve etiketler.
+- FOTOĞRAF (Buğra, 15 Ara): konunun en vurgulayıcı anının fotoğrafı aranır (PRENSİPLER › EN VURGULAYICI AN); kaynak görselde ve açıklamada yazar.

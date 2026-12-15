@@ -8,3 +8,8 @@ Tek dev rakam + altında tek cümle. TASARIM v4 (Buğra onayı 13 Ara 16:55 — 
 - (Eski alan açıklaması) number (en çok 4 karakter: "17", "%75", "38"), unit (2–3 kelime, iki satıra bölünür: "DAKİKADA 3 GOL"), line (kurallı tek cümle, ≤ ~12 kelime), meta (organizasyon · hafta <br> maç/olay), no (köşenin sıra numarası: log'daki son Dev Ekran no + 1, 3 hane).
 - Açıklama: kısa — 1–2 cümle bağlam + 💬 soru; emoji 1–2; hashtag/kaynak linki yok.
 - Yayın: create_image_post (image_url, caption). Log: seri "Dev Ekran", tur "post", no.
+
+- KAPANIŞ SAYFASI (Buğra, 15 Ara 14:00 onayı): carousel'in SON sayfası her zaman `{"type":"son","name":"son","kose":"ekran","slogan":"…"}`. Slogan posta göre kısa, net, profesyonel tek satır (varsayılan: "Rakamların arkasındaki hikâye."). Başka hiçbir alan değişmez. Örnek: docs/izgara/son-sayfa/son-ekran.jpg.
+- AÇIKLAMA BİÇİMİ (Buğra, 15 Ara): 1. satır emojili başlık (tek cümle) → boş satır → açıklama paragrafı → boş satır → "📷 Foto: …" (fotoğraf varsa) → kaynak ve etiketler.
+- FOTOĞRAF (Buğra, 15 Ara): konunun en vurgulayıcı anının fotoğrafı aranır (PRENSİPLER › EN VURGULAYICI AN); kaynak görselde ve açıklamada yazar.
+- YAYIN (15 Ara): kapanış sayfası eklendiği için Dev Ekran artık carousel: create_carousel_post (image_urls: ekran + son). Eski create_image_post maddesinin yerine geçer.
