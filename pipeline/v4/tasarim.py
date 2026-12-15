@@ -447,6 +447,9 @@ def perde_ic(p=None, i=2, n=2):
 TUR = {"kapak": bulten_kapak, "dun": bulten_dun, "bugun": bulten_bugun, "ekran": dev_ekran, "perde_kapak": perde_kapak, "perde_ic": perde_ic}
 
 
+TUR["son"] = lambda p, i, n: son(p, i, n)
+
+
 def render_spec(spec_path, out):
     """Spec modu: {"pages":[{"type":"kapak|dun|bugun|bolum|ekran|perde_kapak|perde_ic", "name":..., ...}]} → out/NN-name.jpg"""
     import json
@@ -508,6 +511,60 @@ def bolum(p, i, n):
 {ft(foto_src(p), i, n, "#fff")}"""
     return page(body, css, "#081a44")
 
+
+
+# =====================================================================================
+# SON SAYFA — her carousel'in sabit kapanışı (Buğra, 15 Ara): takip et + forkas.app.
+# Format sabit; yalnız yazılar (kicker, baslik, alt, app_satir) ve köşe rengi değişir.
+# =====================================================================================
+SON_TEMA = {   # zemin, doku, metin, vurgu, köşe adı
+    "bulten": ("#081a44", "stad2", "#fff", GREEN, "BÜLTEN", "rgba(6,14,40,.78)"),
+    "ekran":  ("#f3f1ea", None, INK, NAVY, "DEV EKRAN", "rgba(255,255,255,0)"),
+    "perde":  ("#0a3a22", "arsiv", CREAM, GREEN, "PERDE ARKASI", "rgba(3,24,14,.55)"),
+}
+SAAT = [("perde", "PERDE ARKASI", "10:00"), ("ekran", "DEV EKRAN", "14:00"), ("bulten", "BÜLTEN", "19:00")]
+
+
+def son(p, i, n):
+    k = p.get("kose", "bulten"); zem, dok, tx, ac, ad, ort = SON_TEMA[k]
+    acik = k == "ekran"
+    kart_bg = INK if acik else "#fff"; kart_tx = "#fff" if acik else INK; alt_tx = "rgba(255,255,255,.7)" if acik else "#5b6475"
+    hucre = "".join(
+        f'<div class="sc{" on" if kk == k else ""}"><small>{s_}</small><b>{ad_}</b></div>' for kk, ad_, s_ in SAAT)
+    css = f"""
+.bg{{inset:0;{f"background:url({T[dok]}) center/cover" if dok else f"background:{zem}"}}}.tn{{inset:0;background:{ort}}}
+{".bk{left:0;top:0;width:1080px;height:520px;background:" + NAVY + ";clip-path:polygon(0 0,100% 0,100% 86%,0 100%)}" if acik else ""}
+.kick{{left:64px;top:170px;display:flex;align-items:center;gap:14px;color:{GREEN if acik else ac};font-weight:800;font-size:22px;letter-spacing:.22em}}
+.kick b{{width:44px;height:4px;background:{GREEN if acik else ac}}}
+.ttl{{left:64px;right:64px;top:222px;font-size:100px;line-height:.98;color:{"#fff" if acik else tx}}}
+.alt{{left:64px;right:64px;top:350px;font-size:32px;font-weight:600;line-height:1.3;color:{"rgba(255,255,255,.85)" if acik else tx};opacity:.9}}
+.card{{left:64px;right:64px;top:500px;background:{kart_bg};color:{kart_tx};padding:34px 40px;display:flex;align-items:center;gap:30px;
+ box-shadow:0 30px 60px rgba(0,0,0,.35)}}
+.card img{{width:132px;height:132px;border-radius:50%;flex:none;box-shadow:0 0 0 5px {kart_bg},0 0 0 9px #E1306C}}
+.card .nm{{font-size:46px;font-weight:800;line-height:1.05}}.card .nm small{{display:block;font-size:23px;font-weight:600;color:{alt_tx};margin-top:8px}}
+.card .btn{{margin-left:auto;background:{GREEN};color:{INK};font-weight:800;font-size:30px;letter-spacing:.08em;padding:22px 30px;flex:none}}
+.sch{{left:64px;right:64px;top:756px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}}
+.sc{{padding:18px 22px;border-top:5px solid {"rgba(10,20,48,.25)" if acik else "rgba(255,255,255,.3)"};color:{tx}}}
+.sc.on{{border-top-color:{GREEN};background:{"rgba(23,59,130,.08)" if acik else "rgba(255,255,255,.08)"}}}
+.sc small{{display:block;font-family:'IBM Plex Mono';font-size:22px;font-weight:600;opacity:.75}}.sc b{{display:block;font-family:Anton;font-size:44px;line-height:1.1;white-space:nowrap}}
+.app{{left:64px;right:64px;top:930px;display:flex;align-items:center;gap:26px;padding:24px 30px;background:{"#fff" if acik else "rgba(0,0,0,.28)"};
+ border-left:10px solid {GREEN};color:{tx}}}
+.app .u{{font-family:Anton;font-size:56px;line-height:1;white-space:nowrap}}
+.app .d{{font-size:24px;font-weight:600;line-height:1.3;opacity:.85}}.app .d b{{font-weight:800}}
+.act{{left:64px;right:64px;top:1110px;display:flex;gap:40px;color:{tx};font-weight:800;font-size:22px;letter-spacing:.2em}}
+.act span{{opacity:.8}}
+"""
+    body = f"""<div class="a bg"></div><div class="a tn"></div>{'<div class="a bk"></div>' if acik else ""}
+{hd(ad, GREEN, "#fff" if acik else tx, "", "", "")}
+<div class="a kick nw"><b></b>{TR(p.get("kicker", "BUGÜNLÜK BU KADAR"))}</div>
+<div class="a ttl A nw one">{TR(p.get("baslik", "TAKİPTE KAL"))}</div>
+<div class="a alt">{p.get("alt", "")}</div>
+<div class="a card"><img src="{LOGO}"><div class=nm>forkasarena<small>Forkas Arena · Spor medyası</small></div><div class=btn>TAKİP ET</div></div>
+<div class="a sch">{hucre}</div>
+<div class="a app"><div class=u>FORKAS.APP</div><div class=d>{p.get("app_satir", "Forkas Arena bir <b>forkas.app</b> kuruluşudur.<br>Uygulamayı keşfet → <b>@forkasapp</b>")}</div></div>
+<div class="a act nw"><span>♡ BEĞEN</span><span>↗ PAYLAŞ</span><span>⌑ KAYDET</span><span>🔔 BİLDİRİMLERİ AÇ</span></div>
+<div class=ft style="color:{tx}"><span style="opacity:.72">Forkas Arena · bir forkas.app kuruluşu</span><span style="font-weight:800;letter-spacing:.2em;opacity:.8">@FORKASARENA</span></div>"""
+    return page(body, css, zem, ("0", ".06") if acik else ("1", ".06"))
 
 PAGES = [("01-bulten-kapak", bulten_kapak), ("02-bulten-dun-gece", bulten_dun), ("03-bulten-bugun", bulten_bugun),
          ("04-dev-ekran", dev_ekran), ("05-perde-kapak", perde_kapak), ("06-perde-ic", perde_ic)]
