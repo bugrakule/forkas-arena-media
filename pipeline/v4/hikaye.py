@@ -29,9 +29,21 @@ def esc(t):
     return str(t).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+# INSTAGRAM GÜVENLİ ALAN (Buğra, 15 Ara — Tasarım Sistemi 2.0): önemli her öğe üstten ≥250, alttan ≥300, yanlardan ≥60 px içeride.
+# Şablonlar 1080×1920 tuvalde 96–1836 bandına çizilir; FRONT işaretinden sonraki ön katman bu bandı
+# 250–1620 aralığına ölçekleyerek taşır (k = 1370/1740). Arka plan katmanları (FRONT öncesi) tam ekran kalır.
+SAFE_TOP, SAFE_BOT, SAFE_SIDE = 250, 300, 60
+K = (H - SAFE_TOP - SAFE_BOT) / (1836 - 96)
+SAFE_CSS = (f".safe{{position:absolute;left:0;top:0;width:{W}px;height:{H}px;transform-origin:0 0;"
+            f"transform:translate({W * (1 - K) / 2:.1f}px,{SAFE_TOP - 96 * K:.1f}px) scale({K:.4f});z-index:30}}"
+            ".safe .ft{font-size:22px}")
+FRONT = "<!--FRONT-->"
+
+
 def page(body, css, bg, grain=("1", ".06")):
-    return (f"<!doctype html><html lang=tr><head><meta charset=utf-8><style>{CSS0}{css}</style></head>"
-            f"<body style=\"background:{bg}\">{body}{GRAIN.format(c=grain[0], o=grain[1])}</body></html>")
+    back, front = body.split(FRONT, 1) if FRONT in body else ("", body)
+    return (f"<!doctype html><html lang=tr><head><meta charset=utf-8><style>{CSS0}{css}{SAFE_CSS}</style></head>"
+            f"<body style=\"background:{bg}\">{back}<div class=safe>{front}</div>{GRAIN.format(c=grain[0], o=grain[1])}</body></html>")
 
 
 def foto(s):
@@ -79,7 +91,7 @@ def sonuc(s):
 .chip b{{font-family:'IBM Plex Mono';font-size:28px;color:{INK};background:{GREEN};padding:3px 10px;border-radius:3px}}
 .nt{{left:64px;right:64px;top:1640px;color:#fff;font-size:40px;font-weight:700;line-height:1.25}}
 """
-    body = f"""<div class="a bg"></div>{foto(s)}<div class="a sh"></div>{head(s)}{kick(s)}
+    body = f"""<div class="a bg"></div>{foto(s)}<div class="a sh"></div>{FRONT}{head(s)}{kick(s)}
 <div class="a ttl one" style="left:64px">{esc(s['title'])}</div>
 <div class="a score nw">{hs}<em>–</em>{as_}</div>
 <div class="a tms"><div class=tm>{crest(h, 190, '#fff')}<span>{esc(h.upper())}</span></div><div class=tm>{crest(a, 190, '#fff')}<span>{esc(a.upper())}</span></div></div>
@@ -113,7 +125,7 @@ def flas(s):
 .ex{{left:64px;right:64px;top:1640px;background:#fff;color:{INK};padding:22px 26px;font-size:30px;font-weight:800;clip-path:polygon(0 0,100% 0,98.5% 100%,0 100%)}}
 .ex small{{display:block;font-size:17px;letter-spacing:.2em;color:{NAVY};margin-bottom:6px}}
 """
-    body = f"""<div class="a bg"></div>{foto(s)}<div class="a ghost nw">{esc(s.get('ghost', ''))}</div>{head(s)}
+    body = f"""<div class="a bg"></div>{foto(s)}<div class="a ghost nw">{esc(s.get('ghost', ''))}</div>{FRONT}{head(s)}
 <div class="a flash nw"><b>{esc(s.get('flash', 'SON DAKİKA'))}</b><span>{esc(s.get('kicker', ''))}</span></div>
 <div class="a ttl one">{esc(s['title'])}</div>
 <div class="a num nw">{esc(s['number'])}</div>
@@ -125,6 +137,62 @@ def flas(s):
 
 
 # ---------------------------------------------------------------- macOnu
+def _dk(m):
+    """"90+3" → 93 (eksen konumu için)."""
+    a, _, b = str(m).partition("+"); return int(a) + (int(b) if b else 0)
+
+
+def akis(s):
+    """MAÇ AKIŞI (Buğra, 15 Ara): goller tek bir zaman çizgisinde, kronolojik; aynı takımın art arda golleri tek satırda.
+    s["events"] = [[dakika, "h"|"a", oyuncu], ...]  (dakika "90+3" olabilir). Üstte 0–90+ şerit, altta bağlı olay satırları."""
+    ev = sorted(s["events"], key=lambda e: _dk(e[0]))
+    h, a = s["home"], s["away"]
+    end = max(95, max(_dk(e[0]) for e in ev) + 2)
+    X = lambda m: 100 * _dk(m) / end
+    first, last = _dk(ev[0][0]), _dk(ev[-1][0])
+    hot = (f'<div class=hot style="left:{X(first)}%;width:{max(X(last) - X(first), 1.5)}%"></div>'
+           f'<div class=hotl style="left:{X(first)}%">{last - first + 1 if last > first else 1} DK · {len(ev)} GOL</div>') if len(ev) > 1 else ""
+    ticks = "".join(f'<i class=tk style="left:{100 * m / end}%"><em>{m}\'</em></i>' for m in (0, 15, 30, 45, 60, 75, 90))
+    dots = "".join(f'<b class="gd {e[1]}" style="left:{X(e[0])}%"></b>' for e in ev)
+    grp = []
+    for e in ev:
+        if grp and grp[-1][0] == e[1]: grp[-1][1].append(e)
+        else: grp.append((e[1], [e]))
+    rows = ""
+    for side, es in grp:
+        team = h if side == "h" else a
+        names = []
+        for e in es:
+            if names and names[-1][0] == e[2]: names[-1][1].append(e[0])
+            else: names.append((e[2], [e[0]]))
+        txt = " · ".join(f'{esc(n)} <span class=mn>{", ".join(esc(str(m)) + "\'" for m in ms)}</span>' for n, ms in names)
+        rows += (f'<div class="gol {side}"><b class=nd></b><span class=tc>{crest(team, 52)}</span>'
+                 f'<span class=tn>{esc(team.upper())}</span><span class=pl>{txt}</span></div>')
+    return f'<div class="a akis"><div class=lb>{esc(s.get("akis_label", "MAÇIN AKIŞI · GOLLER"))}</div><div class=ax>{ticks}{hot}{dots}</div><div class=evs>{rows}</div></div>'
+
+
+AKIS_CSS = f"""
+.akis{{left:64px;right:64px;top:1300px;padding:30px 34px 30px;background:linear-gradient(180deg,rgba(6,14,40,.9),rgba(6,14,40,.78));border-top:6px solid {GREEN};
+ box-shadow:0 30px 60px rgba(0,0,0,.45)}}
+.akis .lb{{font-weight:800;font-size:19px;letter-spacing:.24em;color:{GREEN}}}
+.ax{{position:relative;height:6px;margin:58px 6px 54px;background:rgba(255,255,255,.18);border-radius:3px}}
+.ax .tk{{position:absolute;top:-8px;width:2px;height:22px;background:rgba(255,255,255,.35)}}
+.ax .tk em{{position:absolute;top:28px;left:-14px;width:30px;text-align:center;font-style:normal;font-family:'IBM Plex Mono';font-size:17px;color:rgba(255,255,255,.55)}}
+.ax .hot{{position:absolute;top:-4px;height:14px;background:linear-gradient(90deg,{GREEN},#7dffb4);border-radius:7px;opacity:.9}}
+.ax .hotl{{position:absolute;top:-44px;font-family:'IBM Plex Mono';font-weight:600;font-size:18px;color:{GREEN};white-space:nowrap;transform:translateX(-35%)}}
+.ax .gd{{position:absolute;top:-9px;width:24px;height:24px;margin-left:-12px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 3px rgba(6,14,40,.9)}}
+.ax .gd.h{{background:#fff}}.ax .gd.a{{background:{GREEN}}}
+.evs{{position:relative;display:flex;flex-direction:column;gap:24px;padding-left:30px}}
+.evs:before{{content:'';position:absolute;left:8px;top:22px;bottom:22px;width:3px;background:linear-gradient({GREEN},rgba(34,197,94,.25))}}
+.gol{{position:relative;display:grid;grid-template-columns:60px 250px 1fr;align-items:center;gap:14px;min-height:62px}}
+.gol .nd{{position:absolute;left:-30px;width:20px;height:20px;border-radius:50%;border:3px solid {GREEN};background:#0b1530}}
+.gol.h .nd{{background:#fff}}.gol.a .nd{{background:{GREEN}}}
+.gol .tn{{font-weight:800;font-size:22px;letter-spacing:.14em;color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.gol .pl{{color:#fff;font-size:36px;font-weight:800;white-space:nowrap}}
+.gol .mn{{font-family:'IBM Plex Mono';font-weight:600;font-size:30px;color:{GREEN};margin-left:6px}}
+"""
+
+
 def macOnu(s):
     h, a = s["home"], s["away"]
     info = "".join(f'<div><small>{esc(k)}</small><b>{esc(v)}</b></div>' for k, v in s.get("info", []))
@@ -149,13 +217,18 @@ def macOnu(s):
 .pts{{left:64px;right:64px;top:1630px;display:flex;flex-direction:column;gap:12px}}
 .pts .p{{background:#fff;color:{INK};font-size:30px;font-weight:800;padding:16px 22px;clip-path:polygon(0 0,100% 0,98.5% 100%,0 100%)}}
 """
+    if s.get("events"):   # maç sonucu: bilgi kutuları yerine kronolojik akış; skor bloğu biraz yukarı
+        css += AKIS_CSS + ".vs{top:470px!important;gap:44px!important}.inf{display:none}"
+        info = ""
+    nt = f'<div class="a nt2">{esc(s["note"])}</div>' if s.get("note") else ""
+    css += f".nt2{{left:64px;right:64px;top:1748px;color:rgba(255,255,255,.85);font-size:26px;font-weight:700;letter-spacing:.04em}}"
     body = f"""<div class="a bg"></div>{foto(s)}<div class="a L"></div><div class="a Rr"></div><div class="a C"></div>
 <img class="a gh" src="{CR(h)}" style="left:-260px;top:520px;width:720px"><img class="a gh" src="{CR(a)}" style="right:-260px;top:880px;width:720px">
-{head(s)}{kick(s)}<div class="a ttl one">{esc(s['title'])}</div>
+{FRONT}{head(s)}{kick(s)}<div class="a ttl one">{esc(s['title'])}</div>
 <div class="a vs"><div class=tm>{crest(h, 200, '#fff')}<span>{esc(h.upper())}</span></div>
  <span class=t>{esc(s.get('time', ''))}</span>
  <div class=tm><span>{esc(a.upper())}</span>{crest(a, 200, '#fff')}</div></div>
-<div class="a inf">{info}</div><div class="a pts">{pts}</div>{foot(s)}"""
+<div class="a inf">{info}</div><div class="a pts">{pts}</div>{akis(s) if s.get("events") else ""}{nt}{foot(s)}"""
     return page(body, css, "#081a44")
 
 
@@ -184,7 +257,7 @@ def liste(s):
 """
     if len(s["matches"]) <= 2:   # az maç: şeritler büyür, sayfa boş kalmaz
         css += ".rows .row{max-height:520px}.row .sd{font-size:46px;flex-direction:column;justify-content:center;gap:22px}.row .sd.r{flex-direction:column-reverse}.row .sd img{width:150px!important;height:150px!important}.row .sc{font-size:120px}.row .gl{font-size:28px;padding-bottom:24px}"
-    body = f"""<div class="a bg"></div>{foto(s)}{head(s)}{kick(s)}<div class="a ttl one">{esc(s['title'])}</div><div class="a rows">{rows}</div>{foot(s)}"""
+    body = f"""<div class="a bg"></div>{foto(s)}{FRONT}{head(s)}{kick(s)}<div class="a ttl one">{esc(s['title'])}</div><div class="a rows">{rows}</div>{foot(s)}"""
     return page(body, css, "#081a44")
 
 
@@ -207,7 +280,7 @@ def arsiv(s):
 """
     st = s.get("stamp", ["", "", ""])
     body = f"""<div class="a bg"></div>{foto(s)}<img class="a clip" src="{T['kupur']}"><div class="a tape" style="left:720px;top:236px;transform:rotate(-6deg)"></div>
-<div class="a net"></div><div class=a style="inset:0;background:radial-gradient(ellipse at 30% 40%,transparent 30%,rgba(3,24,14,.55) 100%)"></div>
+<div class="a net"></div><div class=a style="inset:0;background:radial-gradient(ellipse at 30% 40%,transparent 30%,rgba(3,24,14,.55) 100%)"></div>{FRONT}
 {head(s, CREAM, CREAM, CREAM, '#0d3a24')}{kick(s, CREAM)}
 <div class="a ttl one">{esc(s['title'])}</div><div class="a yr nw">{esc(s['year'])}</div>
 <div class="a line">{esc(s['line'])}</div>
@@ -221,7 +294,7 @@ def arsiv(s):
 def puan(s):
     """table: [{"t":takım,"o":oynanan,"g","b","m","av","p"}] sıralı; isteğe bağlı "zone": {"ust":[1,2], "alt":[16,17,18]}"""
     rows = s["table"]; n = len(rows)
-    z = s.get("zone", {}); ust = set(z.get("ust", [1])); alt = set(z.get("alt", []))
+    z = s.get("zone", {}); ust = set(z.get("ust", [])); alt = set(z.get("alt", []))
     rh = min(74, (1920 - 470 - 230) // max(n, 1) - 4)
     fs = 30 if n > 14 else 36
     hdr = ('<div class="r h"><span class=n>#</span><span class=tt>TAKIM</span><span>O</span><span>G</span><span>B</span>'
@@ -229,7 +302,7 @@ def puan(s):
     body_rows = ""
     for i, r in enumerate(rows, 1):
         cls = " u" if i in ust else (" d" if i in alt else "")
-        hl = " hl" if r.get("vurgu") else ""
+        hl = ""   # tarafsız tablo: tek takım vurgusu yok (Buğra, 15 Ara)
         body_rows += (f'<div class="r{cls}{hl}"><span class=n>{i}</span><span class=tt>{crest(r["t"], rh - 22)}<em>{esc(r["t"])}</em></span>'
                       f'<span>{esc(r.get("o",""))}</span><span>{esc(r.get("g",""))}</span><span>{esc(r.get("b",""))}</span>'
                       f'<span>{esc(r.get("m",""))}</span><span>{esc(r.get("av",""))}</span><span class=pp>{esc(r["p"])}</span></div>')
@@ -247,17 +320,21 @@ def puan(s):
 .r.h{{height:46px;background:none;font-size:18px;font-weight:800;letter-spacing:.18em;color:{GREEN}}}
 .r.h .pp,.r.h .n{{background:none;font-family:inherit;font-size:18px;color:{GREEN}}}
 .r.u{{border-left-color:{GREEN}}}.r.d{{border-left-color:#E5484D}}
-.r.hl{{background:linear-gradient(90deg,rgba(34,197,94,.30),rgba(18,44,104,.85))}}
+.lg{{left:40px;right:40px;display:flex;gap:34px;font-size:20px;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.75)}}
+.lg i{{display:inline-block;width:8px;height:22px;margin-right:12px;vertical-align:-4px}}
 """
+    zl = s.get("zone_legend", {})   # {"ust": "Şampiyonlar Ligi", "alt": "Küme düşme"} — bölge renginin anlamı
+    lg = (f'<div class="a lg" style="top:{410 + 50 + n * (rh + 4) + 26}px">' + "".join(
+        f'<span><i style="background:{c}"></i>{esc(zl[k])}</span>' for k, c in (("ust", GREEN), ("alt", "#E5484D")) if zl.get(k)) + "</div>") if zl else ""
     if not any(r.get("g") for r in rows):   # yalnız puan: doğrulanmayan sütun gösterilmez
         css += ".r{grid-template-columns:72px 1fr 120px!important}"
         hdr = '<div class="r h"><span class=n>#</span><span class=tt>TAKIM</span><span class=pp>PUAN</span></div>'
         body_rows = "".join(
-            f'<div class="r{" u" if i in ust else (" d" if i in alt else "")}{" hl" if r.get("vurgu") else ""}"><span class=n>{i}</span>'
+            f'<div class="r{" u" if i in ust else (" d" if i in alt else "")}"><span class=n>{i}</span>'
             f'<span class=tt>{crest(r["t"], rh - 22)}<em>{esc(r["t"])}</em></span><span class=pp>{esc(r["p"])}</span></div>'
             for i, r in enumerate(rows, 1))
-    body = f"""<div class="a bg"></div>{head(s)}{kick(s)}<div class="a ttl one">{esc(s['title'])}</div>
-<div class="a tb">{hdr}{body_rows}</div>{foot(s)}"""
+    body = f"""<div class="a bg"></div>{FRONT}{head(s)}{kick(s)}<div class="a ttl one">{esc(s['title'])}</div>
+<div class="a tb">{hdr}{body_rows}</div>{lg}{foot(s)}"""
     return page(body, css, "#081a44")
 
 
