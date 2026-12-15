@@ -305,6 +305,17 @@ def ekran_foto_blok(p):
             f'<div class=a style="left:0;top:0;width:1080px;height:640px;background:linear-gradient(90deg,{NAVY} 0,{NAVY} 38%,rgba(23,59,130,.55) 62%,rgba(23,59,130,.25) 100%);mix-blend-mode:multiply;{kp}"></div>'
             f'<div class=a style="left:0;top:0;width:1080px;height:640px;background:linear-gradient(90deg,rgba(11,31,77,.9) 0,rgba(11,31,77,.55) 45%,transparent 75%);{kp}"></div>')
 
+
+def kunye(k):
+    """Dev Ekran künyesi (Buğra, 15 Ara): olayın ne/nerede/ne zaman bilgisi etiketli sütunlarla. k: [[etiket, değer], …] (2–4)."""
+    if not k: return ""
+    hs = "".join(f'<div style="padding:14px 20px;border-left:4px solid {GREEN};background:rgba(23,59,130,.06)">'
+                 f'<small style="display:block;font-weight:800;font-size:17px;letter-spacing:.22em;color:{GREEN}">{TR(a)}</small>'
+                 f'<b style="display:block;margin-top:8px;font-weight:800;font-size:25px;line-height:1.2;color:{INK};white-space:nowrap">{b}</b></div>' for a, b in k)
+    c = min(len(k), 3)
+    return (f'<div class=a style="left:64px;right:64px;top:1004px;display:grid;grid-template-columns:repeat({c},1fr);gap:12px">{hs}</div>'
+            '<style>.folio{top:186px!important;color:#fff!important;opacity:.85}</style>')
+
 def dev_ekran(p=None, i=1, n=1):
     p = p or {"no": "001", "date": "13.12.2026", "tag": "Süper Lig", "comps": ["super-lig"], "number": "17", "unit": ["DAKİKADA", "3 GOL"],
               "range": "17' → 34'<br>EYÜPSPOR 0-4 GALATASARAY", "line": "Galatasaray'ın ilk üç golü 17. ile 34. dakika arasında geldi.",
@@ -359,7 +370,7 @@ def dev_ekran(p=None, i=1, n=1):
 <div class="a mins M nw" style="{'left:700px' if len(p['number']) <= 2 else 'left:640px;top:612px'}">{p.get('range','')}</div>
 <div class="a line">{p['line']}</div>
 <div class="a meta">{p.get('meta','')}<div style="display:flex;gap:10px;margin-top:12px">{"".join(crest(t, 46) for t in p.get("crests", []))}</div></div>
-<div class="a folio nw">NO. {p.get('no','001')} · {p.get('date','')}</div>
+<div class="a folio nw">NO. {p.get('no','001')} · {p.get('date','')}</div>{kunye(p.get("kunye"))}
 {f"""<div class="a tlcap nw">{tl.get('label','')}</div><div class="a tl"><div class="a tlbar"></div>{hot}{ticks}{marks}
   <div class="a M nw" style="left:{X(hot_a)}px;width:{X(hot_b) - X(hot_a)}px;top:-26px;text-align:center;font-size:16px;font-weight:700;color:{GREEN}">{tl.get('hot_label','')}</div></div>""" if goals else ""}
 <div class="a reg" style="left:20px;top:760px"></div><div class="a reg" style="right:20px;top:760px"></div>
