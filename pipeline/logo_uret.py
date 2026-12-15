@@ -67,8 +67,8 @@ def kilit(ust, alt, ad):
 
 ARIA = 'role="img" aria-label="Yeşil zeminde Forkas lacivert top; beyaz çatal dikiş ve yeşil başlangıç noktası (v2)"'
 (B / "logo-yuvarlak.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" {ARIA}>{ic("y")}</svg>\n')
-(B / "logo.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" {ARIA}>'
-    f'<rect width="1080" height="1080" fill="{GREEN}"/>{ic("k", bg=False)}</svg>\n')
+# Köşeli versiyon yok (Buğra, 15 Ara): logo her zaman yuvarlak, yeşil şerit topu sarar. logo.svg = logo-yuvarlak.svg.
+(B / "logo.svg").write_text((B / "logo-yuvarlak.svg").read_text())
 kilit(NAVY, GREEN, "acik")
 kilit(WHITE, WHITE, "koyu")
 print("ok")

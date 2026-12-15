@@ -55,4 +55,4 @@ GÜNCEL SON HÂL (Buğra, 13 Ara 01:10): docs/onayli-tasarimlar/ — Bülten mav
 ## LOGO v2 (Buğra, 15 Ara 2026)
 - A (rafine sembol) + B (yatay kilit) onaylandı. Sembol: brand/logo-yuvarlak.svg / logo.svg; kilit: brand/logo-kilit-acik.svg (açık zemin: lacivert-yeşil) ve brand/logo-kilit-koyu.svg (koyu zemin: beyaz yazı).
 - Kilitte FORKAS ve ARENA eşit genişlikte, sol-sağ hizalı. Üretim: pipeline/logo_uret.py. Eski logo brand/arsiv/.
-
+- KÖŞELİ LOGO YOK (Buğra, 15 Ara): logo her zaman yuvarlak; yeşil şerit topu her zaman sarar. Kare zeminli versiyon kullanılmaz (logo.svg de yuvarlak).
