@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1600px;background:#0A1430;font-family:Inter;color:#fff}
+.w{padding:56px}
+h1{font-family:Anton;font-size:64px;margin:0;letter-spacing:1px}
+.s{font:600 22px Inter;color:#9fb0d6;margin:6px 0 36px}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.c{border-radius:18px;padding:26px;height:330px;position:relative;display:flex;align-items:center;justify-content:center}
+.l{font:700 15px 'IBM Plex Mono';letter-spacing:2px;margin-top:14px;color:#cfd8ee}
+.d{font:500 15px Inter;color:#8796b8;margin-top:6px;line-height:1.4}
+.wm{font-family:Anton;font-size:58px;line-height:.92;letter-spacing:1px}
+</style></head><body><div class="w">
+<h1>FORKAS ARENA · LOGO REVİZYON ÖNERİLERİ</h1>
+<div class="s">Taslak — resmi logo dosyaları değiştirilmedi. Sembol (top + çatal dikiş) korunuyor, uygulama sistemi yenileniyor.</div>
+<div class="g" id="g"></div></div>
+<script>
+function mark(o){o=Object.assign({bg:null,ball:'#173B82',st:'#fff',dot:'#22C66B',dotSt:'#fff',w:34,size:200,ring:false,mono:false},o);
+const s=o.size;let bg='';const id='k'+Math.random().toString(36).slice(2);
+if(o.bg) bg=`<circle cx="540" cy="540" r="540" fill="${o.bg}"/>`;
+const sc=o.bg?1.4:1.6;
+return `<svg width="${s}" height="${s}" viewBox="0 0 1080 1080">${bg}
+<g transform="translate(540 540) scale(${sc}) translate(-540 -540)">
+<defs><clipPath id="${id}"><circle cx="540" cy="540" r="${o.mono?330-o.w:330}"/></clipPath></defs>
+${o.mono?`<circle cx="540" cy="540" r="${330-o.w/2}" fill="none" stroke="${o.st}" stroke-width="${o.w}"/>`:`<circle cx="540" cy="540" r="330" fill="${o.ball}"/>`}
+<g clip-path="url(#${id})"><g transform="rotate(-20 540 540)" stroke="${o.st}" stroke-width="${o.w}" stroke-linecap="round" fill="none">
+<path d="M300 540 Q420 548 530 540"/><path d="M530 540 Q640 528 ${o.mono?812:840} 300"/><path d="M530 540 Q640 552 ${o.mono?812:840} 780"/></g></g>
+<g transform="rotate(-20 540 540)"><circle cx="300" cy="540" r="52" fill="${o.dot}" stroke="${o.dotSt}" stroke-width="${o.mono?0:12}"/></g>
+</g></svg>`}
+const old=`<img src="../../../brand/logo-yuvarlak.svg" width="200">`;
+const cards=[
+['#12224a',old,'MEVCUT','#2ECC71 / #1E3A8A, kalın dikiş. Paletimizle birebir değil.'],
+['#12224a',mark({bg:'#22C66B'}),'A · RAFİNE SEMBOL','Renkler DS 2.0 (#173B82 / #22C66B), dikiş inceltildi, uçlar topun içinde kalıyor.'],
+['#F4EBD6',`<div style="display:flex;align-items:center;gap:22px">${mark({size:150,bg:null})}<div class="wm" style="color:#0A1430">FORKAS<br><span style="color:#22C66B">ARENA</span></div></div>`,'B · YATAY KİLİT','Sembol + Anton kelime logosu. Kapak, profil banner, video sonu.'],
+['#173B82',`<div style="text-align:center">${mark({size:150,bg:'#22C66B'})}<div class="wm" style="font-size:46px;margin-top:10px">FORKAS ARENA</div><div style="font:700 14px 'IBM Plex Mono';letter-spacing:4px;color:#22C66B;margin-top:6px">SPORUN GÜNDEMİ</div></div>`,'C · DİKEY KİLİT','Kapanış sayfası ve hikâye çıkartması için ortalı versiyon.'],
+['#0B1F4D',mark({bg:'#173B82',ball:'#0B1F4D',dot:'#22C66B'}),'D1 · BÜLTEN (LACİVERT)','Köşe varyantı: koyu zeminde ton-ton.'],
+['#ffffff',mark({bg:'#0A1430',ball:'#173B82'}),'D2 · DEV EKRAN (BEYAZ)','Beyaz sayfada koyu rozet.'],
+['#22C66B',mark({bg:'#F4EBD6',ball:'#173B82',dot:'#22C66B',dotSt:'#F4EBD6'}),'D3 · PERDE ARKASI (YEŞİL)','Krem rozet, yeşil zeminde sticker gibi.'],
+['#12224a',`<div style="display:flex;gap:30px;align-items:center">${mark({size:130,mono:true,st:'#fff',dot:'#22C66B',w:40})}${mark({size:70,mono:true,st:'#fff',dot:'#fff',w:52})}${mark({size:36,mono:true,st:'#22C66B',dot:'#22C66B',w:64})}</div>`,'E · TEK RENK / KÜÇÜK','Çizgi versiyon: filigran, foto üstü, favicon. Küçüldükçe dikiş kalınlaşır.'],
+];
+document.getElementById('g').innerHTML=cards.map(([bg,h,l,d])=>`<div><div class="c" style="background:${bg}">${h}</div><div class="l">${l}</div><div class="d">${d}</div></div>`).join('');
+</script></body></html>
