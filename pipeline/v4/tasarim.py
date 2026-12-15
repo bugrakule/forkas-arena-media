@@ -536,41 +536,42 @@ def _ik(ad, w, col, sw=1.6):
             f'stroke-linecap:round;stroke-linejoin:round">{_IK[ad]}</svg>')
 
 
-def _rozet(tx, br, bg):
-    """Beş eylem tek satırda, eşit sütunlarda (simetrik): daire içinde ikon, altında etiket."""
-    r = "".join(f'<div class=rz><i>{_ik(ik, 62, GREEN, 1.6)}</i><b>{ad}</b></div>' for ik, ad in EYLEM)
+def _rozet(tx, br, bg, ray="rgba(255,255,255,.18)"):
+    """Beş eylem tek satırda, eşit sütunlarda (simetrik): daire içinde ikon, altında etiket; daireler ince bir rayla bağlı."""
+    r = '<div class=ray></div>' + "".join(f'<div class=rz><i>{_ik(ik, 62, GREEN, 1.6)}</i><b>{ad}</b></div>' for ik, ad in EYLEM)
     css = (f".rzs{{left:64px;right:64px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}}"
-           f".rz{{display:flex;flex-direction:column;align-items:center;gap:20px;color:{tx}}}"
-           f".rz i{{width:148px;height:148px;border-radius:50%;border:2px solid {br};background:{bg};display:flex;align-items:center;justify-content:center}}"
-           f".rz b{{font-weight:800;font-size:19px;letter-spacing:.06em;text-align:center;line-height:1.25;white-space:nowrap}}")
+           f".ray{{position:absolute;left:9%;right:9%;top:78px;height:2px;background:linear-gradient(90deg,transparent,{ray} 12%,{ray} 88%,transparent)}}"
+           f".rz{{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;color:{tx}}}"
+           f".rz i{{width:156px;height:156px;border-radius:50%;border:2px solid {br};background:{bg};display:flex;align-items:center;justify-content:center}}"
+           f".rz b{{font-weight:800;font-size:20px;letter-spacing:.06em;text-align:center;white-space:nowrap}}")
     return r, css
 
 
-def _via(col):
-    return (f'<div class=ft style="color:{col}"><span style="font-weight:800;letter-spacing:.2em;opacity:.8">@FORKASARENA</span>'
+def _via(col, kose=""):
+    return (f'<div class=ft style="color:{col}"><span style="font-weight:800;letter-spacing:.2em;opacity:.8">FORKAS ARENA · {kose}</span>'
             f'<span style="font-weight:700;opacity:.85">via @forkasapp</span></div>')
 
 
 def son(p, i, n):
     k = p.get("kose", "bulten"); sl = p.get("slogan") or SON_SLOGAN[k]
     if k == "bulten":
-        rz, rcss = _rozet("#fff", "rgba(255,255,255,.28)", "rgba(6,14,40,.45)")
+        rz, rcss = _rozet("#fff", "rgba(255,255,255,.3)", "#0b1838")
         css = rcss + f"""
 .bg{{inset:0;background:url({T['stad2']}) center/cover}}.tn{{inset:0;background:linear-gradient(180deg,rgba(6,14,40,.72),rgba(6,14,40,.9) 55%,rgba(4,10,30,.97))}}
 .ln{{left:64px;top:206px;width:80px;height:6px;background:{GREEN}}}
-.tt{{left:56px;top:270px;font-family:Anton;font-size:240px;line-height:.86;color:#fff;white-space:nowrap}}
-.hn{{left:64px;top:510px;font-family:Anton;font-size:96px;line-height:1;color:{GREEN};white-space:nowrap}}
-.ds{{left:64px;top:630px;font-size:36px;font-weight:600;color:rgba(255,255,255,.85)}}
-.mk{{right:64px;top:520px;width:200px;height:200px;border-radius:50%;box-shadow:0 0 0 8px rgba(34,198,107,.9),0 0 80px rgba(34,198,107,.35)}}
-.hr{{left:64px;right:64px;top:860px;height:1px;background:rgba(255,255,255,.18)}}
+.tt{{left:56px;top:230px;font-family:Anton;font-size:250px;line-height:.86;color:#fff;white-space:nowrap}}
+.hn{{left:64px;top:480px;font-family:Anton;font-size:96px;line-height:1;color:{GREEN};white-space:nowrap}}
+.ds{{left:64px;top:600px;font-size:36px;font-weight:600;color:rgba(255,255,255,.85)}}
+.mk{{right:64px;top:468px;width:200px;height:200px;border-radius:50%;box-shadow:0 0 0 8px rgba(34,198,107,.9),0 0 80px rgba(34,198,107,.35)}}
+.hr{{left:64px;right:64px;top:850px;height:1px;background:rgba(255,255,255,.18)}}
 .rzs{{top:930px}}
 """
         body = f"""<div class="a bg"></div><div class="a tn"></div>{hd("BÜLTEN", GREEN, "#fff")}
-<div class="a ln"></div><img class="a mk" src="{LOGO}"><div class="a tt">TAKİP ET</div><div class="a hn">@FORKASARENA</div><div class="a ds">{sl}</div>
-<div class="a hr"></div><div class="a rzs">{rz}</div>{_via("#fff")}"""
+<img class="a mk" src="{LOGO}"><div class="a tt">TAKİP ET</div><div class="a hn">@FORKASARENA</div><div class="a ds">{sl}</div>
+<div class="a hr"></div><div class="a rzs">{rz}</div>{_via("#fff", "BÜLTEN")}"""
         return page(body, css, "#081a44", ("1", ".06"))
     if k == "ekran":
-        rz, rcss = _rozet(INK, "rgba(10,20,48,.2)", "#fff")
+        rz, rcss = _rozet(INK, "rgba(10,20,48,.18)", "#fff", "rgba(10,20,48,.2)")
         css = rcss + f"""
 .blk{{left:0;top:0;width:1080px;height:800px;background:{NAVY};clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}}
 .blk2{{left:0;top:0;width:1080px;height:800px;background:url({T['stad2']}) center/cover;opacity:.18;mix-blend-mode:luminosity;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}}
@@ -585,21 +586,21 @@ def son(p, i, n):
         body = f"""<div class="a blk"></div><div class="a blk2"></div>{hd("DEV EKRAN", GREEN, "#fff")}
 <div class="a tt">TAKİP <em>ET</em></div><div class="a ic">{_ik("takip", 110, GREEN, 1.4)}</div>
 <div class="a hn">@FORKASARENA</div><div class="a ds">{sl}</div><img class="a mk" src="{LOGO}">
-<div class="a rzs">{rz}</div>{_via(INK)}"""
+<div class="a rzs">{rz}</div>{_via(INK, "DEV EKRAN")}"""
         return page(body, css, "#f3f1ea", ("0", ".07"))
-    rz, rcss = _rozet(CREAM, "rgba(244,235,214,.35)", "rgba(3,24,14,.35)")
+    rz, rcss = _rozet(CREAM, "rgba(244,235,214,.4)", "#0c3a24", "rgba(244,235,214,.25)")
     css = rcss + f"""
 .bg{{inset:0;background:url({T['arsiv']}) center/cover}}.tn{{inset:0;background:radial-gradient(ellipse at 30% 30%,rgba(3,24,14,.25),rgba(3,24,14,.7))}}
 .mk{{left:64px;top:230px;width:260px;height:260px;border-radius:50%;box-shadow:0 30px 60px rgba(0,0,0,.45)}}
 .tt{{left:370px;top:230px;font-family:Anton;font-size:176px;line-height:.9;color:{CREAM};white-space:nowrap;text-shadow:8px 8px 0 rgba(6,40,24,.85)}}
 .hn{{left:374px;top:420px;font-family:Anton;font-size:64px;color:{GREEN};white-space:nowrap}}
 .ds{{left:64px;right:64px;top:600px;font-family:'TeX Gyre Bonum',serif;font-style:italic;font-size:52px;line-height:1.2;color:{CREAM}}}
-.hr{{left:64px;right:64px;top:860px;height:0;border-top:2px dashed rgba(244,235,214,.35)}}
+.hr{{left:64px;right:64px;top:850px;height:0;border-top:2px dashed rgba(244,235,214,.35)}}
 .rzs{{top:930px}}
 """
     body = f"""<div class="a bg"></div><div class="a tn"></div>{hd("PERDE ARKASI", GREEN, CREAM)}
 <img class="a mk" src="{LOGO}"><div class="a tt">TAKİP ET</div><div class="a hn">@FORKASARENA</div>
-<div class="a ds">{sl}</div><div class="a hr"></div><div class="a rzs">{rz}</div>{_via(CREAM)}"""
+<div class="a ds">{sl}</div><div class="a hr"></div><div class="a rzs">{rz}</div>{_via(CREAM, "PERDE ARKASI")}"""
     return page(body, css, "#0a3a22", ("1", ".07"))
 
 PAGES = [("01-bulten-kapak", bulten_kapak), ("02-bulten-dun-gece", bulten_dun), ("03-bulten-bugun", bulten_bugun),
