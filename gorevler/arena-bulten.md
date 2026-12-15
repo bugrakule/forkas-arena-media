@@ -25,3 +25,4 @@ Dünün Özeti + Günün Menüsü tek gönderide (Buğra, 12 Ara). TASARIM v4 (B
 - KAPANIŞ SAYFASI (Buğra, 15 Ara 14:00 onayı): carousel'in SON sayfası her zaman `{"type":"son","name":"son","kose":"bulten","slogan":"…"}`. Slogan posta göre kısa, net, profesyonel tek satır (varsayılan: "Spor gündeminin akşam özeti."). Başka hiçbir alan değişmez. Örnek: docs/izgara/son-sayfa/son-bulten.jpg.
 - AÇIKLAMA BİÇİMİ (Buğra, 15 Ara): 1. satır emojili başlık (tek cümle) → boş satır → açıklama paragrafı → boş satır → "📷 Foto: …" (fotoğraf varsa) → kaynak ve etiketler.
 - FOTOĞRAF (Buğra, 15 Ara): konunun en vurgulayıcı anının fotoğrafı aranır (PRENSİPLER › EN VURGULAYICI AN); kaynak görselde ve açıklamada yazar.
+- SAYFAYI ETKİN KULLAN (Buğra, 15 Ara): Günün Özeti / Yakında (`bolum`) sayfalarında satır azsa (≤3) altta `"kunye": [[etiket, değer], …]` ile öne çıkan olayın satırda yazmayan bilgileri (stat, hakem, puan durumu, son karşılaşma, kanal…) verilir; sayfa yarım kalmaz.

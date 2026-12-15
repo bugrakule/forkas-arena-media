@@ -494,6 +494,16 @@ def render_spec(spec_path, out):
     return files
 
 
+
+def kunye_koyu(k, top, cols=3):
+    """Koyu zeminli sayfalar için künye (Bülten/Perde): etiketli hücreler, sayfanın boş kalan altını doldurur."""
+    if not k: return ""
+    c = min(len(k), cols)
+    hs = "".join(f'<div style="padding:16px 22px;border-left:4px solid {GREEN};background:rgba(4,10,30,.72)">'
+                 f'<small style="display:block;font-weight:800;font-size:17px;letter-spacing:.22em;color:{GREEN}">{TR(a)}</small>'
+                 f'<b style="display:block;margin-top:8px;font-weight:800;font-size:26px;line-height:1.2;color:#fff;white-space:nowrap">{b}</b></div>' for a, b in k)
+    return f'<div class=a style="left:64px;right:64px;top:{top}px;display:grid;grid-template-columns:repeat({c},1fr);gap:12px">{hs}</div>'
+
 def bolum(p, i, n):
     """Bölüm ayıracı (Dünün Özeti / Günün Menüsü). Buğra, 13 Ara 21:55: sayfa verimli kullanılır (satırlar sayfayı doldurur),
     başlık diğer sayfalarla aynı (Anton, BÜYÜK HARF, beyaz, tek satır), her satırda logo (takım/organizasyon; yalnız kütüphanede varsa).
@@ -508,8 +518,11 @@ def bolum(p, i, n):
         for x in p.get("icerik", []))
     k = len(p.get("icerik", []))
     rh = 124 if k >= 5 else 200 if k == 4 else 250              # az satırda satırlar büyür, blok dikeyde ortalanır (boş yarım sayfa yok)
-    blk = 150 + 40 + k * rh + (k - 1) * 20
+    kn = p.get("kunye") or []
+    kh = 0 if not kn else 40 + ((len(kn) + 2) // 3) * 112
+    blk = 150 + 40 + k * rh + (k - 1) * 20 + kh
     y0 = 206 if k >= 5 else max(206, 170 + (1200 - 170 - blk) // 2)
+    ky = y0 + 152 + k * rh + (k - 1) * 20 + 40
     css = f"""
 .bg{{inset:0;background:url({T['stad2']}) center/cover}}.tn{{inset:0;background:{tone}}}
 .ttl{{top:{y0}px !important}}.kick{{top:{y0 - 56}px !important}}
@@ -531,7 +544,7 @@ def bolum(p, i, n):
     body = f"""<div class="a bg"></div>{foto_kat(p, "lacivert")}<div class="a tn"></div>
 {hd("BÜLTEN", GREEN, "#fff", p.get("tag", ""), "#fff", NAVY2, p.get("comps", []))}
 {f'<div class="a kick nw"><b></b>{p["kicker"]}</div>' if p.get("kicker") else ""}
-<div class="a ttl A nw one">{TR(p['baslik'])}</div><div class="a its">{items}</div>
+<div class="a ttl A nw one">{TR(p['baslik'])}</div><div class="a its">{items}</div>{kunye_koyu(kn, ky)}
 {ft(foto_src(p), i, n, "#fff")}"""
     return page(body, css, "#081a44")
 
