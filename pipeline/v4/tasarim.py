@@ -523,6 +523,7 @@ _IK = {
     "yorum": '<path d="M20.5 11.2a8.3 8.3 0 0 1-12.2 7.3L3.5 20l1.4-4.5a8.3 8.3 0 1 1 15.6-4.3z"/><path d="M8.5 11.3h.01M12 11.3h.01M15.5 11.3h.01"/>',
     "takip": '<circle cx="9.5" cy="8" r="3.8"/><path d="M2.5 20.2c.7-3.7 3.6-5.9 7-5.9s6.3 2.2 7 5.9"/><path d="M19 7.5v6M16 10.5h6"/>',
 }
+SON_SLOGAN = {"bulten": "Günün sonuçları, yarının maçları.", "ekran": "Rakamların arkasındaki hikâye.", "perde": "Türk sporunun unutulmaz geceleri."}
 SON_YAZI = {
     "begen": ("BEĞEN", ""),
     "yorum": ("YORUM YAP", ""),
@@ -543,6 +544,7 @@ def _via(col):
 def son(p, i, n):
     k = p.get("kose", "bulten")
     (b1, b2), (y1, y2), (t1, t2) = SON_YAZI["begen"], SON_YAZI["yorum"], SON_YAZI["takip"]
+    t2 = p.get("slogan") or SON_SLOGAN.get(k, t2)   # posta göre kısa, net tek satır (Buğra, 15 Ara)
     if k == "bulten":   # lacivert editoryal liste: 01 / 02 ince satırlar, 03 dev takip kapanışı
         css = f"""
 .bg{{inset:0;background:url({T['stad2']}) center/cover}}.tn{{inset:0;background:linear-gradient(180deg,rgba(6,14,40,.82),rgba(6,14,40,.94) 60%,rgba(4,10,30,.98))}}
@@ -596,19 +598,12 @@ def son(p, i, n):
 .nt b{{display:block;font-family:Anton;font-size:84px;line-height:1}}
 .nt span{{display:block;font-family:'TeX Gyre Bonum',serif;font-size:36px;font-style:italic;line-height:1.25;opacity:.9;margin-top:10px}}
 .hr{{left:64px;right:64px;height:0;border-top:2px dashed rgba(244,235,214,.35)}}
-.seal{{left:60px;top:720px;width:430px;height:430px;transform:rotate(-8deg)}}
-.seal .mk{{position:absolute;left:105px;top:105px;width:220px;height:220px;border-radius:50%}}
+.mk{{left:90px;top:800px;width:300px;height:300px;border-radius:50%;box-shadow:0 30px 60px rgba(0,0,0,.45)}}
 .tt{{left:530px;top:770px;font-family:Anton;font-size:150px;line-height:.9;color:{CREAM};white-space:nowrap;text-shadow:8px 8px 0 rgba(6,40,24,.85)}}
 .hn{{left:534px;top:1020px;font-family:Anton;font-size:54px;color:{GREEN};white-space:nowrap}}
 .ds{{left:534px;top:1095px;right:64px;font-family:'TeX Gyre Bonum',serif;font-style:italic;font-size:32px;line-height:1.25;color:{CREAM};opacity:.9}}
 """
-    yazi = "TAKİP ET · @FORKASARENA · TAKİP ET · @FORKASARENA · "
-    seal = (f'<div class="a seal"><svg viewBox="0 0 430 430" style="position:absolute;inset:0">'
-            f'<circle cx="215" cy="215" r="205" fill="none" stroke="{CREAM}" stroke-width="5" opacity=".85"/>'
-            f'<circle cx="215" cy="215" r="150" fill="none" stroke="{CREAM}" stroke-width="2" opacity=".6"/>'
-            f'<defs><path id="cr" d="M215,215 m-176,0 a176,176 0 1,1 352,0 a176,176 0 1,1 -352,0"/></defs>'
-            f'<text font-family="Anton" font-size="34" fill="{CREAM}" textLength="1100" lengthAdjust="spacing"><textPath href="#cr">{yazi}</textPath></text></svg>'
-            f'<img class=mk src="{LOGO}"></div>')
+    seal = f'<img class="a mk" src="{LOGO}">'
     body = f"""<div class="a bg"></div><div class="a tn"></div>{hd("PERDE ARKASI", GREEN, CREAM)}
 <div class="a nt" style="top:200px"><span class=r>i.</span>{_ik("kalp", 88, GREEN)}<div><b>{b1}</b></div></div>
 <div class="a hr" style="top:420px"></div>
