@@ -554,14 +554,18 @@ def _via(col, kose=""):
 
 def son(p, i, n):
     k = p.get("kose", "bulten"); sl = p.get("slogan") or SON_SLOGAN[k]
+    # ORTAK TİPOGRAFİ (Buğra, 15 Ara): üç köşede aynı font, boyut ve konum
+    TT = "top:230px;font-family:Anton;font-size:230px;line-height:.86;white-space:nowrap"
+    HN = "top:480px;font-family:Anton;font-size:84px;line-height:1;white-space:nowrap"
+    DS = "top:592px;font-family:Inter,sans-serif;font-size:34px;font-weight:600;line-height:1.3"
     if k == "bulten":
         rz, rcss = _rozet("#fff", "rgba(255,255,255,.3)", "#0b1838")
         css = rcss + f"""
 .bg{{inset:0;background:url({T['stad2']}) center/cover}}.tn{{inset:0;background:linear-gradient(180deg,rgba(6,14,40,.72),rgba(6,14,40,.9) 55%,rgba(4,10,30,.97))}}
 .ln{{left:64px;top:206px;width:80px;height:6px;background:{GREEN}}}
-.tt{{left:56px;top:230px;font-family:Anton;font-size:250px;line-height:.86;color:#fff;white-space:nowrap}}
-.hn{{left:64px;top:480px;font-family:Anton;font-size:96px;line-height:1;color:{GREEN};white-space:nowrap}}
-.ds{{left:64px;top:600px;font-size:36px;font-weight:600;color:rgba(255,255,255,.85)}}
+.tt{{left:56px;{TT};color:#fff}}
+.hn{{left:64px;{HN};color:{GREEN}}}
+.ds{{left:64px;{DS};color:rgba(255,255,255,.85)}}
 .mk{{right:64px;top:468px;width:200px;height:200px;border-radius:50%;box-shadow:0 0 0 8px rgba(34,198,107,.9),0 0 80px rgba(34,198,107,.35)}}
 .hr{{left:64px;right:64px;top:850px;height:1px;background:rgba(255,255,255,.18)}}
 .rzs{{top:930px}}
@@ -575,26 +579,26 @@ def son(p, i, n):
         css = rcss + f"""
 .blk{{left:0;top:0;width:1080px;height:800px;background:{NAVY};clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}}
 .blk2{{left:0;top:0;width:1080px;height:800px;background:url({T['stad2']}) center/cover;opacity:.18;mix-blend-mode:luminosity;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}}
-.tt{{left:52px;top:190px;font-family:Anton;font-size:250px;line-height:.86;color:#fff;white-space:nowrap}}
+.tt{{left:56px;{TT};color:#fff}}
 .tt em{{font-style:normal;color:{GREEN}}}
-.hn{{left:64px;top:430px;font-family:Anton;font-size:80px;line-height:1;color:#fff;white-space:nowrap}}
-.ds{{left:64px;top:530px;font-size:32px;font-weight:600;color:rgba(255,255,255,.85)}}
+.hn{{left:64px;{HN};color:{GREEN}}}
+.ds{{left:64px;{DS};color:rgba(255,255,255,.85)}}
 .mk{{right:70px;top:520px;width:250px;height:250px;border-radius:50%;box-shadow:0 0 0 10px #f3f1ea,0 24px 50px rgba(10,20,48,.35)}}
-.ic{{right:84px;top:200px}}
+.ic{{right:84px;top:240px}}
 .rzs{{top:930px;right:64px}}
 """
         body = f"""<div class="a blk"></div><div class="a blk2"></div>{hd("DEV EKRAN", GREEN, "#fff")}
-<div class="a tt">TAKİP <em>ET</em></div><div class="a ic">{_ik("takip", 110, GREEN, 1.4)}</div>
+<div class="a tt">TAKİP ET</div>
 <div class="a hn">@FORKASARENA</div><div class="a ds">{sl}</div><img class="a mk" src="{LOGO}">
 <div class="a rzs">{rz}</div>{_via(INK, "DEV EKRAN")}"""
         return page(body, css, "#f3f1ea", ("0", ".07"))
     rz, rcss = _rozet(CREAM, "rgba(244,235,214,.4)", "#0c3a24", "rgba(244,235,214,.25)")
     css = rcss + f"""
 .bg{{inset:0;background:url({T['arsiv']}) center/cover}}.tn{{inset:0;background:radial-gradient(ellipse at 30% 30%,rgba(3,24,14,.25),rgba(3,24,14,.7))}}
-.mk{{left:64px;top:230px;width:260px;height:260px;border-radius:50%;box-shadow:0 30px 60px rgba(0,0,0,.45)}}
-.tt{{left:370px;top:230px;font-family:Anton;font-size:176px;line-height:.9;color:{CREAM};white-space:nowrap;text-shadow:8px 8px 0 rgba(6,40,24,.85)}}
-.hn{{left:374px;top:420px;font-family:Anton;font-size:64px;color:{GREEN};white-space:nowrap}}
-.ds{{left:64px;right:64px;top:600px;font-family:'TeX Gyre Bonum',serif;font-style:italic;font-size:52px;line-height:1.2;color:{CREAM}}}
+.mk{{left:64px;top:470px;width:200px;height:200px;border-radius:50%;box-shadow:0 30px 60px rgba(0,0,0,.45)}}
+.tt{{left:56px;{TT};color:{CREAM}}}
+.hn{{left:300px;{HN};color:{GREEN}}}
+.ds{{left:300px;right:64px;{DS};color:{CREAM};opacity:.9}}
 .hr{{left:64px;right:64px;top:850px;height:0;border-top:2px dashed rgba(244,235,214,.35)}}
 .rzs{{top:930px}}
 """
