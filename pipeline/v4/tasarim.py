@@ -527,7 +527,7 @@ _IK = {
     "takip": '<circle cx="9.5" cy="8" r="3.8"/><path d="M2.5 20.2c.7-3.7 3.6-5.9 7-5.9s6.3 2.2 7 5.9"/><path d="M19 7.5v6M16 10.5h6"/>',
 }
 EYLEM = [("kalp", "BEĞEN"), ("yorum", "YORUM YAP"), ("kaydet", "KAYDET"), ("paylas", "PAYLAŞ"), ("zil", "BİLDİRİMLERİ AÇ")]
-SON_SLOGAN = {"bulten": "Günün sonuçları, yarının maçları.", "ekran": "Rakamların arkasındaki hikâye.",
+SON_SLOGAN = {"bulten": "Spor gündeminin akşam özeti.", "ekran": "Rakamların arkasındaki hikâye.",
               "perde": "Büyük anların bilinmeyen hikâyeleri."}
 
 
@@ -537,10 +537,12 @@ def _ik(ad, w, col, sw=1.6):
 
 
 def _rozet(tx, br, bg):
-    r = "".join(f'<span class=rz>{_ik(ik, 46, GREEN, 1.7)}<b>{ad}</b></span>' for ik, ad in EYLEM)
-    css = (f".rzs{{left:64px;right:64px;display:flex;flex-wrap:wrap;gap:20px}}"
-           f".rz{{display:flex;align-items:center;gap:16px;padding:24px 36px 24px 28px;border:2px solid {br};border-radius:999px;background:{bg};color:{tx}}}"
-           f".rz b{{font-weight:800;font-size:31px;letter-spacing:.12em;white-space:nowrap}}")
+    """Beş eylem tek satırda, eşit sütunlarda (simetrik): daire içinde ikon, altında etiket."""
+    r = "".join(f'<div class=rz><i>{_ik(ik, 62, GREEN, 1.6)}</i><b>{ad}</b></div>' for ik, ad in EYLEM)
+    css = (f".rzs{{left:64px;right:64px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}}"
+           f".rz{{display:flex;flex-direction:column;align-items:center;gap:20px;color:{tx}}}"
+           f".rz i{{width:148px;height:148px;border-radius:50%;border:2px solid {br};background:{bg};display:flex;align-items:center;justify-content:center}}"
+           f".rz b{{font-weight:800;font-size:19px;letter-spacing:.06em;text-align:center;line-height:1.25;white-space:nowrap}}")
     return r, css
 
 
@@ -560,8 +562,8 @@ def son(p, i, n):
 .hn{{left:64px;top:510px;font-family:Anton;font-size:96px;line-height:1;color:{GREEN};white-space:nowrap}}
 .ds{{left:64px;top:630px;font-size:36px;font-weight:600;color:rgba(255,255,255,.85)}}
 .mk{{right:64px;top:520px;width:200px;height:200px;border-radius:50%;box-shadow:0 0 0 8px rgba(34,198,107,.9),0 0 80px rgba(34,198,107,.35)}}
-.hr{{left:64px;right:64px;top:820px;height:1px;background:rgba(255,255,255,.18)}}
-.rzs{{top:880px}}
+.hr{{left:64px;right:64px;top:860px;height:1px;background:rgba(255,255,255,.18)}}
+.rzs{{top:930px}}
 """
         body = f"""<div class="a bg"></div><div class="a tn"></div>{hd("BÜLTEN", GREEN, "#fff")}
 <div class="a ln"></div><img class="a mk" src="{LOGO}"><div class="a tt">TAKİP ET</div><div class="a hn">@FORKASARENA</div><div class="a ds">{sl}</div>
@@ -578,7 +580,7 @@ def son(p, i, n):
 .ds{{left:64px;top:530px;font-size:32px;font-weight:600;color:rgba(255,255,255,.85)}}
 .mk{{right:70px;top:520px;width:250px;height:250px;border-radius:50%;box-shadow:0 0 0 10px #f3f1ea,0 24px 50px rgba(10,20,48,.35)}}
 .ic{{right:84px;top:200px}}
-.rzs{{top:900px;right:64px}}
+.rzs{{top:930px;right:64px}}
 """
         body = f"""<div class="a blk"></div><div class="a blk2"></div>{hd("DEV EKRAN", GREEN, "#fff")}
 <div class="a tt">TAKİP <em>ET</em></div><div class="a ic">{_ik("takip", 110, GREEN, 1.4)}</div>
@@ -592,8 +594,8 @@ def son(p, i, n):
 .tt{{left:370px;top:230px;font-family:Anton;font-size:176px;line-height:.9;color:{CREAM};white-space:nowrap;text-shadow:8px 8px 0 rgba(6,40,24,.85)}}
 .hn{{left:374px;top:420px;font-family:Anton;font-size:64px;color:{GREEN};white-space:nowrap}}
 .ds{{left:64px;right:64px;top:600px;font-family:'TeX Gyre Bonum',serif;font-style:italic;font-size:52px;line-height:1.2;color:{CREAM}}}
-.hr{{left:64px;right:64px;top:820px;height:0;border-top:2px dashed rgba(244,235,214,.35)}}
-.rzs{{top:880px}}
+.hr{{left:64px;right:64px;top:860px;height:0;border-top:2px dashed rgba(244,235,214,.35)}}
+.rzs{{top:930px}}
 """
     body = f"""<div class="a bg"></div><div class="a tn"></div>{hd("PERDE ARKASI", GREEN, CREAM)}
 <img class="a mk" src="{LOGO}"><div class="a tt">TAKİP ET</div><div class="a hn">@FORKASARENA</div>
