@@ -39,3 +39,4 @@ GÜNCEL SON HÂL (Buğra, 13 Ara 01:10): docs/onayli-tasarimlar/ — Bülten mav
 ## Yayın öncesi kontrol
 İçerik: bağlamsız anlaşılıyor mu · çıplak sayı/gün adsız tarih yok mu · 5 soru + kanal var mı · bilgiler iki kaynakla doğru mu. Tasarım: docs/marka-sistemi.md › 9 (Step 4 Quality Control) soruları.
 - TASARIM SİSTEMİ 2.0 (Buğra, 15 Ara): docs/tasarim-sistemi-2.md bağlayıcıdır — story güvenli alanı (üst 250 / alt 300 / yan 60 px), maç sonucunda kronolojik gol akışı (`events`), puan durumunda tek takım vurgusu yok (bölge işareti yalnız anlamı yazılıysa), üç köşe ortak DNA, profil ızgarası sırası.
+- TÜRKÇE BÜYÜK HARF (Buğra, 15 Ara): büyük harfe çevirmede i → İ, ı → I (BEŞİKTAŞ, GAZİANTEP). Kodda `.upper()` yok, `tasarim.TR()` kullanılır; spec'e elle büyük harf yazarken de İ kullanılır; CSS text-transform yalnız lang=tr sayfada.

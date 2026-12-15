@@ -6,7 +6,7 @@ Ayrıca tasarim.py --spec içinde "type":"master" sayfası olarak çağrılabili
 import json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import tasarim as V
-from tasarim import T, CR, INK, GREEN, CREAM, crest, uri, D, page
+from tasarim import TR, T, CR, INK, GREEN, CREAM, crest, uri, D, page
 from playwright.sync_api import sync_playwright
 
 # ---------------- SABİT: ana renkler (brief §2–4) ----------------
@@ -37,7 +37,7 @@ def logo_slot(team, size, ring="#fff"):
     u = CR(team) if team else None
     if u:
         return crest(team, size, ring)
-    ws = team.replace("-", " ").split(); mono = ("".join(w[0] for w in ws[:3]) if len(ws) > 1 else ws[0][:3]).upper()
+    ws = team.replace("-", " ").split(); mono = TR("".join(w[0] for w in ws[:3]) if len(ws) > 1 else ws[0][:3])
     return (f'<div style="width:{size}px;height:{size}px;border-radius:50%;background:{ring};display:flex;align-items:center;justify-content:center;'
             f'flex:none;box-shadow:0 10px 30px rgba(0,0,0,.45);font-family:Anton;font-size:{int(size * .36)}px;color:{BULTEN}">{esc(mono)}</div>')
 
@@ -127,8 +127,8 @@ def bulten(c):
 <div class="a ttl nw one">{esc(c['title'])}</div>
 {f'<div class="a hl nw">{esc(c["hero_label"])}</div>' if c.get('hero_label') else ''}
 <div class="a hero nw">{big}</div>
-<div class="a tm" style="left:64px">{logo_slot(h, 96)}<span>{esc(h.upper())}</span></div>
-<div class="a tm" style="right:64px"><span>{esc(a.upper())}</span>{logo_slot(a, 96)}</div>
+<div class="a tm" style="left:64px">{logo_slot(h, 96)}<span>{esc(TR(h))}</span></div>
+<div class="a tm" style="right:64px"><span>{esc(TR(a))}</span>{logo_slot(a, 96)}</div>
 <div class="a band"><span class=l>{esc(c.get('band_label', 'GOLLER'))}</span>{chips}</div>
 {f'''<div class="a tick"><span class=t>{esc(tk['time'])}</span><div class=m><small>{esc(tk['label'])}</small><span class=one>{esc(tk['text'])}</span></div><div class=cr>{tcr}</div></div>''' if tk else ''}
 <div class=src style="color:#fff">Kaynak: {esc(c.get('source', ''))}</div>{imza("BÜLTEN", "#fff", c.get('no'))}"""

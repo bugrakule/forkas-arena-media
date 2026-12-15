@@ -10,7 +10,7 @@ spec: {"slides":[{...}]}  — ortak alanlar: name, type, tag, comps[], kicker, t
 import json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import tasarim as V
-from tasarim import T, CR, NAVY, NAVY2, INK, GREEN, CREAM, crest, hd
+from tasarim import TR, T, CR, NAVY, NAVY2, INK, GREEN, CREAM, crest, hd
 from playwright.sync_api import sync_playwright
 
 W, H = 1080, 1920
@@ -94,7 +94,7 @@ def sonuc(s):
     body = f"""<div class="a bg"></div>{foto(s)}<div class="a sh"></div>{FRONT}{head(s)}{kick(s)}
 <div class="a ttl one" style="left:64px">{esc(s['title'])}</div>
 <div class="a score nw">{hs}<em>–</em>{as_}</div>
-<div class="a tms"><div class=tm>{crest(h, 190, '#fff')}<span>{esc(h.upper())}</span></div><div class=tm>{crest(a, 190, '#fff')}<span>{esc(a.upper())}</span></div></div>
+<div class="a tms"><div class=tm>{crest(h, 190, '#fff')}<span>{esc(TR(h))}</span></div><div class=tm>{crest(a, 190, '#fff')}<span>{esc(TR(a))}</span></div></div>
 {f'<div class="a gb"><span class=l>GOLLER</span>{chips}</div>' if goals else ''}
 {f'<div class="a nt">{esc(s["text"])}</div>' if s.get('text') else ''}{foot(s)}"""
     return page(body, css, "#050c22")
@@ -167,7 +167,7 @@ def akis(s):
             else: names.append((e[2], [e[0]]))
         txt = " · ".join(f'{esc(n)} <span class=mn>{", ".join(esc(str(m)) + "\'" for m in ms)}</span>' for n, ms in names)
         rows += (f'<div class="gol {side}"><b class=nd></b><span class=tc>{crest(team, 52)}</span>'
-                 f'<span class=tn>{esc(team.upper())}</span><span class=pl>{txt}</span></div>')
+                 f'<span class=tn>{esc(TR(team))}</span><span class=pl>{txt}</span></div>')
     return f'<div class="a akis"><div class=lb>{esc(s.get("akis_label", "MAÇIN AKIŞI · GOLLER"))}</div><div class=ax>{ticks}{hot}{dots}</div><div class=evs>{rows}</div></div>'
 
 
@@ -225,9 +225,9 @@ def macOnu(s):
     body = f"""<div class="a bg"></div>{foto(s)}<div class="a L"></div><div class="a Rr"></div><div class="a C"></div>
 <img class="a gh" src="{CR(h)}" style="left:-260px;top:520px;width:720px"><img class="a gh" src="{CR(a)}" style="right:-260px;top:880px;width:720px">
 {FRONT}{head(s)}{kick(s)}<div class="a ttl one">{esc(s['title'])}</div>
-<div class="a vs"><div class=tm>{crest(h, 200, '#fff')}<span>{esc(h.upper())}</span></div>
+<div class="a vs"><div class=tm>{crest(h, 200, '#fff')}<span>{esc(TR(h))}</span></div>
  <span class=t>{esc(s.get('time', ''))}</span>
- <div class=tm><span>{esc(a.upper())}</span>{crest(a, 200, '#fff')}</div></div>
+ <div class=tm><span>{esc(TR(a))}</span>{crest(a, 200, '#fff')}</div></div>
 <div class="a inf">{info}</div><div class="a pts">{pts}</div>{akis(s) if s.get("events") else ""}{nt}{foot(s)}"""
     return page(body, css, "#081a44")
 

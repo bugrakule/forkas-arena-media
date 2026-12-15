@@ -24,6 +24,7 @@ T = {k: uri(D / f) for k, f in {"stad": "stadyum-gece.jpg", "stad2": "stadyum-ge
 LOGO = uri(R / "brand" / "logo-yuvarlak.svg")  # yeşil zemin yüzük gibi yuvarlak (Buğra, 13 Ara 16:57)
 COMP = lambda n: uri(R / "brand" / "logos" / "comp" / f"{n}.svg")
 CR = lambda t: RN.logo_uri(t)
+TR = lambda t: str(t).replace("i", "İ").replace("ı", "I").upper()   # Türkçe büyük harf: i→İ (Buğra, 15 Ara)
 
 GRAIN = ('<svg class=grain width=1080 height=1350><filter id=gr><feTurbulence type=fractalNoise baseFrequency=".85" '
          'numOctaves=3 seed=5 /><feColorMatrix values="0 0 0 0 {c} 0 0 0 0 {c} 0 0 0 0 {c} 0 0 0 {o} 0"/></filter>'
@@ -160,8 +161,8 @@ def bulten_kapak(p, i=1, n=3):
 <div class="a kick nw"><b></b>{p["kicker"]}</div>
 <div class="a ttl A nw one">{p["title"]}</div>
 <div class="a score A nw">{hs}<em>–</em>{as_}</div>
-<div class="a team" style="left:64px">{crest(h, 96, "#fff")}<span class="A nw">{h.upper()}</span></div>
-<div class="a team" style="right:64px"><span class="A nw">{a.upper()}</span>{crest(a, 96, "#fff")}</div>
+<div class="a team" style="left:64px">{crest(h, 96, "#fff")}<span class="A nw">{TR(h)}</span></div>
+<div class="a team" style="right:64px"><span class="A nw">{TR(a)}</span>{crest(a, 96, "#fff")}</div>
 <div class="a bar"><span class="lbl nw">{p.get("bar_label","GOLLER")}</span>{"".join(f'<span class="chip nw">{c}</span>' for c in p["bar"]) if p.get("bar") else chips}</div>
 <div class="a tick"><span class="t A nw">{tk.get("time","")}</span>
   <div class=m><small class=nw>{tk.get("label","")}</small><span class="nw one" style="font-size:28px">{tk.get("text","")}</span></div>
@@ -252,7 +253,7 @@ def bulten_bugun(p=None, i=3, n=3):
 .more span{{font-size:26px;font-weight:800}}
 .more em{{font-style:normal;margin-left:auto;font-size:17px;font-weight:800;letter-spacing:.14em;color:{NAVY}}}
 """
-    info = "".join(f'<div><small>{k.upper()}</small><b>{v}</b></div>' for k, v in p.get("info", []))
+    info = "".join(f'<div><small>{TR(k)}</small><b>{v}</b></div>' for k, v in p.get("info", []))
     more = "".join(f'<div class="a more" style="top:{1096 + j * 96}px"><span class="h A nw">{m["t"]}</span>{crest(m["h"], 54)}<span class=nw>{m["h"]} – {m["a"]}</span>{crest(m["a"], 54)}<em class=nw>{m.get("k","")}</em></div>' for j, m in enumerate(p.get("more", [])[:2]))
     body = f"""<div class="a bg"></div><div class="a l"></div><div class="a r"></div><div class="a cut"></div>
 <img class="a ghost" src="{CR(h)}" style="left:-210px;top:360px;width:640px">
@@ -260,9 +261,9 @@ def bulten_bugun(p=None, i=3, n=3):
 {hd("BÜLTEN", GREEN, "#fff", p.get("tag",""), "#fff", NAVY2, p.get("comps",[]))}
 <div class="a kick nw">{p.get("kicker","")}</div>
 <div class="a ttl A nw one">{p["title"]}</div>
-<div class="a vs"><div class=tm>{crest(h, 200, "#fff")}<span class="A nw">{h.upper()}</span></div>
+<div class="a vs"><div class=tm>{crest(h, 200, "#fff")}<span class="A nw">{TR(h)}</span></div>
   <div class=mid><small class=nw>BAŞLAMA</small><span class="t A nw">{p.get("time","")}</span></div>
-  <div class=tm>{crest(a, 200, "#fff")}<span class="A nw">{a.upper()}</span></div></div>
+  <div class=tm>{crest(a, 200, "#fff")}<span class="A nw">{TR(a)}</span></div></div>
 <div class="a info">{info}</div>
 {more}
 {ft(p.get("source",""), i, n, "#fff")}"""
@@ -484,7 +485,7 @@ def bolum(p, i, n):
     body = f"""<div class="a bg"></div><div class="a tn"></div>
 {hd("BÜLTEN", GREEN, "#fff", p.get("tag", ""), "#fff", NAVY2, p.get("comps", []))}
 {f'<div class="a kick nw"><b></b>{p["kicker"]}</div>' if p.get("kicker") else ""}
-<div class="a ttl A nw one">{p['baslik'].replace('i', 'İ').replace('ı', 'I').upper()}</div><div class="a its">{items}</div>
+<div class="a ttl A nw one">{TR(p['baslik'])}</div><div class="a its">{items}</div>
 {ft(p.get("source",""), i, n, "#fff")}"""
     return page(body, css, "#081a44")
 
