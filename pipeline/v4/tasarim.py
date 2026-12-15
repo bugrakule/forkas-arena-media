@@ -293,6 +293,18 @@ def bulten_bugun(p=None, i=3, n=3):
 # =====================================================================================
 # 4 · DEV EKRAN  "Derginin özel istatistik dosyası": çim dokulu dev 17, dakika çizelgesi, baskı detayları
 # =====================================================================================
+
+def ekran_foto_blok(p):
+    """Dev Ekran: konunun kahraman fotoğrafı lacivert bloğun sağında, ikili tonla (spec "foto_blok": true).
+    Rakam ve birim okunsun diye soldan lacivert degrade; bloğun eğik kesimine kırpılır."""
+    if not p or not p.get("foto") or not p.get("foto_blok"): return ""
+    u = uri(R / "brand" / "foto" / p["foto"])
+    kp = "clip-path:polygon(0 0,100% 0,100% 82%,0 100%)"
+    return (f'<div class=a style="left:380px;top:0;width:700px;height:640px;background:url({u}) {p.get("foto_konum", "center 15%")}/{p.get("foto_olcek", "cover")} no-repeat;'
+            f'filter:grayscale(1) contrast(1.2) brightness(.95);mix-blend-mode:luminosity;opacity:.85;{kp}"></div>'
+            f'<div class=a style="left:0;top:0;width:1080px;height:640px;background:linear-gradient(90deg,{NAVY} 0,{NAVY} 38%,rgba(23,59,130,.55) 62%,rgba(23,59,130,.25) 100%);mix-blend-mode:multiply;{kp}"></div>'
+            f'<div class=a style="left:0;top:0;width:1080px;height:640px;background:linear-gradient(90deg,rgba(11,31,77,.9) 0,rgba(11,31,77,.55) 45%,transparent 75%);{kp}"></div>')
+
 def dev_ekran(p=None, i=1, n=1):
     p = p or {"no": "001", "date": "13.12.2026", "tag": "Süper Lig", "comps": ["super-lig"], "number": "17", "unit": ["DAKİKADA", "3 GOL"],
               "range": "17' → 34'<br>EYÜPSPOR 0-4 GALATASARAY", "line": "Galatasaray'ın ilk üç golü 17. ile 34. dakika arasında geldi.",
@@ -339,7 +351,7 @@ def dev_ekran(p=None, i=1, n=1):
 """
     hot = f'<div class="a tlhot" style="left:{X(hot_a)}px;width:{X(hot_b) - X(hot_a)}px"></div>' if hot_b > hot_a else ""
     u = p["unit"] if isinstance(p["unit"], list) else [p["unit"], ""]
-    body = f"""<div class="a bg"></div>{foto_kat(p, "beyaz")}<div class="a blk"></div><div class="a blk2"></div><div class="a halft"></div>
+    body = f"""<div class="a bg"></div>{"" if p.get("foto_blok") else foto_kat(p, "beyaz")}<div class="a blk"></div><div class="a blk2"></div>{ekran_foto_blok(p)}<div class="a halft"></div>
 {hd("DEV EKRAN", GREEN, "#fff", p.get("tag",""), "#fff", NAVY2, p.get("comps",[]))}
 <div class="a dosya nw"><b>ÖZEL DOSYA</b>GÜNÜN RAKAMI</div>
 <div class="a num A nw" style="font-size:{700 if len(p['number']) <= 2 else (520 if len(p['number']) == 3 else 400)}px">{p['number']}</div>
