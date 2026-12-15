@@ -320,7 +320,7 @@ def dev_ekran(p=None, i=1, n=1):
 .dosya{{left:64px;top:172px;display:flex;align-items:center;gap:16px;color:#fff;font-weight:800;font-size:20px;letter-spacing:.24em}}
 .dosya b{{background:{GREEN};color:{INK};padding:6px 12px}}
 .num{{left:34px;top:208px;font-size:700px;line-height:.82;letter-spacing:-.045em;
-  background:url({T['cim']}) center 30%/cover;-webkit-background-clip:text;color:transparent;
+  background:url({uri(D / p['doku']) if p.get('doku') else T['cim']}) {p.get('doku_konum', 'center 30%/cover')};-webkit-background-clip:text;color:transparent;
   -webkit-text-stroke:0;filter:drop-shadow(14px 22px 0 rgba(10,20,48,.92)) drop-shadow(0 30px 40px rgba(0,0,0,.35))}}
 .unit{{left:640px;top:236px;color:#fff;font-size:92px;line-height:.92;text-align:left}}
 .unit span{{display:block;white-space:nowrap}}

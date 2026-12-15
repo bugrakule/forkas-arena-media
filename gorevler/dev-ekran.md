@@ -13,3 +13,4 @@ Tek dev rakam + altında tek cümle. TASARIM v4 (Buğra onayı 13 Ara 16:55 — 
 - AÇIKLAMA BİÇİMİ (Buğra, 15 Ara): 1. satır emojili başlık (tek cümle) → boş satır → açıklama paragrafı → boş satır → "📷 Foto: …" (fotoğraf varsa) → kaynak ve etiketler.
 - FOTOĞRAF (Buğra, 15 Ara): konunun en vurgulayıcı anının fotoğrafı aranır (PRENSİPLER › EN VURGULAYICI AN); kaynak görselde ve açıklamada yazar.
 - YAYIN (15 Ara): kapanış sayfası eklendiği için Dev Ekran artık carousel: create_carousel_post (image_urls: ekran + son). Eski create_image_post maddesinin yerine geçer.
+- ROTASYON (Buğra, 15 Ara): rakamın ligi/sporu bir önceki Dev Ekran'dan farklı olmalı; Amedspor'a özel içerik yok (PRENSİPLER). Doku: rakam dolgusu spora göre (`doku`: cim.jpg futbol, salon-basketbol.jpg basketbol, salon-voleybol.jpg voleybol; `doku_konum` ile kırpma).
