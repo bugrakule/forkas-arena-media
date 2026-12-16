@@ -23,7 +23,7 @@ Dünün Özeti + Günün Menüsü tek gönderide (Buğra, 12 Ara). TASARIM v4 (B
 - Yayın: yalnızca create_carousel_post. Log: seri "Arena Bülten", tur "post".
 
 - KAPANIŞ SAYFASI (Buğra, 15 Ara 14:00 onayı): carousel'in SON sayfası her zaman `{"type":"son","name":"son","kose":"bulten","slogan":"…"}`. Slogan posta göre kısa, net, profesyonel tek satır (varsayılan: "Spor gündeminin akşam özeti."). Başka hiçbir alan değişmez. Örnek: docs/izgara/son-sayfa/son-bulten.jpg.
-- AÇIKLAMA BİÇİMİ (Buğra, 15 Ara): 1. satır emojili başlık (tek cümle) → boş satır → açıklama paragrafı → boş satır → kaynak ve etiketler. Fotoğraf atfı açıklamaya yazılmaz (görselin kaynak satırında var).
+- AÇIKLAMA BİÇİMİ (Buğra, 15 Ara): 1. satır emojili başlık (tek cümle) → boş satır → açıklama paragrafı → boş satır → yalnız kaynak satırı. HASHTAG YOK (Buğra, 16 Ara — kesin). Fotoğraf atfı açıklamaya yazılmaz (görselin kaynak satırında var).
 - FOTOĞRAF (Buğra, 15 Ara): konunun en vurgulayıcı anının fotoğrafı aranır (PRENSİPLER › EN VURGULAYICI AN); kaynak yalnız görselin içinde (alt kaynak satırı) yazar; açıklamada tekrarlanmaz.
 - KÜNYE YOK (Buğra, 15 Ara): Bülten sayfalarında birden fazla maç olduğu için künye bloğu kullanılmaz; az satırda satırlar büyür (bolum otomatik).
 
