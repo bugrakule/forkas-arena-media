@@ -18,3 +18,4 @@ Bilgi / tarih / hikâye ("biliyor muydun?"). Maç sonucuna bağlı DEĞİL. TASA
 
 - FOTOĞRAF ZORUNLU (Buğra, 16 Ara): fotoğrafsız yayın yok sayılır; PRENSİPLER › FOTOĞRAF ZORUNLU adımlarını uygula (Commons 429 → doğrudan upload yolu, uzun bekleme, yayın saatine kadar dene).
 - FOTOĞRAFSIZ YAYIN YOK (Buğra, 16 Ara — kesin): bu seride fotoğrafsız yayın hiçbir koşulda yapılmaz. Saat geldiğinde foto yoksa: (1) konuyu, fotoğrafı bulunan başka bir kuyruk konusuyla değiştir; (2) o da yoksa yayını erteleyip denemeye devam et ve Buğra'ya bildir. Bir sonraki günün konusunun fotoğrafı bir gün önceden indirilip brand/foto/ altına konur.
+- BUĞRA'NIN KONULARI (16 Ara): Buğra'nın verdiği konular kuyrukta `"bugra_istegi": true` ile işaretlenir ve öncelik sırasının en başına geçer ("planlanan" tarihi varsa o gün kullanılır). Fotoğrafı bir gün önceden indirilir.

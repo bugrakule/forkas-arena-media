@@ -2,6 +2,12 @@
  "not": "Konu başlıkları; ayrıntılar yayın günü iki kaynakla doğrulanır. Kullanılan konuya \"kullanildi\": \"YYYY-MM-DD\" eklenir.",
  "konular": [
   {
+   "konu": "EURO 2008: Türkiye 3-2 Çek Cumhuriyeti (15 Haziran 2008, Cenevre; 75. dakikada 0-2'den geri dönüş, Arda Turan ve Nihat Kahveci'nin iki golü)",
+   "spor": "futbol",
+   "bugra_istegi": true,
+   "planlanan": "2026-12-17"
+  },
+  {
    "konu": "Galatasaray'ın 2000 UEFA Kupası zaferi (Kopenhag, Arsenal)",
    "spor": "futbol",
    "kullanildi": "2026-12-15"
