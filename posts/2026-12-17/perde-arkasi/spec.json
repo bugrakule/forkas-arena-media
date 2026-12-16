@@ -1,0 +1,5 @@
+{"pages": [
+ {"type": "master", "kose": "perde", "name": "kapak", "motif": "kupur", "tag": "Avrupa Şampiyonası", "year": "2008", "event": "CENEVRE MUCİZESİ", "line": "Türkiye, son 15 dakikada attığı üç golle Çek Cumhuriyeti'ni 3-2 yenip çeyrek finale çıktı.", "stamp": ["0-2'DEN", "3-2", "ÇEYREK FİNAL"], "date": "15 HAZİRAN 2008 · CENEVRE", "date_right": "EURO 2008 · A GRUBU", "source": "UEFA, TFF"},
+ {"type": "perde_ic", "name": "dosya", "tag": "Avrupa Şampiyonası", "kicker": "EURO 2008 · A GRUBU SON MAÇ", "title": "SON 15 DAKİKA", "match": {"h": "Türkiye", "a": "Çekya", "s": "3-2", "note": "15.06.2008 · STADE DE GENÈVE"}, "items": [["0-2", "Koller 34. ve Plašil 62. dakikada Çek Cumhuriyeti'ni öne geçirdi."], ["75'", "Arda Turan farkı bire indirerek umudu yeniden yaktı."], ["87'", "Nihat Kahveci, Čech'in elinden kaçan topla skoru eşitledi."], ["89'", "Nihat'ın ikinci golü Türkiye'yi çeyrek finale taşıdı."]], "source": "UEFA, TFF, Irish Times"},
+ {"type": "son", "name": "son", "kose": "perde", "slogan": "Büyük anların bilinmeyen hikâyeleri."}
+]}
