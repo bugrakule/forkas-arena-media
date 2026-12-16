@@ -1,0 +1,5 @@
+{"pages": [
+ {"type": "master", "kose": "perde", "name": "kapak", "motif": "halter", "tag": "Olimpiyat Oyunları", "comps": ["olimpiyat"], "year": "1988", "event": "SEUL'DE ALTIN", "line": "Naim Süleymanoğlu, 60 kiloda 342,5 kiloluk dünya rekoruyla olimpiyat şampiyonu oldu.", "stamp": ["60 KG", "342,5", "DÜNYA REKORU"], "date": "20 EYLÜL 1988 · SEUL", "date_right": "HALTER · ERKEKLER", "source": "Olympics.com, Wikipedia"},
+ {"type": "perde_ic", "name": "dosya", "tag": "Olimpiyat Oyunları", "comps": ["olimpiyat"], "kicker": "SEUL 1988 · HALTER 60 KG", "title": "CEP HERKÜLÜ", "kunye": [["Tarih", "20 Eylül 1988"], ["Yer", "Seul, Güney Kore"], ["Kategori", "Erkekler 60 kg"]], "items": [["152,5", "Koparmada kaldırdığı ağırlık dünya rekoru oldu."], ["190", "Silkmede kendi ağırlığının üç katından fazlasını kaldırdı."], ["342,5", "Toplamda dünya rekoruyla altın madalyayı aldı."], ["30 KG", "En yakın rakibi Stefan Topurov'u 30 kilo geride bıraktı."]], "source": "Olympics.com, Wikipedia"},
+ {"type": "son", "name": "son", "kose": "perde", "slogan": "Büyük anların bilinmeyen hikâyeleri."}
+]}

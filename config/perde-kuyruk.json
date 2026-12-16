@@ -20,7 +20,8 @@
   },
   {
    "konu": "Naim Süleymanoğlu'nun 1988 Seul altını",
-   "spor": "halter"
+   "spor": "halter",
+   "kullanildi": "2026-12-16"
   },
   {
    "konu": "2010 FIBA Dünya Şampiyonası: Türkiye'nin İstanbul'daki gümüşü",
@@ -46,6 +47,10 @@
   {
    "konu": "Türkiye'nin 1954 Dünya Kupası'na katılımı ve İspanya'yla kura",
    "spor": "futbol"
+  },
+  {
+   "konu": "Süleyman Kaya / Hamza Yerlikaya'nın güreşte olimpiyat altınları (1996, 2000)",
+   "spor": "güreş"
   }
  ]
 }

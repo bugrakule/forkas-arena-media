@@ -457,6 +457,7 @@ def perde_ic(p=None, i=2, n=2):
     m = p.get("match")
     match = (f'<div class="a match">{crest(m["h"], 58) if CR(m["h"]) else ""}<span class=nw>{m["h"]}</span><span class="A nw" style="font-size:40px">{m.get("s","")}</span>'
              f'<span class=nw>{m["a"]}</span>{crest(m["a"], 58) if CR(m["a"]) else ""}<em class=nw>{m.get("note","")}</em></div>') if m else ""
+    if p.get("kunye"): match = kunye_koyu(p["kunye"][:3], 400, 3)   # maç yoksa künye şeridi (Buğra, 15 Ara: sayfayı etkin kullan)
     pins = "".join(f'<div class="a pin" style="left:{x + 216}px;top:{y - 12}px"></div>' for x, y, _ in pos)
     body = f"""<div class="a bg"></div>{foto_kat(p, "yesil")}<div class="a net"></div>
 {hd("PERDE ARKASI", CREAM, CREAM, p.get("tag",""), CREAM, "#0d3a24", p.get("comps",[]))}

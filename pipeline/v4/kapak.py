@@ -295,7 +295,7 @@ def perde(c):
 .date span{{font-family:Anton;font-size:50px;white-space:nowrap}}.date em{{font-style:normal;font-weight:800;font-size:18px;letter-spacing:.22em;white-space:nowrap}}
 """
     body = f"""<div class="a bg"></div>{foto_bg(c, "perde")}{"" if c.get("foto") else _motif(c.get('motif', 'kupur'))}<div class="a blok"></div><div class="a blok2"></div><div class="a vig"></div>{baski(c) if c.get("foto") else ""}
-{V.hd("PERDE ARKASI", CREAM, CREAM, esc(c.get('tag', '')), CREAM, GREEN_D, c.get('comps', []), [("ARŞİV", "transparent;box-shadow:inset 0 0 0 2px " + CREAM, CREAM)])}
+{V.hd("PERDE ARKASI", CREAM, CREAM, esc(c.get('tag', '')), CREAM, GREEN_D, c.get('comps', []))}
 <div class="a yr nw">{esc(c['year'])}</div>
 <div class="a ev nw one">{esc(c['event'])}</div>
 <div class="a line">{esc(c['line'])}</div>
