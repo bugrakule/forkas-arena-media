@@ -8,7 +8,7 @@ Commons sık sık 429 / "too busy" döner: dürüst bir User-Agent ile, artan be
 Lisans CC0 / CC BY / CC BY-SA / Public domain değilse dosya kaydedilmez."""
 import hashlib, json, pathlib, re, sys, time, urllib.parse, urllib.request
 
-UA = "ForkasArenaBot/1.0 (sports media; contact via repo)"
+UA = "ForkasArenaBot/1.0 (https://www.instagram.com/forkasarena/; sports media, low-volume image fetch)"
 API = "https://commons.wikimedia.org/w/api.php"
 OUT = pathlib.Path(__file__).resolve().parents[1] / "brand" / "foto"
 OK_LIC = re.compile(r"^(CC0|CC BY(-SA)? [0-9.]+|Public domain|PD)", re.I)
