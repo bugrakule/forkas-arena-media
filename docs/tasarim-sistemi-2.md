@@ -35,14 +35,14 @@ Bilgiler aynı ağırlıkta sunulmaz; görsele 1 saniye bakan en önemli bilgiyi
 ## 4. Instagram Story güvenli alanı (ZORUNLU)
 
 Tuval 1080×1920. Önemli her öğe (logo, köşe başlığı, lig etiketi, skor, metin, kaynak, @hesap):
-- üstten **≥ 250px**, alttan **≥ 300px**, yanlardan **≥ 60px** içeride.
+- üstten **≥ 220px** (ilerleme çizgileri + profil satırı), alttan **≥ 270px** (mesaj alanı), yanlardan **≥ 60px** içeride (Buğra, 16 Ara: yatayda tam genişlik, yazılar okunur büyüklükte).
 - Arka plan, doku, soluk armalar, çapraz bölünme tam ekran devam eder.
 
-Uygulama (`hikaye.py`): şablonlar 96–1836 bandına çizilir; `FRONT` işaretinden sonraki ön katman `.safe` ile 250–1620 bandına ölçeklenir (k = 1370/1740 ≈ 0,787, yatay boşluk 115 + 64·k ≈ 165px). Arka plan katmanları `FRONT` öncesindedir. Yeni story türü yazarken: arka plan → `{FRONT}` → `head()`, içerik, `foot()`.
+Uygulama (`hikaye.py`): şablonlar 96–1836 bandına çizilir; `FRONT` işaretinden sonraki ön katman `.safe` ile 220–1650 bandına ölçeklenir (k = 1430/1740 ≈ 0,822). Yatayda sanal genişlik WV = (1080 − 2·(60 − 64k))/k: `left/right:64px` ile çizilen paneller ölçek sonrası tam 60px kenara oturur. Ön katmanda sabit `left:NNNpx` yerine `right:` ya da esnek düzen kullan. Arka plan katmanları `FRONT` öncesindedir. Yeni story türü yazarken: arka plan → `{FRONT}` → `head()`, içerik, `foot()`.
 
 ## 5. Story şablonları — sabit ve değişken alanlar
 
-Koordinatlar şablon (ölçek öncesi) koordinatıdır; ekrandaki konum = 250 + (y − 96)·0,787.
+Koordinatlar şablon (ölçek öncesi) koordinatıdır; ekrandaki konum = 220 + (y − 96)·0,822.
 
 | Tür | Sabit | Değişken (spec) |
 |---|---|---|

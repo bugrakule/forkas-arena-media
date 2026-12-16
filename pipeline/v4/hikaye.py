@@ -32,10 +32,14 @@ def esc(t):
 # INSTAGRAM GÜVENLİ ALAN (Buğra, 15 Ara — Tasarım Sistemi 2.0): önemli her öğe üstten ≥250, alttan ≥300, yanlardan ≥60 px içeride.
 # Şablonlar 1080×1920 tuvalde 96–1836 bandına çizilir; FRONT işaretinden sonraki ön katman bu bandı
 # 250–1620 aralığına ölçekleyerek taşır (k = 1370/1740). Arka plan katmanları (FRONT öncesi) tam ekran kalır.
-SAFE_TOP, SAFE_BOT, SAFE_SIDE = 250, 300, 60
+SAFE_TOP, SAFE_BOT, SAFE_SIDE = 220, 270, 60
 K = (H - SAFE_TOP - SAFE_BOT) / (1836 - 96)
-SAFE_CSS = (f".safe{{position:absolute;left:0;top:0;width:{W}px;height:{H}px;transform-origin:0 0;"
-            f"transform:translate({W * (1 - K) / 2:.1f}px,{SAFE_TOP - 96 * K:.1f}px) scale({K:.4f});z-index:30}}"
+# YATAY GENİŞLETME (Buğra, 16 Ara): ön katman yatayda tam genişliği kullanır — sanal genişlik WV, ölçek sonrası
+# içerik kenarı tam SAFE_SIDE'a (60px) oturur; dikey bant (250–1620) aynen korunur.
+TX = SAFE_SIDE - 64 * K
+WV = (W - 2 * TX) / K
+SAFE_CSS = (f".safe{{position:absolute;left:0;top:0;width:{WV:.1f}px;height:{H}px;transform-origin:0 0;"
+            f"transform:translate({TX:.1f}px,{SAFE_TOP - 96 * K:.1f}px) scale({K:.4f});z-index:30}}"
             ".safe .ft{font-size:22px}")
 FRONT = "<!--FRONT-->"
 
@@ -279,7 +283,7 @@ def arsiv(s):
  filter:drop-shadow(10px 14px 0 rgba(6,40,24,.85)) drop-shadow(0 30px 40px rgba(0,0,0,.5))}}
 .ttl{{left:64px;top:262px;font-size:106px;color:{CREAM}}}
 .line{{left:64px;right:120px;top:900px;color:{CREAM};font-family:'TeX Gyre Bonum',serif;font-size:56px;line-height:1.14}}
-.stamp{{left:700px;top:1250px;width:300px;height:300px;border-radius:50%;border:5px solid rgba(244,235,214,.82);color:rgba(244,235,214,.86);
+.stamp{{right:80px;top:1250px;width:300px;height:300px;border-radius:50%;border:5px solid rgba(244,235,214,.82);color:rgba(244,235,214,.86);
  display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);text-align:center;box-shadow:inset 0 0 0 15px rgba(244,235,214,.4)}}
 .stamp small{{font-weight:800;font-size:19px;letter-spacing:.3em}}.stamp b{{font-family:Anton;font-size:70px;line-height:1;margin:6px 0}}
 .date{{left:0;right:0;top:1640px;height:110px;background:{CREAM};color:#0d3a24;display:flex;align-items:center;padding:0 64px}}
