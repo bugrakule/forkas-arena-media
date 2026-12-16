@@ -115,7 +115,7 @@ def flas(s):
 .flash{{left:64px;top:196px;display:flex;align-items:center;gap:16px}}
 .flash b{{background:#E5203A;color:#fff;font-weight:800;font-size:24px;letter-spacing:.2em;padding:8px 16px}}
 .flash span{{color:{GREEN};font-weight:800;font-size:24px;letter-spacing:.24em}}
-.ttl{{left:56px;top:252px;font-size:150px;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.5)}}
+.ttl{{left:56px;top:262px;font-size:150px;line-height:1;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.5)}}
 .num{{left:40px;top:430px;font-family:Anton;font-size:640px;line-height:.82;letter-spacing:-.04em;
  background:linear-gradient(176deg,#fff 0,#e6ecf8 40%,#8ea2c8 54%,#fff 66%,#c7d1e6 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(14px 20px 0 rgba(5,12,34,.9))}}
 .unit{{left:64px;top:980px;display:flex;align-items:center;gap:22px}}
