@@ -44,6 +44,31 @@ SAFE_CSS = (f".safe{{position:absolute;left:0;top:0;width:{WV:.1f}px;height:{H}p
 FRONT = "<!--FRONT-->"
 
 
+# SPORA GÖRE ARKA PLAN (Buğra, 16 Ara): basketbol hikâyesinde futbol sahası olmaz. spec "spor" (futbol/basketbol/voleybol/genel)
+# verilmezse etiket + comps'tan çıkarılır. Futbol dışı sporlarda stadyum dokusu kullanılmaz.
+_SAHNE = {"basketbol": "salon-basketbol.jpg", "voleybol": "salon-voleybol.jpg", "genel": "yayin-lacivert.jpg"}
+_IPUCU = {"basketbol": ("euroleague", "eurocup", "nba", "bcl", "basketbol", "basketball", "fiba", "bsl", "potada"),
+          "voleybol": ("voleybol", "volleyball", "cev", "fivb", "vnl", "sultanlar", "efeler"),
+          "genel": ("ufc", "boks", "mma", "tenis", "atp", "wta", "f1", "formula", "golf", "atletizm", "yüzme", "güreş", "halter")}
+
+
+def spor(s):
+    if s.get("spor"):
+        return s["spor"]
+    txt = " ".join([str(s.get("tag", "")), " ".join(map(str, s.get("comps", []))), str(s.get("kicker", ""))]).lower()
+    for k, ws in _IPUCU.items():
+        if any(w in txt for w in ws):
+            return k
+    return "futbol"
+
+
+def sahne_bg(s, futbol_key):
+    sp = spor(s)
+    if sp == "futbol":
+        return T[futbol_key]
+    return V.uri(V.D / _SAHNE[sp])
+
+
 def page(body, css, bg, grain=("1", ".06")):
     back, front = body.split(FRONT, 1) if FRONT in body else ("", body)
     return (f"<!doctype html><html lang=tr><head><meta charset=utf-8><style>{CSS0}{css}{SAFE_CSS}</style></head>"
@@ -84,7 +109,7 @@ def sonuc(s):
     goals = s.get("goals", [])  # ["Batrakov 17'", ...]
     chips = "".join(f'<span class="chip nw">{esc(g.rsplit(" ", 1)[0])} <b>{esc(g.rsplit(" ", 1)[1])}</b></span>' for g in goals)
     css = f"""
-.bg{{inset:0;background:url({T['stad']}) center top/auto 1920px}}
+.bg{{inset:0;background:url({sahne_bg(s, 'stad')}) center top/auto 1920px}}
 .sh{{inset:0;background:linear-gradient(180deg,rgba(5,12,34,.35) 0,rgba(5,12,34,0) 18%,rgba(5,12,34,.25) 42%,rgba(5,12,34,.96) 62%)}}
 .ttl{{left:64px;top:262px;font-size:106px;color:#fff}}
 .score{{left:0;right:0;top:420px;text-align:center;font-family:Anton;font-size:520px;line-height:.86;letter-spacing:-.02em;
@@ -210,7 +235,7 @@ def macOnu(s):
     pts = "".join(f'<div class=p>{esc(p)}</div>' for p in s.get("points", []))
     acc = s.get("away_color", "rgba(110,18,40,.55)")
     css = f"""
-.bg{{inset:0;background:url({T['stad2']}) center top/auto 1920px}}
+.bg{{inset:0;background:url({sahne_bg(s, 'stad2')}) center top/auto 1920px}}
 .L{{inset:0;background:linear-gradient(118deg,rgba(14,28,80,.88) 0 49.8%,transparent 50%)}}
 .Rr{{inset:0;background:linear-gradient(118deg,transparent 50.2%,{acc} 50.2%)}}
 .C{{inset:0;background:linear-gradient(118deg,transparent 49.4%,{GREEN} 49.5% 50.5%,transparent 50.6%)}}
