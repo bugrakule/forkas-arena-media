@@ -14,7 +14,7 @@ OUT = pathlib.Path(__file__).resolve().parents[1] / "brand" / "foto"
 OK_LIC = re.compile(r"^(CC0|CC BY(-SA)? [0-9.]+|Public domain|PD)", re.I)
 
 
-def get(url, tries=7, raw=False):
+def get(url, tries=int(__import__("os").environ.get("FOTO_DENEME", 7)), raw=False):
     for i in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=40) as r:

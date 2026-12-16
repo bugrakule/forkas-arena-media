@@ -26,3 +26,5 @@ Dünün Özeti + Günün Menüsü tek gönderide (Buğra, 12 Ara). TASARIM v4 (B
 - AÇIKLAMA BİÇİMİ (Buğra, 15 Ara): 1. satır emojili başlık (tek cümle) → boş satır → açıklama paragrafı → boş satır → kaynak ve etiketler. Fotoğraf atfı açıklamaya yazılmaz (görselin kaynak satırında var).
 - FOTOĞRAF (Buğra, 15 Ara): konunun en vurgulayıcı anının fotoğrafı aranır (PRENSİPLER › EN VURGULAYICI AN); kaynak yalnız görselin içinde (alt kaynak satırı) yazar; açıklamada tekrarlanmaz.
 - KÜNYE YOK (Buğra, 15 Ara): Bülten sayfalarında birden fazla maç olduğu için künye bloğu kullanılmaz; az satırda satırlar büyür (bolum otomatik).
+
+- FOTOĞRAF ZORUNLU (Buğra, 16 Ara): fotoğrafsız yayın yok sayılır; PRENSİPLER › FOTOĞRAF ZORUNLU adımlarını uygula (Commons 429 → doğrudan upload yolu, uzun bekleme, yayın saatine kadar dene).

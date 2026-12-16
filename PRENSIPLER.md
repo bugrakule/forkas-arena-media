@@ -60,3 +60,9 @@ GÜNCEL SON HÂL (Buğra, 13 Ara 01:10): docs/onayli-tasarimlar/ — Bülten mav
 ## KİŞİ ADLARI (Buğra, 15 Ara)
 - Kişilerden samimi/ön adla söz edilmez ("Acun'un takımı" değil, "Acun Ilıcalı'nın takımı"). İlk anışta ad + soyad.
 - Maç skorunda goller ayrı kutularda tekrar tekrar takım adıyla yazılmaz; zaman çizgisinde (events) toplu gösterilir.
+
+## FOTOĞRAF ZORUNLU (Buğra, 16 Ara)
+- Her postta (Bülten, Dev Ekran, Perde Arkası) ve mümkünse her hikâyede o ana ait ikonik GERÇEK fotoğraf kullanılır; doku/motif tek başına yeterli değildir.
+- Commons API 429 verirse: (1) dosya adı biliniyorsa upload.wikimedia.org doğrudan yolu (md5) yavaş aralıklarla denenir, (2) `FOTO_DENEME=14` ile arka planda uzun bekleme, (3) yayın saatine kadar tekrar denenir. Fotoğrafsız yayın son çaredir ve raporda açıkça yazılır; fotoğraf bulununca Buğra'ya fotoğraflı sürüm önerilir.
+- Bulunan fotoğraflar brand/foto/ havuzuna lisans JSON'uyla kaydedilir; sık kullanılacak isimler (oyuncular, stadyumlar) önceden havuza eklenir.
+

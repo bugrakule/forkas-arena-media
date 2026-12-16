@@ -15,3 +15,5 @@ Bilgi / tarih / hikâye ("biliyor muydun?"). Maç sonucuna bağlı DEĞİL. TASA
 - AÇIKLAMA BİÇİMİ (Buğra, 15 Ara): 1. satır emojili başlık (tek cümle) → boş satır → açıklama paragrafı → boş satır → kaynak ve etiketler. Fotoğraf atfı açıklamaya yazılmaz (görselin kaynak satırında var).
 - FOTOĞRAF (Buğra, 15 Ara): konunun en vurgulayıcı anının fotoğrafı aranır (PRENSİPLER › EN VURGULAYICI AN); kaynak yalnız görselin içinde (alt kaynak satırı) yazar; açıklamada tekrarlanmaz.
 - SAYFAYI ETKİN KULLAN (Buğra, 15 Ara): Olay künyesi (tarih, yer, organizasyon, aşama, maç, skor) görselde etiketli olarak yer alır; boş alan kalmaz. Üst etiket yalnız organizasyon adı (ör. "UEFA Kupası"), "Arşiv" yazılmaz.
+
+- FOTOĞRAF ZORUNLU (Buğra, 16 Ara): fotoğrafsız yayın yok sayılır; PRENSİPLER › FOTOĞRAF ZORUNLU adımlarını uygula (Commons 429 → doğrudan upload yolu, uzun bekleme, yayın saatine kadar dene).
