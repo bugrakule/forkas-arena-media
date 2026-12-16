@@ -1,0 +1,176 @@
+{
+ "pages": [
+  {
+   "type": "master",
+   "kose": "bulten",
+   "name": "kapak",
+   "hero": "ozet",
+   "sahne": "basketbol",
+   "date": "16 ARALIK 2026 · ÇARŞAMBA",
+   "title": "SPOR GÜNDEMİ",
+   "hero_label": "BASKETBOLDA ÜÇ TÜRK ZAFERİ",
+   "tag": "",
+   "comps": [],
+   "events": [
+    {
+     "logos": [
+      "Anadolu Efes",
+      "Partizan"
+     ],
+     "label": "EuroLeague · 17. hafta",
+     "t": "Anadolu Efes 89-76 Partizan",
+     "d": "Üç maçlık seri bitti"
+    },
+    {
+     "logos": [
+      "Fenerbahçe Beko"
+     ],
+     "label": "17. hafta · Münih deplasmanı",
+     "t": "Fenerbahçe Beko 75-65 Hapoel IBI",
+     "d": "Sezonun 12. galibiyeti"
+    },
+    {
+     "logos": [
+      "Galatasaray"
+     ],
+     "label": "BCL · B Grubu",
+     "t": "Strasbourg 88-95 Galatasaray",
+     "d": "Fransa'da geri dönüş"
+    },
+    {
+     "logos": [
+      "Hull City",
+      "Tottenham Hotspur"
+     ],
+     "label": "Premier Lig · 15. hafta",
+     "t": "Hull City 2-0 Tottenham",
+     "d": "Hull City ilk 6'da"
+    }
+   ],
+   "ticker": {
+    "time": "20.00",
+    "label": "BU AKŞAM · S SPORT",
+    "text": "Beşiktaş Fuzul – Olimpia Milano",
+    "crests": [
+     "Beşiktaş",
+     "Olimpia Milano"
+    ]
+   },
+   "source": "EuroLeague, BCL, Premier League, Sabah, Türkgün",
+   "no": "4",
+   "foto": "hinkle-ic.jpg",
+   "foto_kaynak": "Tom Woodward / Commons, CC BY-SA 2.0"
+  },
+  {
+   "type": "bolum",
+   "ton": "a",
+   "name": "gunun-ozeti",
+   "baslik": "Günün Özeti",
+   "kicker": "15-16 ARALIK",
+   "icerik": [
+    {
+     "t": "Anadolu Efes 89-76 Partizan",
+     "logo": [
+      "Anadolu Efes",
+      "Partizan"
+     ],
+     "label": "EuroLeague · 17. hafta",
+     "d": "Fernando 18 sayı, 7 ribaund · 3 maçlık seri bitti"
+    },
+    {
+     "t": "Fenerbahçe Beko 75-65 Hapoel IBI",
+     "logo": [
+      "Fenerbahçe Beko"
+     ],
+     "label": "EuroLeague · 17. hafta · Münih",
+     "d": "Shields 14 sayı · sezonun 12. galibiyeti"
+    },
+    {
+     "t": "Strasbourg 88-95 Galatasaray",
+     "logo": [
+      "Galatasaray"
+     ],
+     "label": "BCL · B Grubu 5. hafta",
+     "d": "Robinson 21, Simpson 21 · gruptaki 3. galibiyet"
+    },
+    {
+     "t": "Hull City 2-0 Tottenham",
+     "logo": [
+      "Hull City",
+      "Tottenham Hotspur"
+     ],
+     "label": "Premier Lig · 15. hafta",
+     "d": "Kinsky 10' k.k., McBurnie 21' pen. · Hull 6. sırada"
+    },
+    {
+     "t": "Trabzonspor'da iki eksik",
+     "logo": [
+      "Trabzonspor"
+     ],
+     "label": "Konferans Ligi · Kızılyıldız maçı öncesi",
+     "d": "Salah ve Fabinho kadroda yok"
+    }
+   ],
+   "source": "EuroLeague, BCL, Premier League, Trabzonspor",
+   "foto": "hinkle-ic.jpg",
+   "foto_kaynak": "Tom Woodward / Commons, CC BY-SA 2.0"
+  },
+  {
+   "type": "bolum",
+   "ton": "b",
+   "name": "yakinda",
+   "baslik": "Yakında",
+   "kicker": "ÖNÜMÜZDEKİ GÜNLER",
+   "icerik": [
+    {
+     "t": "19.30 · Türk Telekom – Reyer Venezia",
+     "logo": [],
+     "label": "Bu akşam · EuroCup",
+     "d": "TRT Spor"
+    },
+    {
+     "t": "20.00 · Beşiktaş Fuzul – Olimpia Milano",
+     "logo": [
+      "Beşiktaş",
+      "Olimpia Milano"
+     ],
+     "label": "Bu akşam · EuroLeague 17. hafta",
+     "d": "S Sport · S Sport Plus"
+    },
+    {
+     "t": "21.00 · Buducnost – TOFAŞ",
+     "logo": [],
+     "label": "Bu akşam · EuroCup",
+     "d": "TRT Spor Yıldız"
+    },
+    {
+     "t": "23.00 · Kızılyıldız – Trabzonspor",
+     "logo": [
+      "Red Star Belgrade",
+      "Trabzonspor"
+     ],
+     "label": "Perşembe · Konferans Ligi",
+     "d": "TRT 1 · Lig aşamasının son maçı"
+    },
+    {
+     "t": "20.00 · Kasımpaşa – Fenerbahçe",
+     "logo": [
+      "Kasımpaşa",
+      "Fenerbahçe"
+     ],
+     "label": "Cuma · Süper Lig 16. hafta",
+     "d": "Haftanın açılış maçı"
+    }
+   ],
+   "source": "Sabah, Türkgün, Sanayi Gazetesi, Milli Gazete",
+   "foto": "hinkle-ic.jpg",
+   "foto_kaynak": "Tom Woodward / Commons, CC BY-SA 2.0"
+  },
+  {
+   "type": "son",
+   "name": "son",
+   "kose": "bulten",
+   "slogan": "Spor gündeminin akşam özeti."
+  }
+ ]
+}
