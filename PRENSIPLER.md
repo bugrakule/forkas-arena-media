@@ -64,5 +64,6 @@ GÜNCEL SON HÂL (Buğra, 13 Ara 01:10): docs/onayli-tasarimlar/ — Bülten mav
 ## FOTOĞRAF ZORUNLU (Buğra, 16 Ara)
 - Her postta (Bülten, Dev Ekran, Perde Arkası) ve mümkünse her hikâyede o ana ait ikonik GERÇEK fotoğraf kullanılır; doku/motif tek başına yeterli değildir.
 - Commons API 429 verirse: (1) dosya adı biliniyorsa upload.wikimedia.org doğrudan yolu (md5) yavaş aralıklarla denenir, (2) `FOTO_DENEME=14` ile arka planda uzun bekleme, (3) yayın saatine kadar tekrar denenir. Fotoğrafsız yayın son çaredir ve raporda açıkça yazılır; fotoğraf bulununca Buğra'ya fotoğraflı sürüm önerilir.
+- DEV EKRAN ve PERDE ARKASI (Buğra, 16 Ara — kesin): bu iki seride fotoğrafsız yayın HİÇ yapılmaz; foto yoksa konu fotoğrafı olan kuyruk konusuyla değiştirilir ya da yayın ertelenir. Ertesi günün konusunun fotoğrafı bir gün önceden indirilir.
 - Bulunan fotoğraflar brand/foto/ havuzuna lisans JSON'uyla kaydedilir; sık kullanılacak isimler (oyuncular, stadyumlar) önceden havuza eklenir.
 

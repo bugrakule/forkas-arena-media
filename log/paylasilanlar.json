@@ -990,7 +990,16 @@
       "tur": "post",
       "konu": "Dev Ekran 005: Messi 2012 takvim yılında 91 gol (69 maç; Barcelona 79, Arjantin 12; Gerd Müller'in 85'i geçildi). Commons 429, fotoğraf yok, çim dokulu rakam",
       "dosya": "posts/2026-12-16/dev-ekran",
-      "media_id": "18082364078484316"
+      "media_id": "18082364078484316",
+      "durum": "fotoğraflı sürümle değiştirildi — Buğra silecek"
+    },
+    {
+      "tarih": "2026-12-16",
+      "seri": "Dev Ekran",
+      "tur": "post",
+      "konu": "Dev Ekran 005 fotoğraflı yeniden (Messi 91 gol; foto Darz Mol, CC BY-SA 2.5 es)",
+      "dosya": "posts/2026-12-16/dev-ekran-foto",
+      "media_id": "18193100080416517"
     }
   ]
 }

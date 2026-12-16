@@ -17,3 +17,4 @@ Bilgi / tarih / hikâye ("biliyor muydun?"). Maç sonucuna bağlı DEĞİL. TASA
 - SAYFAYI ETKİN KULLAN (Buğra, 15 Ara): Olay künyesi (tarih, yer, organizasyon, aşama, maç, skor) görselde etiketli olarak yer alır; boş alan kalmaz. Üst etiket yalnız organizasyon adı (ör. "UEFA Kupası"), "Arşiv" yazılmaz.
 
 - FOTOĞRAF ZORUNLU (Buğra, 16 Ara): fotoğrafsız yayın yok sayılır; PRENSİPLER › FOTOĞRAF ZORUNLU adımlarını uygula (Commons 429 → doğrudan upload yolu, uzun bekleme, yayın saatine kadar dene).
+- FOTOĞRAFSIZ YAYIN YOK (Buğra, 16 Ara — kesin): bu seride fotoğrafsız yayın hiçbir koşulda yapılmaz. Saat geldiğinde foto yoksa: (1) konuyu, fotoğrafı bulunan başka bir kuyruk konusuyla değiştir; (2) o da yoksa yayını erteleyip denemeye devam et ve Buğra'ya bildir. Bir sonraki günün konusunun fotoğrafı bir gün önceden indirilip brand/foto/ altına konur.
