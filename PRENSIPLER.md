@@ -38,6 +38,7 @@ GÜNCEL SON HÂL (Buğra, 13 Ara 01:10): docs/onayli-tasarimlar/ — Bülten mav
 
 ## Yayın öncesi kontrol
 İçerik: bağlamsız anlaşılıyor mu · çıplak sayı/gün adsız tarih yok mu · 5 soru + kanal var mı · bilgiler iki kaynakla doğru mu. Tasarım: docs/marka-sistemi.md › 9 (Step 4 Quality Control) soruları.
+- DEV EKRAN KONTRAST + LOGO (Buğra, 17 Ara): dev rakam üstte açık doku, beyaza düşen altta lacivert; künyeli düzende logolar 84 px ve kartlarla hizalı (gorevler/dev-ekran.md).
 - TASARIM SİSTEMİ 2.0 (Buğra, 15 Ara): docs/tasarim-sistemi-2.md bağlayıcıdır — story güvenli alanı (üst 220 / alt 270 / yan 60 px; 16 Ara: yatayda tam genişlik), maç sonucunda kronolojik gol akışı (`events`), puan durumunda tek takım vurgusu yok (bölge işareti yalnız anlamı yazılıysa), üç köşe ortak DNA, profil ızgarası sırası.
 - TÜRKÇE BÜYÜK HARF (Buğra, 15 Ara): büyük harfe çevirmede i → İ, ı → I (BEŞİKTAŞ, GAZİANTEP). Kodda `.upper()` yok, `tasarim.TR()` kullanılır; spec'e elle büyük harf yazarken de İ kullanılır; CSS text-transform yalnız lang=tr sayfada.
 - GÖRSEL KULLANIMI ATLANMAZ (Buğra, 15 Ara): her paylaşımda konuya uygun telifsiz fotoğraf aranır (brand/foto/README.md, pipeline/foto_al.py) ve köşenin diline göre, boğucu olmadan kullanılır. Bulunamazsa raporda bildirilir.

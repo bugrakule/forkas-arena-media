@@ -343,7 +343,7 @@ def dev_ekran(p=None, i=1, n=1):
 .dosya{{left:64px;top:172px;display:flex;align-items:center;gap:16px;color:#fff;font-weight:800;font-size:20px;letter-spacing:.24em}}
 .dosya b{{background:{GREEN};color:{INK};padding:6px 12px}}
 .num{{left:34px;top:208px;font-size:700px;line-height:.82;letter-spacing:-.045em;
-  background:url({uri(D / p['doku']) if p.get('doku') else T['cim']}) {p.get('doku_konum', 'center 30%/cover')};-webkit-background-clip:text;color:transparent;
+  background:linear-gradient(174deg,transparent 0,transparent {p.get('num_bolum', 80)}%,{NAVY} {p.get('num_bolum', 80)}%,{NAVY2} 100%),url({uri(D / p['doku']) if p.get('doku') else T['cim']}) {p.get('doku_konum', 'center 100%/auto 320%')};-webkit-background-clip:text;color:transparent;
   -webkit-text-stroke:0;filter:drop-shadow(14px 22px 0 rgba(10,20,48,.92)) drop-shadow(0 30px 40px rgba(0,0,0,.35))}}
 .unit{{left:640px;top:236px;color:#fff;font-size:92px;line-height:.92;text-align:left}}
 .unit span{{display:block;white-space:nowrap}}
@@ -369,7 +369,7 @@ def dev_ekran(p=None, i=1, n=1):
 <div class="a unit A" style="left:{700 if len(p['number']) <= 2 else 64}px;top:{236 if len(p['number']) <= 2 else 600}px"><span class=one>{u[0]}</span><span class="g one">{u[1]}</span></div>
 <div class="a mins M nw" style="{'left:700px' if len(p['number']) <= 2 else 'left:640px;top:612px'}">{p.get('range','')}</div>
 <div class="a line">{p['line']}</div>
-<div class="a meta">{p.get('meta','')}<div style="display:flex;gap:10px;margin-top:12px">{"".join(crest(t, 46) for t in p.get("crests", []))}</div></div>
+<div class="a meta" style="{'left:707px;width:309px;padding-left:20px' if p.get('kunye') else ''}">{p.get('meta','')}<div style="display:flex;gap:16px;margin-top:{0 if not p.get('meta') else 12}px">{"".join(crest(t, 84 if p.get('kunye') else 46) for t in p.get("crests", []))}</div></div>
 <div class="a folio nw">NO. {p.get('no','001')} · {p.get('date','')}</div>{kunye(p.get("kunye"))}
 {f"""<div class="a tlcap nw">{tl.get('label','')}</div><div class="a tl"><div class="a tlbar"></div>{hot}{ticks}{marks}
   <div class="a M nw" style="left:{X(hot_a)}px;width:{X(hot_b) - X(hot_a)}px;top:-26px;text-align:center;font-size:16px;font-weight:700;color:{GREEN}">{tl.get('hot_label','')}</div></div>""" if goals else ""}
