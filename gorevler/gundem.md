@@ -14,3 +14,5 @@ Yalnızca HİKÂYE (Buğra, 12 Ara): ızgarada günde tam 3 post var; Gündem po
 - GÜVENLİ ALAN (Buğra, 16 Ara): ön katman yatayda tam genişlik kullanır, üst 220 / alt 270 px boş kalır (çizgiler ve mesaj alanı); yazılar küçültülüp sıkıştırılmaz.
 - SPORA GÖRE ARKA PLAN (Buğra, 16 Ara): basketbol hikâyesinde futbol sahası/stadyum olmaz. hikaye.py `spor()` etiket+comps'tan sporu çıkarır (EuroLeague/EuroCup/NBA/BCL → salon-basketbol; CEV/FIVB → salon-voleybol; UFC/tenis/F1 → yayın); emin olmak için spec'e `"spor": "basketbol"` yaz. Yayından önce arka planın sporla uyduğunu gözle kontrol et.
 - TÜRKÇE TAKIM ADI + DOĞRU ARMA (17 Ara): logo kütüphanesinde Türkçe ad başka branşın armasına gidebilir ("Kızılyıldız" → basketbol KK armasi). Futbolda logoyu doğru adla al ("Red Star Belgrade"), ekranda Türkçe adı `home_ad` / `away_ad` ile yaz.
+
+**VOLEYBOL ETİKETİ (17 Ara):** "CEV Şampiyonlar Ligi" etiketi UEFA Şampiyonlar Ligi logosunu çekiyordu; `comps_for` artık cev/voleybol/fivb içeren etikete logo koymaz. Yanlış branş logosu asla kullanılmaz.

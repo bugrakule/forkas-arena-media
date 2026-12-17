@@ -88,6 +88,7 @@ COMP_AUTO = [("süper lig", "super-lig"), ("premier", "premier-league"), ("şamp
 def comps_for(tag):
     """Etiketten organizasyon logosu (yoksa boş). Logo bulunan her yerde kullanılır (Buğra, 13 Ara 17:10)."""
     t = str(tag).lower(); out = []
+    if any(k in t for k in ("cev", "voleybol", "fivb")): return out  # CEV Şampiyonlar Ligi ≠ UEFA logosu
     for k, f in COMP_AUTO:
         if k in t and f not in out and (R / "brand" / "logos" / "comp" / f"{f}.svg").exists(): out.append(f)
     return out[:2]
