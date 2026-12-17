@@ -128,7 +128,7 @@ def sonuc(s):
     body = f"""<div class="a bg"></div>{foto(s)}<div class="a sh"></div>{FRONT}{head(s)}{kick(s)}
 <div class="a ttl one" style="left:64px">{esc(s['title'])}</div>
 <div class="a score nw">{hs}<em>–</em>{as_}</div>
-<div class="a tms"><div class=tm>{crest(h, 190, '#fff')}<span>{esc(TR(h))}</span></div><div class=tm>{crest(a, 190, '#fff')}<span>{esc(TR(a))}</span></div></div>
+<div class="a tms"><div class=tm>{crest(h, 190, '#fff')}<span>{esc(TR(s.get("home_ad", h)))}</span></div><div class=tm>{crest(a, 190, '#fff')}<span>{esc(TR(s.get("away_ad", a)))}</span></div></div>
 {f'<div class="a gb"><span class=l>GOLLER</span>{chips}</div>' if goals else ''}
 {f'<div class="a nt">{esc(s["text"])}</div>' if s.get('text') else ''}{foot(s)}"""
     return page(body, css, "#050c22")
@@ -261,9 +261,9 @@ def macOnu(s):
     body = f"""<div class="a bg"></div>{foto(s)}<div class="a L"></div><div class="a Rr"></div><div class="a C"></div>
 <img class="a gh" src="{CR(h)}" style="left:-260px;top:520px;width:720px"><img class="a gh" src="{CR(a)}" style="right:-260px;top:880px;width:720px">
 {FRONT}{head(s)}{kick(s)}<div class="a ttl one">{esc(s['title'])}</div>
-<div class="a vs"><div class=tm>{crest(h, 200, '#fff')}<span>{esc(TR(h))}</span></div>
+<div class="a vs"><div class=tm>{crest(h, 200, '#fff')}<span>{esc(TR(s.get("home_ad", h)))}</span></div>
  <span class=t>{esc(s.get('time', ''))}</span>
- <div class=tm><span>{esc(TR(a))}</span>{crest(a, 200, '#fff')}</div></div>
+ <div class=tm><span>{esc(TR(s.get("away_ad", a)))}</span>{crest(a, 200, '#fff')}</div></div>
 <div class="a inf">{info}</div><div class="a pts">{pts}</div>{akis(s) if s.get("events") else ""}{nt}{foot(s)}"""
     return page(body, css, "#081a44")
 
