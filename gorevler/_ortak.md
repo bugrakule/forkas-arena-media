@@ -14,3 +14,4 @@ Türkçe konuş. Görevler Buğra ile olan tek sohbette send_later hatırlatmala
 5. Yayın: Windsor.ai (ToolSearch ile yükle), connector instagram, hesap 17841473778064797; post create_carousel_post (image_urls, caption), hikâye create_story (image_url), Reel create_video_post (video_url, cover_url, share_to_feed true, caption). Görsel linki https://raw.githubusercontent.com/bugrakule/forkas-arena-media/main/<yol> (JPEG); aynı yolda dosya yeniden üretildiyse önbellek eskisini verir: commit SHA ile link kullan (main yerine `git rev-parse HEAD`). is_ai_generated gönderme.
 6. log/paylasilanlar.json › paylasimlar'a ekle (tarih, saat, seri, tur, konu, dosya, media_id), commit + push.
 7. Yapacak iş yoksa tek satır not + bildirim (_otomatik › 1.6); 0. adım yine yapılmış olmalı.
+- DİL (Buğra, 17 Ara — kesin): Buğra'ya verilen her cevap, rapor ve bildirim TÜRKÇE yazılır; İngilizce cevap verilmez.
