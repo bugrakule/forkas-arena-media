@@ -33,3 +33,13 @@ Leo4815162342/football-logos (repoda sadece önizleme görselleri var; dosyalar 
 
 ## Hâlâ eksik (açık GitHub arşivlerinde yok; tarayıcı bağlanınca toplanacak)
 Konferans Ligi, EuroLeague lig logosu, güncel ATP/WTA, voleybol kulüpleri (VakıfBank, Eczacıbaşı Dynavit, THY, Zeren, Ziraat Bankkart, Halkbank…), F1: Mercedes, Red Bull, Aston Martin, Sauber, Racing Bulls. Arşivdeki eski sürümler bilerek ALINMADI.
+
+## Eklenenler (17 Ara 2026, Buğra: "logosuz görselsiz istemiyorum")
+| basket/ dosyası | Kaynak |
+|---|---|
+| turk-telekom.png | upload.wikimedia.org/wikipedia/en/c/cb/Türk_Telekom_Basketbol_logo.png |
+| tofas.png | upload.wikimedia.org/wikipedia/en/9/9d/Tofaş_SK_logo.png |
+| reyer-venezia.png | upload.wikimedia.org/wikipedia/en/d/d1/Reyer_Venezia_logo.png |
+| buducnost.png | github.com/timurkulenovic/sports-logos (KK_Buducnost) |
+Wikipedia logoları (en) adil kullanım kapsamındaki gerçek kulüp logolarıdır; dosya adı md5 yoluyla doğrulanır, elle çizilmez.
+EKSİK (voleybol): VakıfBank SK, Eczacıbaşı SK, UNI Opole, Savino Del Bene Scandicci (en/f/f0/Pallavolo_Scandicci_logo.png — 429, tekrar dene), CEV Şampiyonlar Ligi (commons: CEV_Champions_League_2021_Logo.png, lisans kontrol edilecek).

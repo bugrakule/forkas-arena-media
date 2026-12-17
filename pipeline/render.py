@@ -445,7 +445,8 @@ ORG = {"F1": "formula-1", "Formula 1": "formula-1", "MotoGP": "motogp", "ESL": "
 BASKET = {"Rytas": "rytas", "Rytas Vilnius": "rytas", "Efes": "anadolu-efes", "Anadolu Efes": "anadolu-efes", "Olympiakos": "olympiacos", "Olimpiakos": "olympiacos", "Panathinaikos AKTOR": "panathinaikos",
  "Kızılyıldız": "kizilyildiz", "Crvena Zvezda": "kizilyildiz", "Kızılyıldız Meridianbet": "kizilyildiz", "Partizan Mozzart Bet": "partizan", "Žalgiris": "zalgiris",
  "Monaco Basket": "monaco-basket", "Maccabi Tel Aviv": "maccabi-tel-aviv", "Virtus": "virtus-bologna", "Virtus Bologna": "virtus-bologna", "ALBA Berlin": "alba-berlin",
- "ASVEL": "asvel", "Olimpia Milano": "olimpia-milano", "EA7 Milano": "olimpia-milano", "Milano": "olimpia-milano", "Darüşşafaka": "darussafaka", "Valencia Basket": "valencia-basket"}
+ "ASVEL": "asvel", "Olimpia Milano": "olimpia-milano", "EA7 Milano": "olimpia-milano", "Milano": "olimpia-milano", "Darüşşafaka": "darussafaka", "Valencia Basket": "valencia-basket",
+ "Türk Telekom": "turk-telekom", "TOFAŞ": "tofas", "Tofaş": "tofas", "Reyer Venezia": "reyer-venezia", "Umana Reyer Venezia": "reyer-venezia", "Buducnost": "buducnost", "Budućnost": "buducnost"}
 _LIBC = []
 def _LIB_FILES():
     if not _LIBC: _LIBC.extend(sorted(f for f in os.listdir(os.path.join(LOGO_DIR, "lib")) if f.endswith(".png")))

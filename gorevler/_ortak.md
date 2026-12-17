@@ -15,3 +15,11 @@ Türkçe konuş. Görevler Buğra ile olan tek sohbette send_later hatırlatmala
 6. log/paylasilanlar.json › paylasimlar'a ekle (tarih, saat, seri, tur, konu, dosya, media_id), commit + push.
 7. Yapacak iş yoksa tek satır not + bildirim (_otomatik › 1.6); 0. adım yine yapılmış olmalı.
 - DİL (Buğra, 17 Ara — kesin): Buğra'ya verilen her cevap, rapor ve bildirim TÜRKÇE yazılır; İngilizce cevap verilmez.
+
+## LOGOSUZ / GÖRSELSİZ HİÇBİR ŞEY YOK (Buğra, 17 Ara 23:47 — KESİN)
+"logosuz paylaşımların düzeni nasıl bozduğuna ve profesyonellik dışı olduğuna bak! logosuz görselsiz istemiyorum hiçbir şey"
+- Post, bülten satırı, hikâye — her takım/kulüp satırında logo ZORUNLU. Bir satırda logo varken diğerinde yoksa hiza bozulur: kabul edilmez.
+- Render öncesi spec'teki her takım için logo_uri kontrolü yap. Eksik varsa brand/logos/KAYNAKLAR.md "Eksik logo prosedürü" + Wikipedia yolu (upload.wikimedia.org/wikipedia/en/<md5[0]>/<md5[:2]>/<Dosya_adı>; dosya adını WebSearch ile bul, HEAD 200 ile doğrula) ile getir.
+- Logo bulunamıyorsa o maç/satır YAYINA GİRMEZ (ya çıkar ya da yayını ertele ve Buğra'ya eksik logoları bildir). Kod rozeti / logosuz satır artık yok.
+- Holding/şirket logosu kulüp logosu yerine kullanılmaz (Vakıfbank banka logosu ≠ VakıfBank SK).
+- Hikâyelerde de görsel (fotoğraf ya da spora uygun sahne) olmalı; düz lacivert zeminli, logosuz hikâye atılmaz.
