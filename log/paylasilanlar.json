@@ -1057,7 +1057,17 @@
       "no": "006",
       "konu": "Dev Ekran 006: Kobe Bryant 81 sayı (22 Ocak 2006, Lakers 122-104 Raptors; 28/46, 18/20, ikinci yarı 55). Foto maçtan: endlessbender CC BY 2.0",
       "dosya": "posts/2026-12-17/dev-ekran",
-      "media_id": "18186363478430395"
+      "media_id": "18186363478430395",
+      "durum": "Buğra sildi (81 rakamının üstü lacivertte kayboldu, logolar küçük)"
+    },
+    {
+      "tarih": "2026-12-17",
+      "seri": "Dev Ekran",
+      "tur": "post",
+      "no": "006",
+      "konu": "Dev Ekran 006 yeniden: Kobe 81 — rakam üstte parke, altta lacivert; logolar 84px kart hizasında",
+      "dosya": "posts/2026-12-17/dev-ekran",
+      "media_id": "17916433821578499"
     }
   ]
 }
