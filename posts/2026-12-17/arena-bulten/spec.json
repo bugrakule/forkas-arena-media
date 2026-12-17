@@ -1,0 +1,162 @@
+{
+ "pages": [
+  {
+   "type": "master",
+   "kose": "bulten",
+   "name": "kapak",
+   "hero": "ozet",
+   "sahne": "futbol",
+   "date": "17 ARALIK 2026 · PERŞEMBE",
+   "title": "SPOR GÜNDEMİ",
+   "hero_label": "TRABZONSPOR BU GECE BELGRAD'DA",
+   "tag": "",
+   "comps": [],
+   "events": [
+    {
+     "logos": [
+      "Paris Saint-Germain"
+     ],
+     "label": "FIFA Kıtalararası Kupa · Final",
+     "t": "PSG 2-0 Mamelodi Sundowns",
+     "d": "Kupa üst üste ikinci kez Paris'in"
+    },
+    {
+     "logos": [
+      "Beşiktaş",
+      "Olimpia Milano"
+     ],
+     "label": "EuroLeague · 17. hafta",
+     "t": "Beşiktaş Fuzul 77-84 Olimpia Milano",
+     "d": "Son 4:48'de sayı çıkmadı"
+    },
+    {
+     "logos": [],
+     "label": "EuroCup",
+     "t": "Telekom 97-100 · TOFAŞ 90-103",
+     "d": "İki Türk takımı da kaybetti"
+    }
+   ],
+   "ticker": {
+    "time": "23.00",
+    "label": "BU GECE · TRT 1",
+    "text": "Kızılyıldız – Trabzonspor",
+    "crests": [
+     "Red Star Belgrade",
+     "Trabzonspor"
+    ]
+   },
+   "source": "FIFA, Fanatik, Ajansspor, Habertürk",
+   "no": "5",
+   "foto": "marakana-belgrad.jpg",
+   "foto_kaynak": "Viktor Markovic / Commons, CC BY 2.0",
+   "foto_alt": "RAJKO MİTİĆ · BELGRAD"
+  },
+  {
+   "type": "bolum",
+   "ton": "a",
+   "name": "gunun-ozeti",
+   "baslik": "Günün Özeti",
+   "kicker": "16-17 ARALIK",
+   "icerik": [
+    {
+     "t": "PSG 2-0 Mamelodi Sundowns",
+     "logo": [
+      "Paris Saint-Germain"
+     ],
+     "label": "FIFA Kıtalararası Kupa · Final",
+     "d": "Ferran Torres 44', Ndjantou 87' · üst üste 2. kupa"
+    },
+    {
+     "t": "Beşiktaş Fuzul 77-84 Olimpia Milano",
+     "logo": [
+      "Beşiktaş",
+      "Olimpia Milano"
+     ],
+     "label": "EuroLeague · 17. hafta",
+     "d": "Wilbekin 20 · Moses Wright 22 · BJK'de 5 maçlık seri"
+    },
+    {
+     "t": "Türk Telekom 97-100 Reyer Venezia",
+     "logo": [],
+     "label": "EuroCup · 10. hafta",
+     "d": "Taylor 21 · Tessitori 20"
+    },
+    {
+     "t": "Buducnost 103-90 TOFAŞ",
+     "logo": [],
+     "label": "EuroCup · 10. hafta",
+     "d": "Yiğitcan Saybir 18 · Bouteille 22"
+    },
+    {
+     "t": "Spurs 106-93 Raptors",
+     "logo": [
+      "San Antonio Spurs",
+      "Toronto Raptors"
+     ],
+     "label": "NBA",
+     "d": "Wembanyama 26 sayı, 16 rib., 8 blok · Spurs 23-5"
+    }
+   ],
+   "source": "FIFA, Fanatik, Ajansspor, Cumhuriyet, NBA.com",
+   "foto": "marakana-belgrad.jpg",
+   "foto_kaynak": "Viktor Markovic / Commons, CC BY 2.0"
+  },
+  {
+   "type": "bolum",
+   "ton": "b",
+   "name": "yakinda",
+   "baslik": "Yakında",
+   "kicker": "ÖNÜMÜZDEKİ GÜNLER",
+   "icerik": [
+    {
+     "t": "19.00 · VakıfBank – Uni Opole",
+     "logo": [],
+     "label": "Bu akşam · CEV Şampiyonlar Ligi",
+     "d": "TRT Spor"
+    },
+    {
+     "t": "20.00 · Eczacıbaşı – Scandicci",
+     "logo": [],
+     "label": "Bu akşam · CEV Şampiyonlar Ligi",
+     "d": "TRT Spor Yıldız"
+    },
+    {
+     "t": "23.00 · Kızılyıldız – Trabzonspor",
+     "logo": [
+      "Red Star Belgrade",
+      "Trabzonspor"
+     ],
+     "label": "Bu gece · Konferans Ligi",
+     "d": "TRT 1 · ilk 8 için son maç"
+    },
+    {
+     "t": "20.00 · Kasımpaşa – Fenerbahçe",
+     "logo": [
+      "Kasımpaşa",
+      "Fenerbahçe"
+     ],
+     "label": "Cuma · Süper Lig 16. hafta",
+     "d": "Haftanın açılış maçı"
+    },
+    {
+     "t": "19.00 · Galatasaray – Alanyaspor",
+     "logo": [
+      "Galatasaray",
+      "Alanyaspor"
+     ],
+     "label": "Cumartesi · Süper Lig 16. hafta",
+     "d": "Lider sahasında"
+    }
+   ],
+   "source": "Habertürk, Hürriyet, Milliyet, Timeturk",
+   "foto": "marakana-belgrad.jpg",
+   "foto_kaynak": "Viktor Markovic / Commons, CC BY 2.0"
+  },
+  {
+   "type": "son",
+   "name": "son",
+   "kose": "bulten",
+   "slogan": "Spor gündeminin akşam özeti."
+  }
+ ]
+}
