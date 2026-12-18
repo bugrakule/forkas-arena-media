@@ -752,8 +752,9 @@ NAVY_GECE = "#08152F"; MARKA_LAC = "#1E3A8A"; KREM = "#EFE6D2"
 _SKOR = _re.compile(r"^(.*?)\s+(\d{1,3})\s*[-–]\s*(\d{1,3})\s+(.*)$")
 _KANAL = _re.compile(r"beIN|S Sport|TRT|TV8|Exxen|Tivibu|DAZN|Eurosport|ATV|Show|Kanal D|A Spor|Spor Smart|HT Spor|NBA TV|tabii|TOD", _re.I)
 def _ttl_yesil(b):
-    """Başlık tamamen Forkas yeşili (Buğra, 18 Ara gece)."""
-    return f'<em style="font-style:normal;color:{GREEN}">{TR(b)}</em>'
+    """Başlığın son kelimesi Forkas yeşili (Buğra, 18 Ara gece): GÜNDEM <yeşil>RAPORU</yeşil>."""
+    w = TR(b).split(" ")
+    return w[0] if len(w) == 1 else f'{" ".join(w[:-1])} <em style="font-style:normal;color:{GREEN}">{w[-1]}</em>'
 
 
 _SAAT = _re.compile(r"^(\d{1,2}[.:]\d{2})\s*·\s*(.*)$")
