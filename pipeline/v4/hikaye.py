@@ -177,55 +177,99 @@ def _dk(m):
 
 
 def akis(s):
-    """MAÇ AKIŞI (Buğra, 15 Ara): goller tek bir zaman çizgisinde, kronolojik; aynı takımın art arda golleri tek satırda.
-    s["events"] = [[dakika, "h"|"a", oyuncu], ...]  (dakika "90+3" olabilir). Üstte 0–90+ şerit, altta bağlı olay satırları."""
+    """MAÇ AKIŞI v2 (Buğra, 18 Ara: "yeşil çizgi olmadan, daha belirgin; fonksiyonel ve görsel en iyi hali").
+    s["events"] = [[dakika, "h"|"a", oyuncu], ...]  (dakika "90+3" olabilir).
+    - Zaman ekseni 0–90(+): ev sahibi golleri eksenin ÜSTÜNDE, deplasman golleri ALTINDA; her gol takım logolu rozet + dakika.
+    - Eksende gol anındaki skor (1-0, 1-1 …) → skorun nasıl ilerlediği tek bakışta okunur.
+    - 45'te devre çizgisi; başlıkta İY ve MS skoru.
+    - Altta iki sütun: takım başına golcüler (tam ad + dakika), takımın kendi tarafında.
+    - Yakın dakikalı goller çakışmasın diye rozetler ikinci kademeye kayar."""
     ev = sorted(s["events"], key=lambda e: _dk(e[0]))
     h, a = s["home"], s["away"]
-    end = max(95, max(_dk(e[0]) for e in ev) + 2)
-    X = lambda m: 100 * _dk(m) / end
-    first, last = _dk(ev[0][0]), _dk(ev[-1][0])
-    hot = (f'<div class=hot style="left:{X(first)}%;width:{max(X(last) - X(first), 1.5)}%"></div>'
-           f'<div class=hotl style="left:{X(first)}%">{last - first + 1 if last > first else 1} DK · {len(ev)} GOL</div>') if len(ev) > 1 else ""
-    ticks = "".join(f'<i class=tk style="left:{100 * m / end}%"><em>{m}\'</em></i>' for m in (0, 15, 30, 45, 60, 75, 90))
-    dots = "".join(f'<b class="gd {e[1]}" style="left:{X(e[0])}%"></b>' for e in ev)
-    grp = []
+    hn, an = s.get("home_ad", h), s.get("away_ad", a)
+    hc, ac = takim_renkleri(s)
+    end = max(93, max(_dk(e[0]) for e in ev) + 3)
+    W = 100   # yüzde: eksen panel genişliğini doldurur
+    X = lambda m: W * _dk(m) / end
+    # 1) skor ilerleyişi + İY
+    hg = ag = 0; ih = ia = 0; seq = []
     for e in ev:
-        if grp and grp[-1][0] == e[1]: grp[-1][1].append(e)
-        else: grp.append((e[1], [e]))
-    rows = ""
-    for side, es in grp:
-        team = h if side == "h" else a
-        names = []
-        for e in es:
-            if names and names[-1][0] == e[2]: names[-1][1].append(e[0])
-            else: names.append((e[2], [e[0]]))
-        txt = " · ".join(f'{esc(n)} <span class=mn>{", ".join(esc(str(m)) + "\'" for m in ms)}</span>' for n, ms in names)
-        uz = sum(len(n) + 5 * len(ms) for n, ms in names)   # uzun satır kutudan taşmasın: yazı küçülür
-        fs = 36 if uz <= 22 else 30 if uz <= 30 else 26
-        rows += (f'<div class="gol {side}"><b class=nd></b><span class=tc>{crest(team, 52)}</span>'
-                 f'<span class=tn>{esc(TR(s.get("home_ad", h) if side == "h" else s.get("away_ad", a)))}</span><span class=pl style="font-size:{fs}px">{txt}</span></div>')
-    return f'<div class="a akis"><div class=lb>{esc(s.get("akis_label", "MAÇIN AKIŞI · GOLLER"))}</div><div class=ax>{ticks}{hot}{dots}</div><div class=evs>{rows}</div></div>'
+        if e[1] == "h": hg += 1
+        else: ag += 1
+        if _dk(e[0]) <= 45 or str(e[0]).startswith("45+"): ih, ia = hg, ag
+        seq.append((e, X(e[0]), f"{hg}-{ag}"))
+    # 2) rozet yerleşimi: her taraf tek sıra; yakın goller yana açılır (min %11.5), eğik bağlantı çizgisiyle gol anına bağlanır
+    GAP, LO, HI = 11.5, 5.5, 94.5
+    pos = {}
+    for side in ("h", "a"):
+        xs = [(i, x) for i, (e, x, _) in enumerate(seq) if e[1] == side]
+        cx = []
+        for _, x in xs: cx.append(max(x, LO, (cx[-1] + GAP) if cx else -99))
+        over = (cx[-1] - HI) if cx else 0
+        if over > 0:                      # sağa taşarsa kümeyi geri kaydır
+            cx[-1] -= over
+            for k in range(len(cx) - 2, -1, -1): cx[k] = min(cx[k], cx[k + 1] - GAP)
+        for (i, _), c in zip(xs, cx): pos[i] = c
+    marks = lines = ""
+    for i, (e, x, sc) in enumerate(seq):
+        team = h if e[1] == "h" else a
+        col = hc if e[1] == "h" else ac
+        c = pos[i]
+        y1, y2 = (116, 84) if e[1] == "h" else (122, 154)
+        lines += f'<line x1="{x:.2f}%" y1="{y1}" x2="{c:.2f}%" y2="{y2}" stroke="rgba(255,255,255,.8)" stroke-width="3"/>'
+        lines += f'<circle cx="{x:.2f}%" cy="119" r="9" fill="#fff" stroke="{col}" stroke-width="5"/>'
+        marks += (f'<div class="gm {e[1]}" style="left:{c:.2f}%"><span class=ch style="border-color:{col}">{crest(team, 40)}<b>{esc(str(e[0]))}\'</b></span></div>')
+    # 3) skor rozetleri: birbirine çok yakınsa yalnız kümedeki son skor gösterilir
+    shown = []
+    for e, x, sc in seq:
+        if shown and x - shown[-1][0] < 7.5: shown[-1] = (x, sc, e[1])
+        else: shown.append((x, sc, e[1]))
+    for x, sc, sd in shown:
+        marks += f'<div class="sc {sd}" style="left:{x:.2f}%;border-color:{hc if sd == "h" else ac}">{sc}</div>'
+    marks = f'<svg class=lk width="100%" height="240">{lines}</svg>' + marks
+    ticks = "".join(f'<i class=tk style="left:{W * m / end:.2f}%"></i>' + (f'<em class=tl style="left:{W * m / end:.2f}%">{m}\'</em>' if m in (0, 90) else '')
+                    for m in (0, 15, 30, 60, 75, 90))
+    ht = f'<i class=ht style="left:{W * 45 / end:.2f}%"></i><em class="tl hl" style="left:{W * 45 / end:.2f}%">İY</em>'
+    def col_(side, team, nm):
+        g = []
+        for e in ev:
+            if e[1] != side: continue
+            if g and g[-1][0] == e[2]: g[-1][1].append(e[0])
+            else: g.append((e[2], [e[0]]))
+        li = "".join(f'<div class=sr><b>{esc(n)}</b><span>{", ".join(esc(str(m)) + "\'" for m in ms)}</span></div>' for n, ms in g) or '<div class="sr bos">—</div>'
+        return f'<div class="sl s-{side}"><div class=sh>{crest(team, 34)}<span>{esc(TR(nm))}</span></div>{li}</div>'
+    return (f'<div class="a akis"><div class=hd2><span class=lb>{esc(s.get("akis_label", "MAÇIN AKIŞI"))}</span>'
+            f'<span class=ims>İY {ih}-{ia} · MS {hg}-{ag}</span></div>'
+            f'<div class=trk><div class=ln></div>{ticks}{ht}{marks}</div>'
+            f'<div class=cols>{col_("h", h, hn)}{col_("a", a, an)}</div></div>')
 
 
 AKIS_CSS = f"""
-.akis{{left:64px;right:64px;top:1300px;padding:30px 34px 30px;background:linear-gradient(180deg,rgba(6,14,40,.9),rgba(6,14,40,.78));border-top:6px solid {GREEN};
+.akis{{left:64px;right:64px;top:1222px;padding:22px 36px 18px;background:linear-gradient(180deg,rgba(6,14,40,.93),rgba(6,14,40,.84));border-top:6px solid {GREEN};
  box-shadow:0 30px 60px rgba(0,0,0,.45)}}
+.akis .hd2{{display:flex;justify-content:space-between;align-items:baseline}}
 .akis .lb{{font-weight:800;font-size:19px;letter-spacing:.24em;color:{GREEN}}}
-.ax{{position:relative;height:6px;margin:58px 6px 54px;background:rgba(255,255,255,.18);border-radius:3px}}
-.ax .tk{{position:absolute;top:-8px;width:2px;height:22px;background:rgba(255,255,255,.35)}}
-.ax .tk em{{position:absolute;top:28px;left:-14px;width:30px;text-align:center;font-style:normal;font-family:'IBM Plex Mono';font-size:17px;color:rgba(255,255,255,.55)}}
-.ax .hot{{position:absolute;top:-4px;height:14px;background:linear-gradient(90deg,{GREEN},#7dffb4);border-radius:7px;opacity:.9}}
-.ax .hotl{{position:absolute;top:-44px;font-family:'IBM Plex Mono';font-weight:600;font-size:18px;color:{GREEN};white-space:nowrap;transform:translateX(-35%)}}
-.ax .gd{{position:absolute;top:-9px;width:24px;height:24px;margin-left:-12px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 3px rgba(6,14,40,.9)}}
-.ax .gd.h{{background:#fff}}.ax .gd.a{{background:{GREEN}}}
-.evs{{position:relative;display:flex;flex-direction:column;gap:24px;padding-left:30px}}
-.evs:before{{content:'';position:absolute;left:8px;top:22px;bottom:22px;width:3px;background:linear-gradient({GREEN},rgba(34,197,94,.25))}}
-.gol{{position:relative;display:grid;grid-template-columns:60px 250px 1fr;align-items:center;gap:14px;min-height:62px}}
-.gol .nd{{position:absolute;left:-30px;width:20px;height:20px;border-radius:50%;border:3px solid {GREEN};background:#0b1530}}
-.gol.h .nd{{background:#fff}}.gol.a .nd{{background:{GREEN}}}
-.gol .tn{{font-weight:800;font-size:22px;letter-spacing:.14em;color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
-.gol .pl{{color:#fff;font-size:36px;font-weight:800;white-space:nowrap}}
-.gol .mn{{font-family:'IBM Plex Mono';font-weight:600;font-size:30px;color:{GREEN};margin-left:6px}}
+.akis .ims{{font-family:'IBM Plex Mono';font-weight:600;font-size:21px;letter-spacing:.06em;color:rgba(255,255,255,.75)}}
+.trk{{position:relative;height:222px;margin:0 34px}}
+.trk .ln{{position:absolute;left:0;right:0;top:116px;height:6px;border-radius:3px;background:rgba(255,255,255,.28)}}
+.trk .tk{{position:absolute;top:110px;width:2px;height:18px;margin-left:-1px;background:rgba(255,255,255,.45)}}
+.trk .ht{{position:absolute;top:18px;height:200px;margin-left:-1px;border-left:2px dashed rgba(255,255,255,.35)}}
+.trk .tl{{position:absolute;top:126px;transform:translateX(-50%);font-style:normal;font-family:'IBM Plex Mono';font-size:15px;color:rgba(255,255,255,.5)}}
+.trk .tl.hl{{top:0;font-weight:700;color:rgba(255,255,255,.7);font-family:Inter,sans-serif;letter-spacing:.12em}}
+.trk .lk{{position:absolute;left:0;top:0;overflow:visible}}
+.gm{{position:absolute;width:0}}
+.gm .ch{{position:absolute;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:3px 12px 3px 3px;border-radius:30px;background:#fff;border:4px solid;white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.35)}}
+.gm .ch b{{font-family:'IBM Plex Mono';font-weight:700;font-size:25px;color:{INK}}}
+.gm.h .ch{{top:28px}}.gm.a .ch{{top:152px}}
+.trk .sc{{position:absolute;top:104px;transform:translateX(-50%);min-width:44px;padding:1px 6px;border-radius:14px;background:#0b1530;border:3px solid;
+ font-family:'IBM Plex Mono';font-weight:700;font-size:17px;color:#fff;text-align:center;z-index:3}}
+.cols{{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:4px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14)}}
+.sl .sh{{display:flex;align-items:center;gap:12px;margin-bottom:4px}}
+.sl .sh span{{font-weight:800;font-size:19px;letter-spacing:.16em;color:rgba(255,255,255,.7)}}
+.sr{{display:flex;justify-content:space-between;gap:10px;font-size:26px;line-height:1.28;color:#fff}}
+.sr b{{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.sr span{{font-family:'IBM Plex Mono';font-weight:700;color:{GREEN};white-space:nowrap}}
+.sr.bos{{color:rgba(255,255,255,.4)}}
 """
 
 
@@ -275,7 +319,7 @@ def macOnu(s):
 .pts .p{{background:#fff;color:{INK};font-size:30px;font-weight:800;padding:16px 22px;clip-path:polygon(0 0,100% 0,98.5% 100%,0 100%)}}
 """
     if s.get("events"):   # maç sonucu: bilgi kutuları yerine kronolojik akış; skor bloğu biraz yukarı
-        css += AKIS_CSS + ".vs{top:470px!important;gap:44px!important}.inf{display:none}"
+        css += AKIS_CSS + ".vs{top:440px!important;gap:30px!important}.inf{display:none}"
         info = ""
     nt = f'<div class="a nt2">{esc(s["note"])}</div>' if s.get("note") else ""
     css += f".nt2{{left:64px;right:64px;top:1748px;color:rgba(255,255,255,.85);font-size:26px;font-weight:700;letter-spacing:.04em}}"

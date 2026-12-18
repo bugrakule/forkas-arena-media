@@ -18,3 +18,5 @@ Yalnızca HİKÂYE (Buğra, 12 Ara): ızgarada günde tam 3 post var; Gündem po
 **VOLEYBOL ETİKETİ (17 Ara):** "CEV Şampiyonlar Ligi" etiketi UEFA Şampiyonlar Ligi logosunu çekiyordu; `comps_for` artık cev/voleybol/fivb içeren etikete logo koymaz. Yanlış branş logosu asla kullanılmaz.
 
 **TAKIM RENKLERİ (Buğra, 18 Ara):** maç hikâyesindeki (macOnu) çapraz iki renk takımların ana renkleridir: sol yarı ev sahibi, sağ yarı deplasman. Renkler config/takim-renkleri.json'da ([ana, ikinci]); benzer renkli iki takımda deplasman ikinci rengini alır. Render "UYARI: takım rengi yok" derse kulübün resmî rengini dosyaya ekle ve yeniden üret.
+
+**MAÇIN AKIŞI v2 (Buğra, 18 Ara):** yeşil "ilk gol–son gol" şeridi kaldırıldı. Yeni akış: 0–90 ekseni; ev sahibi golleri eksenin üstünde, deplasman golleri altında, takım logolu rozet + dakika; eksende o anki skor (1-0, 1-1…); 45'te kesikli İY çizgisi; başlıkta "İY x-y · MS x-y"; altta iki sütun golcü listesi (tam ad + dakika). Yakın dakikalı goller yana açılır, eğik çizgiyle gol anına bağlanır. Rozet çerçeveleri takım renkleri (config/takim-renkleri.json).
