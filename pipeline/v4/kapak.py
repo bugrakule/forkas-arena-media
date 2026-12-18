@@ -92,19 +92,21 @@ def bulten_manset(c):
     """Bülten kapağı, MANŞET modu (Buğra, 18 Ara: "kapak sayfasıyla günün özeti çok benzer oluyor").
     Dergi kapağı gibi: üstte net, renkli fotoğraf; üzerinde günün TEK büyük olayının dev manşeti; altta yan yana
     en çok 3 kısa "bu sayıda" kartı (büyük rakam + tek satır); en altta bu akşamın şeridi. Liste görünümü Günün Özeti'nde kalır.
-    manset: {kicker, title ("|" ile en çok 2 satır), logos[], skor, alt}; teasers: [{logos[], big, t}] (≤3)."""
+    manset: {kicker, title (TEK SATIR; punto uzunluğa göre otomatik küçülür, düzen sabit), logos[], skor, alt}; teasers: [{logos[], big, t}] (≤3)."""
     tk = c.get("ticker"); m = c["manset"]; ts = c.get("teasers", [])[:3]
     def lg(t, s): return crest(t, s, "#fff") if CR(t) else ""
     u = foto_url(c)
+    # SABİT DÜZEN (Buğra, 18 Ara: "görünümler, mizan hep aynı olmalı"): manşet tek satır, yeri sabit; yalnız punto uzunluğa göre küçülür
+    fs = int(min(150, 952 / max(1, len(m['title'])) / .47))
     tz = "".join(f'<div class=tz><div class=tl>{"".join(lg(x, 52) for x in e.get("logos", []))}</div>'
                  f'<b class=nw>{esc(e["big"])}</b><span>{esc(e["t"])}</span></div>' for e in ts)
     css = f"""{SIG_CSS}
 .ph{{left:0;top:0;width:1080px;height:800px;background:url({u}) center/cover;filter:contrast(1.06) saturate(1.05)}}
 .phs{{left:0;top:0;width:1080px;height:810px;background:linear-gradient(180deg,rgba(6,14,40,.78) 0,rgba(6,14,40,.12) 22%,rgba(6,14,40,.45) 44%,rgba(8,20,58,.88) 74%,{NAVY_D} 100%)}}
 .low{{left:0;top:800px;right:0;bottom:0;background:{NAVY_D}}}
-.mk{{left:64px;top:346px;display:flex;align-items:center;gap:14px;background:rgba(6,14,40,.88);padding:9px 16px 9px 0;color:{GREEN};font-weight:800;font-size:22px;letter-spacing:.26em}}
+.mk{{left:64px;top:452px;display:flex;align-items:center;gap:14px;background:rgba(6,14,40,.88);padding:9px 16px 9px 0;color:{GREEN};font-weight:800;font-size:22px;letter-spacing:.26em}}
 .mk:before{{content:"";width:44px;height:4px;background:{GREEN}}}
-.mt{{left:64px;right:64px;top:396px;font-family:Anton;font-size:124px;line-height:1;color:#fff;text-shadow:0 8px 36px rgba(0,0,0,.55)}}
+.mt{{left:64px;right:64px;top:506px;height:150px;display:flex;align-items:center;white-space:nowrap;font-family:Anton;font-size:{fs}px;line-height:1;color:#fff;text-shadow:0 8px 36px rgba(0,0,0,.55)}}
 .ms{{left:64px;top:672px;display:flex;align-items:center;gap:14px;color:#fff;font-weight:800;font-size:30px}}
 .ms .sk{{background:#fff;color:{NAVY_D};padding:6px 16px;font-family:Anton;font-size:30px;letter-spacing:.04em}}
 .bs{{left:64px;top:770px;color:rgba(255,255,255,.6);font-weight:800;font-size:17px;letter-spacing:.3em}}
@@ -133,7 +135,7 @@ def bulten_manset(c):
     body = f"""<div class="a low"></div><div class="a ph"></div><div class="a phs"></div>
 {V.hd("BÜLTEN", GREEN, "#fff", esc(c.get('tag', '')), "#fff", NAVY_D, c.get('comps', []), [(esc(c['date']), GREEN, INK)])}
 <div class="a mk nw">{esc(TR(m.get('kicker', '')))}</div>
-<div class="a mt">{"<br>".join(esc(TR(x.strip())) for x in m['title'].split("|"))}</div>
+<div class="a mt nw one">{esc(TR(m['title']))}</div>
 <div class="a ms nw">{ms}</div>{fa}
 <div class="a bs nw">{esc(c.get('bs', 'BU SAYIDA'))}</div>
 <div class="a tzs">{tz}</div>{tick}

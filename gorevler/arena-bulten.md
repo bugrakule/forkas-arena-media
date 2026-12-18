@@ -30,8 +30,9 @@ Dünün Özeti + Günün Menüsü tek gönderide (Buğra, 12 Ara). TASARIM v4 (B
 - FOTOĞRAF ZORUNLU (Buğra, 16 Ara): fotoğrafsız yayın yok sayılır; PRENSİPLER › FOTOĞRAF ZORUNLU adımlarını uygula (Commons 429 → doğrudan upload yolu, uzun bekleme, yayın saatine kadar dene).
 
 - KAPAK = MANŞET MODU (Buğra, 18 Ara 2026 — "kapak sayfasıyla günün özeti çok benzer oluyor"; onay: "Manşet ve Ajanda olsun"). Bu madde önceki KAPAK/`hero:"ozet"` maddelerinin yerine geçer. Kapak artık liste DEĞİL, dergi kapağı:
-  `{"type":"master","kose":"bulten","hero":"manset","date":..,"manset":{"kicker":"<organizasyon>","title":"<1. satır>|<2. satır>","logos":[..],"skor":"2-1","alt":"<tek kısa cümle>"},"teasers":[{"logos":[..],"big":"<büyük rakam/kısa ifade>","t":"<tek cümle>"}×3],"ticker":{..},"foto":..,"foto_kaynak":..,"foto_alt":..}`
-  - Manşet = günün TEK en büyük olayı; başlık en çok 2 satır ("|" ile ayır), CHECK uyarısı = kısalt.
+  `{"type":"master","kose":"bulten","hero":"manset","date":..,"manset":{"kicker":"<organizasyon>","title":"<TEK SATIR manşet>","logos":[..],"skor":"2-1","alt":"<tek kısa cümle>"},"teasers":[{"logos":[..],"big":"<büyük rakam/kısa ifade>","t":"<tek cümle>"}×3],"ticker":{..},"foto":..,"foto_kaynak":..,"foto_alt":..}`
+  - Manşet = günün TEK en büyük olayı; başlık HER ZAMAN TEK SATIR (Buğra, 18 Ara: "en üst başlık tek satıra sığsın"); punto uzunluğa göre otomatik küçülür, ~24 karakteri geçme.
+  - SABİT MİZANPAJ (Buğra, 18 Ara: "görünümler, mizan hep aynı olmalı bu standart olsun"): etiket, manşet, skor satırı, "Bu sayıda" kartları, akşam şeridi her gün aynı yerde; yalnız içerik değişir. Kart sayısı her zaman 3.
   - Fotoğraf renkli ve net görünür (üst yarı): yüksek çözünürlüklü (≥ 2500 px orijinal), konuyla ilgili fotoğraf şart.
   - "Bu sayıda" kartları: Günün Özeti/Ajanda'dan 3 öne çıkan bilgi, her biri logolu; skor listesini kapakta tekrar etme (rakam, seri, istatistik gibi farklı açı).
   - Örnek: docs/izgara/bulten-manset/ornek-manset-kapak.jpg.
