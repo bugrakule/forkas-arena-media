@@ -641,6 +641,60 @@ def zemin_G(aj):   # PİST — bütün sporların ortak simgesi atletizm pisti k
 ZEMIN.update({"E": zemin_E, "F": zemin_F, "G": zemin_G})
 
 
+# ---- E türevleri (Buğra, 18 Ara: "e güzel gibi … alternatifler üret 3 tane") ----
+def _sahalar(vurgu="#fff"):
+    """E'nin saha çizgileri ayrı gruplar halinde: basketbol, tenis, atletizm, futbol, voleybol. vurgu: atletizm kulvarlarının rengi."""
+    bas = ('<rect x="800" y="-10" width="200" height="300"/><circle cx="900" cy="290" r="100"/>'
+           '<path d="M 640 -10 L 640 120 A 260 260 0 0 0 1160 120 L 1160 -10"/><circle cx="900" cy="50" r="22"/>')
+    ten = ('<g transform="translate(-120 1010) rotate(-12)"><rect x="0" y="0" width="620" height="290"/><rect x="0" y="36" width="620" height="218"/>'
+           '<line x1="310" y1="0" x2="310" y2="290"/><line x1="150" y1="36" x2="150" y2="254"/><line x1="470" y1="36" x2="470" y2="254"/>'
+           '<line x1="150" y1="145" x2="470" y2="145"/></g>')
+    pis = f'<g stroke="{vurgu}">' + "".join(f'<path d="M 1100 {900 + d} L 900 {900 + d} A {260 - d} {260 - d} 0 0 0 900 {1420 - d}"/>' for d in (0, 34, 68, 102)) + '</g>'
+    fut = '<circle cx="80" cy="560" r="150"/><line x1="80" y1="380" x2="80" y2="740"/><circle cx="80" cy="560" r="5" fill="#fff"/>'
+    vol = '<line x1="560" y1="660" x2="1100" y2="560" stroke-dasharray="2 14"/>'
+    return bas, ten, pis, fut, vol
+
+
+def zemin_E1(aj):  # E · VURGULU — aynı çizgiler biraz daha belirgin; atletizm kulvarları ve basketbol çemberi marka yeşilinde
+    z, k = _taban(aj)
+    bas, ten, pis, fut, vol = _sahalar(GREEN)
+    k += _svg(bas.replace('r="22"/>', f'r="22" stroke="{GREEN}"/>') + ten + fut + vol, .10)
+    k += _svg(pis, .32)
+    k += f'<div class=a style="inset:0;background:{_GREN};opacity:.7"></div>'
+    return z, k, ".it{background:rgba(5,12,28,.68) !important;border-left-color:" + GREEN + " !important}"
+
+
+def zemin_E2(aj):  # E · PERSPEKTİF — sahalar yere yatırılmış gibi (3B zemin), alta doğru açılan derinlik ve ufuk ışığı
+    z, k = _taban(aj)
+    bas, ten, pis, fut, vol = _sahalar()
+    ic = (f'<svg width="1080" height="1350" viewBox="0 0 1080 1350" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round">'
+          f'{bas}{ten}{pis}{fut}{vol}<rect x="-200" y="-200" width="1480" height="1750"/>'
+          + "".join(f'<line x1="{x}" y1="-200" x2="{x}" y2="1550" stroke-opacity=".5"/>' for x in range(-200, 1300, 180)) + '</svg>')
+    k += (f'<div class=a style="inset:0;perspective:900px;overflow:hidden">'
+          f'<div style="position:absolute;left:-200px;top:380px;width:1480px;height:1600px;transform:rotateX(52deg);transform-origin:50% 0;opacity:.2">{ic}</div></div>')
+    isik = "rgba(46,204,113,.22)" if aj else "rgba(120,160,255,.22)"
+    k += f'<div class=a style="left:0;right:0;top:420px;height:260px;background:radial-gradient(700px 140px at 50% 50%,{isik},transparent 70%)"></div>'
+    k += f'<div class=a style="inset:0;background:{_GREN};opacity:.7"></div>'
+    return z, k, ".it{background:rgba(5,12,28,.70) !important;border-left-color:" + GREEN + " !important}"
+
+
+def zemin_E3(aj):  # E · TEKNİK ÇİZİM — aynı sahalar mimari/teknik plan gibi: ince ızgara, kesikli yardımcı çizgiler, ölçü işaretleri
+    z, k = _taban(aj)
+    bas, ten, pis, fut, vol = _sahalar()
+    olcu = ('<g stroke-width="1.4"><line x1="640" y1="330" x2="1160" y2="330"/><line x1="640" y1="318" x2="640" y2="342"/><line x1="1160" y1="318" x2="1160" y2="342"/>'
+            '<line x1="40" y1="380" x2="40" y2="740"/><line x1="28" y1="380" x2="52" y2="380"/><line x1="28" y1="740" x2="52" y2="740"/>'
+            '<circle cx="900" cy="290" r="140" stroke-dasharray="4 10"/><circle cx="80" cy="560" r="200" stroke-dasharray="4 10"/>'
+            '<line x1="0" y1="290" x2="1080" y2="290" stroke-dasharray="2 12"/><line x1="900" y1="0" x2="900" y2="1350" stroke-dasharray="2 12"/></g>')
+    k += (f'<div class=a style="inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),'
+          f'linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:36px 36px"></div>')
+    k += _svg(bas + ten + pis + fut + vol + olcu, .11)
+    k += f'<div class=a style="inset:0;background:{_GREN};opacity:.6"></div>'
+    return z, k, ".it{background:rgba(5,12,28,.72) !important;border-left-color:" + GREEN + " !important}"
+
+
+ZEMIN.update({"E1": zemin_E1, "E2": zemin_E2, "E3": zemin_E3})
+
+
 def bolum(p, i, n):
     """Bölüm ayıracı (Dünün Özeti / Günün Menüsü). Buğra, 13 Ara 21:55: sayfa verimli kullanılır (satırlar sayfayı doldurur),
     başlık diğer sayfalarla aynı (Anton, BÜYÜK HARF, beyaz, tek satır), her satırda logo (takım/organizasyon; yalnız kütüphanede varsa).
