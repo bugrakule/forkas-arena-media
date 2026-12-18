@@ -41,3 +41,18 @@ Dünün Özeti + Günün Menüsü tek gönderide (Buğra, 12 Ara). TASARIM v4 (B
 - "YAKINDA" → "AJANDA" (Buğra, 18 Ara): 3. sayfanın başlığı `"baslik":"Ajanda"`, kicker "ÖNÜMÜZDEKİ GÜNLER". Açıklamada da "ajanda" ifadesi kullanılır.
 - SAYFA ADLARI VE ZEMİNLER (Buğra, 18 Ara 2026): 2. sayfa `{"type":"bolum","ton":"skor","baslik":"Özet","kicker":"<tarih aralığı>"}` — gece laciverti zemin; 3. sayfa `{"type":"bolum","ton":"ajanda","baslik":"Ajanda","kicker":"FİKSTÜR"}` — marka yeşili zemin, koyu lacivert satırlar. Bu iki sayfada stat dokusu/fotoğraf yok; yerine vektör yayın dokusu (ışık hüzmesi, ince çizgi/nokta deseni, dış hatlı dev filigran "SKOR"/"FİKSTÜR", eğik vurgu bandı — Buğra, 18 Ara: "fazla düz kaldı… şık, profesyonel"). Örnek: docs/izgara/bulten-zemin/. "Günün Özeti", "Skorbord", "Yakında", "Önümüzdeki Günler" ifadeleri kullanılmaz.
 - ZEMİN = E6 "DEV TOPLAR" (Buğra, 18 Ara 2026: "e6 fena değil"): Özet ve Ajanda sayfalarına `"zemin":"E6"` yazılır (ton "skor"/"ajanda" ile birlikte). Mat gece laciverti (Özet) / koyu yeşil (Ajanda) zemin; futbol, basketbol, tenis, voleybol toplarının dev ince dış hatları kenarlardan taşar; yazı filigranı YOK; yalnız futbol kimliği YOK (çok sporlu). Örnek: docs/izgara/bulten-zemin/secilen-E6.jpg. Diğer seçenekler (A–G, E1–E5) docs/izgara/bulten-zemin/secenekler/ içinde; Buğra başka istemedikçe kullanılmaz.
+
+## GÖRSEL REVİZYON (18 Ara gece — Buğra'nın brief'i; içerik mantığı ve spec alanları AYNI)
+Spec yapısı değişmedi; aynı alanlar (label, t, d, logo) yeni çizimle basılır. `zemin` anahtarı artık gerekmez
+(ton "skor"/"ajanda" kendi zeminini çizer: lacivert derinlik + ışık + E6 topları, varsa `foto` gri tonlu üst bölgede).
+Örnekler: docs/izgara/bulten-editoryal/.
+- KAPAK (manşet): yapı aynı. Tarih etiketi çerçeveli/hafif; "Bu sayıda" kutular yerine ince çizgili sütunlar, metalik rakam.
+- ÖZET = "GÜNDEM RAPORU" düzeni: ilk madde MANŞET BANDI (skor ise arma–dev skor–arma, değilse büyük başlık),
+  diğerleri kutusuz yayın satırları (sıra no · arma · org · "A – B" · detay · sağda dev skor). Sağ üstte "NN GELİŞME".
+  Madde sayısı azsa manşet bandı büyür, çoksa satırlar küçülür (6'ya kadar). Uzun isimde punto kendiliğinden küçülür.
+  En önemli gelişme İLK madde olmalı.
+- AJANDA = "SPOR TAKVİMİ" düzeni: maddeler label'ın "·" öncesine göre GÜNLERE ayrılır (ör. "Bu akşam · Süper Lig 16. hafta");
+  "bu …/bugün" günü yeşil vurgulu. Saat t'nin başından okunur ("20.00 · A – B"), dikey zaman çizgisi; ilk madde vurgulu.
+  Kanal d alanında (TV ikonu yalnız kanal adı tanınırsa). Maç olmayan etkinlik (kura, F1, yüzme…) için t düz başlık olabilir.
+- İSTEĞE BAĞLI yeni alanlar (eski spec'ler bozulmaz): `"buyuk"` (skor olmayan maddede sağda dev rakam/derece: "1:52.31", "P1", "REKOR"),
+  `"onemli": true` (ajandada vurgulanacak madde), `"tur"` (ajanda etiketi: "KURA", "FİNAL", "YARIŞ").

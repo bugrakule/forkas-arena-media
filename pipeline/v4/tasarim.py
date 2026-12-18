@@ -742,7 +742,203 @@ def zemin_E6(aj):  # DEV TOPLAR — futbol, basketbol, tenis ve voleybol toplar�
 ZEMIN.update({"E4": zemin_E4, "E5": zemin_E5, "E6": zemin_E6})
 
 
+# =====================================================================================
+# BÜLTEN İÇ SAYFALARI — EDİTORYAL TASARIM (Buğra, 18 Ara: "premium spor medya … kart/kutu görünümü istemiyorum")
+# Veri yapısı DEĞİŞMEZ: icerik[] = {t, logo[], label, d} (+ isteğe bağlı "buyuk": büyük rakam/derece, "onemli": true).
+# Skor, saat, gün ve organizasyon bu alanlardan ayrıştırılır; skorsuz içerik (rekor, derece, transfer, kura) da desteklenir.
+# =====================================================================================
+import re as _re
+NAVY_GECE = "#08152F"; MARKA_LAC = "#1E3A8A"; KREM = "#EFE6D2"
+_SKOR = _re.compile(r"^(.*?)\s+(\d{1,3})\s*[-–]\s*(\d{1,3})\s+(.*)$")
+_KANAL = _re.compile(r"beIN|S Sport|TRT|TV8|Exxen|Tivibu|DAZN|Eurosport|ATV|Show|Kanal D|A Spor|Spor Smart|HT Spor|NBA TV|tabii|TOD", _re.I)
+_SAAT = _re.compile(r"^(\d{1,2}[.:]\d{2})\s*·\s*(.*)$")
+
+
+def _skor(t):
+    m = _SKOR.match(t or "")
+    return (m.group(1).strip(), m.group(2), m.group(3), m.group(4).strip()) if m else None
+
+
+def _toplar(op=.06):
+    """E6 'dev toplar' çizgileri — üç sayfanın ortak, çok sporlu imzası (çok silik)."""
+    ic = ('<g transform="translate(990 150)"><circle r="300"/><path d="M -60 -80 L 60 -80 L 95 30 L 0 100 L -95 30 Z"/>'
+          '<line x1="-60" y1="-80" x2="-120" y2="-250"/><line x1="60" y1="-80" x2="120" y2="-250"/><line x1="95" y1="30" x2="280" y2="60"/>'
+          '<line x1="-95" y1="30" x2="-280" y2="60"/><line x1="0" y1="100" x2="0" y2="295"/></g>'
+          '<g transform="translate(40 1260)"><circle r="320"/><line x1="-320" y1="0" x2="320" y2="0"/><line x1="0" y1="-320" x2="0" y2="320"/>'
+          '<path d="M -225 -228 Q -60 0 -225 228"/><path d="M 225 -228 Q 60 0 225 228"/></g>')
+    return (f'<svg class=a style="inset:0;opacity:{op}" width="1080" height="1350" viewBox="0 0 1080 1350" fill="none" stroke="#fff" '
+            f'stroke-width="2.2">{ic}</svg>')
+
+
+def _zemin(p, mod):
+    """Ortak ışık dili: gece laciverti taban, sağ üstten soğuk projektör ışığı, alttan marka laciverti; isteğe bağlı fotoğraf (üst bölge)."""
+    u = uri(R / "brand" / "foto" / p["foto"]) if p.get("foto") else None
+    foto = ""
+    if u:
+        foto = (f'<div class=a style="left:0;top:0;width:1080px;height:640px;background:url({u}) center/cover;filter:grayscale(1) contrast(1.15) brightness(.9);'
+                f'opacity:.42;mix-blend-mode:luminosity;-webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.6) 45%,transparent 100%)"></div>')
+    isik2 = "rgba(46,204,113,.16)" if mod == "takvim" else "rgba(30,58,138,.55)"
+    return (f'<div class=a style="inset:0;background:linear-gradient(180deg,#0F2152 0,{NAVY_GECE} 46%,#060F24 100%)"></div>{foto}'
+            f'<div class=a style="inset:0;background:radial-gradient(900px 620px at 92% 0%,rgba(120,160,255,.30),transparent 62%),'
+            f'radial-gradient(900px 700px at 0% 100%,{isik2},transparent 64%)"></div>{_toplar()}'
+            f'<div class=a style="inset:0;background:linear-gradient(180deg,rgba(8,21,47,.55) 0,rgba(8,21,47,.1) 26%,transparent 60%)"></div>')
+
+
+_ORTAK_CSS = f"""
+.kick{{left:64px;top:146px;display:flex;align-items:center;gap:14px;color:{GREEN};font-weight:800;font-size:21px;letter-spacing:.24em}}
+.kick b{{width:44px;height:4px;background:{GREEN}}}
+.ttl{{left:64px;top:194px;font-family:Anton;font-size:112px;line-height:1;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.45)}}
+.say{{right:64px;top:262px;text-align:right;font-family:'IBM Plex Mono';font-size:17px;letter-spacing:.14em;color:rgba(255,255,255,.62);line-height:1.5}}
+.say b{{display:block;font-family:Anton;font-size:46px;letter-spacing:0;color:#fff;line-height:1}}
+.cz{{left:64px;right:64px;top:344px;height:2px;background:linear-gradient(90deg,{GREEN} 0,{GREEN} 120px,rgba(255,255,255,.16) 120px,rgba(255,255,255,.04))}}
+.org{{font-weight:800;font-size:17px;letter-spacing:.22em;color:{GREEN};text-transform:uppercase}}
+"""
+
+
+def rapor(p, i, n):
+    """GÜNDEM RAPORU (ton "skor"): 1. madde manşet (yayın bandı + dev skor/rakam), diğerleri dergi listesi (çizgiyle ayrılır, kutu yok)."""
+    its = [x for x in p.get("icerik", []) if isinstance(x, dict)]
+    lead, rest = (its[0], its[1:]) if its else ({}, [])
+    def lg(t, s, ring="#fff"): return crest(t, s, ring) if CR(t) else ""
+    # --- manşet bloğu
+    sk = _skor(lead.get("t", "")); lgs = lead.get("logo", [])
+    if sk:
+        h, hs, as_, a = sk
+        ana = (f'<div class=ld-sk><div class=lt>{lg(lgs[0] if lgs else "", 112)}<span class="nw one">{h}</span></div>'
+               f'<div class=sc>{hs}<em>–</em>{as_}</div>'
+               f'<div class=lt>{lg(lgs[1] if len(lgs) > 1 else "", 112)}<span class="nw one">{a}</span></div></div>')
+    else:
+        big = lead.get("buyuk")
+        ana = (f'<div class=ld-tx>{"".join(lg(x, 96) for x in lgs)}<div><b class="one">{lead.get("t", "")}</b></div>'
+               f'{f"<span class=bk>{big}</span>" if big else ""}</div>')
+    ld = (f'<div class="a ld"><div class=ldh><span class="org nw">{lead.get("label", "")}</span><i></i><span class=no>01</span></div>{ana}'
+          f'{f"<div class=ldd>{lead.get(chr(100))}</div>" if lead.get("d") else ""}</div>')
+    # --- ikincil liste
+    k = len(rest)
+    rh = 168 if k <= 2 else 150 if k == 3 else max(96, 600 // max(k, 1))
+    ldh = max(300, min(470, 1236 - 372 - 24 - k * rh)); top = 372 + ldh + 24
+    fs = 40 if rh >= 140 else 34 if rh >= 112 else 29
+    rows = ""
+    for j, x in enumerate(rest, 2):
+        s2 = _skor(x.get("t", "")); xl = x.get("logo", [])
+        if s2:
+            ad = f'{s2[0]} <em>–</em> {s2[3]}'; sag = f'{s2[1]}<small>–</small>{s2[2]}'
+        else:
+            ad = x.get("t", ""); sag = x.get("buyuk", "")
+        cr = "".join(lg(t, int(rh * .40), "#fff") for t in xl)
+        uz = len(_re.sub(r"<[^>]+>", "", ad)) + len(_re.sub(r"<[^>]+>", "", str(sag))) * 1.6
+        fsx = max(24, min(fs, int(fs * 29 / uz))) if uz > 29 else fs
+        rows += (f'<div class=rw style="height:{rh}px"><span class=ix>{j:02d}</span><div class=rc>{cr}</div>'
+                 f'<div class=rt><span class="org nw">{x.get("label", "")}</span><b class="nw one" style="font-size:{fsx}px">{ad}</b>'
+                 f'{f"<span class=rd>{x.get(chr(100))}</span>" if x.get("d") else ""}</div>'
+                 f'{f"<div class=rs>{sag}</div>" if sag else ""}</div>')
+    css = _ORTAK_CSS + f"""
+.ld{{left:0;right:0;top:372px;height:{ldh}px;padding:26px 64px 0;
+ background:linear-gradient(90deg,rgba(30,58,138,0) 0,rgba(30,58,138,.38) 18%,rgba(30,58,138,.38) 82%,rgba(30,58,138,0) 100%)}}
+.ld:before,.ld:after{{content:"";position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent)}}
+.ld:before{{top:0}}.ld:after{{bottom:0}}
+.ldh{{display:flex;align-items:center;gap:18px}}.ldh i{{flex:1;height:1px;background:rgba(255,255,255,.18)}}
+.no{{font-family:'IBM Plex Mono';font-size:17px;color:rgba(255,255,255,.55);letter-spacing:.1em}}
+.ld-sk{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:{max(18, (ldh - 330) // 2)}px;gap:18px}}
+.ld-sk .lt{{display:flex;flex-direction:column;align-items:center;gap:16px;min-width:0}}
+.ld-sk .lt span{{color:#fff;font-weight:800;font-size:30px;letter-spacing:.01em;max-width:300px}}
+.sc{{font-family:Anton;font-size:178px;line-height:.9;letter-spacing:-.01em;padding:0 8px;
+ background:linear-gradient(176deg,#fff 0,#e9eef8 38%,#9fb0cf 52%,#fff 64%,#c9d3e6 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}}
+.sc em{{font-style:normal;color:{GREEN};-webkit-text-fill-color:{GREEN};margin:0 .06em}}
+.ld-tx{{display:flex;align-items:center;gap:26px;margin-top:34px}}.ld-tx b{{display:block;color:#fff;font-family:Anton;font-size:76px;line-height:1.02}}
+.ld-tx .bk{{margin-left:auto;font-family:Anton;font-size:120px;color:{GREEN}}}
+.ldd{{margin-top:22px;text-align:center;color:{KREM};font-weight:600;font-size:25px;letter-spacing:.01em;opacity:.92}}
+.lst{{left:64px;right:64px;top:{top}px;display:flex;flex-direction:column}}
+.rw{{display:flex;align-items:center;gap:22px;border-bottom:1px solid rgba(255,255,255,.12);position:relative}}
+.rw:last-child{{border-bottom:0}}
+.ix{{font-family:'IBM Plex Mono';font-size:17px;color:{GREEN};letter-spacing:.08em;width:30px;flex:none;align-self:flex-start;margin-top:{int(rh * .26)}px}}
+.rc{{display:flex;gap:8px;flex:none}}
+.rt{{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}}
+.rt b{{color:#fff;font-weight:800;line-height:1.08}}.rt b em{{font-style:normal;color:rgba(255,255,255,.45);font-weight:600}}
+.rd{{color:rgba(239,230,210,.78);font-weight:600;font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.rs{{flex:none;font-family:Anton;font-size:{int(rh * .52)}px;line-height:1;color:#fff;letter-spacing:.01em;padding-left:18px;border-left:2px solid {GREEN}}}
+.rs small{{font-size:.6em;color:{GREEN};margin:0 .08em;vertical-align:.2em}}
+"""
+    say = len(its)
+    body = f"""{_zemin(p, "rapor")}
+{hd("BÜLTEN", GREEN, "#fff", p.get("tag", ""), "#fff", NAVY2, p.get("comps", []))}
+{f'<div class="a kick nw"><b></b>{p["kicker"]}</div>' if p.get("kicker") else ""}
+<div class="a ttl A nw one">{TR(p['baslik'])}</div>
+<div class="a say"><b>{say:02d}</b>GELİŞME</div><div class="a cz"></div>
+{ld if its else ""}<div class="a lst">{rows}</div>
+{ft(foto_src(p), i, n, "#fff")}"""
+    return page(body, css, NAVY_GECE, ("1", ".05"))
+
+
+def takvim(p, i, n):
+    """SPOR TAKVİMİ (ton "ajanda"): günlere göre gruplanmış yayın rehberi — sol saat sütunu, dikey zaman çizgisi,
+    maçlarda iki logo + eşleşme, maç dışı etkinliklerde (kura, yarış, turnuva) tür etiketi; ilk etkinlik (ya da "onemli") öne çıkar."""
+    its = [x for x in p.get("icerik", []) if isinstance(x, dict)]
+    gun = []
+    for x in its:
+        lb = x.get("label", ""); g, _, org = lb.partition("·")
+        g, org = g.strip(), org.strip() or g.strip()
+        if not gun or gun[-1][0] != g: gun.append((g, []))
+        gun[-1][1].append((x, org))
+    ne = len(its); ng = len(gun); top = 376; avail = 1238 - top
+    gh = 58; eh = min(128, (avail - ng * gh) // max(ne, 1)); fs = 36 if eh >= 116 else 31 if eh >= 100 else 27
+    def lg(t, s): return crest(t, s, "#fff") if CR(t) else ""
+    html = ""; ilk = True
+    for g, xs in gun:
+        bugun = g.lower().startswith(("bu ", "bugün"))
+        html += (f'<div class="gh{" on" if bugun else ""}" style="height:{gh}px"><span class=gn>{TR(g)}</span><i></i>'
+                 f'<span class=gc>{len(xs):02d} ETKİNLİK</span></div>')
+        for x, org in xs:
+            m = _SAAT.match(x.get("t", "")); saat, ad = (m.group(1), m.group(2)) if m else ("", x.get("t", ""))
+            mac = " – " in ad or " - " in ad
+            on = x.get("onemli") or ilk; ilk = False
+            if mac:
+                ta, _, tb = ad.replace(" - ", " – ").partition(" – ")
+                ad_h = f'{ta}<em>–</em>{tb}'
+            else:
+                ad_h = ad
+            tur = x.get("tur") or ("" if mac else "ETKİNLİK")
+            cr = "".join(lg(t, int(eh * .42)) for t in x.get("logo", []))
+            kanal = x.get("d", "")
+            html += (f'<div class="etk{" on" if on else ""}" style="height:{eh}px"><div class=sa>{saat}</div><div class=dt><i></i></div>'
+                     f'<div class=cr>{cr}</div><div class=tx><span class="org nw">{org}{f" <u>{tur}</u>" if tur else ""}</span>'
+                     f'<b class="nw one" style="font-size:{fs}px">{ad_h}</b>'
+                     f'{f"<span class={chr(34)}kn{" tv" if _KANAL.search(kanal) else ""}{chr(34)}>{kanal}</span>" if kanal else ""}</div></div>')
+    css = _ORTAK_CSS + f"""
+.tk{{left:64px;right:64px;top:{top}px;display:flex;flex-direction:column}}
+.gh{{display:flex;align-items:center;gap:18px}}
+.gh .gn{{font-family:Anton;font-size:34px;letter-spacing:.03em;color:#fff}}
+.gh.on .gn{{color:{NAVY_GECE};background:{GREEN};padding:2px 14px 0}}
+.gh i{{flex:1;height:1px;background:rgba(255,255,255,.2)}}
+.gh .gc{{font-family:'IBM Plex Mono';font-size:15px;letter-spacing:.12em;color:rgba(255,255,255,.5)}}
+.etk{{display:flex;align-items:center;gap:0;position:relative}}
+.etk .sa{{width:150px;flex:none;font-family:Anton;font-size:52px;line-height:1;color:#fff;letter-spacing:.01em}}
+.etk.on .sa{{color:{GREEN}}}
+.etk .dt{{width:34px;align-self:stretch;flex:none;position:relative}}
+.etk .dt:before{{content:"";position:absolute;left:16px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.14)}}
+.etk .dt i{{position:absolute;left:10px;top:50%;margin-top:-7px;width:14px;height:14px;border-radius:50%;background:{NAVY_GECE};border:2px solid rgba(255,255,255,.55)}}
+.etk.on .dt i{{background:{GREEN};border-color:{GREEN};box-shadow:0 0 0 6px rgba(46,204,113,.18)}}
+.etk .cr{{display:flex;gap:8px;flex:none;margin:0 22px 0 18px}}
+.etk .tx{{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}}
+.etk .tx b{{color:#fff;font-weight:800;line-height:1.08}}.etk .tx b em{{font-style:normal;color:rgba(255,255,255,.45);font-weight:600;margin:0 .25em}}
+.etk .org u{{text-decoration:none;color:{NAVY_GECE};background:{KREM};padding:1px 8px;margin-left:8px;letter-spacing:.16em}}
+.etk .kn{{color:rgba(239,230,210,.8);font-weight:700;font-size:20px;letter-spacing:.04em;display:flex;align-items:center;gap:8px}}
+.etk .kn.tv:before{{content:"";width:16px;height:11px;border:2px solid currentColor;border-radius:2px;opacity:.8}}
+.etk.on:after{{content:"";position:absolute;left:-64px;top:10%;bottom:10%;width:6px;background:{GREEN}}}
+"""
+    body = f"""{_zemin(p, "takvim")}
+{hd("BÜLTEN", GREEN, "#fff", p.get("tag", ""), "#fff", NAVY2, p.get("comps", []))}
+{f'<div class="a kick nw"><b></b>{p["kicker"]}</div>' if p.get("kicker") else ""}
+<div class="a ttl A nw one">{TR(p['baslik'])}</div>
+<div class="a say"><b>{ne:02d}</b>ETKİNLİK · {ng} GÜN</div><div class="a cz"></div>
+<div class="a tk">{html}</div>
+{ft(foto_src(p), i, n, "#fff")}"""
+    return page(body, css, NAVY_GECE, ("1", ".05"))
+
+
 def bolum(p, i, n):
+    if p.get("ton") == "skor": return rapor(p, i, n)       # 18 Ara: editoryal Gündem Raporu
+    if p.get("ton") == "ajanda": return takvim(p, i, n)    # 18 Ara: editoryal Spor Takvimi
     """Bölüm ayıracı (Dünün Özeti / Günün Menüsü). Buğra, 13 Ara 21:55: sayfa verimli kullanılır (satırlar sayfayı doldurur),
     başlık diğer sayfalarla aynı (Anton, BÜYÜK HARF, beyaz, tek satır), her satırda logo (takım/organizasyon; yalnız kütüphanede varsa).
     icerik[]: {"t": ana satır, "logo": [..], "label": küçük yeşil üst satır, "d": küçük ayrıntı} — ton a=açık, b=koyu."""

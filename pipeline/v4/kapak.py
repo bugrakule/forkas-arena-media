@@ -112,10 +112,14 @@ def bulten_manset(c):
 .gt{{left:64px;top:176px;font-family:Anton;font-size:104px;line-height:1;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.5)}}
 .bs{{left:64px;top:770px;color:rgba(255,255,255,.6);font-weight:800;font-size:17px;letter-spacing:.3em}}
 .fa{{right:64px;top:770px;color:rgba(255,255,255,.55);font-weight:700;font-size:15px;letter-spacing:.2em}}
-.tzs{{left:64px;right:64px;top:806px;height:214px;display:flex;gap:18px}}
-.tz{{flex:1;min-width:0;background:rgba(255,255,255,.06);border-top:6px solid {GREEN};padding:20px 22px;display:flex;flex-direction:column;gap:8px}}
+.tzs{{left:64px;right:64px;top:806px;height:214px;display:flex;gap:0}}
+.tz{{flex:1;min-width:0;padding:22px 26px 18px;display:flex;flex-direction:column;gap:8px;position:relative;background:linear-gradient(180deg,rgba(30,58,138,.42) 0,rgba(30,58,138,0) 100%);border-top:2px solid rgba(255,255,255,.18)}}
+.tz:first-child{{padding-left:0;background:linear-gradient(180deg,rgba(30,58,138,.42) 0,rgba(30,58,138,0) 100%) 26px 0/100% 100% no-repeat}}
+.tz:before{{content:'';position:absolute;left:0;top:-2px;width:72px;height:4px;background:{GREEN}}}
+.tz:first-child:before{{left:0}}.tz+.tz:before{{left:26px}}
+.tz+.tz{{border-left:1px solid rgba(255,255,255,.14)}}
 .tz .tl{{display:flex;gap:8px;height:52px}}
-.tz b{{font-family:Anton;font-size:56px;line-height:1;color:#fff}}
+.tz b{{font-family:Anton;font-size:62px;line-height:1;margin-top:4px;background:linear-gradient(176deg,#fff 0,#e9eef8 45%,#a9b8d4 60%,#fff 100%);-webkit-background-clip:text;color:transparent}}
 .tz span{{color:rgba(255,255,255,.82);font-weight:700;font-size:21px;line-height:1.2}}
 .tick{{left:0;right:0;top:1046px;height:150px;background:{GREEN};color:{INK};display:flex;align-items:center;padding:0 64px;gap:26px;clip-path:polygon(0 18%,100% 0,100% 100%,0 100%)}}
 .tick .t{{font-family:Anton;font-size:84px;line-height:1;padding-top:16px;white-space:nowrap}}
@@ -134,7 +138,7 @@ def bulten_manset(c):
                 f'<span class=one>{esc(tk["text"])}</span></div><div class=cr>{tcr}</div></div>')
     fa = f'<div class="a fa nw">{esc(TR(c["foto_alt"]))}</div>' if c.get("foto_alt") else ""
     body = f"""<div class="a low"></div><div class="a ph"></div><div class="a phs"></div>
-{V.hd("BÜLTEN", GREEN, "#fff", esc(c.get('tag', '')), "#fff", NAVY_D, c.get('comps', []), [(esc(c['date']), GREEN, INK)])}
+{V.hd("BÜLTEN", GREEN, "#fff", esc(c.get('tag', '')), "#fff", NAVY_D, c.get('comps', []), [(esc(c['date']), f'rgba(8,21,47,.55);box-shadow:inset 0 0 0 2px {GREEN}', '#fff')])}
 <div class="a gt nw one">{esc(TR(c.get('title') or 'SPOR GÜNDEMİ'))}</div>
 <div class="a mk nw">{esc(TR(m.get('kicker', '')))}</div>
 <div class="a mt nw one">{esc(TR(m['title']))}</div>
