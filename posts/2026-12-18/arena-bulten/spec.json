@@ -19,11 +19,11 @@
    },
    "source": "UEFA, Hürriyet, AA, Ajansspor, Cumhuriyet",
    "no": "6",
-   "foto": "trabzon-senol-gunes-mac.jpg",
-   "foto_kaynak": "Myrat / Commons, CC BY-SA 4.0",
-   "foto_alt": "ŞENOL GÜNEŞ STADYUMU · TRABZON",
+   "foto": "belgrad-marakana-mac.jpg",
+   "foto_kaynak": "Marko235 / Commons, CC BY-SA 4.0",
+   "foto_alt": "RAJKO MİTİĆ STADYUMU · BELGRAD",
    "manset": {
-    "kicker": "Konferans Ligi",
+    "kicker": "Konferans Ligi · Belgrad",
     "title": "Trabzonspor son 16'da",
     "logos": [
      "Red Star Belgrade",
@@ -56,7 +56,8 @@
      "big": "16. hafta",
      "t": "Devre arası öncesi son hafta"
     }
-   ]
+   ],
+   "title": "SPOR GÜNDEMİ"
   },
   {
    "type": "bolum",
@@ -94,8 +95,8 @@
     }
    ],
    "source": "UEFA, Hürriyet, AA, NTV Spor, Ajansspor, Cumhuriyet",
-   "foto": "trabzon-senol-gunes-mac.jpg",
-   "foto_kaynak": "Myrat / Commons, CC BY-SA 4.0"
+   "foto": "belgrad-marakana-mac.jpg",
+   "foto_kaynak": "Marko235 / Commons, CC BY-SA 4.0"
   },
   {
    "type": "bolum",
@@ -151,8 +152,8 @@
     }
    ],
    "source": "Akşam, NTV, Habertürk, Fanatik",
-   "foto": "trabzon-senol-gunes-mac.jpg",
-   "foto_kaynak": "Myrat / Commons, CC BY-SA 4.0"
+   "foto": "belgrad-marakana-mac.jpg",
+   "foto_kaynak": "Marko235 / Commons, CC BY-SA 4.0"
   },
   {
    "type": "son",

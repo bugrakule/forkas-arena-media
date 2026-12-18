@@ -97,18 +97,19 @@ def bulten_manset(c):
     def lg(t, s): return crest(t, s, "#fff") if CR(t) else ""
     u = foto_url(c)
     # SABİT DÜZEN (Buğra, 18 Ara: "görünümler, mizan hep aynı olmalı"): manşet tek satır, yeri sabit; yalnız punto uzunluğa göre küçülür
-    fs = int(min(150, 952 / max(1, len(m['title'])) / .47))
+    fs = int(min(92, 952 / max(1, len(m['title'])) / .47))
     tz = "".join(f'<div class=tz><div class=tl>{"".join(lg(x, 52) for x in e.get("logos", []))}</div>'
                  f'<b class=nw>{esc(e["big"])}</b><span>{esc(e["t"])}</span></div>' for e in ts)
     css = f"""{SIG_CSS}
 .ph{{left:0;top:0;width:1080px;height:800px;background:url({u}) center/cover;filter:contrast(1.06) saturate(1.05)}}
-.phs{{left:0;top:0;width:1080px;height:810px;background:linear-gradient(180deg,rgba(6,14,40,.78) 0,rgba(6,14,40,.12) 22%,rgba(6,14,40,.45) 44%,rgba(8,20,58,.88) 74%,{NAVY_D} 100%)}}
+.phs{{left:0;top:0;width:1080px;height:810px;background:linear-gradient(180deg,rgba(6,14,40,.85) 0,rgba(6,14,40,.55) 22%,rgba(6,14,40,.2) 32%,rgba(6,14,40,.45) 44%,rgba(8,20,58,.88) 74%,{NAVY_D} 100%)}}
 .low{{left:0;top:800px;right:0;bottom:0;background:{NAVY_D}}}
-.mk{{left:64px;top:452px;display:flex;align-items:center;gap:14px;background:rgba(6,14,40,.88);padding:9px 16px 9px 0;color:{GREEN};font-weight:800;font-size:22px;letter-spacing:.26em}}
+.mk{{left:64px;top:456px;display:flex;align-items:center;gap:14px;background:rgba(6,14,40,.88);padding:9px 16px 9px 0;color:{GREEN};font-weight:800;font-size:22px;letter-spacing:.26em}}
 .mk:before{{content:"";width:44px;height:4px;background:{GREEN}}}
-.mt{{left:64px;right:64px;top:506px;height:150px;display:flex;align-items:center;white-space:nowrap;font-family:Anton;font-size:{fs}px;line-height:1;color:#fff;text-shadow:0 8px 36px rgba(0,0,0,.55)}}
-.ms{{left:64px;top:672px;display:flex;align-items:center;gap:14px;color:#fff;font-weight:800;font-size:30px}}
+.mt{{left:64px;right:64px;top:510px;height:110px;display:flex;align-items:center;white-space:nowrap;font-family:Anton;font-size:{fs}px;line-height:1;color:#fff;text-shadow:0 8px 36px rgba(0,0,0,.55)}}
+.ms{{left:64px;top:650px;display:flex;align-items:center;gap:14px;color:#fff;font-weight:800;font-size:30px}}
 .ms .sk{{background:#fff;color:{NAVY_D};padding:6px 16px;font-family:Anton;font-size:30px;letter-spacing:.04em}}
+.gt{{left:64px;top:176px;font-family:Anton;font-size:104px;line-height:1;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.5)}}
 .bs{{left:64px;top:770px;color:rgba(255,255,255,.6);font-weight:800;font-size:17px;letter-spacing:.3em}}
 .fa{{right:64px;top:770px;color:rgba(255,255,255,.55);font-weight:700;font-size:15px;letter-spacing:.2em}}
 .tzs{{left:64px;right:64px;top:806px;height:214px;display:flex;gap:18px}}
@@ -134,6 +135,7 @@ def bulten_manset(c):
     fa = f'<div class="a fa nw">{esc(TR(c["foto_alt"]))}</div>' if c.get("foto_alt") else ""
     body = f"""<div class="a low"></div><div class="a ph"></div><div class="a phs"></div>
 {V.hd("BÜLTEN", GREEN, "#fff", esc(c.get('tag', '')), "#fff", NAVY_D, c.get('comps', []), [(esc(c['date']), GREEN, INK)])}
+<div class="a gt nw one">{esc(TR(c.get('title') or 'SPOR GÜNDEMİ'))}</div>
 <div class="a mk nw">{esc(TR(m.get('kicker', '')))}</div>
 <div class="a mt nw one">{esc(TR(m['title']))}</div>
 <div class="a ms nw">{ms}</div>{fa}
