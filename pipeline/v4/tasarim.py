@@ -751,6 +751,12 @@ import re as _re
 NAVY_GECE = "#08152F"; MARKA_LAC = "#1E3A8A"; KREM = "#EFE6D2"
 _SKOR = _re.compile(r"^(.*?)\s+(\d{1,3})\s*[-–]\s*(\d{1,3})\s+(.*)$")
 _KANAL = _re.compile(r"beIN|S Sport|TRT|TV8|Exxen|Tivibu|DAZN|Eurosport|ATV|Show|Kanal D|A Spor|Spor Smart|HT Spor|NBA TV|tabii|TOD", _re.I)
+def _ttl_yesil(b):
+    """Başlığın son kelimesi Forkas yeşili (Buğra, 18 Ara gece): GÜNDEM <yeşil>RAPORU</yeşil>."""
+    w = TR(b).split(" ")
+    return w[0] if len(w) == 1 else f'{" ".join(w[:-1])} <em style="font-style:normal;color:{GREEN}">{w[-1]}</em>'
+
+
 _SAAT = _re.compile(r"^(\d{1,2}[.:]\d{2})\s*·\s*(.*)$")
 
 
@@ -863,7 +869,7 @@ def rapor(p, i, n):
     body = f"""{_zemin(p, "rapor")}
 {hd("BÜLTEN", GREEN, "#fff", p.get("tag", ""), "#fff", NAVY2, p.get("comps", []))}
 {f'<div class="a kick nw"><b></b>{p["kicker"]}</div>' if p.get("kicker") else ""}
-<div class="a ttl A nw one">{TR(p['baslik'])}</div>
+<div class="a ttl A nw one">{_ttl_yesil(p['baslik'])}</div>
 <div class="a say"><b>{say:02d}</b>GELİŞME</div><div class="a cz"></div>
 {ld if its else ""}<div class="a lst">{rows}</div>
 {ft(foto_src(p), i, n, "#fff")}"""
@@ -929,7 +935,7 @@ def takvim(p, i, n):
     body = f"""{_zemin(p, "takvim")}
 {hd("BÜLTEN", GREEN, "#fff", p.get("tag", ""), "#fff", NAVY2, p.get("comps", []))}
 {f'<div class="a kick nw"><b></b>{p["kicker"]}</div>' if p.get("kicker") else ""}
-<div class="a ttl A nw one">{TR(p['baslik'])}</div>
+<div class="a ttl A nw one">{_ttl_yesil(p['baslik'])}</div>
 <div class="a say"><b>{ne:02d}</b>ETKİNLİK · {ng} GÜN</div><div class="a cz"></div>
 <div class="a tk">{html}</div>
 {ft(foto_src(p), i, n, "#fff")}"""
