@@ -62,8 +62,8 @@
   {
    "type": "bolum",
    "ton": "skor",
-   "name": "skorbord",
-   "baslik": "Skorbord",
+   "name": "ozet",
+   "baslik": "Özet",
    "kicker": "17-18 ARALIK",
    "icerik": [
     {
@@ -101,7 +101,7 @@
    "ton": "ajanda",
    "name": "ajanda",
    "baslik": "Ajanda",
-   "kicker": "ÖNÜMÜZDEKİ GÜNLER",
+   "kicker": "FİKSTÜR",
    "icerik": [
     {
      "t": "20.00 · Kasımpaşa – Fenerbahçe",

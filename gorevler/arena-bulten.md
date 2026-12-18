@@ -39,3 +39,4 @@ Dünün Özeti + Günün Menüsü tek gönderide (Buğra, 12 Ara). TASARIM v4 (B
   - "Bu sayıda" kartları: Günün Özeti/Ajanda'dan 3 öne çıkan bilgi, her biri logolu; skor listesini kapakta tekrar etme (rakam, seri, istatistik gibi farklı açı).
   - Örnek: docs/izgara/bulten-manset/ornek-manset-kapak.jpg.
 - "YAKINDA" → "AJANDA" (Buğra, 18 Ara): 3. sayfanın başlığı `"baslik":"Ajanda"`, kicker "ÖNÜMÜZDEKİ GÜNLER". Açıklamada da "ajanda" ifadesi kullanılır.
+- SAYFA ADLARI VE ZEMİNLER (Buğra, 18 Ara 2026): 2. sayfa `{"type":"bolum","ton":"skor","baslik":"Özet","kicker":"<tarih aralığı>"}` — gece laciverti zemin; 3. sayfa `{"type":"bolum","ton":"ajanda","baslik":"Ajanda","kicker":"FİKSTÜR"}` — marka yeşili zemin, koyu lacivert satırlar. Bu iki sayfada stat dokusu/fotoğraf yok (temiz düz zemin). "Günün Özeti", "Skorbord", "Yakında", "Önümüzdeki Günler" ifadeleri kullanılmaz.
