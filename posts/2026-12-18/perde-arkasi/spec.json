@@ -1,0 +1,63 @@
+{
+ "pages": [
+  {
+   "type": "master",
+   "kose": "perde",
+   "name": "kapak",
+   "motif": "kupur",
+   "tag": "Dünya Kupası",
+   "year": "2022",
+   "event": "LUSAIL FİNALİ",
+   "line": "Arjantin, 3-3 biten finalde Fransa'yı penaltılarda 4-2 yenip 36 yıl sonra kupayı kaldırdı.",
+   "stamp": [
+    "3-3",
+    "PENALTILAR 4-2",
+    "3. YILDIZ"
+   ],
+   "date": "18 ARALIK 2022 · LUSAIL",
+   "date_right": "KATAR 2022 · FİNAL",
+   "source": "FIFA, ESPN, Irish Times",
+   "foto": "dk2022-montiel-penalti.jpg",
+   "foto_kaynak": "Sebas / Wikimedia Commons, CC BY 3.0",
+   "foto_alt": "ŞAMPİYONLUK PENALTISI · MONTIEL"
+  },
+  {
+   "type": "perde_ic",
+   "name": "dosya",
+   "tag": "Dünya Kupası",
+   "kicker": "KATAR 2022 · FİNAL",
+   "title": "120 DAKİKA, 6 GOL",
+   "match": {
+    "h": "Arjantin",
+    "a": "Fransa",
+    "s": "3-3",
+    "note": "18.12.2022 · LUSAIL STADYUMU · PEN. 4-2"
+   },
+   "items": [
+    [
+     "2-0",
+     "Messi 23'te penaltıdan, Di María 36'da attı."
+    ],
+    [
+     "97 SN",
+     "Mbappé 80. ve 81. dakikalarda attığı iki golle skoru eşitledi."
+    ],
+    [
+     "108'",
+     "Messi uzatmada yeniden öne geçirdi; Mbappé 118'de penaltıyla 3-3 yaptı."
+    ],
+    [
+     "4-2",
+     "Martínez Coman'ı kurtardı, Montiel son vuruşu attı."
+    ]
+   ],
+   "source": "FIFA, ESPN, Sky Sports"
+  },
+  {
+   "type": "son",
+   "name": "son",
+   "kose": "perde",
+   "slogan": "Büyük anların bilinmeyen hikâyeleri."
+  }
+ ]
+}
