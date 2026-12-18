@@ -22,9 +22,9 @@ for jp in sys.argv[1:]:
     if not m: print("fullMedia yok", jp); continue
     u = m.group(1); u = "https:" + u if u.startswith("//") else u
     out = str(R / (j["dosya"] + ".yeni"))
-    # Orijinal dosya yolu sık 429 veriyor; standart küçük-resim genişlikleri (3840/2560/1920) daha kolay iner.
+    # Orijinal dosya yolu sık 429 veriyor; standart küçük-resim genişlikleri (3840/1920/1280) daha kolay iner.
     ad = u.rsplit("/", 1)[1]; kok = u.replace("/commons/", "/commons/thumb/") + "/"
-    adaylar = [f"{kok}{w}px-{ad}" for w in (3840, 2560, 1920, 1280) if w < orj_w] + [u]   # orijinalden büyük küçük-resim istenmez (sunucu büyütür, netlik artmaz)
+    adaylar = [f"{kok}{w}px-{ad}" for w in (3840, 1920, 1280) if w < orj_w] + [u]   # orijinalden büyük küçük-resim istenmez (sunucu büyütür, netlik artmaz)
     ok = False
     for a in adaylar:
         r = subprocess.run(["curl", "-s", "-A", UA, "-o", out, "-w", "%{http_code}", a], capture_output=True, text=True).stdout

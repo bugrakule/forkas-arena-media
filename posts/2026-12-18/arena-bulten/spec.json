@@ -1,0 +1,161 @@
+{
+ "pages": [
+  {
+   "type": "master",
+   "kose": "bulten",
+   "name": "kapak",
+   "hero": "ozet",
+   "sahne": "futbol",
+   "date": "18 ARALIK 2026 · CUMA",
+   "title": "SPOR GÜNDEMİ",
+   "hero_label": "AVRUPA'DA SON 16 BİLETİ",
+   "tag": "",
+   "comps": [],
+   "events": [
+    {
+     "logos": [
+      "Red Star Belgrade",
+      "Trabzonspor"
+     ],
+     "label": "Konferans Ligi · 6. hafta",
+     "t": "Kızılyıldız 2-1 Trabzonspor",
+     "d": "7. sırayla doğrudan son 16"
+    },
+    {
+     "logos": [
+      "Fenerbahçe",
+      "Maccabi Tel Aviv"
+     ],
+     "label": "EuroLeague · 18. hafta",
+     "t": "Fenerbahçe Beko 98-85 Maccabi",
+     "d": "İç sahada 11'de 11"
+    },
+    {
+     "logos": [
+      "Houston Rockets",
+      "Milwaukee Bucks"
+     ],
+     "label": "NBA",
+     "t": "Rockets 122-111 Bucks",
+     "d": "Alperen Şengün döndü: 15 sayı"
+    }
+   ],
+   "ticker": {
+    "time": "20.00",
+    "label": "BU AKŞAM · beIN SPORTS 1",
+    "text": "Kasımpaşa – Fenerbahçe",
+    "crests": [
+     "Kasımpaşa",
+     "Fenerbahçe"
+    ]
+   },
+   "source": "UEFA, Hürriyet, AA, Ajansspor, Cumhuriyet",
+   "no": "6",
+   "foto": "trabzon-senol-gunes-mac.jpg",
+   "foto_kaynak": "Myrat / Commons, CC BY-SA 4.0",
+   "foto_alt": "ŞENOL GÜNEŞ STADYUMU · TRABZON"
+  },
+  {
+   "type": "bolum",
+   "ton": "a",
+   "name": "gunun-ozeti",
+   "baslik": "Günün Özeti",
+   "kicker": "17-18 ARALIK",
+   "icerik": [
+    {
+     "t": "Kızılyıldız 2-1 Trabzonspor",
+     "logo": [
+      "Red Star Belgrade",
+      "Trabzonspor"
+     ],
+     "label": "Konferans Ligi · 6. hafta",
+     "d": "12 puanla 7. sıra · doğrudan son 16"
+    },
+    {
+     "t": "Fenerbahçe Beko 98-85 Maccabi",
+     "logo": [
+      "Fenerbahçe",
+      "Maccabi Tel Aviv"
+     ],
+     "label": "EuroLeague · 18. hafta",
+     "d": "Horton-Tucker 28 sayı · iç sahada 11'de 11"
+    },
+    {
+     "t": "Rockets 122-111 Bucks",
+     "logo": [
+      "Houston Rockets",
+      "Milwaukee Bucks"
+     ],
+     "label": "NBA",
+     "d": "Alperen Şengün 15 sayı, 6 rib., 5 asist, 3 top çalma"
+    }
+   ],
+   "source": "UEFA, Hürriyet, AA, NTV Spor, Ajansspor, Cumhuriyet",
+   "foto": "trabzon-senol-gunes-mac.jpg",
+   "foto_kaynak": "Myrat / Commons, CC BY-SA 4.0"
+  },
+  {
+   "type": "bolum",
+   "ton": "b",
+   "name": "yakinda",
+   "baslik": "Yakında",
+   "kicker": "ÖNÜMÜZDEKİ GÜNLER",
+   "icerik": [
+    {
+     "t": "20.00 · Kasımpaşa – Fenerbahçe",
+     "logo": [
+      "Kasımpaşa",
+      "Fenerbahçe"
+     ],
+     "label": "Bu akşam · Süper Lig 16. hafta",
+     "d": "beIN SPORTS 1"
+    },
+    {
+     "t": "20.30 · Anadolu Efes – Olimpia Milano",
+     "logo": [
+      "Anadolu Efes",
+      "Olimpia Milano"
+     ],
+     "label": "Bu akşam · EuroLeague 18. hafta",
+     "d": "S Sport 2"
+    },
+    {
+     "t": "19.00 · Galatasaray – Alanyaspor",
+     "logo": [
+      "Galatasaray",
+      "Alanyaspor"
+     ],
+     "label": "Cumartesi · Süper Lig 16. hafta",
+     "d": "Lider sahasında"
+    },
+    {
+     "t": "19.00 · Beşiktaş – Rizespor",
+     "logo": [
+      "Beşiktaş",
+      "Rizespor"
+     ],
+     "label": "Pazar · Süper Lig 16. hafta",
+     "d": "Devre arası öncesi son hafta"
+    },
+    {
+     "t": "20.00 · Trabzonspor – Kocaelispor",
+     "logo": [
+      "Trabzonspor",
+      "Kocaelispor"
+     ],
+     "label": "Pazartesi · Süper Lig 16. hafta",
+     "d": "Haftanın kapanışı"
+    }
+   ],
+   "source": "Akşam, NTV, Habertürk, Fanatik",
+   "foto": "trabzon-senol-gunes-mac.jpg",
+   "foto_kaynak": "Myrat / Commons, CC BY-SA 4.0"
+  },
+  {
+   "type": "son",
+   "name": "son",
+   "kose": "bulten",
+   "slogan": "Spor gündeminin akşam özeti."
+  }
+ ]
+}
