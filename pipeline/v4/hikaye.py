@@ -80,6 +80,12 @@ def foto(s, ton="lacivert"):
     yazılar fotoğrafın üstüne binmesin diye üst/alt degrade. Gerçek kişi fotoğrafı yalnız serbest lisansla ve atıfla."""
     f = s.get("foto")
     if not f: return ""
+    try:   # NETLİK (Buğra, 18 Ara): 1080x1920'ye 1.3 kattan fazla büyütülen foto bulanık görünür → orijinali indir
+        from PIL import Image as _I
+        _w, _h = _I.open(V.R / "brand" / "foto" / f).size
+        if max(1080 / _w, 1920 / _h) > 1.3:
+            print(f"UYARI: foto düşük çözünürlük ({_w}x{_h}, x{max(1080 / _w, 1920 / _h):.1f} büyütme) → python3 pipeline/foto_orijinal.py brand/foto/{f.rsplit('.', 1)[0]}.json")
+    except Exception: pass
     u = V.uri(V.R / "brand" / "foto" / f)
     if ton == "yesil":   # arsiv: sepya, yeşil zemine gömülü
         return (f'<div class=a style="inset:0;background:url({u}) center/cover;filter:grayscale(1) sepia(.55) contrast(1.1) brightness(.7);opacity:.4;mix-blend-mode:luminosity"></div>')
@@ -184,11 +190,18 @@ def akis(s):
     - 45'te devre çizgisi; başlıkta İY ve MS skoru.
     - Altta iki sütun: takım başına golcüler (tam ad + dakika), takımın kendi tarafında.
     - Yakın dakikalı goller çakışmasın diye rozetler ikinci kademeye kayar."""
-    ev = sorted(s["events"], key=lambda e: _dk(e[0]))
+    # TAM ÖZET (Buğra, 18 Ara): kartlar ve oyuncu değişiklikleri de gösterilir.
+    # events öğesi: [dk, "h"|"a", oyuncu, tür]; tür yoksa "gol". tür: "gol" | "pen" (penaltı golü) | "kk" (kendi kalesine) | "sari" | "kirmizi" | "ikisari"
+    #   | "degisiklik" (oyuncu = "Giren > Çıkan").
+    tum = sorted(s["events"], key=lambda e: _dk(e[0]))
+    tur = lambda e: e[3] if len(e) > 3 else "gol"
+    ev = [e for e in tum if tur(e) in ("gol", "pen", "kk")]
+    kart = [e for e in tum if tur(e) in ("sari", "kirmizi", "ikisari")]
+    deg = [e for e in tum if tur(e) == "degisiklik"]
     h, a = s["home"], s["away"]
     hn, an = s.get("home_ad", h), s.get("away_ad", a)
     hc, ac = takim_renkleri(s)
-    end = max(93, max(_dk(e[0]) for e in ev) + 3)
+    end = max(93, max(_dk(e[0]) for e in tum) + 3)
     W = 100   # yüzde: eksen panel genişliğini doldurur
     X = lambda m: W * _dk(m) / end
     # 1) skor ilerleyişi + İY
@@ -218,7 +231,14 @@ def akis(s):
         y1, y2 = (116, 84) if e[1] == "h" else (122, 154)
         lines += f'<line x1="{x:.2f}%" y1="{y1}" x2="{c:.2f}%" y2="{y2}" stroke="rgba(255,255,255,.8)" stroke-width="3"/>'
         lines += f'<circle cx="{x:.2f}%" cy="119" r="9" fill="#fff" stroke="{col}" stroke-width="5"/>'
-        marks += (f'<div class="gm {e[1]}" style="left:{c:.2f}%"><span class=ch style="border-color:{col}">{crest(team, 40)}<b>{esc(str(e[0]))}\'</b></span></div>')
+        marks += (f'<div class="gm {e[1]}" style="left:{c:.2f}%"><span class=ch style="border-color:{col}">{crest(team, 40)}<b>{esc(str(e[0]))}\'{" P" if tur(e) == "pen" else " KK" if tur(e) == "kk" else ""}</b></span></div>')
+    # kart ve değişiklik işaretleri: eksenin hemen yanında küçük simgeler (ev üstte, deplasman altta)
+    for e in kart:
+        x = X(e[0]); k = "y" if tur(e) == "sari" else "r"
+        extra = '<i class="kt y ust"></i>' if tur(e) == "ikisari" else ""
+        marks += f'<div class="km {e[1]}" style="left:{x:.2f}%">{extra}<i class="kt {k}"></i></div>'
+    for e in deg:
+        marks += f'<div class="dm {e[1]}" style="left:{X(e[0]):.2f}%">⇄</div>'
     # 3) skor rozetleri: birbirine çok yakınsa yalnız kümedeki son skor gösterilir
     shown = []
     for e, x, sc in seq:
@@ -237,7 +257,14 @@ def akis(s):
             if g and g[-1][0] == e[2]: g[-1][1].append(e[0])
             else: g.append((e[2], [e[0]]))
         li = "".join(f'<div class=sr><b>{esc(n)}</b><span>{", ".join(esc(str(m)) + "\'" for m in ms)}</span></div>' for n, ms in g) or '<div class="sr bos">—</div>'
-        return f'<div class="sl s-{side}"><div class=sh>{crest(team, 34)}<span>{esc(TR(nm))}</span></div>{li}</div>'
+        kk = "".join(f'<div class=mr><i class="kt {"y" if tur(e) == "sari" else "r"}"></i><b>{esc(e[2])}</b><span>{esc(str(e[0]))}\'</span></div>'
+                     for e in kart if e[1] == side)
+        dd = ""
+        for e in deg:
+            if e[1] != side: continue
+            gi, _, ci = str(e[2]).partition(">")
+            dd += f'<div class="mr dg"><span class=dk>{esc(str(e[0]))}\'</span><em class=up>▲</em><b>{esc(gi.strip())}</b><em class=dn>▼</em><b class=ck>{esc(ci.strip())}</b></div>'
+        return f'<div class="sl s-{side}"><div class=sh>{crest(team, 34)}<span>{esc(TR(nm))}</span></div>{li}{f"<div class=ks>{kk}</div>" if kk else ""}{f"<div class=ds>{dd}</div>" if dd else ""}</div>'
     return (f'<div class="a akis"><div class=hd2><span class=lb>{esc(s.get("akis_label", "MAÇIN AKIŞI"))}</span>'
             f'<span class=ims>İY {ih}-{ia} · MS {hg}-{ag}</span></div>'
             f'<div class=trk><div class=ln></div>{ticks}{ht}{marks}</div>'
@@ -270,6 +297,13 @@ AKIS_CSS = f"""
 .sr b{{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .sr span{{font-family:'IBM Plex Mono';font-weight:700;color:{GREEN};white-space:nowrap}}
 .sr.bos{{color:rgba(255,255,255,.4)}}
+.kt{{display:inline-block;width:14px;height:20px;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.5)}}.kt.y{{background:#FFD21F}}.kt.r{{background:#E3262E}}
+.km{{position:absolute;width:0}}.km .kt{{position:absolute;left:-7px}}.km.h .kt{{top:88px}}.km.a .kt{{top:130px}}.km .kt.ust{{transform:translate(5px,-5px) rotate(12deg)}}
+.dm{{position:absolute;transform:translateX(-50%);font-size:20px;font-weight:800;color:#7dffb4;line-height:1}}.dm.h{{top:90px}}.dm.a{{top:128px}}
+.ks,.ds{{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.14)}}
+.mr{{display:flex;align-items:center;gap:8px;font-size:21px;line-height:1.4;color:rgba(255,255,255,.9)}}
+.mr b{{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}.mr span{{margin-left:auto;font-family:'IBM Plex Mono';font-weight:600;color:rgba(255,255,255,.6)}}
+.mr.dg .dk{{margin-left:0;min-width:44px}}.mr.dg em{{font-style:normal;font-size:14px}}.mr.dg .up{{color:{GREEN}}}.mr.dg .dn{{color:#ff6b6b}}.mr.dg .ck{{color:rgba(255,255,255,.55);font-weight:600}}
 """
 
 
@@ -282,7 +316,7 @@ def _rgb(x): x = x.lstrip("#"); return tuple(int(x[i:i + 2], 16) for i in (0, 2,
 def _rgba(x, al):
     r, g, b = _rgb(x)
     if (0.299 * r + 0.587 * g + 0.114 * b) / 255 > .5:   # açık renk (sarı, beyaz…): beyaz yazı okunsun diye koyulaştır
-        r, g, b = (int(v * .85) for v in (r, g, b)); al = min(al, .6)
+        r, g, b = (int(v * .85) for v in (r, g, b)); al = min(al, .5)
     return f"rgba({r},{g},{b},{al})"
 def _yakin(a, b): return sum((p - q) ** 2 for p, q in zip(_rgb(a), _rgb(b))) ** .5 < 70
 def _renk_bul(*adlar):
@@ -296,7 +330,7 @@ def takim_renkleri(s):
     hc = (h or ["#0E1C50"])[0]; ac = (a or ["#6E1228"])[0]
     if a and _yakin(hc, ac): ac = a[1]
     if h and a and _yakin(hc, ac) and len(h) > 1: hc = h[1]
-    return (s.get("home_color") or _rgba(hc, .82), s.get("away_color") or _rgba(ac, .82))
+    return (s.get("home_color") or _rgba(hc, .66), s.get("away_color") or _rgba(ac, .66))
 
 def macOnu(s):
     h, a = s["home"], s["away"]
@@ -324,11 +358,14 @@ def macOnu(s):
 """
     if s.get("events"):   # maç sonucu: bilgi kutuları yerine kronolojik akış; skor bloğu biraz yukarı
         css += AKIS_CSS + ".vs{top:440px!important;gap:30px!important}.inf{display:none}"
+        if any(len(e) > 3 and e[3] in ("sari", "kirmizi", "ikisari", "degisiklik") for e in s["events"]):   # tam özet: skor bloğu küçülür, panel yukarı
+            css += (".vs{top:420px!important;gap:14px!important}.vs .tm span{font-size:64px!important}.vs .t{font-size:170px!important}"
+                    ".vs .tm>*:not(span){transform:scale(.7)}.vs .tm{gap:6px!important}.akis{top:960px!important}")
         info = ""
     nt = f'<div class="a nt2">{esc(s["note"])}</div>' if s.get("note") else ""
     css += f".nt2{{left:64px;right:64px;top:1748px;color:rgba(255,255,255,.85);font-size:26px;font-weight:700;letter-spacing:.04em}}"
     body = f"""<div class="a bg"></div>{foto(s)}<div class="a L"></div><div class="a Rr"></div><div class="a C"></div>
-<img class="a gh" src="{CR(h)}" style="left:-260px;top:520px;width:720px"><img class="a gh" src="{CR(a)}" style="right:-260px;top:880px;width:720px">
+{'' if s.get("foto") else f'<img class="a gh" src="{CR(h)}" style="left:-260px;top:520px;width:720px"><img class="a gh" src="{CR(a)}" style="right:-260px;top:880px;width:720px">'}
 {FRONT}{head(s)}{kick(s)}<div class="a ttl one">{esc(s['title'])}</div>
 <div class="a vs"><div class=tm>{crest(h, 200, '#fff')}<span>{esc(TR(s.get("home_ad", h)))}</span></div>
  <span class=t>{esc(s.get('time', ''))}</span>

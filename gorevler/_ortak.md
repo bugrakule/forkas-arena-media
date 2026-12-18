@@ -23,3 +23,12 @@ Türkçe konuş. Görevler Buğra ile olan tek sohbette send_later hatırlatmala
 - Logo bulunamıyorsa o maç/satır YAYINA GİRMEZ (ya çıkar ya da yayını ertele ve Buğra'ya eksik logoları bildir). Kod rozeti / logosuz satır artık yok.
 - Holding/şirket logosu kulüp logosu yerine kullanılmaz (Vakıfbank banka logosu ≠ VakıfBank SK).
 - Hikâyelerde de görsel (fotoğraf ya da spora uygun sahne) olmalı; düz lacivert zeminli, logosuz hikâye atılmaz.
+
+## ARKA PLAN NETLİĞİ (Buğra, 18 Ara)
+"arka plan görsellerinin netlikleri biraz daha artmalı. biraz bulanık kalıyor"
+- Bulanıklığın nedeni: fotoğraflar 960 px önizleme olarak indirilip hikâyede 2.7–3.6 kat büyütülüyordu.
+- Fotoğraf HER ZAMAN yüksek çözünürlükte alınır: `python3 pipeline/foto_orijinal.py brand/foto/<ad>.json` (Commons 3840/2560/1920 px, sonra orijinal). Hedef: hikâyede (1080x1920) ve postta (1080x1350) büyütme ≤ 1.3.
+- Render "UYARI: foto düşük çözünürlük" derse yayından önce yüksek çözünürlüklü sürümü indir; bulamazsan daha büyük çözünürlüklü başka bir fotoğraf seç.
+- Hikâyede takım renkleri ve karartma katmanları fotoğrafı boğmaz (renk opaklığı ~.66); fotoğraf varken arkadaki büyütülmüş bulanık arma kullanılmaz.
+- Fotoğraf seçerken ORİJİNAL çözünürlüğe bak (Commons dosya sayfasında "Original file (W × H)"): tercihen ≥ 2500 px genişlik. Commons'tan orijinalden büyük önizleme istemek sahte (sunucu büyütmeli) çözünürlük verir — `foto_orijinal.py` bunu yapmaz.
+- Bilinen düşük çözünürlüklü arşiv fotoğrafları: kasimpasa-stadi (1280), marakana-belgrad (1024), gerrard-liverpool-2006 (1024) — tekrar kullanmadan önce daha büyük alternatif ara.
