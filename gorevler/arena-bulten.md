@@ -48,7 +48,7 @@ Spec yapısı değişmedi; aynı alanlar (label, t, d, logo) yeni çizimle bası
 Örnekler: docs/izgara/bulten-editoryal/.
 - KAPAK (manşet): yapı aynı. Tarih etiketi çerçeveli/hafif; "Bu sayıda" kutular yerine ince çizgili sütunlar, metalik rakam.
 - 2. SAYFA "GÜNDEM RAPORU" (`"baslik":"Gündem Raporu"`, ton skor): ilk madde MANŞET BANDI (skor ise arma–dev skor–arma, değilse büyük başlık),
-  diğerleri kutusuz yayın satırları (sıra no · arma · org · "A – B" · detay · sağda dev skor). Sağ üstte "NN GELİŞME".
+  diğerleri kutusuz yayın satırları (arma · org · "A – B" · detay · sağda dev skor).
   Madde sayısı azsa manşet bandı büyür, çoksa satırlar küçülür (6'ya kadar). Uzun isimde punto kendiliğinden küçülür.
   En önemli gelişme İLK madde olmalı.
 - 3. SAYFA "SPOR TAKVİMİ" (`"baslik":"Spor Takvimi"`, ton ajanda, kicker FİKSTÜR): maddeler label'ın "·" öncesine göre GÜNLERE ayrılır (ör. "Bu akşam · Süper Lig 16. hafta");
@@ -56,3 +56,4 @@ Spec yapısı değişmedi; aynı alanlar (label, t, d, logo) yeni çizimle bası
   Kanal d alanında (TV ikonu yalnız kanal adı tanınırsa). Maç olmayan etkinlik (kura, F1, yüzme…) için t düz başlık olabilir.
 - İSTEĞE BAĞLI yeni alanlar (eski spec'ler bozulmaz): `"buyuk"` (skor olmayan maddede sağda dev rakam/derece: "1:52.31", "P1", "REKOR"),
   `"onemli": true` (ajandada vurgulanacak madde), `"tur"` (ajanda etiketi: "KURA", "FİNAL", "YARIŞ").
+- SAYAÇ/NUMARA YOK (Buğra, 18 Ara gece): "03 GELİŞME", "05 ETKİNLİK · 4 GÜN", "02 ETKİNLİK", "01/02/03" sıra numaraları gibi yazılar hiçbir sayfada kullanılmaz; "ETKİNLİK" varsayılan etiketi de yok.

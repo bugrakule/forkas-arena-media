@@ -817,7 +817,7 @@ def rapor(p, i, n):
         big = lead.get("buyuk")
         ana = (f'<div class=ld-tx>{"".join(lg(x, 96) for x in lgs)}<div><b class="one">{lead.get("t", "")}</b></div>'
                f'{f"<span class=bk>{big}</span>" if big else ""}</div>')
-    ld = (f'<div class="a ld"><div class=ldh><span class="org nw">{lead.get("label", "")}</span><i></i><span class=no>01</span></div>{ana}'
+    ld = (f'<div class="a ld"><div class=ldh><span class="org nw">{lead.get("label", "")}</span><i></i></div>{ana}'
           f'{f"<div class=ldd>{lead.get(chr(100))}</div>" if lead.get("d") else ""}</div>')
     # --- ikincil liste
     k = len(rest)
@@ -834,7 +834,7 @@ def rapor(p, i, n):
         cr = "".join(lg(t, int(rh * .40), "#fff") for t in xl)
         uz = len(_re.sub(r"<[^>]+>", "", ad)) + len(_re.sub(r"<[^>]+>", "", str(sag))) * 1.6
         fsx = max(24, min(fs, int(fs * 29 / uz))) if uz > 29 else fs
-        rows += (f'<div class=rw style="height:{rh}px"><span class=ix>{j:02d}</span><div class=rc>{cr}</div>'
+        rows += (f'<div class=rw style="height:{rh}px"><div class=rc>{cr}</div>'
                  f'<div class=rt><span class="org nw">{x.get("label", "")}</span><b class="nw one" style="font-size:{fsx}px">{ad}</b>'
                  f'{f"<span class=rd>{x.get(chr(100))}</span>" if x.get("d") else ""}</div>'
                  f'{f"<div class=rs>{sag}</div>" if sag else ""}</div>')
@@ -870,7 +870,7 @@ def rapor(p, i, n):
 {hd("BÜLTEN", GREEN, "#fff", p.get("tag", ""), "#fff", NAVY2, p.get("comps", []))}
 {f'<div class="a kick nw"><b></b>{p["kicker"]}</div>' if p.get("kicker") else ""}
 <div class="a ttl A nw one">{_ttl_yesil(p['baslik'])}</div>
-<div class="a say"><b>{say:02d}</b>GELİŞME</div><div class="a cz"></div>
+<div class="a cz"></div>
 {ld if its else ""}<div class="a lst">{rows}</div>
 {ft(foto_src(p), i, n, "#fff")}"""
     return page(body, css, NAVY_GECE, ("1", ".05"))
@@ -893,7 +893,7 @@ def takvim(p, i, n):
     for g, xs in gun:
         bugun = g.lower().startswith(("bu ", "bugün"))
         html += (f'<div class="gh{" on" if bugun else ""}" style="height:{gh}px"><span class=gn>{TR(g)}</span><i></i>'
-                 f'<span class=gc>{len(xs):02d} ETKİNLİK</span></div>')
+                 f'</div>')
         for x, org in xs:
             m = _SAAT.match(x.get("t", "")); saat, ad = (m.group(1), m.group(2)) if m else ("", x.get("t", ""))
             mac = " – " in ad or " - " in ad
@@ -903,7 +903,7 @@ def takvim(p, i, n):
                 ad_h = f'{ta}<em>–</em>{tb}'
             else:
                 ad_h = ad
-            tur = x.get("tur") or ("" if mac else "ETKİNLİK")
+            tur = x.get("tur") or ""
             cr = "".join(lg(t, int(eh * .42)) for t in x.get("logo", []))
             kanal = x.get("d", "")
             html += (f'<div class="etk{" on" if on else ""}" style="height:{eh}px"><div class=sa>{saat}</div><div class=dt><i></i></div>'
@@ -936,7 +936,7 @@ def takvim(p, i, n):
 {hd("BÜLTEN", GREEN, "#fff", p.get("tag", ""), "#fff", NAVY2, p.get("comps", []))}
 {f'<div class="a kick nw"><b></b>{p["kicker"]}</div>' if p.get("kicker") else ""}
 <div class="a ttl A nw one">{_ttl_yesil(p['baslik'])}</div>
-<div class="a say"><b>{ne:02d}</b>ETKİNLİK · {ng} GÜN</div><div class="a cz"></div>
+<div class="a cz"></div>
 <div class="a tk">{html}</div>
 {ft(foto_src(p), i, n, "#fff")}"""
     return page(body, css, NAVY_GECE, ("1", ".05"))
