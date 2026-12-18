@@ -11,7 +11,7 @@ Dünün Özeti + Günün Menüsü tek gönderide (Buğra, 12 Ara). TASARIM v4 (B
 - KAPAK (Buğra, 13 Ara 21:55): `{"type":"master","kose":"bulten","hero":"ozet","title":<genel manşet>,"hero_label":..,"events":[{logos[],label,t,d}×≤5],"ticker":{..}}` — tek maç skoru kapak olmaz. Bölümler (`bolum`) her satırda logo + label + d ile dolu; gün içinde paylaşılan hikâyelerin içerikleri Bülten'e girer.
 - YAPI (spec "pages"; 4–9 sayfa):
   1. `{"type":"kapak"}` — GECE MANŞETİ: dünün en çarpıcı sonucu metalik dev skorla. Alanlar: tag, comps[], kicker (tarih), title (TEK SATIR, ör. "DÜN GECE SÜPER LİG"), home, away, score, goals[], ticker {time,label,text,crests[]} = bugünün büyük maçı (yeşil şerit).
-  2. `{"type":"bolum","ton":"a","baslik":"Dünün Özeti","icerik":[{"t":..,"logo":[..]}]}`
+  2. `{"type":"bolum","ton":"skor","baslik":"Gündem Raporu","icerik":[{"t":..,"logo":[..]}]}`
   3. `{"type":"dun"}` — skor tabelası: title, sub, week, tag, comps, matches[{h,a,s,hg[],ag[]}] (sayfa başına en çok 4; ilki manşet şeridi, "manset":false ile kapatılır). Branş başına ayrı sayfa olabilir.
   4. `{"type":"bolum","ton":"b","baslik":"Günün Menüsü","icerik":[...]}`
   5. `{"type":"bugun"}` — maç önü grafiği: kicker, title, home, away, time, info[[k,v]×4], more[{t,h,a,k}] (en çok 2).
@@ -38,8 +38,8 @@ Dünün Özeti + Günün Menüsü tek gönderide (Buğra, 12 Ara). TASARIM v4 (B
   - Fotoğraf renkli ve net görünür (üst yarı): yüksek çözünürlüklü (≥ 2500 px orijinal), konuyla ilgili fotoğraf şart.
   - "Bu sayıda" kartları: Günün Özeti/Ajanda'dan 3 öne çıkan bilgi, her biri logolu; skor listesini kapakta tekrar etme (rakam, seri, istatistik gibi farklı açı).
   - Örnek: docs/izgara/bulten-manset/ornek-manset-kapak.jpg.
-- "YAKINDA" → "AJANDA" (Buğra, 18 Ara): 3. sayfanın başlığı `"baslik":"Ajanda"`, kicker "ÖNÜMÜZDEKİ GÜNLER". Açıklamada da "ajanda" ifadesi kullanılır.
-- SAYFA ADLARI VE ZEMİNLER (Buğra, 18 Ara 2026): 2. sayfa `{"type":"bolum","ton":"skor","baslik":"Özet","kicker":"<tarih aralığı>"}` — gece laciverti zemin; 3. sayfa `{"type":"bolum","ton":"ajanda","baslik":"Ajanda","kicker":"FİKSTÜR"}` — marka yeşili zemin, koyu lacivert satırlar. Bu iki sayfada stat dokusu/fotoğraf yok; yerine vektör yayın dokusu (ışık hüzmesi, ince çizgi/nokta deseni, dış hatlı dev filigran "SKOR"/"FİKSTÜR", eğik vurgu bandı — Buğra, 18 Ara: "fazla düz kaldı… şık, profesyonel"). Örnek: docs/izgara/bulten-zemin/. "Günün Özeti", "Skorbord", "Yakında", "Önümüzdeki Günler" ifadeleri kullanılmaz.
+- "YAKINDA" → "AJANDA" (Buğra, 18 Ara): (GÜNCELLENDİ: bkz. SAYFA ADLARI — 3. sayfa artık "Spor Takvimi".)
+- SAYFA ADLARI VE ZEMİNLER (Buğra, 18 Ara 2026): 2. sayfa `{"type":"bolum","ton":"skor","baslik":"Gündem Raporu","kicker":"<tarih aralığı>"}` — gece laciverti zemin; 3. sayfa `{"type":"bolum","ton":"ajanda","baslik":"Spor Takvimi","kicker":"FİKSTÜR"}` — marka yeşili zemin, koyu lacivert satırlar. Bu iki sayfada stat dokusu/fotoğraf yok; yerine vektör yayın dokusu (ışık hüzmesi, ince çizgi/nokta deseni, dış hatlı dev filigran "SKOR"/"FİKSTÜR", eğik vurgu bandı — Buğra, 18 Ara: "fazla düz kaldı… şık, profesyonel"). Örnek: docs/izgara/bulten-zemin/. "Günün Özeti", "Özet", "Skorbord", "Ajanda", "Yakında", "Önümüzdeki Günler" sayfa başlığı olarak kullanılmaz. SAYFA ADLARI KESİN (Buğra, 18 Ara gece): 2. sayfa "GÜNDEM RAPORU", 3. sayfa "SPOR TAKVİMİ". (Zemin notu eski; güncel çizim için GÖRSEL REVİZYON bölümüne bak.)
 - ZEMİN = E6 "DEV TOPLAR" (Buğra, 18 Ara 2026: "e6 fena değil"): Özet ve Ajanda sayfalarına `"zemin":"E6"` yazılır (ton "skor"/"ajanda" ile birlikte). Mat gece laciverti (Özet) / koyu yeşil (Ajanda) zemin; futbol, basketbol, tenis, voleybol toplarının dev ince dış hatları kenarlardan taşar; yazı filigranı YOK; yalnız futbol kimliği YOK (çok sporlu). Örnek: docs/izgara/bulten-zemin/secilen-E6.jpg. Diğer seçenekler (A–G, E1–E5) docs/izgara/bulten-zemin/secenekler/ içinde; Buğra başka istemedikçe kullanılmaz.
 
 ## GÖRSEL REVİZYON (18 Ara gece — Buğra'nın brief'i; içerik mantığı ve spec alanları AYNI)
@@ -47,11 +47,11 @@ Spec yapısı değişmedi; aynı alanlar (label, t, d, logo) yeni çizimle bası
 (ton "skor"/"ajanda" kendi zeminini çizer: lacivert derinlik + ışık + E6 topları, varsa `foto` gri tonlu üst bölgede).
 Örnekler: docs/izgara/bulten-editoryal/.
 - KAPAK (manşet): yapı aynı. Tarih etiketi çerçeveli/hafif; "Bu sayıda" kutular yerine ince çizgili sütunlar, metalik rakam.
-- ÖZET = "GÜNDEM RAPORU" düzeni: ilk madde MANŞET BANDI (skor ise arma–dev skor–arma, değilse büyük başlık),
+- 2. SAYFA "GÜNDEM RAPORU" (`"baslik":"Gündem Raporu"`, ton skor): ilk madde MANŞET BANDI (skor ise arma–dev skor–arma, değilse büyük başlık),
   diğerleri kutusuz yayın satırları (sıra no · arma · org · "A – B" · detay · sağda dev skor). Sağ üstte "NN GELİŞME".
   Madde sayısı azsa manşet bandı büyür, çoksa satırlar küçülür (6'ya kadar). Uzun isimde punto kendiliğinden küçülür.
   En önemli gelişme İLK madde olmalı.
-- AJANDA = "SPOR TAKVİMİ" düzeni: maddeler label'ın "·" öncesine göre GÜNLERE ayrılır (ör. "Bu akşam · Süper Lig 16. hafta");
+- 3. SAYFA "SPOR TAKVİMİ" (`"baslik":"Spor Takvimi"`, ton ajanda, kicker FİKSTÜR): maddeler label'ın "·" öncesine göre GÜNLERE ayrılır (ör. "Bu akşam · Süper Lig 16. hafta");
   "bu …/bugün" günü yeşil vurgulu. Saat t'nin başından okunur ("20.00 · A – B"), dikey zaman çizgisi; ilk madde vurgulu.
   Kanal d alanında (TV ikonu yalnız kanal adı tanınırsa). Maç olmayan etkinlik (kura, F1, yüzme…) için t düz başlık olabilir.
 - İSTEĞE BAĞLI yeni alanlar (eski spec'ler bozulmaz): `"buyuk"` (skor olmayan maddede sağda dev rakam/derece: "1:52.31", "P1", "REKOR"),
