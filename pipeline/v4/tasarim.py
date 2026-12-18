@@ -515,6 +515,28 @@ def bolum(p, i, n):
     # ton "ajanda" = marka yeşili (gelecek: kapaktaki yeşil "bu akşam" şeridinin devamı), satırlar koyu lacivert.
     ozel = p.get("ton") in ("skor", "ajanda"); aj = p.get("ton") == "ajanda"
     zemin = ("linear-gradient(165deg,#25D366 0,#1DB954 45%,#11843F 100%)" if aj else "linear-gradient(165deg,#0E2560 0,#0B1F4D 45%,#050C24 100%)")
+    # 18 Ara (Buğra: "arka planlar biraz fazla düz kaldı… şık, profesyonel"): yayın grafiği dokusu — ışık hüzmesi, ince çizgi deseni,
+    # dev dış hatlı filigran ve eğik vurgu bandı. Hepsi CSS (vektör), bulanıklık yok; satırların okunurluğunu bozmaz.
+    def doku():
+        if not ozel: return ""
+        fil = TR(p.get("filigran") or ("FİKSTÜR" if aj else "SKOR"))
+        if aj:
+            return (f'<div class=a style="inset:0;background:radial-gradient(900px 620px at 88% 8%,rgba(255,255,255,.28),transparent 60%),'
+                    f'radial-gradient(800px 700px at 0% 100%,rgba(6,60,30,.45),transparent 65%)"></div>'
+                    f'<div class=a style="inset:0;background-image:radial-gradient(rgba(6,40,20,.22) 1.6px,transparent 1.8px);background-size:22px 22px;'
+                    f'-webkit-mask-image:linear-gradient(200deg,#000 0,transparent 55%)"></div>'
+                    f'<div class=a style="left:-120px;top:1090px;width:1500px;height:120px;background:rgba(6,40,20,.16);transform:rotate(-8deg)"></div>'
+                    f'<div class=a style="left:-120px;top:1150px;width:1500px;height:10px;background:rgba(255,255,255,.35);transform:rotate(-8deg)"></div>'
+                    f'<div class="a nw" style="right:-30px;top:40px;font-family:Anton;font-size:250px;line-height:1;color:transparent;'
+                    f'-webkit-text-stroke:2px rgba(255,255,255,.22);letter-spacing:.01em">{fil}</div>')
+        return (f'<div class=a style="inset:0;background:radial-gradient(1000px 700px at 92% 4%,rgba(46,110,255,.38),transparent 62%),'
+                f'radial-gradient(700px 600px at 0% 100%,rgba(37,211,102,.12),transparent 65%)"></div>'
+                f'<div class=a style="inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 16px);'
+                f'-webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.35) 60%,#000 100%)"></div>'
+                f'<div class=a style="left:-120px;top:1100px;width:1500px;height:120px;background:rgba(30,58,138,.35);transform:rotate(-8deg)"></div>'
+                f'<div class=a style="left:-120px;top:1160px;width:1500px;height:8px;background:{GREEN};opacity:.85;transform:rotate(-8deg)"></div>'
+                f'<div class="a nw" style="right:-30px;top:40px;font-family:Anton;font-size:250px;line-height:1;color:transparent;'
+                f'-webkit-text-stroke:2px rgba(255,255,255,.08);letter-spacing:.01em">{fil}</div>')
     vurgu = INK if aj else GREEN
     def lg(t): return crest(t, 60, "#fff") if CR(t) else ""
     items = "".join(
@@ -552,7 +574,7 @@ def bolum(p, i, n):
     if aj: ek = ".it{{background:rgba(6,14,40,.92) !important;border-left-color:#fff !important;box-shadow:0 14px 30px rgba(0,0,0,.25)}}".replace("{{", "{").replace("}}", "}")
     if p.get("ton") == "skor": ek = ".it{background:rgba(255,255,255,.07) !important}"
     css += ek
-    body = f"""<div class="a bg"></div>{"" if ozel else foto_kat(p, "lacivert")}<div class="a tn"></div>
+    body = f"""<div class="a bg"></div>{doku() if ozel else foto_kat(p, "lacivert")}<div class="a tn"></div>
 {hd("BÜLTEN", vurgu, "#fff", p.get("tag", ""), "#fff", NAVY2, p.get("comps", []))}
 {f'<div class="a kick nw"><b></b>{p["kicker"]}</div>' if p.get("kicker") else ""}
 <div class="a ttl A nw one">{TR(p['baslik'])}</div><div class="a its">{items}</div>{kunye_koyu(kn, ky)}
