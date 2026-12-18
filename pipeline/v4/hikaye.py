@@ -279,7 +279,11 @@ AKIS_CSS = f"""
 import json as _json, pathlib as _pl
 _RENK = {k: v for k, v in _json.load(open(_pl.Path(__file__).resolve().parents[2] / "config" / "takim-renkleri.json")).items() if not k.startswith("_")}
 def _rgb(x): x = x.lstrip("#"); return tuple(int(x[i:i + 2], 16) for i in (0, 2, 4))
-def _rgba(x, al): r, g, b = _rgb(x); return f"rgba({r},{g},{b},{al})"
+def _rgba(x, al):
+    r, g, b = _rgb(x)
+    if (0.299 * r + 0.587 * g + 0.114 * b) / 255 > .5:   # açık renk (sarı, beyaz…): beyaz yazı okunsun diye koyulaştır
+        r, g, b = (int(v * .85) for v in (r, g, b)); al = min(al, .6)
+    return f"rgba({r},{g},{b},{al})"
 def _yakin(a, b): return sum((p - q) ** 2 for p, q in zip(_rgb(a), _rgb(b))) ** .5 < 70
 def _renk_bul(*adlar):
     for n in adlar:
