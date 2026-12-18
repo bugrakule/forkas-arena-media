@@ -511,6 +511,11 @@ def bolum(p, i, n):
     başlık diğer sayfalarla aynı (Anton, BÜYÜK HARF, beyaz, tek satır), her satırda logo (takım/organizasyon; yalnız kütüphanede varsa).
     icerik[]: {"t": ana satır, "logo": [..], "label": küçük yeşil üst satır, "d": küçük ayrıntı} — ton a=açık, b=koyu."""
     tone = "rgba(30,64,150,.62)" if p.get("ton", "a") == "a" else "rgba(4,10,30,.80)"
+    # 18 Ara (Buğra: "arka plan renkleri değişsin"): ton "skor" = kapağın alt yarısıyla aynı gece laciverti (geçmiş: sonuçlar);
+    # ton "ajanda" = marka yeşili (gelecek: kapaktaki yeşil "bu akşam" şeridinin devamı), satırlar koyu lacivert.
+    ozel = p.get("ton") in ("skor", "ajanda"); aj = p.get("ton") == "ajanda"
+    zemin = ("linear-gradient(165deg,#25D366 0,#1DB954 45%,#11843F 100%)" if aj else "linear-gradient(165deg,#0E2560 0,#0B1F4D 45%,#050C24 100%)")
+    vurgu = INK if aj else GREEN
     def lg(t): return crest(t, 60, "#fff") if CR(t) else ""
     items = "".join(
         f'<div class=it><div class=lgs>{"".join(lg(t) for t in (x.get("logo", []) if isinstance(x, dict) else []))}</div><div class=tx>'
@@ -526,13 +531,13 @@ def bolum(p, i, n):
     y0 = 206 if k >= 5 else max(206, 170 + (1200 - 170 - blk) // 2)
     ky = y0 + 152 + k * rh + (k - 1) * 20 + 40
     css = f"""
-.bg{{inset:0;background:url({T['stad2']}) center/cover}}.tn{{inset:0;background:{tone}}}
+.bg{{inset:0;background:{zemin if ozel else f"url({T['stad2']}) center/cover"}}}.tn{{inset:0;background:{"transparent" if ozel else tone}}}
 .ttl{{top:{y0}px !important}}.kick{{top:{y0 - 56}px !important}}
 .its{{top:{y0 + 152}px !important;bottom:auto !important;height:{k * rh + (k - 1) * 20}px;gap:20px !important}}
 .it{{max-height:none !important}}
 .it b{{font-size:{36 if k >= 5 else 44}px !important}}.it span{{font-size:{23 if k >= 5 else 27}px !important}}
-.kick{{left:64px;top:168px;display:flex;align-items:center;gap:14px;color:{GREEN};font-weight:800;font-size:22px;letter-spacing:.22em}}
-.kick b{{width:44px;height:4px;background:{GREEN}}}
+.kick{{left:64px;top:168px;display:flex;align-items:center;gap:14px;color:{vurgu};font-weight:800;font-size:22px;letter-spacing:.22em}}
+.kick b{{width:44px;height:4px;background:{vurgu}}}
 .ttl{{left:64px;top:206px;font-size:112px;line-height:1;color:#fff}}
 .its{{left:64px;right:64px;top:358px;bottom:150px;display:flex;flex-direction:column;gap:14px}}
 .it{{flex:1;max-height:190px;display:flex;align-items:center;gap:22px;padding:0 28px;background:rgba(6,14,40,.84);border-left:10px solid {GREEN};
@@ -543,8 +548,12 @@ def bolum(p, i, n):
 .it b{{color:#fff;font-weight:800;font-size:36px;line-height:1.1}}
 .it span{{color:rgba(255,255,255,.78);font-weight:600;font-size:23px;overflow:hidden;text-overflow:ellipsis}}
 """
-    body = f"""<div class="a bg"></div>{foto_kat(p, "lacivert")}<div class="a tn"></div>
-{hd("BÜLTEN", GREEN, "#fff", p.get("tag", ""), "#fff", NAVY2, p.get("comps", []))}
+    ek = ""
+    if aj: ek = ".it{{background:rgba(6,14,40,.92) !important;border-left-color:#fff !important;box-shadow:0 14px 30px rgba(0,0,0,.25)}}".replace("{{", "{").replace("}}", "}")
+    if p.get("ton") == "skor": ek = ".it{background:rgba(255,255,255,.07) !important}"
+    css += ek
+    body = f"""<div class="a bg"></div>{"" if ozel else foto_kat(p, "lacivert")}<div class="a tn"></div>
+{hd("BÜLTEN", vurgu, "#fff", p.get("tag", ""), "#fff", NAVY2, p.get("comps", []))}
 {f'<div class="a kick nw"><b></b>{p["kicker"]}</div>' if p.get("kicker") else ""}
 <div class="a ttl A nw one">{TR(p['baslik'])}</div><div class="a its">{items}</div>{kunye_koyu(kn, ky)}
 {ft(foto_src(p), i, n, "#fff")}"""

@@ -61,9 +61,9 @@
   },
   {
    "type": "bolum",
-   "ton": "a",
-   "name": "gunun-ozeti",
-   "baslik": "Günün Özeti",
+   "ton": "skor",
+   "name": "skorbord",
+   "baslik": "Skorbord",
    "kicker": "17-18 ARALIK",
    "icerik": [
     {
@@ -94,13 +94,11 @@
      "d": "Alperen Şengün 15 sayı, 6 rib., 5 asist, 3 top çalma"
     }
    ],
-   "source": "UEFA, Hürriyet, AA, NTV Spor, Ajansspor, Cumhuriyet",
-   "foto": "belgrad-marakana-mac.jpg",
-   "foto_kaynak": "Marko235 / Commons, CC BY-SA 4.0"
+   "source": "UEFA, Hürriyet, AA, NTV Spor, Ajansspor, Cumhuriyet"
   },
   {
    "type": "bolum",
-   "ton": "b",
+   "ton": "ajanda",
    "name": "ajanda",
    "baslik": "Ajanda",
    "kicker": "ÖNÜMÜZDEKİ GÜNLER",
@@ -151,9 +149,7 @@
      "d": "Haftanın kapanışı"
     }
    ],
-   "source": "Akşam, NTV, Habertürk, Fanatik",
-   "foto": "belgrad-marakana-mac.jpg",
-   "foto_kaynak": "Marko235 / Commons, CC BY-SA 4.0"
+   "source": "Akşam, NTV, Habertürk, Fanatik"
   },
   {
    "type": "son",
