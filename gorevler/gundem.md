@@ -16,3 +16,5 @@ Yalnızca HİKÂYE (Buğra, 12 Ara): ızgarada günde tam 3 post var; Gündem po
 - TÜRKÇE TAKIM ADI + DOĞRU ARMA (17 Ara): logo kütüphanesinde Türkçe ad başka branşın armasına gidebilir ("Kızılyıldız" → basketbol KK armasi). Futbolda logoyu doğru adla al ("Red Star Belgrade"), ekranda Türkçe adı `home_ad` / `away_ad` ile yaz.
 
 **VOLEYBOL ETİKETİ (17 Ara):** "CEV Şampiyonlar Ligi" etiketi UEFA Şampiyonlar Ligi logosunu çekiyordu; `comps_for` artık cev/voleybol/fivb içeren etikete logo koymaz. Yanlış branş logosu asla kullanılmaz.
+
+**TAKIM RENKLERİ (Buğra, 18 Ara):** maç hikâyesindeki (macOnu) çapraz iki renk takımların ana renkleridir: sol yarı ev sahibi, sağ yarı deplasman. Renkler config/takim-renkleri.json'da ([ana, ikinci]); benzer renkli iki takımda deplasman ikinci rengini alır. Render "UYARI: takım rengi yok" derse kulübün resmî rengini dosyaya ekle ve yeniden üret.

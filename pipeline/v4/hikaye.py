@@ -229,14 +229,35 @@ AKIS_CSS = f"""
 """
 
 
+
+# TAKIM RENKLERİ (Buğra, 18 Ara): maç hikâyesindeki çapraz iki renk takımların ana renkleri olur.
+# config/takim-renkleri.json → [ana, ikinci]. Benzer renkli iki takımda deplasman ikinci rengini alır. Spec'te home_color/away_color öncelikli.
+import json as _json, pathlib as _pl
+_RENK = {k: v for k, v in _json.load(open(_pl.Path(__file__).resolve().parents[2] / "config" / "takim-renkleri.json")).items() if not k.startswith("_")}
+def _rgb(x): x = x.lstrip("#"); return tuple(int(x[i:i + 2], 16) for i in (0, 2, 4))
+def _rgba(x, al): r, g, b = _rgb(x); return f"rgba({r},{g},{b},{al})"
+def _yakin(a, b): return sum((p - q) ** 2 for p, q in zip(_rgb(a), _rgb(b))) ** .5 < 70
+def _renk_bul(*adlar):
+    for n in adlar:
+        if n and n in _RENK: return _RENK[n]
+    return None
+def takim_renkleri(s):
+    h = _renk_bul(s.get("home_ad"), s["home"]); a = _renk_bul(s.get("away_ad"), s["away"])
+    if not h: print(f"UYARI: takım rengi yok: {s.get('home_ad', s['home'])} (config/takim-renkleri.json)")
+    if not a: print(f"UYARI: takım rengi yok: {s.get('away_ad', s['away'])} (config/takim-renkleri.json)")
+    hc = (h or ["#0E1C50"])[0]; ac = (a or ["#6E1228"])[0]
+    if a and _yakin(hc, ac): ac = a[1]
+    if h and a and _yakin(hc, ac) and len(h) > 1: hc = h[1]
+    return (s.get("home_color") or _rgba(hc, .82), s.get("away_color") or _rgba(ac, .82))
+
 def macOnu(s):
     h, a = s["home"], s["away"]
     info = "".join(f'<div><small>{esc(k)}</small><b>{esc(v)}</b></div>' for k, v in s.get("info", []))
     pts = "".join(f'<div class=p>{esc(p)}</div>' for p in s.get("points", []))
-    acc = s.get("away_color", "rgba(110,18,40,.55)")
+    hc, acc = takim_renkleri(s)
     css = f"""
 .bg{{inset:0;background:url({sahne_bg(s, 'stad2')}) center top/auto 1920px}}
-.L{{inset:0;background:linear-gradient(118deg,rgba(14,28,80,.88) 0 49.8%,transparent 50%)}}
+.L{{inset:0;background:linear-gradient(118deg,{hc} 0 49.8%,transparent 50%)}}
 .Rr{{inset:0;background:linear-gradient(118deg,transparent 50.2%,{acc} 50.2%)}}
 .C{{inset:0;background:linear-gradient(118deg,transparent 49.4%,{GREEN} 49.5% 50.5%,transparent 50.6%)}}
 .gh{{opacity:.2}}

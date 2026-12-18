@@ -1,0 +1,235 @@
+{
+ "_not": "Maç hikâyesindeki çapraz iki renk (Buğra, 18 Ara): [ana renk, ikinci renk] hex. Aynı/benzer renkli iki takım karşılaşırsa deplasman takımının ikinci rengi kullanılır. Yeni takımda renk yoksa buraya ekle (kulübün resmî renkleri).",
+ "Galatasaray": [
+  "#A90432",
+  "#FDB912"
+ ],
+ "Fenerbahçe": [
+  "#0B2A6F",
+  "#F5D20A"
+ ],
+ "Beşiktaş": [
+  "#111111",
+  "#FFFFFF"
+ ],
+ "Trabzonspor": [
+  "#7A1E3A",
+  "#5DB7E8"
+ ],
+ "Başakşehir": [
+  "#F26A21",
+  "#16245C"
+ ],
+ "Kasımpaşa": [
+  "#1C2C5B",
+  "#FFFFFF"
+ ],
+ "Göztepe": [
+  "#E30613",
+  "#FFD200"
+ ],
+ "Samsunspor": [
+  "#E30613",
+  "#FFFFFF"
+ ],
+ "Çaykur Rizespor": [
+  "#00843D",
+  "#005BAC"
+ ],
+ "Rizespor": [
+  "#00843D",
+  "#005BAC"
+ ],
+ "Konyaspor": [
+  "#007A3D",
+  "#FFFFFF"
+ ],
+ "Alanyaspor": [
+  "#F47920",
+  "#00843D"
+ ],
+ "Kocaelispor": [
+  "#00873E",
+  "#111111"
+ ],
+ "Gaziantep FK": [
+  "#D7141A",
+  "#111111"
+ ],
+ "Eyüpspor": [
+  "#6A2C91",
+  "#F5D20A"
+ ],
+ "Gençlerbirliği": [
+  "#E30613",
+  "#111111"
+ ],
+ "Erzurumspor": [
+  "#005BAC",
+  "#FFFFFF"
+ ],
+ "Çorum FK": [
+  "#E30613",
+  "#111111"
+ ],
+ "Antalyaspor": [
+  "#E30613",
+  "#FFFFFF"
+ ],
+ "Kayserispor": [
+  "#E30613",
+  "#FFD200"
+ ],
+ "Sivasspor": [
+  "#E30613",
+  "#FFFFFF"
+ ],
+ "Bursaspor": [
+  "#00843D",
+  "#FFFFFF"
+ ],
+ "Red Star Belgrade": [
+  "#C8102E",
+  "#FFFFFF"
+ ],
+ "Kızılyıldız": [
+  "#C8102E",
+  "#FFFFFF"
+ ],
+ "Liverpool": [
+  "#C8102E",
+  "#00B2A9"
+ ],
+ "AC Milan": [
+  "#C8102E",
+  "#111111"
+ ],
+ "Milan": [
+  "#C8102E",
+  "#111111"
+ ],
+ "Inter": [
+  "#0068A8",
+  "#111111"
+ ],
+ "Juventus": [
+  "#111111",
+  "#FFFFFF"
+ ],
+ "Real Madrid": [
+  "#FEBE10",
+  "#00529F"
+ ],
+ "Barcelona": [
+  "#A50044",
+  "#004D98"
+ ],
+ "Atlético Madrid": [
+  "#CB3524",
+  "#262F61"
+ ],
+ "Bayern Munich": [
+  "#DC052D",
+  "#0066B2"
+ ],
+ "Bayern Münih": [
+  "#DC052D",
+  "#0066B2"
+ ],
+ "Borussia Dortmund": [
+  "#FDE100",
+  "#111111"
+ ],
+ "PSG": [
+  "#004170",
+  "#DA291C"
+ ],
+ "Paris Saint-Germain": [
+  "#004170",
+  "#DA291C"
+ ],
+ "Manchester City": [
+  "#6CABDD",
+  "#1C2C5B"
+ ],
+ "Manchester United": [
+  "#DA291C",
+  "#111111"
+ ],
+ "Arsenal": [
+  "#EF0107",
+  "#063672"
+ ],
+ "Chelsea": [
+  "#034694",
+  "#DBA111"
+ ],
+ "Tottenham": [
+  "#132257",
+  "#FFFFFF"
+ ],
+ "Benfica": [
+  "#E30613",
+  "#FFFFFF"
+ ],
+ "Porto": [
+  "#00428C",
+  "#FFFFFF"
+ ],
+ "Ajax": [
+  "#D2122E",
+  "#FFFFFF"
+ ],
+ "Monaco": [
+  "#E30613",
+  "#FFFFFF"
+ ],
+ "Napoli": [
+  "#12A0D7",
+  "#003C82"
+ ],
+ "Roma": [
+  "#8E1F2F",
+  "#F0BC42"
+ ],
+ "Mamelodi Sundowns": [
+  "#FDD20E",
+  "#00843D"
+ ],
+ "Anadolu Efes": [
+  "#002F6C",
+  "#E30613"
+ ],
+ "Fenerbahçe Beko": [
+  "#0B2A6F",
+  "#F5D20A"
+ ],
+ "Beşiktaş Fuzul": [
+  "#111111",
+  "#FFFFFF"
+ ],
+ "Olimpia Milano": [
+  "#E30613",
+  "#FFFFFF"
+ ],
+ "Türk Telekom": [
+  "#0090D0",
+  "#1C2C5B"
+ ],
+ "TOFAŞ": [
+  "#00539F",
+  "#F47920"
+ ],
+ "VakıfBank": [
+  "#FFD200",
+  "#111111"
+ ],
+ "Eczacıbaşı": [
+  "#F47920",
+  "#111111"
+ ],
+ "Sundowns": [
+  "#FDD20E",
+  "#00843D"
+ ]
+}
