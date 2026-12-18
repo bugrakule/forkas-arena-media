@@ -695,6 +695,53 @@ def zemin_E3(aj):  # E · TEKNİK ÇİZİM — aynı sahalar mimari/teknik plan 
 ZEMIN.update({"E1": zemin_E1, "E2": zemin_E2, "E3": zemin_E3})
 
 
+# ---- E türevleri 2. tur (Buğra, 18 Ara: "başka") ----
+def zemin_E4(aj):  # NEON — saha çizgileri arena ışığı gibi parlıyor (ince çizgi + yumuşak hale), sağ yarıda yoğun, sola doğru söner
+    z, k = _taban(aj)
+    bas, ten, pis, fut, vol = _sahalar()
+    renk = GREEN if aj else "#6FA8FF"
+    ic = bas + ten + pis + fut + vol
+    mask = "linear-gradient(100deg,transparent 0,rgba(0,0,0,.35) 35%,#000 75%)"
+    k += (f'<svg class=a style="inset:0;-webkit-mask-image:{mask}" width="1080" height="1350" viewBox="0 0 1080 1350" fill="none" '
+          f'stroke="{renk}" stroke-linecap="round"><defs><filter id="hale" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs>'
+          f'<g stroke-width="7" opacity=".28" filter="url(#hale)">{ic}</g><g stroke-width="2" opacity=".55">{ic}</g></svg>')
+    k += f'<div class=a style="inset:0;background:{_GREN};opacity:.6"></div>'
+    return z, k, ".it{background:rgba(5,12,28,.74) !important;border-left-color:" + GREEN + " !important}"
+
+
+def zemin_E5(aj):  # BANTLAR — sayfa çapraz bantlara bölünür; her bantta başka bir sporun çizgileri, bantlar arasında hafif ton farkı
+    z, k = _taban(aj)
+    bas, ten, pis, fut, vol = _sahalar()
+    bantlar = ""
+    for i, (y, ic) in enumerate([(-200, bas), (240, fut + vol), (680, ten), (1120, pis)]):
+        ton = ".035" if i % 2 else "0"
+        bantlar += (f'<div class=a style="left:-300px;top:{y}px;width:1700px;height:440px;transform:rotate(-10deg);overflow:hidden;'
+                    f'background:rgba(255,255,255,{ton});border-top:1px solid rgba(255,255,255,.08)">'
+                    f'<svg style="position:absolute;left:300px;top:{-y}px;transform:rotate(10deg);transform-origin:540px {y + 220}px;opacity:.09" width="1080" height="1350" '
+                    f'viewBox="0 0 1080 1350" fill="none" stroke="#fff" stroke-width="2.4">{ic}</svg></div>')
+    k += f'<div class=a style="inset:0;overflow:hidden">{bantlar}</div>'
+    k += f'<div class=a style="inset:0;background:{_GREN};opacity:.6"></div>'
+    return z, k, ".it{background:rgba(5,12,28,.72) !important;border-left-color:" + GREEN + " !important}"
+
+
+def zemin_E6(aj):  # DEV TOPLAR — futbol, basketbol, tenis ve voleybol toplarının dev dış hatları sayfa kenarlarından taşar (amblem gibi)
+    z, k = _taban(aj)
+    fut = ('<g transform="translate(980 170)"><circle r="300"/><path d="M -60 -80 L 60 -80 L 95 30 L 0 100 L -95 30 Z"/>'
+           '<line x1="-60" y1="-80" x2="-120" y2="-250"/><line x1="60" y1="-80" x2="120" y2="-250"/><line x1="95" y1="30" x2="280" y2="60"/>'
+           '<line x1="-95" y1="30" x2="-280" y2="60"/><line x1="0" y1="100" x2="0" y2="295"/></g>')
+    bas = ('<g transform="translate(60 1180)"><circle r="330"/><line x1="-330" y1="0" x2="330" y2="0"/><line x1="0" y1="-330" x2="0" y2="330"/>'
+           '<path d="M -230 -235 Q -60 0 -230 235"/><path d="M 230 -235 Q 60 0 230 235"/></g>')
+    ten = '<g transform="translate(-40 300)"><circle r="170"/><path d="M -120 -120 Q 0 0 -120 120"/><path d="M 120 -120 Q 0 0 120 120"/></g>'
+    vol = ('<g transform="translate(1040 1060)"><circle r="230"/><path d="M 0 0 Q 20 -140 -120 -190"/><path d="M 0 0 Q 140 60 200 -80"/>'
+           '<path d="M 0 0 Q -100 120 -20 225"/></g>')
+    k += _svg(fut + bas + ten + vol, .08)
+    k += f'<div class=a style="inset:0;background:{_GREN};opacity:.7"></div>'
+    return z, k, ".it{background:rgba(5,12,28,.68) !important;border-left-color:" + GREEN + " !important}"
+
+
+ZEMIN.update({"E4": zemin_E4, "E5": zemin_E5, "E6": zemin_E6})
+
+
 def bolum(p, i, n):
     """Bölüm ayıracı (Dünün Özeti / Günün Menüsü). Buğra, 13 Ara 21:55: sayfa verimli kullanılır (satırlar sayfayı doldurur),
     başlık diğer sayfalarla aynı (Anton, BÜYÜK HARF, beyaz, tek satır), her satırda logo (takım/organizasyon; yalnız kütüphanede varsa).
