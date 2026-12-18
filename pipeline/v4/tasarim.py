@@ -506,6 +506,67 @@ def kunye_koyu(k, top, cols=3):
                  f'<b style="display:block;margin-top:8px;font-weight:800;font-size:26px;line-height:1.2;color:#fff;white-space:nowrap">{b}</b></div>' for a, b in k)
     return f'<div class=a style="left:64px;right:64px;top:{top}px;display:grid;grid-template-columns:repeat({c},1fr);gap:12px">{hs}</div>'
 
+# =====================================================================================
+# BÜLTEN ÖZET / AJANDA ZEMİN SEÇENEKLERİ (Buğra, 18 Ara: "renkler çok çiğ… filigran yazıları değiştirelim… farklı öneriler sun")
+# Her seçenek (aj=Ajanda mı) → (zemin css, üst katman html, satır css). Yazı filigranı YOK; mat, koyu tonlar; vektör (bulanıklık yok).
+# =====================================================================================
+import base64 as _b64
+_GREN = "url(data:image/svg+xml;base64," + _b64.b64encode(
+    b"<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/>"
+    b"<feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0'/></filter><rect width='220' height='220' filter='url(#n)'/></svg>").decode() + ")"
+
+
+def _saha(renk, x=900, y=230):
+    """İnce saha çizgileri (orta yuvarlak + orta çizgi + ceza sahası), sağ üstte; motif, yazı değil."""
+    return (f'<svg class=a style="inset:0" width="1080" height="1350" viewBox="0 0 1080 1350"><g fill="none" stroke="{renk}" stroke-width="2">'
+            f'<circle cx="{x}" cy="{y}" r="250"/><circle cx="{x}" cy="{y}" r="6" fill="{renk}"/><line x1="{x}" y1="-40" x2="{x}" y2="1390"/>'
+            f'<rect x="{x + 190}" y="{y - 330}" width="400" height="660"/><rect x="{x - 1590}" y="{y + 640}" width="1000" height="560"/>'
+            f'<path d="M {x - 590} {y + 640} A 160 160 0 0 0 {x - 590 + 0} {y + 1200}"/></g></svg>')
+
+
+def zemin_A(aj):   # GECE YAYINI — derin mat ton, tek yumuşak ışık, ince gren
+    z = "linear-gradient(170deg,#0F3A2C 0,#0B2A21 50%,#061712 100%)" if aj else "linear-gradient(170deg,#14224A 0,#0C1733 50%,#070D1F 100%)"
+    isik = "rgba(46,204,113,.20)" if aj else "rgba(96,140,255,.22)"
+    k = (f'<div class=a style="inset:0;background:radial-gradient(900px 640px at 85% 0%,{isik},transparent 65%)"></div>'
+         f'<div class=a style="inset:0;background:{_GREN};opacity:.9"></div>'
+         f'<div class=a style="left:64px;right:64px;top:1186px;height:2px;background:linear-gradient(90deg,{GREEN},transparent)"></div>')
+    return z, k, ".it{background:rgba(255,255,255,.055) !important;border-left-color:" + GREEN + " !important}"
+
+
+def zemin_B(aj):   # SAHA ÇİZGİSİ — mat ton + ince beyaz saha çizimi (futbol yayın grafiği dili)
+    z = "linear-gradient(160deg,#123A2D 0,#0D2C22 60%,#081C16 100%)" if aj else "linear-gradient(160deg,#172A57 0,#101E40 60%,#0A132B 100%)"
+    k = (f'<div class=a style="inset:0;background:radial-gradient(800px 600px at 90% 10%,rgba(255,255,255,.08),transparent 60%)"></div>'
+         + _saha("rgba(255,255,255,.075)") + f'<div class=a style="inset:0;background:{_GREN};opacity:.6"></div>')
+    return z, k, ".it{background:rgba(5,12,28,.62) !important;border-left-color:" + GREEN + " !important;backdrop-filter:none}"
+
+
+def zemin_C(aj):   # PREMIUM GRADYAN — çok tonlu yumuşak geçiş (lacivert→mor-gece / koyu yeşil→petrol), gren
+    if aj:
+        z = "#0A231C"
+        g = ("radial-gradient(1100px 800px at 100% 0%,#1D6B4E 0,transparent 60%),radial-gradient(900px 900px at 0% 100%,#0E4A5A 0,transparent 62%),"
+             "radial-gradient(700px 500px at 30% 30%,#12382D 0,transparent 70%)")
+    else:
+        z = "#0A1230"
+        g = ("radial-gradient(1100px 800px at 100% 0%,#2A3F8F 0,transparent 60%),radial-gradient(900px 900px at 0% 100%,#3A1E5E 0,transparent 62%),"
+             "radial-gradient(700px 500px at 30% 30%,#14204A 0,transparent 70%)")
+    k = f'<div class=a style="inset:0;background:{g}"></div><div class=a style="inset:0;background:{_GREN}"></div>'
+    return z, k, ".it{background:rgba(255,255,255,.06) !important;border-left-color:" + GREEN + " !important;box-shadow:0 18px 40px rgba(0,0,0,.25)}"
+
+
+def zemin_D(aj):   # DİKEY ŞERİT — solda koyu marka paneli + ince ızgara (skor tabelası / takvim dili), sağda mat zemin
+    z = "#0C2A20" if aj else "#0D1938"
+    panel = "#071A14" if aj else "#081029"
+    k = (f'<div class=a style="left:0;top:0;bottom:0;width:30px;background:{GREEN}"></div>'
+         f'<div class=a style="left:30px;top:0;bottom:0;width:10px;background:{panel}"></div>'
+         f'<div class=a style="inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);'
+         f'background-size:54px 54px;-webkit-mask-image:radial-gradient(1000px 900px at 100% 0%,#000,transparent 75%)"></div>'
+         f'<div class=a style="inset:0;background:radial-gradient(700px 520px at 100% 0%,rgba(255,255,255,.07),transparent 70%)"></div>')
+    return z, k, ".it{background:" + panel + "E6 !important;border-left-color:" + GREEN + " !important}"
+
+
+ZEMIN = {"A": zemin_A, "B": zemin_B, "C": zemin_C, "D": zemin_D}
+
+
 def bolum(p, i, n):
     """Bölüm ayıracı (Dünün Özeti / Günün Menüsü). Buğra, 13 Ara 21:55: sayfa verimli kullanılır (satırlar sayfayı doldurur),
     başlık diğer sayfalarla aynı (Anton, BÜYÜK HARF, beyaz, tek satır), her satırda logo (takım/organizasyon; yalnız kütüphanede varsa).
@@ -538,6 +599,8 @@ def bolum(p, i, n):
                 f'<div class="a nw" style="right:-30px;top:40px;font-family:Anton;font-size:250px;line-height:1;color:transparent;'
                 f'-webkit-text-stroke:2px rgba(255,255,255,.08);letter-spacing:.01em">{fil}</div>')
     vurgu = INK if aj else GREEN
+    zs = p.get("zemin") if ozel else None
+    if zs: zemin, katman_z, ek_z = ZEMIN[zs](aj); vurgu = GREEN
     def lg(t): return crest(t, 60, "#fff") if CR(t) else ""
     items = "".join(
         f'<div class=it><div class=lgs>{"".join(lg(t) for t in (x.get("logo", []) if isinstance(x, dict) else []))}</div><div class=tx>'
@@ -573,8 +636,9 @@ def bolum(p, i, n):
     ek = ""
     if aj: ek = ".it{{background:rgba(6,14,40,.92) !important;border-left-color:#fff !important;box-shadow:0 14px 30px rgba(0,0,0,.25)}}".replace("{{", "{").replace("}}", "}")
     if p.get("ton") == "skor": ek = ".it{background:rgba(255,255,255,.07) !important}"
+    if zs: ek = ek_z
     css += ek
-    body = f"""<div class="a bg"></div>{doku() if ozel else foto_kat(p, "lacivert")}<div class="a tn"></div>
+    body = f"""<div class="a bg"></div>{(katman_z if zs else doku()) if ozel else foto_kat(p, "lacivert")}<div class="a tn"></div>
 {hd("BÜLTEN", vurgu, "#fff", p.get("tag", ""), "#fff", NAVY2, p.get("comps", []))}
 {f'<div class="a kick nw"><b></b>{p["kicker"]}</div>' if p.get("kicker") else ""}
 <div class="a ttl A nw one">{TR(p['baslik'])}</div><div class="a its">{items}</div>{kunye_koyu(kn, ky)}
