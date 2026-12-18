@@ -567,6 +567,80 @@ def zemin_D(aj):   # DİKEY ŞERİT — solda koyu marka paneli + ince ızgara (
 ZEMIN = {"A": zemin_A, "B": zemin_B, "C": zemin_C, "D": zemin_D}
 
 
+# ---- Çok sporlu zeminler (Buğra, 18 Ara: "sadece futbol kimliği istemiyorum… genel sporların tümünden mesajlar veren arka plan") ----
+def _taban(aj):
+    z = "linear-gradient(170deg,#0F3A2C 0,#0B2A21 50%,#061712 100%)" if aj else "linear-gradient(170deg,#14224A 0,#0C1733 50%,#070D1F 100%)"
+    isik = "rgba(46,204,113,.16)" if aj else "rgba(96,140,255,.18)"
+    return z, (f'<div class=a style="inset:0;background:radial-gradient(900px 640px at 85% 0%,{isik},transparent 65%)"></div>')
+
+
+def _svg(ic, op=1, mask=""):
+    m = f"-webkit-mask-image:{mask};" if mask else ""
+    return (f'<svg class=a style="inset:0;opacity:{op};{m}" width="1080" height="1350" viewBox="0 0 1080 1350" fill="none" '
+            f'stroke="#fff" stroke-width="2.2" stroke-linecap="round">{ic}</svg>')
+
+
+def zemin_E(aj):   # ÇOK SAHA — basketbol, tenis, futbol, atletizm, voleybol çizgileri tek kompozisyonda üst üste
+    z, k = _taban(aj)
+    ic = ('<g>'  # basketbol yarı sahası (sağ üst)
+          '<rect x="800" y="-10" width="200" height="300"/><circle cx="900" cy="290" r="100"/><path d="M 640 -10 L 640 120 A 260 260 0 0 0 1160 120 L 1160 -10"/>'
+          '<circle cx="900" cy="50" r="22"/></g>'
+          '<g>'  # tenis kortu (sol alt, eğik)
+          '<g transform="translate(-120 1010) rotate(-12)"><rect x="0" y="0" width="620" height="290"/><rect x="0" y="36" width="620" height="218"/>'
+          '<line x1="310" y1="0" x2="310" y2="290"/><line x1="150" y1="36" x2="150" y2="254"/><line x1="470" y1="36" x2="470" y2="254"/>'
+          '<line x1="150" y1="145" x2="470" y2="145"/></g></g>'
+          '<g>'  # atletizm kulvarları (sağ alt)
+          + "".join(f'<path d="M 1100 {900 + d} L 900 {900 + d} A {260 - d} {260 - d} 0 0 0 {900} {1420 - d}"/>' for d in (0, 34, 68, 102))
+          + '</g>'
+          '<g><circle cx="80" cy="560" r="150"/><line x1="80" y1="380" x2="80" y2="740"/></g>'  # futbol orta yuvarlağı (sol kenar)
+          '<g><line x1="560" y1="660" x2="1100" y2="560" stroke-dasharray="2 14"/></g>')  # voleybol filesi izi
+    k += _svg(ic, .075)
+    k += f'<div class=a style="inset:0;background:{_GREN};opacity:.7"></div>'
+    return z, k, ".it{background:rgba(5,12,28,.66) !important;border-left-color:" + GREEN + " !important}"
+
+
+def _ikon_desen():
+    """Küçük çizgi ikonlar: futbol, basketbol, voleybol, tenis topu, kupa, kronometre, damalı bayrak, raket — tekrar eden desen."""
+    ik = [
+        '<circle cx="0" cy="0" r="22"/><path d="M -7 -9 L 7 -9 L 11 4 L 0 12 L -11 4 Z"/>',                                   # futbol
+        '<circle cx="0" cy="0" r="22"/><line x1="-22" y1="0" x2="22" y2="0"/><line x1="0" y1="-22" x2="0" y2="22"/>'
+        '<path d="M -15 -16 Q -4 0 -15 16"/><path d="M 15 -16 Q 4 0 15 16"/>',                                                   # basketbol
+        '<circle cx="0" cy="0" r="22"/><path d="M 0 0 Q 2 -14 -12 -18"/><path d="M 0 0 Q 14 6 20 -8"/><path d="M 0 0 Q -10 12 -2 22"/>',  # voleybol
+        '<circle cx="0" cy="0" r="18"/><path d="M -14 -11 Q -4 0 -14 11"/><path d="M 14 -11 Q 4 0 14 11"/>',                    # tenis
+        '<path d="M -14 -20 L 14 -20 L 12 0 Q 0 12 -12 0 Z"/><line x1="0" y1="6" x2="0" y2="16"/><line x1="-10" y1="18" x2="10" y2="18"/>'
+        '<path d="M -14 -16 Q -24 -12 -18 -2"/><path d="M 14 -16 Q 24 -12 18 -2"/>',                                            # kupa
+        '<circle cx="0" cy="3" r="19"/><line x1="0" y1="3" x2="0" y2="-8"/><line x1="0" y1="3" x2="8" y2="8"/><line x1="-5" y1="-22" x2="5" y2="-22"/>',  # kronometre
+        '<line x1="-16" y1="-22" x2="-16" y2="22"/><rect x="-16" y="-22" width="32" height="20"/><line x1="0" y1="-22" x2="0" y2="-2"/>'
+        '<line x1="-16" y1="-12" x2="16" y2="-12"/>',                                                                           # damalı bayrak
+        '<ellipse cx="-4" cy="-6" rx="12" ry="16" transform="rotate(-30 -4 -6)"/><line x1="4" y1="8" x2="16" y2="22"/>',          # raket
+    ]
+    g = ""; n = 0
+    for r in range(9):
+        for c in range(7):
+            x = 70 + c * 160 + (80 if r % 2 else 0); y = 60 + r * 150
+            g += f'<g transform="translate({x} {y}) rotate({(-14, 10, -6, 16)[n % 4]})">{ik[n % len(ik)]}</g>'; n += 3
+    return g
+
+
+def zemin_F(aj):   # SPOR İKONLARI — çok ince, seyrek ikon deseni; üstte belirgin, aşağı doğru kaybolur
+    z, k = _taban(aj)
+    k += _svg(_ikon_desen(), .07, "linear-gradient(180deg,#000 0,rgba(0,0,0,.55) 45%,transparent 92%)")
+    k += f'<div class=a style="inset:0;background:{_GREN};opacity:.7"></div>'
+    return z, k, ".it{background:rgba(5,12,28,.7) !important;border-left-color:" + GREEN + " !important}"
+
+
+def zemin_G(aj):   # PİST — bütün sporların ortak simgesi atletizm pisti kulvarları, sayfayı geniş bir kavisle sarar
+    z, k = _taban(aj)
+    ic = "".join(f'<rect x="{430 + d}" y="{-260 + d}" width="{1100 - 2 * d}" height="{1200 - 2 * d}" rx="{520 - d}"/>' for d in range(0, 8 * 30, 30))
+    ic += '<line x1="1020" y1="260" x2="1080" y2="260" stroke-width="6"/>'
+    k += _svg(ic, .085, "radial-gradient(1100px 1000px at 100% 10%,#000 40%,transparent 80%)")
+    k += f'<div class=a style="inset:0;background:{_GREN};opacity:.7"></div>'
+    return z, k, ".it{background:rgba(5,12,28,.66) !important;border-left-color:" + GREEN + " !important}"
+
+
+ZEMIN.update({"E": zemin_E, "F": zemin_F, "G": zemin_G})
+
+
 def bolum(p, i, n):
     """Bölüm ayıracı (Dünün Özeti / Günün Menüsü). Buğra, 13 Ara 21:55: sayfa verimli kullanılır (satırlar sayfayı doldurur),
     başlık diğer sayfalarla aynı (Anton, BÜYÜK HARF, beyaz, tek satır), her satırda logo (takım/organizasyon; yalnız kütüphanede varsa).
