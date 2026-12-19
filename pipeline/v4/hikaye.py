@@ -305,7 +305,7 @@ AKIS_CSS = f"""
 .gm .ch b{{font-family:'IBM Plex Mono';font-weight:700;font-size:25px;color:{INK}}}
 .gm.h .ch{{top:28px}}.gm.a .ch{{top:152px}}
 .trk .sc{{position:absolute;top:104px;transform:translateX(-50%);min-width:44px;padding:1px 6px;border-radius:14px;background:#0b1530;border:3px solid;
- font-family:'IBM Plex Mono';font-weight:700;font-size:17px;color:#fff;text-align:center;z-index:3}}
+ font-family:'IBM Plex Mono';font-weight:700;font-size:17px;color:#fff;text-align:center;z-index:3;white-space:nowrap}}
 .cols{{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:4px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14)}}
 .sl .sh{{display:flex;align-items:center;gap:12px;margin-bottom:4px}}
 .sl .sh span{{font-weight:800;font-size:19px;letter-spacing:.16em;color:rgba(255,255,255,.7)}}
