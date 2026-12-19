@@ -383,6 +383,8 @@ def liste(s):
                else f'<div class="sc tm">{esc(sc or m.get("t", ""))}</div>')
         if m.get("lig"):   # çok ligli liste (Buğra, 19 Ara): saatin/skorun altında lig etiketi
             mid = mid[:-6] + f'<small class=lig>{esc(m["lig"])}</small></div>'
+        if m.get("kanal"):   # yayın kanalı (Buğra, 19 Ara: "kanallarını da yaz")
+            mid = mid[:-6] + f'<small class=kn>{esc(m["kanal"])}</small></div>'
 
         g = f'<div class=gl><span>{esc(" · ".join(m.get("hg", [])))}</span><span>{esc(" · ".join(m.get("ag", [])))}</span></div>' if m.get("hg") or m.get("ag") else ""
         rows += (f'<div class=row><div class=sd>{crest(m["h"], 76)}<span>{esc(m["h"])}</span></div>{mid}'
@@ -397,7 +399,7 @@ def liste(s):
 .sd{{display:flex;align-items:center;gap:16px;padding:0 22px;color:#fff;font-size:36px;font-weight:800;white-space:nowrap;min-width:0}}
 .sd.r{{justify-content:flex-end}}
 .sc{{height:100%;display:flex;align-items:center;justify-content:center;background:{NAVY2};color:#fff;font-family:Anton;font-size:72px}}
-.sc{{flex-direction:column}}.sc>span{{white-space:nowrap}}.sc .lig{{font-family:Inter;font-size:17px;font-weight:800;letter-spacing:.12em;color:rgba(255,255,255,.72);margin-top:4px;white-space:nowrap}}.sc em{{color:{GREEN}}}.sc.tm{{font-size:58px;color:{GREEN}}}
+.sc{{flex-direction:column}}.sc>span{{white-space:nowrap}}.sc .kn{{font-family:Inter;font-size:19px;font-weight:700;color:#fff;margin-top:3px;white-space:nowrap}}.sc .lig{{font-family:Inter;font-size:17px;font-weight:800;letter-spacing:.12em;color:rgba(255,255,255,.72);margin-top:4px;white-space:nowrap}}.sc em{{color:{GREEN}}}.sc.tm{{font-size:58px;color:{GREEN}}}
 .gl{{grid-column:1/-1;display:flex;justify-content:space-between;padding:0 22px 16px;font-family:'IBM Plex Mono';font-size:22px;color:rgba(255,255,255,.75)}}
 """
     if len(s["matches"]) <= 2:   # az maç: şeritler büyür, sayfa boş kalmaz
