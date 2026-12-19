@@ -379,26 +379,33 @@ def liste(s):
     rows = ""
     for m in s["matches"]:
         sc = m.get("s", "")
-        mid = (f'<div class="sc">{esc(sc.split("-")[0])}<em class=e>–</em>{esc(sc.split("-")[1])}</div>' if "-" in sc
+        mid = (f'<div class="sc"><span>{esc(sc.split("-")[0])}<em class=e>–</em>{esc(sc.split("-")[1])}</span></div>' if "-" in sc
                else f'<div class="sc tm">{esc(sc or m.get("t", ""))}</div>')
+        if m.get("lig"):   # çok ligli liste (Buğra, 19 Ara): saatin/skorun altında lig etiketi
+            mid = mid[:-6] + f'<small class=lig>{esc(m["lig"])}</small></div>'
+
         g = f'<div class=gl><span>{esc(" · ".join(m.get("hg", [])))}</span><span>{esc(" · ".join(m.get("ag", [])))}</span></div>' if m.get("hg") or m.get("ag") else ""
         rows += (f'<div class=row><div class=sd>{crest(m["h"], 76)}<span>{esc(m["h"])}</span></div>{mid}'
                  f'<div class="sd r"><span>{esc(m["a"])}</span>{crest(m["a"], 76)}</div>{g}</div>')
     css = f"""
 .bg{{inset:0;background:url({T['yayin']}) center/cover}}
 .ttl{{left:64px;top:262px;font-size:124px;color:#fff}}
-.rows{{left:40px;right:40px;top:440px;bottom:200px;display:flex;flex-direction:column;gap:26px}}
+.rows{{left:40px;right:40px;top:440px;bottom:165px;display:flex;flex-direction:column;gap:26px}}
 .rows .row{{flex:1;max-height:300px}}
 .row{{display:grid;grid-template-columns:1fr 210px 1fr;align-items:center;min-height:170px;background:linear-gradient(90deg,rgba(6,16,44,.86),rgba(18,44,104,.78));
  border-left:8px solid {GREEN};clip-path:polygon(0 0,100% 0,98% 100%,0 100%);box-shadow:0 18px 40px rgba(0,0,0,.35)}}
 .sd{{display:flex;align-items:center;gap:16px;padding:0 22px;color:#fff;font-size:36px;font-weight:800;white-space:nowrap;min-width:0}}
 .sd.r{{justify-content:flex-end}}
 .sc{{height:100%;display:flex;align-items:center;justify-content:center;background:{NAVY2};color:#fff;font-family:Anton;font-size:72px}}
-.sc em{{color:{GREEN}}}.sc.tm{{font-size:58px;color:{GREEN}}}
+.sc{{flex-direction:column}}.sc>span{{white-space:nowrap}}.sc .lig{{font-family:Inter;font-size:17px;font-weight:800;letter-spacing:.12em;color:rgba(255,255,255,.72);margin-top:4px;white-space:nowrap}}.sc em{{color:{GREEN}}}.sc.tm{{font-size:58px;color:{GREEN}}}
 .gl{{grid-column:1/-1;display:flex;justify-content:space-between;padding:0 22px 16px;font-family:'IBM Plex Mono';font-size:22px;color:rgba(255,255,255,.75)}}
 """
     if len(s["matches"]) <= 2:   # az maç: şeritler büyür, sayfa boş kalmaz
         css += ".rows .row{max-height:520px}.row .sd{font-size:46px;flex-direction:column;justify-content:center;gap:22px}.row .sd.r{flex-direction:column-reverse}.row .sd img{width:150px!important;height:150px!important}.row .sc{font-size:120px}.row .gl{font-size:28px;padding-bottom:24px}"
+    elif len(s["matches"]) <= 4:   # 3–4 maç (Buğra, 19 Ara: "aşırı boşluk var"): şeritler sayfayı doldurur, arma ismin üstünde
+        css += (".rows .row{max-height:none;flex:1 1 0}.row .sd{font-size:42px;flex-direction:column;justify-content:center;gap:16px;text-align:center}"
+                ".row .sd.r{flex-direction:column-reverse}.row .sd img{width:%dpx!important;height:%dpx!important}"
+                ".row .sc{font-size:96px}.row .sc.tm{font-size:84px}.row .gl{font-size:24px;padding-bottom:18px}") % ((132, 132) if len(s["matches"]) == 3 else (104, 104))
     body = f"""<div class="a bg"></div>{foto(s)}{FRONT}{head(s)}{kick(s)}<div class="a ttl one">{esc(s['title'])}</div><div class="a rows">{rows}</div>{foot(s)}"""
     return page(body, css, "#081a44")
 
