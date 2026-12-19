@@ -32,3 +32,11 @@ Türkçe konuş. Görevler Buğra ile olan tek sohbette send_later hatırlatmala
 - Hikâyede takım renkleri ve karartma katmanları fotoğrafı boğmaz (renk opaklığı ~.66); fotoğraf varken arkadaki büyütülmüş bulanık arma kullanılmaz.
 - Fotoğraf seçerken ORİJİNAL çözünürlüğe bak (Commons dosya sayfasında "Original file (W × H)"): tercihen ≥ 2500 px genişlik. Commons'tan orijinalden büyük önizleme istemek sahte (sunucu büyütmeli) çözünürlük verir — `foto_orijinal.py` bunu yapmaz.
 - Bilinen düşük çözünürlüklü arşiv fotoğrafları: kasimpasa-stadi (1280), marakana-belgrad (1024), gerrard-liverpool-2006 (1024) — tekrar kullanmadan önce daha büyük alternatif ara.
+
+## HER GÖRSEL EN YÜKSEK KALİTEDE (Buğra, 19 Ara — KESİN)
+"e hani arka planları hd yapıyorduk? bu da bulanık yine" · "her görselimiz her postta ve hikâyede olabildiği kadar kaliteli olmalı"
+- Bulanıklığın kaynağı: lib/ armaları 139x181 px idi; maç hikâyesinin arkasındaki dev armalarda 5 kat büyütülüyordu.
+- Artık kulüp armaları brand/logos/hd/ (700x700, football-logos.cc) — render.py logo_uri HD sürümü otomatik seçer. 179 kulüp hazır (tüm Süper Lig + Avrupa büyük ligleri).
+- Yeni kulüp geldiğinde önce HD arma: `python3 pipeline/logo_hd.py <kategori> <slug> <lib adı>` (football-logos.cc/<kategori>/<slug>/). Ülke sayfası yoksa (Sırbistan, Hırvatistan…) lib/ sürümü kalır ve raporda söylenir.
+- Yayından önce her görselde arma, fotoğraf ve doku kalitesini 1:1 kırpıp gözle kontrol et; büyütme > 1.3 olan hiçbir öğe yayına girmez (fotoğrafta foto_orijinal.py, armada logo_hd.py).
+- Basketbol armaları (brand/logos/basket, 104–332 px) hâlâ düşük çözünürlüklü; daha büyük kaynak bulunana kadar küçük boyutta kullan.

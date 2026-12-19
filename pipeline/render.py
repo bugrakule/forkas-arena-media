@@ -451,11 +451,16 @@ _LIBC = []
 def _LIB_FILES():
     if not _LIBC: _LIBC.extend(sorted(f for f in os.listdir(os.path.join(LOGO_DIR, "lib")) if f.endswith(".png")))
     return _LIBC
+def _lib_png(fn):
+    """HD ÖNCELİĞİ (Buğra, 19 Ara: "her görsel olabildiği kadar kaliteli"): brand/logos/hd/<ad>.png (700 px) varsa lib/ (139 px) yerine o."""
+    hd = os.path.join(LOGO_DIR, "hd", fn)
+    fp = hd if os.path.exists(hd) else os.path.join(LOGO_DIR, "lib", fn)
+    return "data:image/png;base64," + base64.b64encode(open(fp, "rb").read()).decode()
 def logo_uri(team, _deep=False):
     s = _slug(team); cands = [LOGO_ALIAS.get(team), s]
     for c in cands:
-        if c and os.path.exists(os.path.join(LOGO_DIR, "lib", c + ".png")):
-            return "data:image/png;base64," + base64.b64encode(open(os.path.join(LOGO_DIR, "lib", c + ".png"), "rb").read()).decode()
+        if c and (os.path.exists(os.path.join(LOGO_DIR, "lib", c + ".png")) or os.path.exists(os.path.join(LOGO_DIR, "hd", c + ".png"))):
+            return _lib_png(c + ".png")
     # Kütüphanede kısa adla bulanık eşleşme: "Benfica" → sl-benfica, "Juventus" → juventus-fc (en az ek kelimeli dosya; eşitlikte belirsiz → yok)
     if s and not _deep:
         tok = set(s.split("-")); best = []
@@ -465,7 +470,7 @@ def logo_uri(team, _deep=False):
                 best.append((len(ft) - len(tok), fn))
         best.sort()
         if best and (len(best) == 1 or best[0][0] < best[1][0]):
-            return "data:image/png;base64," + base64.b64encode(open(os.path.join(LOGO_DIR, "lib", best[0][1]), "rb").read()).decode()
+            return _lib_png(best[0][1])
     # F1 takımları (Ferrari, McLaren, Haas, Alpine, Williams)
     for k in ("ferrari", "mclaren", "haas", "alpine", "williams"):
         if team and k in _slug(team) and os.path.exists(os.path.join(LOGO_DIR, "f1", k + ".svg")):

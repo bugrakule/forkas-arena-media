@@ -43,3 +43,9 @@ Konferans Ligi, EuroLeague lig logosu, güncel ATP/WTA, voleybol kulüpleri (Vak
 | buducnost.png | github.com/timurkulenovic/sports-logos (KK_Buducnost) |
 Wikipedia logoları (en) adil kullanım kapsamındaki gerçek kulüp logolarıdır; dosya adı md5 yoluyla doğrulanır, elle çizilmez.
 EKSİK (voleybol): VakıfBank SK, Eczacıbaşı SK, UNI Opole, Savino Del Bene Scandicci (en/f/f0/Pallavolo_Scandicci_logo.png — 429, tekrar dene), CEV Şampiyonlar Ligi (commons: CEV_Champions_League_2021_Logo.png, lisans kontrol edilecek).
+
+## HD armalar (19 Ara 2026, Buğra: "her görsel olabildiği kadar kaliteli olmalı")
+| Klasör | İçerik | Kaynak |
+|---|---|---|
+| hd/ | 179 futbol kulübü, 700x700 şeffaf PNG (lib/ ile aynı dosya adı; logo_uri önce hd/'ye bakar) | football-logos.cc (assets.football-logos.cc) — `pipeline/logo_hd.py` |
+Eşleşmeler: TABLO (elle doğrulanmış) + `oto` (ek kelimeler atıldıktan sonra birebir aynı ad). 19 Ara'da hepsi eski armayla yan yana gözle kontrol edildi.
