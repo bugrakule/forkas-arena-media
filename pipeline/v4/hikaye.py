@@ -264,11 +264,27 @@ def akis(s):
             if e[1] != side: continue
             gi, _, ci = str(e[2]).partition(">")
             dd += f'<div class="mr dg"><span class=dk>{esc(str(e[0]))}\'</span><em class=up>▲</em><b>{esc(gi.strip())}</b><em class=dn>▼</em><b class=ck>{esc(ci.strip())}</b></div>'
-        return f'<div class="sl s-{side}"><div class=sh>{crest(team, 34)}<span>{esc(TR(nm))}</span></div>{li}{f"<div class=ks>{kk}</div>" if kk else ""}{f"<div class=ds>{dd}</div>" if dd else ""}</div>'
+        return f'<div class="sl s-{side}"><div class=sh>{crest(team, 34)}<span>{esc(TR(nm))}</span></div></div>'
+    # DAKİKA SIRASI (Buğra, 19 Ara: "dakika sırasına göre satırlar aşağı doğru gitse… 2 ve 50. dakikalar aynı satırda olmasa"):
+    # her olay (gol, kart, değişiklik) kendi satırında, yukarıdan aşağı dakika sırasıyla; ev sahibi solda, deplasman sağda.
+    def hucre(e):
+        t = tur(e); dk = esc(str(e[0])) + "'"
+        if t in ("gol", "pen", "kk"):
+            ek = " (P)" if t == "pen" else " (KK)" if t == "kk" else ""
+            return f'<div class=sr><b>{esc(e[2])}{ek}</b><span>{dk}</span></div>'
+        if t == "degisiklik":
+            gi, _, ci = str(e[2]).partition(">")
+            return f'<div class="mr dg"><span class=dk>{dk}</span><em class=up>▲</em><b>{esc(gi.strip())}</b><em class=dn>▼</em><b class=ck>{esc(ci.strip())}</b></div>'
+        ek = '<i class="kt y"></i>' if t == "ikisari" else ""
+        return f'<div class=mr>{ek}<i class="kt {"y" if t == "sari" else "r"}"></i><b>{esc(e[2])}</b><span>{dk}</span></div>'
+    def sira():
+        if not tum: return ""
+        sat = "".join(f'<div class=er><div class="sl s-h">{hucre(e) if e[1] == "h" else ""}</div><div class="sl s-a">{hucre(e) if e[1] == "a" else ""}</div></div>' for e in tum)
+        return f'<div class="olay{" sik" if len(tum) > 9 else ""}">{sat}</div>'
     return (f'<div class="a akis"><div class=hd2><span class=lb>{esc(s.get("akis_label", "MAÇIN AKIŞI"))}</span>'
             f'<span class=ims>İY {ih}-{ia} · MS {hg}-{ag}</span></div>'
             f'<div class=trk><div class=ln></div>{ticks}{ht}{marks}</div>'
-            f'<div class=cols>{col_("h", h, hn)}{col_("a", a, an)}</div></div>')
+            f'<div class=cols>{col_("h", h, hn)}{col_("a", a, an)}</div>{sira()}</div>')
 
 
 AKIS_CSS = f"""
@@ -303,6 +319,8 @@ AKIS_CSS = f"""
 .ks,.ds{{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.14)}}
 .mr{{display:flex;align-items:center;gap:8px;font-size:21px;line-height:1.4;color:rgba(255,255,255,.9)}}
 .mr b{{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}.mr span{{margin-left:auto;font-family:'IBM Plex Mono';font-weight:600;color:rgba(255,255,255,.6)}}
+.olay .er{{display:grid;grid-template-columns:1fr 1fr;gap:28px;border-bottom:1px solid rgba(255,255,255,.07)}}.olay .er:last-child{{border-bottom:0}}
+.olay.sik .sr{{font-size:22px;line-height:1.25}}.olay.sik .mr{{font-size:18px;line-height:1.3}}
 /* SAĞ SÜTUN AYNALI (Buğra, 19 Ara: "sağdaki takımın adı ve logosu sağa yaslı olsa daha iyi olur") — deplasman sütunu sağa yaslı, dakika iç tarafta */
 .s-a .sh,.s-a .sr,.s-a .mr{{flex-direction:row-reverse}}.s-a .sr.bos{{text-align:right}}
 .s-a .mr span{{margin-left:0;margin-right:auto}}.s-a .mr.dg{{flex-direction:row}}.s-a .mr.dg .dk{{margin-right:auto}}
