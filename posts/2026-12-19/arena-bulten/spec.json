@@ -1,0 +1,27 @@
+{"pages": [
+{"type": "master", "kose": "bulten", "name": "kapak", "hero": "manset", "title": "SPOR GÜNDEMİ", "date": "19 ARALIK 2026 · CUMARTESİ", "tag": "", "comps": [],
+ "ticker": {"time": "19.00", "label": "BU AKŞAM · beIN SPORTS 1", "text": "Galatasaray – Alanyaspor", "crests": ["Galatasaray", "Alanyaspor"]},
+ "source": "AA, ESPN, Ajansspor, Hürriyet, NTV Spor, Akşam", "no": "7",
+ "foto": "kasimpasa-stadi.jpg", "foto_kaynak": "Supermæn / Commons, CC BY-SA 3.0", "foto_alt": "RECEP TAYYİP ERDOĞAN STADYUMU · İSTANBUL",
+ "manset": {"kicker": "Süper Lig · 16. hafta", "title": "Fenerbahçe takıldı", "logos": ["Kasımpaşa", "Fenerbahçe"], "skor": "0-0", "alt": "Muriqi'nin golü ofsayttan iptal edildi"},
+ "teasers": [
+  {"logos": ["Houston Rockets"], "big": "25 sayı", "t": "Alperen Şengün'den 7 asistli gece"},
+  {"logos": ["Konyaspor"], "big": "41'", "t": "Konyaspor'a tek gol yetti"},
+  {"logos": ["Galatasaray"], "big": "19.00", "t": "Galatasaray bu akşam sahada"}]},
+{"type": "bolum", "ton": "skor", "name": "gundem-raporu", "baslik": "Gündem Raporu", "kicker": "18-19 ARALIK", "icerik": [
+  {"t": "Kasımpaşa 0-0 Fenerbahçe", "logo": ["Kasımpaşa", "Fenerbahçe"], "label": "Süper Lig · 16. hafta", "d": "Vedat Muriqi'nin golü ofsayttan iptal"},
+  {"t": "Rockets 131-104 Grizzlies", "logo": ["Houston Rockets", "Memphis Grizzlies"], "label": "NBA", "d": "Alperen Şengün 25 sayı, 7 asist, 5 ribaund"},
+  {"t": "Konyaspor 1-0 Eyüpspor", "logo": ["Konyaspor", "Eyüpspor"], "label": "Süper Lig · 16. hafta", "d": "Gol: Melih İbrahimoğlu 41'"},
+  {"t": "Başakşehir 1-1 Erzurumspor", "logo": ["Başakşehir", "Erzurumspor"], "label": "Süper Lig · 16. hafta", "d": "Miguel Cardoso 2' · Umut Güneş 35'"},
+  {"t": "Anadolu Efes 72-77 Olimpia Milano", "logo": ["Anadolu Efes", "Olimpia Milano"], "label": "EuroLeague · 18. hafta", "d": "Efes evinde kaybetti"},
+  {"t": "Kızılyıldız 113-73 Beşiktaş Fuzul", "logo": ["Kızılyıldız", "Beşiktaş"], "label": "EuroLeague · 18. hafta", "d": "Beşiktaş Fuzul Belgrad'da ağır yenildi"}],
+ "source": "AA, ESPN, Ajansspor, Ensonhaber, Hürriyet, Akşam, NTV Spor, Cumhuriyet, AP"},
+{"type": "bolum", "ton": "ajanda", "name": "spor-takvimi", "baslik": "Spor Takvimi", "kicker": "FİKSTÜR", "icerik": [
+  {"t": "19.00 · Galatasaray – Alanyaspor", "logo": ["Galatasaray", "Alanyaspor"], "label": "Bu akşam · Süper Lig 16. hafta", "d": "beIN SPORTS 1", "onemli": true},
+  {"t": "20.30 · Liverpool – Tottenham", "logo": ["Liverpool", "Tottenham"], "label": "Bu akşam · Premier Lig", "d": "beIN SPORTS 3"},
+  {"t": "22.45 · Roma – Juventus", "logo": ["Roma", "Juventus"], "label": "Bu akşam · Serie A", "d": "S Sport 2"},
+  {"t": "23.00 · Barcelona – Real Sociedad", "logo": ["Barcelona", "Real Sociedad"], "label": "Bu akşam · La Liga", "d": "S Sport"},
+  {"t": "19.00 · Beşiktaş – Rizespor", "logo": ["Beşiktaş", "Rizespor"], "label": "Pazar · Süper Lig 16. hafta", "d": "Devre arası öncesi son hafta"},
+  {"t": "20.00 · Trabzonspor – Kocaelispor", "logo": ["Trabzonspor", "Kocaelispor"], "label": "Pazartesi · Süper Lig 16. hafta", "d": "Haftanın kapanışı"}],
+ "source": "Habertürk, Cumhuriyet, beIN SPORTS, NTV, Akşam"},
+{"type": "son", "name": "son", "kose": "bulten", "slogan": "Spor gündeminin akşam özeti."}]}
