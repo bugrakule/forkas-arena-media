@@ -25,3 +25,4 @@ Yalnızca HİKÂYE (Buğra, 12 Ara): ızgarada günde tam 3 post var; Gündem po
 
 **GÜNÜN MAÇLARI = TÜM ÖNEMLİ LİGLER (Buğra, 19 Ara):** "bu sadece süperlig, başka liglerde önemli maçlar yok mu" — günün maçları hikâyesine Süper Lig'in yanında Avrupa'nın büyük liglerinin (Premier Lig, La Liga, Serie A, Bundesliga, Ligue 1) öne çıkan maçları da girer; saat sırasıyla, her satırda `"lig"` etiketi ve `"kanal"` (saatin altında; Buğra, 19 Ara: "kanallarını da yaz"). Üst etiket `"tag": "Futbol"`.
 **LİSTE HİKÂYESİNDE BOŞLUK YOK (Buğra, 19 Ara: "aşırı boşluk var"):** satırlar güvenli alanın sonuna kadar uzar; 3–4 maçta arma ismin üstünde büyük, 5+ maçta kompakt satır. 2'den az maçla liste yapılmaz.
+**LİSTE OKUNAKLILIK (Buğra, 19 Ara):** "takım yazıları daha büyük ve okunaklı olmalı, koyu logolar koyu zeminde belirsiz" — takım adları 46px (az maçta 50–52px) ve gölgeli; armalar her zaman beyaz yuvarlak zemin üstünde (Juventus, Tottenham gibi koyu armalar kaybolmaz).
