@@ -278,7 +278,7 @@ def ekran(c):
 
 # =====================================================================================
 # PERDE ARKASI — MASTER COVER  (ana renk #2ECC71 · belgesel / miras)
-#   SABİT: arşiv yeşili zemin + #2ECC71 renk bloğu (0,250 → 760×760, eğik) · ARŞİV | BİLİYOR MUYDUN? etiketi (64,176)
+#   SABİT: arşiv yeşili zemin + #2ECC71 renk bloğu (0,250 → 760×760, eğik) · ARŞİV | BİLİYOR MUYDUN? etiketi (64,176) · alt imza yalnız "@FORKASARENA · PERDE ARKASI" (Buğra, 19 Ara: "biliyor muydun" yazısı olmasın)
 #          · hikâye alanı (64,860; serif 46) · krem tarih bandı (y1130–1222) · imza
 #   DEĞİŞKEN: yıl (kâğıt kesik, Anton) · olay başlığı (64,760; tek satır) · cümle · tarih+lokasyon · damga · motif
 #             ("kupur" gazete kupürü | "halter" ağırlık diskleri | "kupa" kale filesi+kupür) · arma
@@ -365,7 +365,7 @@ def perde(c):
 <div class="a stamp"><small>{esc(st[0])}</small><b>{esc(st[1])}</b><small>{esc(st[2])}</small></div>
 {f'<img class=a src="{CR(c["crest"])}" style="left:880px;top:1100px;width:0;height:0">' if False else ''}
 <div class="a date"><span class=one>{esc(c['date'])}</span><em>{esc(c.get('date_right', ''))}</em></div>
-<div class=src style="color:{CREAM}">Kaynak: {esc(c.get('source', ''))}{foto_atif(c)}</div>{imza("PERDE ARKASI · BİLİYOR MUYDUN?", CREAM)}"""
+<div class=src style="color:{CREAM}">Kaynak: {esc(c.get('source', ''))}{foto_atif(c)}</div>{imza("PERDE ARKASI", CREAM)}"""
     return page(body, css, GREEN_D, ("1", ".07"))
 
 
