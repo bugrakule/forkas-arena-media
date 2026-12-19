@@ -303,6 +303,9 @@ AKIS_CSS = f"""
 .ks,.ds{{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.14)}}
 .mr{{display:flex;align-items:center;gap:8px;font-size:21px;line-height:1.4;color:rgba(255,255,255,.9)}}
 .mr b{{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}.mr span{{margin-left:auto;font-family:'IBM Plex Mono';font-weight:600;color:rgba(255,255,255,.6)}}
+/* SAĞ SÜTUN AYNALI (Buğra, 19 Ara: "sağdaki takımın adı ve logosu sağa yaslı olsa daha iyi olur") — deplasman sütunu sağa yaslı, dakika iç tarafta */
+.s-a .sh,.s-a .sr,.s-a .mr{{flex-direction:row-reverse}}.s-a .sr.bos{{text-align:right}}
+.s-a .mr span{{margin-left:0;margin-right:auto}}.s-a .mr.dg{{flex-direction:row}}.s-a .mr.dg .dk{{margin-right:auto}}
 .mr.dg .dk{{margin-left:0;min-width:44px}}.mr.dg em{{font-style:normal;font-size:14px}}.mr.dg .up{{color:{GREEN}}}.mr.dg .dn{{color:#ff6b6b}}.mr.dg .ck{{color:rgba(255,255,255,.55);font-weight:600}}
 """
 
