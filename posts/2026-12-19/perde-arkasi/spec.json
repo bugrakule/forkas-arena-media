@@ -1,0 +1,57 @@
+{
+ "pages": [
+  {
+   "type": "master",
+   "kose": "perde",
+   "name": "kapak",
+   "motif": "kupur",
+   "tag": "NBA",
+   "year": "2008",
+   "event": "GELİŞİMİN ZİRVESİ",
+   "line": "Hidayet Türkoğlu, kariyer rekoru 19,5 sayı ortalamasıyla NBA'in En Çok Gelişme Gösteren Oyuncusu seçildi.",
+   "stamp": [
+    "REKOR SEZON",
+    "19,5",
+    "MIP · 2008"
+   ],
+   "date": "28 NİSAN 2008 · ORLANDO",
+   "date_right": "NBA · 2007-08 SEZONU",
+   "source": "AP, NBA.com, ESPN",
+   "foto": "hidayet-magic-2008.jpg",
+   "foto_kaynak": "Keith Allison / Commons, CC BY-SA 2.0",
+   "foto_alt": "MAGIC FORMASIYLA · KASIM 2008"
+  },
+  {
+   "type": "perde_ic",
+   "name": "dosya",
+   "tag": "NBA",
+   "kicker": "NBA ÖDÜLLERİ · 2007-08",
+   "title": "MAGIC'İN YÜKSELİŞİ",
+   "items": [
+    [
+     "19,5",
+     "Sezonu kariyer rekoru 19,5 sayı, 5,7 ribaund ve 5 asist ortalamasıyla bitirdi."
+    ],
+    [
+     "380",
+     "Oylamada 61 birincilik oyu alıp toplam 380 puana ulaştı."
+    ],
+    [
+     "12 YIL",
+     "Katkısıyla Orlando Magic 12 yıl aradan sonra ilk kez küme şampiyonu oldu."
+    ],
+    [
+     "2009",
+     "Bir sonraki sezon Magic'le NBA finaline kadar yükseldi."
+    ]
+   ],
+   "source": "AP, NBA.com, Herald"
+  },
+  {
+   "type": "son",
+   "name": "son",
+   "kose": "perde",
+   "slogan": "Büyük anların bilinmeyen hikâyeleri."
+  }
+ ]
+}
