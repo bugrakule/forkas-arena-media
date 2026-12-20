@@ -60,5 +60,5 @@ Spec yapısı değişmedi; aynı alanlar (label, t, d, logo) yeni çizimle bası
 
 ## SADE MANŞET KAPAĞI (Buğra, 20 Ara: "spor gündemi… çok yazı olmuş… ortada 2 tane büyük kocaman yazı kargaşasını kaldıralım")
 - Kapakta tek dev yazı: "SPOR GÜNDEMİ". Günün manşeti hemen altında, BÜYÜK HARF ama küçük punto (≤58px) ve farklı renkte; skor satırı onun altında.
-- Fotoğrafın ortası boş kalır (stadyum görünür). Varsayılan `manset_renk` "yesil" (manşet yeşil); "ters" = SPOR GÜNDEMİ yeşil, manşet beyaz.
+- Fotoğrafın ortası boş kalır (stadyum görünür). ONAYLI: A — SPOR GÜNDEMİ beyaz, manşet yeşil (Buğra, 20 Ara). `manset_renk` verilmez; "ters" kullanılmaz.
 - Eski iki dev yazılı düzen yalnız `"manset_stil":"buyuk"` ile. Önizleme: docs/bulten-sade/ (A ve B).
