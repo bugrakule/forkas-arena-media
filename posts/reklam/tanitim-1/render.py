@@ -10,9 +10,9 @@ from playwright.sync_api import sync_playwright
 P = lambda x: V.uri(R / "posts" / x)
 POST = [("2026-12-20/perde-arkasi/01-kapak.jpg", "10.00", "PERDE ARKASI"),
         ("2026-12-19/dev-ekran/01-ekran.jpg", "14.00", "DEV EKRAN"),
-        ("2026-12-19/arena-bulten/01-kapak.jpg", "19.00", "ARENA BÜLTEN")]
-HIK = [(["2026-12-20/gundem-gunun-maclari-v2/01-gunun-maclari.jpg", "reklam/tanitim-1/ornek/gunun-sonuclari.jpg"], "GÜNÜN MAÇLARI VE SONUÇLARI", "saatler, kanallar, skorlar"),
-       (["2026-12-19/gundem-2100/01-galatasaray-alanyaspor.jpg"], "ANLIK PAYLAŞIMLAR", "maç biter bitmez skor"),
+        ("reklam/tanitim-1/ornek/bulten-kapak.jpg", "19.00", "ARENA BÜLTEN")]
+HIK = [(["reklam/tanitim-1/ornek/gunun-maclari.jpg", "reklam/tanitim-1/ornek/gunun-sonuclari.jpg"], "GÜNÜN MAÇLARI VE SONUÇLARI", "saatler, kanallar, skorlar"),
+       (["2026-12-13/gundem-2307/01-lazio-roma.jpg"], "ANLIK PAYLAŞIMLAR", "maç biter bitmez skor"),
        (["2026-12-13/gundem-1700/01-flas-lopes.jpg"], "SON DAKİKA", "haberler ve gelişmeler")]
 
 s = {"kose": "SPOR MEDYASI", "kicker": "TÜM BRANŞLAR (FUTBOL, BASKETBOL, F1, UFC, VOLEYBOL VE DAHA FAZLASI)"}
@@ -22,6 +22,7 @@ ey = "".join(f'<span><i>{V._ik(ik, 30, GREEN, 1.8)}</i>{ad}</span>' for ik, ad i
 css = f"""
 .bg{{inset:0;background:url({T['yayin']}) center/cover}}
 .ttl{{left:64px;top:252px;font-size:130px;line-height:.92;white-space:nowrap;color:#fff;white-space:normal}}.ttl em{{color:{GREEN};font-style:normal}}
+.alt{{left:64px;top:400px;color:rgba(255,255,255,.9);font-size:38px;font-weight:600;white-space:nowrap}}
 .sb{{left:64px;right:64px;display:flex;align-items:center;gap:18px;color:rgba(255,255,255,.9);font-weight:900;font-size:26px;letter-spacing:.2em;white-space:nowrap}}
 .sb:after{{content:"";flex:1;height:2px;background:rgba(255,255,255,.2)}}
 .g{{left:64px;right:64px;display:grid;grid-template-columns:repeat(3,350px);justify-content:center;gap:58px}}.g2{{grid-template-columns:526px 255px 255px;gap:58px}}.g2 .c b.s{{white-space:nowrap;font-size:30px}}.st{{display:flex;gap:16px;width:100%;justify-content:center}}.st .im{{width:255px;flex:none}}
@@ -30,14 +31,14 @@ css = f"""
 .c b{{margin-top:16px;font-family:Anton;font-size:46px;color:{GREEN};line-height:1}}.c b.s{{font-size:32px;color:#fff}}
 .c small{{margin-top:6px;font-size:22px;font-weight:800;letter-spacing:.12em;opacity:.85}}.g2 .c small{{font-weight:600;letter-spacing:.02em;font-size:22px;white-space:nowrap}}
 .kick{{font-size:21px!important;letter-spacing:.1em!important}}
-.ey{{left:64px;right:64px;top:1712px;display:flex;justify-content:center;gap:34px;color:rgba(255,255,255,.85);font-size:21px;font-weight:800;letter-spacing:.06em}}
-.tk{{left:64px;right:64px;top:1772px;text-align:center;color:rgba(255,255,255,.7);font-size:22px;font-weight:800;letter-spacing:.2em}}.tk b{{color:{GREEN};margin-left:8px}}
+.ey{{left:64px;right:64px;top:1722px;display:flex;justify-content:center;gap:34px;color:rgba(255,255,255,.85);font-size:21px;font-weight:800;letter-spacing:.06em}}
+.tk{{left:64px;right:64px;top:1778px;text-align:center;color:rgba(255,255,255,.7);font-size:22px;font-weight:800;letter-spacing:.2em}}.tk b{{color:{GREEN};margin-left:8px}}
 .ey span{{display:flex;align-items:center;gap:10px}}.ey i{{display:flex}}
 """
 body = (f'<div class="a bg"></div>{Hk.FRONT}{Hk.head(s)}{Hk.kick(s)}'
-        f'<div class="a ttl">SPORUN <em>MERKEZİ</em></div>'
-        f'<div class="a sb" style="top:420px">GÖNDERİLER</div><div class="a g" style="top:474px">{posts}</div>'
-        f'<div class="a sb" style="top:1045px">HİKÂYELER</div><div class="a g g2" style="top:1100px">{hiks}</div>'
+        f'<div class="a ttl">SPORUN <em>MERKEZİ</em></div><div class="a alt">Maç sonuçları, haberler ve hikâyeler: her gün, anında.</div>'
+        f'<div class="a sb" style="top:482px">GÖNDERİLER</div><div class="a g" style="top:534px">{posts}</div>'
+        f'<div class="a sb" style="top:1092px">HİKÂYELER</div><div class="a g g2" style="top:1144px">{hiks}</div>'
         f'<div class="a ey">{ey}</div><div class="a tk">TAKİP ET <b>@FORKASARENA</b></div>')
 html = Hk.page(body, css, "#081a44")
 out = pathlib.Path(__file__).parent / "01-tanitim.jpg"
