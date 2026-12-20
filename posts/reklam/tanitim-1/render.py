@@ -13,7 +13,7 @@ POST = [("2026-12-20/perde-arkasi/01-kapak.jpg", "10.00", "PERDE ARKASI"),
         ("reklam/tanitim-1/ornek/bulten-kapak.jpg", "19.00", "ARENA BÜLTEN")]
 HIK = [(["reklam/tanitim-1/ornek/gunun-maclari.jpg", "reklam/tanitim-1/ornek/gunun-sonuclari.jpg"], "GÜNÜN MAÇLARI VE SONUÇLARI", "saatler, kanallar, skorlar"),
        (["2026-12-19/gundem-2307/01-liverpool-tottenham.jpg"], "ANLIK PAYLAŞIMLAR", "maç biter bitmez skor"),
-       (["reklam/tanitim-1/ornek/kupa-gecesi.jpg"], "BÜYÜK MAÇLAR", "maç önü bilgileri")]
+       (["reklam/tanitim-1/ornek/son-dakika-lopes.jpg"], "SON DAKİKA", "haberler ve gelişmeler")]
 
 s = {"kose": "SPOR MEDYASI", "kicker": "TÜM BRANŞLARDA MAÇ SONUÇLARI, HABERLER VE HİKÂYELER · HER GÜN, ANINDA"}
 posts = "".join(f'<div class=c><div class=im><img src="{P(f)}"></div><b>{t}</b><small>{a}</small></div>' for f, t, a in POST)

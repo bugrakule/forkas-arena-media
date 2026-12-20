@@ -142,6 +142,8 @@ def sonuc(s):
 
 # ---------------------------------------------------------------- flas
 def flas(s):
+    if s.get("foto"):
+        return flas_foto(s)
     rows = "".join(f'<div class=r><small>{esc(k)}</small><b>{esc(v)}</b></div>' for k, v in s.get("info", []))
     extra = s.get("extra")  # alt şerit: ikinci olay
     css = f"""
@@ -170,6 +172,45 @@ def flas(s):
 <div class="a ttl one">{esc(s['title'])}</div>
 <div class="a num nw">{esc(s['number'])}</div>
 <div class="a unit"><i></i><span class=one>{esc(s['unit'])}</span></div>
+<div class="a line">{esc(s['line'])}</div>
+<div class="a pan">{rows}</div>
+{f'<div class="a ex"><small>{esc(extra[0])}</small>{esc(extra[1])}</div>' if extra else ''}{foot(s)}"""
+    return page(body, css, "#081a44")
+
+
+def flas_foto(s):
+    """FOTOĞRAFLI SON DAKİKA (Buğra, 20 Ara: "böyle durumlarda artık hep görsel atalım"): olay fotoğrafı (nakavt anı,
+    kazananın sevinci, gol anı) üst yarıda renkli ve net; rakam küçülür, birimle yan yana. spec "foto_konum" (CSS
+    background-position, vars. "center 30%") fotoğrafın öznesini kadraja alır."""
+    rows = "".join(f'<div class=r><small>{esc(k)}</small><b>{esc(v)}</b></div>' for k, v in s.get("info", []))
+    extra = s.get("extra")
+    u = V.uri(V.R / "brand" / "foto" / s["foto"])
+    css = f"""
+.bg{{inset:0;background:#081a44}}
+.ph{{left:0;top:330px;width:{W}px;height:980px;background:url({u}) {s.get('foto_konum', 'center 30%')}/cover;filter:saturate(.9) contrast(1.06)}}
+.phg{{left:0;top:328px;width:{W}px;height:984px;background:linear-gradient(180deg,#081a44 0,rgba(8,26,68,0) 16%,rgba(8,26,68,0) 50%,rgba(8,26,68,.6) 78%,#081a44 100%)}}
+.flash{{left:64px;top:196px;display:flex;align-items:center;gap:16px}}
+.flash b{{background:#E5203A;color:#fff;font-weight:800;font-size:24px;letter-spacing:.2em;padding:8px 16px}}
+.flash span{{color:{GREEN};font-weight:800;font-size:24px;letter-spacing:.24em;text-shadow:0 2px 10px rgba(0,0,0,.6)}}
+.ttl{{left:56px;top:262px;font-size:150px;line-height:1;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.6)}}
+.nr{{left:60px;top:880px;display:flex;align-items:flex-end;gap:26px}}
+.nr .n{{font-family:Anton;font-size:250px;line-height:.82;letter-spacing:-.03em;
+ background:linear-gradient(176deg,#fff 0,#e6ecf8 40%,#8ea2c8 54%,#fff 66%,#c7d1e6 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(8px 12px 0 rgba(5,12,34,.9))}}
+.nr .u{{display:flex;align-items:center;gap:18px;padding-bottom:10px}}.nr .u i{{width:80px;height:8px;background:{GREEN}}}
+.nr .u span{{font-family:Anton;font-size:84px;line-height:1;color:{GREEN};white-space:nowrap}}
+.line{{left:64px;right:64px;top:1130px;color:#fff;font-size:44px;line-height:1.22;font-weight:700}}
+.pan{{left:64px;right:64px;top:1330px;display:grid;grid-template-columns:1fr 1fr;background:rgba(6,14,40,.84);border-top:6px solid {GREEN}}}
+.pan .r{{padding:24px 26px;border-right:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}}
+.pan .r:nth-child(2n){{border-right:0}}
+.pan small{{display:block;font-weight:800;font-size:18px;letter-spacing:.22em;color:{GREEN};margin-bottom:10px}}
+.pan b{{display:block;color:#fff;font-size:32px;font-weight:800;white-space:nowrap}}
+.ex{{left:64px;right:64px;top:1640px;background:#fff;color:{INK};padding:22px 26px;font-size:30px;font-weight:800;clip-path:polygon(0 0,100% 0,98.5% 100%,0 100%)}}
+.ex small{{display:block;font-size:17px;letter-spacing:.2em;color:{NAVY};margin-bottom:6px}}
+"""
+    body = f"""<div class="a bg"></div><div class="a ph"></div><div class="a phg"></div>{FRONT}{head(s)}
+<div class="a flash nw"><b>{esc(s.get('flash', 'SON DAKİKA'))}</b><span>{esc(s.get('kicker', ''))}</span></div>
+<div class="a ttl one">{esc(s['title'])}</div>
+<div class="a nr"><span class="n nw">{esc(s['number'])}</span><span class=u><i></i><span>{esc(s['unit'])}</span></span></div>
 <div class="a line">{esc(s['line'])}</div>
 <div class="a pan">{rows}</div>
 {f'<div class="a ex"><small>{esc(extra[0])}</small>{esc(extra[1])}</div>' if extra else ''}{foot(s)}"""
