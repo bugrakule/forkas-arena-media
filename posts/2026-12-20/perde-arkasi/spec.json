@@ -1,0 +1,63 @@
+{
+ "pages": [
+  {
+   "type": "master",
+   "kose": "perde",
+   "name": "kapak",
+   "motif": "kupur",
+   "tag": "FIBA DÜNYA ŞAMPİYONASI",
+   "year": "2010",
+   "event": "EVİMİZDEKİ GÜMÜŞ",
+   "line": "12 Dev Adam, evindeki şampiyonada finale kadar yenilmedi ve ilk dünya madalyasını kazandı.",
+   "stamp": [
+    "DÜNYA İKİNCİSİ",
+    "8-0",
+    "FİNALE KADAR"
+   ],
+   "date": "12 EYLÜL 2010 · İSTANBUL",
+   "date_right": "FİNAL · SİNAN ERDEM",
+   "source": "FIBA, NTV, ESPN",
+   "foto": "fiba-2010-turkiye.jpg",
+   "foto_kaynak": "Christopher Johnson / Commons, CC BY-SA 2.0",
+   "foto_alt": "12 DEV ADAM · DÜNYA ŞAMPİYONASI 2010"
+  },
+  {
+   "type": "perde_ic",
+   "name": "dosya",
+   "tag": "FIBA DÜNYA ŞAMPİYONASI",
+   "kicker": "İSTANBUL · 2010",
+   "title": "FİNALE GİDEN YOL",
+   "match": {
+    "h": "Türkiye",
+    "a": "ABD",
+    "s": "64-81",
+    "note": "Final · 12 Eylül 2010 · Sinan Erdem"
+   },
+   "items": [
+    [
+     "5-0",
+     "Grup C'yi namağlup bitiren Türkiye, son grup maçında Çin'i 87-40 yendi."
+    ],
+    [
+     "95-77",
+     "Son 16 turunda Fransa'yı, çeyrek finalde Slovenya'yı 95-68 geçti."
+    ],
+    [
+     "83-82",
+     "Yarı finalde Sırbistan'ı Kerem Tunçeri'nin son saniyelerdeki basketiyle yendi."
+    ],
+    [
+     "GÜMÜŞ",
+     "Finalde ABD'ye 81-64 kaybeden 12 Dev Adam, madalyayla podyuma çıktı."
+    ]
+   ],
+   "source": "FIBA, Wikipedia, NTV"
+  },
+  {
+   "type": "son",
+   "name": "son",
+   "kose": "perde",
+   "slogan": "Büyük anların bilinmeyen hikâyeleri."
+  }
+ ]
+}
