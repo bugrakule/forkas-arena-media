@@ -12,7 +12,7 @@ POST = [("2026-12-20/perde-arkasi/01-kapak.jpg", "10.00", "PERDE ARKASI"),
         ("2026-12-19/dev-ekran/01-ekran.jpg", "14.00", "DEV EKRAN"),
         ("reklam/tanitim-1/ornek/bulten-kapak.jpg", "19.00", "ARENA BÜLTEN")]
 HIK = [(["reklam/tanitim-1/ornek/gunun-maclari.jpg", "reklam/tanitim-1/ornek/gunun-sonuclari.jpg"], "GÜNÜN MAÇLARI VE SONUÇLARI", "saatler, kanallar, skorlar"),
-       (["2026-12-13/gundem-2307/01-lazio-roma.jpg"], "ANLIK PAYLAŞIMLAR", "maç biter bitmez skor"),
+       (["2026-12-19/gundem-2307/01-liverpool-tottenham.jpg"], "ANLIK PAYLAŞIMLAR", "maç biter bitmez skor"),
        (["2026-12-13/gundem-1700/01-flas-lopes.jpg"], "SON DAKİKA", "haberler ve gelişmeler")]
 
 s = {"kose": "SPOR MEDYASI", "kicker": "TÜM BRANŞLARDA MAÇ SONUÇLARI, HABERLER VE HİKÂYELER · HER GÜN, ANINDA"}
