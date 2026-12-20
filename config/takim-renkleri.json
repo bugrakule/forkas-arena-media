@@ -247,5 +247,13 @@
  "Real Sociedad": [
   "#0067B1",
   "#FFFFFF"
+ ],
+ "Spurs": [
+  "#000000",
+  "#C4CED4"
+ ],
+ "Celtics": [
+  "#007A33",
+  "#BA9653"
  ]
 }
