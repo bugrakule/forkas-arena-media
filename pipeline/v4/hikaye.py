@@ -558,7 +558,72 @@ def puan(s):
     return page(body, css, "#081a44")
 
 
-TURLER = {"sonuc": sonuc, "flas": flas, "macOnu": macOnu, "liste": liste, "arsiv": arsiv, "puan": puan}
+# ---------------------------------------------------------------- transfer
+# TRANSFER (Buğra, 20 Ara: "sezon arasına giriyoruz… transfer söylentisi veya transfer haberi… bir format").
+# İki durum: "resmi" (kulüp/KAP açıklaması — yeşil) ve "iddia" (en az iki güçlü kaynak — amber, görselde açık "İDDİA" etiketi).
+# spec: {"type":"transfer","durum":"resmi"|"iddia","asama":0-3 (GÖRÜŞME, ANLAŞMA, İMZA, RESMİ),"oyuncu","mevki","yas","ulke",
+#        "eski","yeni","bedel","detay":[[etiket,değer]×≤4],"title","iddia_kaynak","source","foto","foto_kaynak","foto_konum"}
+AMBER = "#FFB020"
+def transfer(s):
+    resmi = s.get("durum", "iddia") == "resmi"
+    ac = GREEN if resmi else AMBER
+    asama = int(s.get("asama", 3 if resmi else 0))
+    eski, yeni = s["eski"], s["yeni"]
+    hc = (_renk_bul(s.get("eski_ad"), eski) or ["#0E1C50"])[0]
+    yc = (_renk_bul(s.get("yeni_ad"), yeni) or ["#6E1228"])[0]
+    ph = s.get("foto")
+    u = V.uri(V.R / "brand" / "foto" / ph) if ph else ""
+    css = f"""
+.bg{{inset:0;background:url({sahne_bg(s, 'stad2')}) center top/auto 1920px}}
+.tint{{inset:0;background:linear-gradient(160deg,{_rgba(hc, .55)} 0,rgba(8,26,68,.9) 45%,{_rgba(yc, .6)} 100%)}}
+.ph{{left:0;top:0;width:1080px;height:1120px;background:url({u}) {s.get("foto_konum", "center 20%")}/cover;filter:saturate(.95) contrast(1.05)}}
+.phg{{left:0;top:0;width:1080px;height:1124px;background:linear-gradient(180deg,rgba(8,26,68,.92) 0,rgba(8,26,68,.35) 26%,transparent 40%,transparent 58%,rgba(8,26,68,.75) 80%,#081a44 100%)}}
+.rozet{{left:64px;top:262px;display:flex;align-items:center;gap:16px}}
+.rozet b{{background:{ac};color:{INK};font-weight:900;font-size:30px;letter-spacing:.2em;padding:10px 20px}}
+.rozet span{{color:#fff;font-weight:800;font-size:24px;letter-spacing:.22em;opacity:.85}}
+.ttl{{left:64px;top:{975 if ph else 340}px;font-size:{80 if ph else 104}px;color:#fff;text-shadow:0 8px 30px rgba(0,0,0,.5)}}
+.oy{{left:64px;top:{770 if ph else 480}px}}
+.oy .ad{{font-family:Anton;font-size:{140 if ph else 170}px;line-height:1;color:#fff;white-space:nowrap;text-shadow:0 10px 40px rgba(0,0,0,.6)}}
+.oy .mt{{margin-top:10px;font-family:'IBM Plex Mono';font-weight:700;font-size:28px;letter-spacing:.08em;color:{ac}}}
+.yol{{left:64px;right:64px;top:{1095 if ph else 760}px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}}
+.kl{{display:flex;flex-direction:column;align-items:center;gap:12px}}
+.kl small{{font-weight:800;font-size:20px;letter-spacing:.24em;color:rgba(255,255,255,.6)}}
+.kl span{{font-family:Anton;font-size:46px;color:#fff;white-space:nowrap}}
+.ok{{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:260px}}
+.ok i{{display:block;width:240px;height:8px;background:linear-gradient(90deg,rgba(255,255,255,.25),{ac});clip-path:polygon(0 0,94% 0,100% 50%,94% 100%,0 100%)}}
+.ok b{{font-family:Anton;font-size:64px;color:{ac};white-space:nowrap}}
+.ok em{{font-style:normal;font-weight:800;font-size:18px;letter-spacing:.2em;color:rgba(255,255,255,.65)}}
+.as{{left:64px;right:64px;top:{1385 if ph else 1150}px;display:grid;grid-template-columns:repeat(4,1fr);gap:0}}
+.as div{{position:relative;padding-top:34px;text-align:center;font-weight:800;font-size:20px;letter-spacing:.16em;color:rgba(255,255,255,.4)}}
+.as div::before{{content:'';position:absolute;left:0;right:0;top:11px;height:4px;background:rgba(255,255,255,.18)}}
+.as div::after{{content:'';position:absolute;left:50%;top:2px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#0b1530;border:4px solid rgba(255,255,255,.3)}}
+.as div.on{{color:#fff}}.as div.on::before{{background:{ac}}}.as div.on::after{{background:{ac};border-color:{ac}}}
+.as div.su::after{{box-shadow:0 0 0 8px {_rgba(ac, .25)}}}
+.dt{{left:64px;right:64px;top:{1465 if ph else 1270}px;display:grid;grid-template-columns:repeat({min(max(len(s.get("detay", [])), 1), 2)},1fr);background:rgba(6,14,40,.86);border-top:6px solid {ac}}}
+.dt div{{padding:14px 26px;border-right:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}}
+.dt div:nth-child(2n){{border-right:0}}
+.dt small{{display:block;font-weight:800;font-size:18px;letter-spacing:.22em;color:{ac};margin-bottom:8px}}
+.dt b{{display:block;color:#fff;font-size:30px;font-weight:800;white-space:nowrap}}
+.ui{{left:64px;right:64px;top:{1672 if ph else 1500}px;display:flex;gap:16px;align-items:flex-start;color:rgba(255,255,255,.88);font-size:22px;line-height:1.3;font-weight:600}}
+.ui i{{flex:none;font-style:normal;width:36px;height:36px;border-radius:50%;background:{AMBER};color:{INK};font-weight:900;font-size:24px;display:flex;align-items:center;justify-content:center}}
+"""
+    adim = ["GÖRÜŞME", "ANLAŞMA", "İMZA", "RESMİ"]
+    asm = "".join(f'<div class="{"on" if i <= asama else ""}{" su" if i == asama else ""}">{a}</div>' for i, a in enumerate(adim))
+    dt = "".join(f'<div><small>{esc(TR(k))}</small><b>{esc(v)}</b></div>' for k, v in s.get("detay", []))
+    mt = " · ".join(esc(TR(x)) for x in (s.get("mevki"), s.get("yas") and f'{s["yas"]} YAŞ', s.get("ulke")) if x)
+    ui = "" if resmi else f'<div class="a ui"><i>!</i><span>Bu bir iddiadır; kulüplerden resmi açıklama yapılmadı. İddianın kaynağı: {esc(s.get("iddia_kaynak", s.get("source", "")))}.</span></div>'
+    body = f"""<div class="a bg"></div><div class="a tint"></div>{f'<div class="a ph"></div><div class="a phg"></div>' if ph else ''}
+{FRONT}{head(s)}<div class="a rozet"><b>{"RESMİ" if resmi else "İDDİA"}</b><span>{esc(TR(s.get("kicker", "TRANSFER")))}</span></div>
+<div class="a oy"><div class=ad>{esc(TR(s["oyuncu"]))}</div><div class=mt>{mt}</div></div>
+<div class="a ttl one">{esc(s.get("title", ""))}</div>
+<div class="a yol"><div class=kl><small>{"AYRILDIĞI" if resmi else "KULÜBÜ"}</small>{crest(eski, 120, '#fff')}<span>{esc(TR(s.get("eski_ad", eski)))}</span></div>
+ <div class=ok><b>{esc(s.get("bedel", ""))}</b><i></i><em>{esc(TR(s.get("bedel_etiket", "" if "BONSERV" in TR(s.get("bedel", "")) else ("BONSERVİS" if resmi else "TEKLİF"))))}</em></div>
+ <div class=kl><small>{"YENİ KULÜBÜ" if resmi else "İLGİLENEN"}</small>{crest(yeni, 120, '#fff')}<span>{esc(TR(s.get("yeni_ad", yeni)))}</span></div></div>
+<div class="a as">{asm}</div>{f'<div class="a dt">{dt}</div>' if dt else ''}{ui}{foot(s)}"""
+    return page(body, css, "#081a44")
+
+
+TURLER = {"sonuc": sonuc, "flas": flas, "macOnu": macOnu, "liste": liste, "arsiv": arsiv, "puan": puan, "transfer": transfer}
 
 if __name__ == "__main__":
     spec = json.load(open(sys.argv[1])); out = pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)

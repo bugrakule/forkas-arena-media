@@ -1,0 +1,15 @@
+{"slides":[
+{"name":"01-resmi","type":"transfer","durum":"resmi","asama":3,"tag":"Transfer","kicker":"Transfer · Örnek","spor":"futbol",
+ "oyuncu":"Lionel Messi","mevki":"Forvet","yas":34,"ulke":"Arjantin",
+ "eski":"Barcelona","yeni":"PSG","eski_ad":"Barcelona","yeni_ad":"PSG","bedel":"BONSERVİSSİZ",
+ "title":"21 yıllık hikâye Paris'te bitti",
+ "detay":[["Sözleşme","2+1 yıl"],["Açıklama","10 Ağustos 2021"],["Forma","30 numara"],["Önceki kulüp","Barcelona (2004–21)"]],
+ "source":"PSG, FC Barcelona resmî açıklamaları","foto":"messi-barca.jpg","foto_kaynak":"Darz Mol / Wikimedia Commons, CC BY-SA 2.5 es","foto_konum":"center 18%"},
+{"name":"02-iddia","type":"transfer","durum":"iddia","asama":0,"tag":"İddia","kicker":"Transfer · Örnek","spor":"futbol",
+ "oyuncu":"Steven Gerrard","mevki":"Orta saha","yas":25,"ulke":"İngiltere",
+ "eski":"Liverpool","yeni":"Chelsea","bedel":"32M £",
+ "title":"Chelsea kaptan için masada",
+ "detay":[["Teklif","32 milyon £"],["Durum","Görüşme aşaması"],["Sözleşme","2009'a kadar"],["Tarih","Temmuz 2005"]],
+ "iddia_kaynak":"BBC Sport, The Guardian",
+ "source":"BBC Sport, The Guardian","foto":"gerrard-liverpool-2006.jpg","foto_kaynak":"Nigel Wilson / Wikimedia Commons, CC BY 2.0","foto_konum":"center 15%"}
+]}
