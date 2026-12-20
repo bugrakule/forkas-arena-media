@@ -21,23 +21,23 @@ hiks = "".join(f'<div class=c><div class="st n{len(fs)}">' + "".join(f'<div clas
 ey = "".join(f'<span><i>{V._ik(ik, 30, GREEN, 1.8)}</i>{ad}</span>' for ik, ad in V.EYLEM)
 css = f"""
 .bg{{inset:0;background:url({T['yayin']}) center/cover}}
-.ttl{{left:64px;top:252px;font-size:120px;line-height:.92;color:#fff;white-space:normal}}.ttl em{{color:{GREEN};font-style:normal}}
+.ttl{{left:64px;top:252px;font-size:130px;line-height:.92;white-space:nowrap;color:#fff;white-space:normal}}.ttl em{{color:{GREEN};font-style:normal}}
 .sb{{left:64px;right:64px;display:flex;align-items:center;gap:18px;color:rgba(255,255,255,.9);font-weight:900;font-size:26px;letter-spacing:.2em;white-space:nowrap}}
 .sb:after{{content:"";flex:1;height:2px;background:rgba(255,255,255,.2)}}
-.g{{left:64px;right:64px;display:grid;grid-template-columns:repeat(3,300px);justify-content:center;gap:70px}}.g2{{grid-template-columns:456px 220px 220px;gap:80px}}.g2 .c b.s{{white-space:nowrap;font-size:30px}}.st{{display:flex;gap:16px;width:100%;justify-content:center}}.st .im{{width:220px;flex:none}}
+.g{{left:64px;right:64px;display:grid;grid-template-columns:repeat(3,350px);justify-content:center;gap:58px}}.g2{{grid-template-columns:526px 255px 255px;gap:58px}}.g2 .c b.s{{white-space:nowrap;font-size:30px}}.st{{display:flex;gap:16px;width:100%;justify-content:center}}.st .im{{width:255px;flex:none}}
 .c{{display:flex;flex-direction:column;align-items:center;color:#fff;text-align:center}}
 .im{{width:100%;border-radius:12px;overflow:hidden;box-shadow:0 22px 44px rgba(0,0,0,.5),0 0 0 3px rgba(255,255,255,.85)}}.im img{{display:block;width:100%}}
 .c b{{margin-top:16px;font-family:Anton;font-size:46px;color:{GREEN};line-height:1}}.c b.s{{font-size:32px;color:#fff}}
 .c small{{margin-top:6px;font-size:22px;font-weight:800;letter-spacing:.12em;opacity:.85}}.g2 .c small{{font-weight:600;letter-spacing:.02em;font-size:22px;white-space:nowrap}}
 .kick{{font-size:21px!important;letter-spacing:.1em!important}}
-.ey{{left:64px;right:64px;top:1690px;display:flex;justify-content:center;gap:34px;color:rgba(255,255,255,.85);font-size:21px;font-weight:800;letter-spacing:.06em}}
-.tk{{left:64px;right:64px;top:1760px;text-align:center;color:rgba(255,255,255,.7);font-size:22px;font-weight:800;letter-spacing:.2em}}.tk b{{color:{GREEN};margin-left:8px}}
+.ey{{left:64px;right:64px;top:1712px;display:flex;justify-content:center;gap:34px;color:rgba(255,255,255,.85);font-size:21px;font-weight:800;letter-spacing:.06em}}
+.tk{{left:64px;right:64px;top:1772px;text-align:center;color:rgba(255,255,255,.7);font-size:22px;font-weight:800;letter-spacing:.2em}}.tk b{{color:{GREEN};margin-left:8px}}
 .ey span{{display:flex;align-items:center;gap:10px}}.ey i{{display:flex}}
 """
 body = (f'<div class="a bg"></div>{Hk.FRONT}{Hk.head(s)}{Hk.kick(s)}'
-        f'<div class="a ttl">SPORUN NABZI<br><em>BURADA ATIYOR</em></div>'
-        f'<div class="a sb" style="top:500px">GÖNDERİLER</div><div class="a g" style="top:556px">{posts}</div>'
-        f'<div class="a sb" style="top:1060px">HİKÂYELER</div><div class="a g g2" style="top:1116px">{hiks}</div>'
+        f'<div class="a ttl">SPORUN <em>MERKEZİ</em></div>'
+        f'<div class="a sb" style="top:420px">GÖNDERİLER</div><div class="a g" style="top:474px">{posts}</div>'
+        f'<div class="a sb" style="top:1045px">HİKÂYELER</div><div class="a g g2" style="top:1100px">{hiks}</div>'
         f'<div class="a ey">{ey}</div><div class="a tk">TAKİP ET <b>@FORKASARENA</b></div>')
 html = Hk.page(body, css, "#081a44")
 out = pathlib.Path(__file__).parent / "01-tanitim.jpg"
