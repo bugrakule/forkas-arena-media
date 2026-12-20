@@ -18,7 +18,7 @@ HIK = [(["reklam/tanitim-1/ornek/gunun-maclari.jpg", "reklam/tanitim-1/ornek/gun
 s = {"kose": "SPOR MEDYASI", "kicker": "TÜM BRANŞLARDA MAÇ SONUÇLARI, HABERLER VE HİKÂYELER · HER GÜN, ANINDA"}
 posts = "".join(f'<div class=c><div class=im><img src="{P(f)}"></div><b>{t}</b><small>{a}</small></div>' for f, t, a in POST)
 hiks = "".join(f'<div class=c><div class="st n{len(fs)}">' + "".join(f'<div class=im><img src="{P(f)}"></div>' for f in fs) + f'</div><b class=s>{a}</b><small>{d}</small></div>' for fs, a, d in HIK)
-ey = "".join(f'<span><i>{V._ik(ik, 30, GREEN, 1.8)}</i>{ad}</span>' for ik, ad in V.EYLEM)
+ey = "".join(f'<span><i>{V._ik(ik, 30, GREEN, 1.8)}</i>{ad}</span>' for ik, ad in V.EYLEM if ik != "zil")
 css = f"""
 .bg{{inset:0;background:url({T['yayin']}) center/cover}}
 .ttl{{left:64px;top:252px;font-size:130px;line-height:.92;white-space:nowrap;color:#fff;white-space:normal}}.ttl em{{color:{GREEN};font-style:normal}}
@@ -31,7 +31,7 @@ css = f"""
 .c b{{margin-top:16px;font-family:Anton;font-size:46px;color:{GREEN};line-height:1}}.c b.s{{font-size:32px;color:#fff}}
 .c small{{margin-top:6px;font-size:22px;font-weight:800;letter-spacing:.12em;opacity:.85}}.g2 .c small{{font-weight:600;letter-spacing:.02em;font-size:22px;white-space:nowrap}}
 .kick{{font-size:21px!important;letter-spacing:.1em!important}}
-.ey{{left:64px;right:64px;top:1706px;display:flex;justify-content:center;gap:34px;color:rgba(255,255,255,.85);font-size:21px;font-weight:800;letter-spacing:.06em}}
+.ey{{left:64px;right:64px;top:1864px;display:flex;justify-content:center;gap:34px;color:rgba(255,255,255,.85);font-size:21px;font-weight:800;letter-spacing:.06em}}
 .tk{{left:0;right:0;top:1762px;display:flex;justify-content:center}}.tk span{{display:flex;align-items:center;gap:16px;padding:16px 40px;border:3px solid {GREEN};border-radius:999px;background:rgba(34,198,107,.14);color:#fff;font-size:32px;font-weight:900;letter-spacing:.14em;box-shadow:0 0 40px rgba(34,198,107,.25)}}.tk b{{color:{GREEN}}}
 .ey span{{display:flex;align-items:center;gap:10px}}.ey i{{display:flex}}
 """
