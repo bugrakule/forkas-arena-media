@@ -301,8 +301,12 @@ def ekran_foto_blok(p):
     if not p or not p.get("foto") or not p.get("foto_blok"): return ""
     u = uri(R / "brand" / "foto" / p["foto"])
     kp = "clip-path:polygon(0 0,100% 0,100% 82%,0 100%)"
+    # 20 Ara: foto katmanı 380px'ten başladığı için alt eğimi lacivert blokla aynı çizgide olmalı (x=380'de y≈600 → %93.7); yoksa altta gri kama kalır
+    kpf = "clip-path:polygon(0 0,100% 0,100% 82%,0 93.7%)"
+    ys = p.get("foto_sol_yumusak")   # [a, b]: fotoğraf bloğun solundan içeride başlıyorsa sert kenar yerine a→b px arası yumuşak geçiş
+    mk = f"-webkit-mask-image:linear-gradient(90deg,transparent {ys[0]}px,#000 {ys[1]}px);" if ys else ""
     return (f'<div class=a style="left:380px;top:0;width:700px;height:640px;background:url({u}) {p.get("foto_konum", "center 15%")}/{p.get("foto_olcek", "cover")} no-repeat;'
-            f'filter:grayscale(1) contrast(1.2) brightness(.95);mix-blend-mode:luminosity;opacity:.85;{kp}"></div>'
+            f'filter:grayscale(1) contrast(1.2) brightness(.95);mix-blend-mode:luminosity;opacity:.85;{mk}{kpf}"></div>'
             f'<div class=a style="left:0;top:0;width:1080px;height:640px;background:linear-gradient(90deg,{NAVY} 0,{NAVY} 38%,rgba(23,59,130,.55) 62%,rgba(23,59,130,.25) 100%);mix-blend-mode:multiply;{kp}"></div>'
             f'<div class=a style="left:0;top:0;width:1080px;height:640px;background:linear-gradient(90deg,rgba(11,31,77,.9) 0,rgba(11,31,77,.55) 45%,transparent 75%);{kp}"></div>')
 
@@ -367,8 +371,8 @@ def dev_ekran(p=None, i=1, n=1):
 {hd("DEV EKRAN", GREEN, "#fff", p.get("tag",""), "#fff", NAVY2, p.get("comps",[]))}
 <div class="a dosya nw"><b>ÖZEL DOSYA</b>GÜNÜN RAKAMI</div>
 <div class="a num A nw" style="font-size:{640 if len(p['number']) <= 2 else (520 if len(p['number']) == 3 else 400)}px">{p['number']}</div>
-<div class="a unit A" style="left:{700 if len(p['number']) <= 2 else 64}px;top:{236 if len(p['number']) <= 2 else 600}px"><span class=one>{u[0]}</span><span class="g one">{u[1]}</span></div>
-<div class="a mins M nw" style="{'left:700px' if len(p['number']) <= 2 else 'left:640px;top:612px'}">{p.get('range','')}</div>
+<div class="a unit A" style="{f'left:{700 if len(p["number"]) <= 2 else 64}px;top:{236 if len(p["number"]) <= 2 else 600}px' if len(p['number']) <= 3 else f'left:64px;top:652px;font-size:76px;color:{INK}'}"><span class=one>{u[0]}</span><span class="g one">{u[1]}</span></div>
+<div class="a mins M nw" style="{'left:700px' if len(p['number']) <= 2 else ('left:640px;top:612px' if len(p['number']) == 3 else f'left:640px;top:676px;color:{INK};opacity:.75')}">{p.get('range','')}</div>
 <div class="a line">{p['line']}</div>
 <div class="a meta" style="{'left:707px;width:309px;padding-left:20px' if p.get('kunye') else ''}">{p.get('meta','')}<div style="display:flex;gap:16px;margin-top:{0 if not p.get('meta') else 12}px">{"".join(crest(t, 84 if p.get('kunye') else 46) for t in p.get("crests", []))}</div></div>
 <div class="a folio nw">NO. {p.get('no','001')} · {p.get('date','')}</div>{kunye(p.get("kunye"))}
