@@ -6,7 +6,7 @@ D = pathlib.Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("tanitim_render", D / "render.py"); M = importlib.util.module_from_spec(spec); spec.loader.exec_module(M)
 from playwright.sync_api import sync_playwright
 
-FPS, SURE = 30, 10.0
+FPS, SURE = 30, 14.0
 G = "#22c66b"
 A = f"""
 @keyframes up{{from{{opacity:0;transform:translateY(46px)}}to{{opacity:1;transform:none}}}}
@@ -30,6 +30,17 @@ A = f"""
 .im{{animation:spot .9s ease-in-out both;animation-play-state:paused}}
 .g1 .c:nth-child(1) .im{{animation-delay:4.5s}}.g1 .c:nth-child(2) .im{{animation-delay:5.1s}}.g1 .c:nth-child(3) .im{{animation-delay:5.7s}}
 .g2 .c:nth-child(1) .im{{animation-delay:6.4s}}.g2 .c:nth-child(2) .im{{animation-delay:7.1s}}.g2 .c:nth-child(3) .im{{animation-delay:7.8s}}
+
+@keyframes cik{{from{{opacity:1;filter:blur(0);transform:scale(1)}}to{{opacity:0;filter:blur(14px);transform:scale(.94)}}}}
+@keyframes logo{{0%{{opacity:0;transform:scale(.55)}}65%{{opacity:1;transform:scale(1.06)}}100%{{opacity:1;transform:none}}}}
+@keyframes merkez{{from{{transform:none}}to{{transform:translateY(-640px) scale(1.3)}}}}
+@keyframes karart{{from{{opacity:0}}to{{opacity:1}}}}
+.icerik{{position:absolute;inset:0;transform-origin:50% 45%;animation:cik .8s ease-in 9.6s both}}
+.kar{{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(34,198,107,.18),rgba(6,14,40,.55) 60%);animation:karart 1s ease 9.7s both;z-index:0}}
+.outro{{position:absolute;left:0;right:0;top:560px;display:flex;flex-direction:column;align-items:center;gap:26px;color:#fff;animation:logo .9s cubic-bezier(.2,.9,.2,1) 10.05s both}}
+.outro img{{width:250px;height:250px;border-radius:50%;box-shadow:0 0 0 8px rgba(34,198,107,.9),0 0 90px rgba(34,198,107,.45)}}
+.outro b{{font-size:78px;font-weight:900;letter-spacing:.14em;margin-top:18px}}.outro small{{font-size:30px;font-weight:800;letter-spacing:.42em;color:{G};margin-top:-12px}}
+.tk{{animation:merkez .9s cubic-bezier(.3,.8,.2,1) 10.2s both}}
 """
 html = (M.html.replace("</style>", A + "</style>", 1)
         .replace('SPORUN <em>MERKEZİ</em>', '<span class="w w1">SPORUN</span> <em class="w w2">MERKEZİ</em>')
@@ -37,6 +48,12 @@ html = (M.html.replace("</style>", A + "</style>", 1)
         .replace('<div class="a sb" style="top:1062px">', '<div class="a sb s2" style="top:1062px">')
         .replace('<div class="a g" style="top:484px">', '<div class="a g g1" style="top:484px">'))
 assert html.count(' w1') and html.count(' s2') and html.count(' g1')
+tk = '<div class="a tk"><span>TAKİP ET <b>@FORKASARENA</b></span></div>'
+i = html.index('<div class=safe>') + len('<div class=safe>')
+j = html.index(tk)
+html = (html[:i] + '<div class=icerik>' + html[i:j] + '</div><div class=kar></div>'
+        + f'<div class=outro><img src="{M.V.LOGO}"><b>FORKAS ARENA</b><small>SPOR MEDYASI</small></div>' + html[j:])
+assert html.count('class=icerik') == 1
 
 out = D / "01-tanitim-animasyon.mp4"
 with tempfile.TemporaryDirectory() as td, sync_playwright() as pw:
