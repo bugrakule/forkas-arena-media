@@ -349,6 +349,8 @@ AKIS_CSS = f"""
  font-family:'IBM Plex Mono';font-weight:700;font-size:17px;color:#fff;text-align:center;z-index:3;white-space:nowrap}}
 .cols{{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:4px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14)}}
 .sl .sh{{display:flex;align-items:center;gap:12px;margin-bottom:4px}}
+/* FERAH LİSTE (Buğra, 20 Ara: "takımın altında golleri yazıyoruz… takım adıyla biraz daha boşluk… sayfanın altını da kullanabiliriz") */
+.cols{{padding-bottom:14px}}.olay{{margin-top:6px}}.olay .er{{padding:7px 0}}
 .sl .sh img{{background:#fff;border-radius:50%;padding:4px;box-sizing:content-box;object-fit:contain}}
 .sl .sh span{{font-weight:800;font-size:19px;letter-spacing:.16em;color:rgba(255,255,255,.7)}}
 .sr{{display:flex;justify-content:space-between;gap:10px;font-size:26px;line-height:1.28;color:#fff}}
@@ -421,6 +423,8 @@ def macOnu(s):
 """
     if s.get("events"):   # maç sonucu: bilgi kutuları yerine kronolojik akış; skor bloğu biraz yukarı
         css += AKIS_CSS + ".vs{top:440px!important;gap:30px!important}.inf{display:none}"
+        # 20 Ara (Buğra: "sayfanın biraz daha altını da kullanabiliriz"): ferah liste uzayınca kaynak satırı panelin altına iner
+        css += ".ft{bottom:14px!important}"
         if any(len(e) > 3 and e[3] in ("sari", "kirmizi", "ikisari", "degisiklik") for e in s["events"]):   # tam özet: skor bloğu küçülür, panel yukarı
             css += (".vs{top:420px!important;gap:14px!important}.vs .tm span{font-size:64px!important}.vs .t{font-size:170px!important}"
                     ".vs .tm>*:not(span){transform:scale(.7)}.vs .tm{gap:6px!important}.akis{top:960px!important}")
