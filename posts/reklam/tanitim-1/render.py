@@ -42,7 +42,8 @@ body = (f'<div class="a bg"></div>{Hk.FRONT}{Hk.head(s)}{Hk.kick(s)}'
         f'<div class="a ey">{ey}</div><div class="a tk"><span>TAKİP ET <b>@FORKASARENA</b></span></div>')
 html = Hk.page(body, css, "#081a44")
 out = pathlib.Path(__file__).parent / "01-tanitim.jpg"
-with sync_playwright() as pw:
+if __name__ == "__main__":
+  with sync_playwright() as pw:
     b = pw.chromium.launch(); pg = b.new_page(viewport={"width": Hk.W, "height": Hk.H}); pg.set_content(html); pg.wait_for_timeout(400)
     pg.screenshot(path=str(out), type="jpeg", quality=92); b.close()
-print(out)
+  print(out)
