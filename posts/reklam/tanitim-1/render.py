@@ -15,7 +15,7 @@ HIK = [(["reklam/tanitim-1/ornek/gunun-maclari.jpg", "reklam/tanitim-1/ornek/gun
        (["2026-12-19/gundem-2307/01-liverpool-tottenham.jpg"], "ANLIK PAYLAŞIMLAR", "maç biter bitmez skor"),
        (["reklam/tanitim-1/ornek/son-dakika-lopes.jpg"], "SON DAKİKA", "haberler ve gelişmeler")]
 
-s = {"kose": "SPOR MEDYASI", "kicker": "TÜM BRANŞLARDA MAÇ SONUÇLARI, HABERLER VE HİKÂYELER · HER GÜN, ANINDA"}
+s = {"kose": "SPOR MEDYASI", "kicker": "TÜM BRANŞLARDA MAÇ SONUÇLARI, HABERLER VE HİKÂYELER"}
 posts = "".join(f'<div class=c><div class=im><img src="{P(f)}"></div><b>{t}</b><small>{a}</small></div>' for f, t, a in POST)
 hiks = "".join(f'<div class=c><div class="st n{len(fs)}">' + "".join(f'<div class=im><img src="{P(f)}"></div>' for f in fs) + f'</div><b class=s>{a}</b><small>{d}</small></div>' for fs, a, d in HIK)
 ey = "".join(f'<span><i>{V._ik(ik, 30, GREEN, 1.8)}</i>{ad}</span>' for ik, ad in V.EYLEM if ik != "zil")
