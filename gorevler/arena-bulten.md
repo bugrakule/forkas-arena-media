@@ -57,3 +57,8 @@ Spec yapısı değişmedi; aynı alanlar (label, t, d, logo) yeni çizimle bası
 - İSTEĞE BAĞLI yeni alanlar (eski spec'ler bozulmaz): `"buyuk"` (skor olmayan maddede sağda dev rakam/derece: "1:52.31", "P1", "REKOR"),
   `"onemli": true` (ajandada vurgulanacak madde), `"tur"` (ajanda etiketi: "KURA", "FİNAL", "YARIŞ").
 - SAYAÇ/NUMARA YOK (Buğra, 18 Ara gece): "03 GELİŞME", "05 ETKİNLİK · 4 GÜN", "02 ETKİNLİK", "01/02/03" sıra numaraları gibi yazılar hiçbir sayfada kullanılmaz; "ETKİNLİK" varsayılan etiketi de yok.
+
+## SADE MANŞET KAPAĞI (Buğra, 20 Ara: "spor gündemi… çok yazı olmuş… ortada 2 tane büyük kocaman yazı kargaşasını kaldıralım")
+- Kapakta tek dev yazı: "SPOR GÜNDEMİ". Günün manşeti hemen altında, BÜYÜK HARF ama küçük punto (≤58px) ve farklı renkte; skor satırı onun altında.
+- Fotoğrafın ortası boş kalır (stadyum görünür). Varsayılan `manset_renk` "yesil" (manşet yeşil); "ters" = SPOR GÜNDEMİ yeşil, manşet beyaz.
+- Eski iki dev yazılı düzen yalnız `"manset_stil":"buyuk"` ile. Önizleme: docs/bulten-sade/ (A ve B).

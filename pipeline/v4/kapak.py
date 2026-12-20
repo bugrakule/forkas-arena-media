@@ -93,11 +93,16 @@ def bulten_manset(c):
     Dergi kapağı gibi: üstte net, renkli fotoğraf; üzerinde günün TEK büyük olayının dev manşeti; altta yan yana
     en çok 3 kısa "bu sayıda" kartı (büyük rakam + tek satır); en altta bu akşamın şeridi. Liste görünümü Günün Özeti'nde kalır.
     manset: {kicker, title (TEK SATIR; punto uzunluğa göre otomatik küçülür, düzen sabit), logos[], skor, alt}; teasers: [{logos[], big, t}] (≤3)."""
+    # SADE MANŞET (Buğra, 20 Ara: "spor gündemi… çok yazı olmuş… ortada 2 tane büyük kocaman yazı kargaşasını kaldıralım"):
+    # varsayılan "sade": SPOR GÜNDEMİ tek dev başlık; günün manşeti hemen altında BÜYÜK HARF ama küçük punto ve farklı renkte.
+    # "manset_renk": "yesil" (manşet yeşil, başlık beyaz — varsayılan) | "ters" (SPOR GÜNDEMİ yeşil, manşet beyaz). Eski düzen: "manset_stil":"buyuk".
     tk = c.get("ticker"); m = c["manset"]; ts = c.get("teasers", [])[:3]
+    sade = c.get("manset_stil", "sade") == "sade"; ters = c.get("manset_renk") == "ters"
     def lg(t, s): return crest(t, s, "#fff") if CR(t) else ""
     u = foto_url(c)
     # SABİT DÜZEN (Buğra, 18 Ara: "görünümler, mizan hep aynı olmalı"): manşet tek satır, yeri sabit; yalnız punto uzunluğa göre küçülür
     fs = int(min(92, 952 / max(1, len(m['title'])) / .47))
+    if sade: fs = int(min(58, 952 / max(1, len(m['title'])) / .47))
     tz = "".join(f'<div class=tz><div class=tl>{"".join(lg(x, 52) for x in e.get("logos", []))}</div>'
                  f'<b class=nw>{esc(e["big"])}</b><span>{esc(e["t"])}</span></div>' for e in ts)
     css = f"""{SIG_CSS}
@@ -127,6 +132,16 @@ def bulten_manset(c):
 .tick small{{font-size:18px;font-weight:800;letter-spacing:.22em;white-space:nowrap}}
 .tick span{{font-size:28px;font-weight:800;white-space:nowrap}}
 .tick .cr{{margin-left:auto;display:flex;padding-top:16px;flex:none;gap:8px}}
+"""
+    if sade:
+        css += f"""
+.phs{{background:linear-gradient(180deg,rgba(6,14,40,.9) 0,rgba(6,14,40,.8) 36%,rgba(6,14,40,.5) 52%,rgba(6,14,40,.2) 64%,rgba(8,20,58,.88) 86%,{NAVY_D} 100%)}}
+.gt{{top:172px;color:{GREEN if ters else '#fff'}}}
+.mk{{top:300px;background:none;padding:0;font-size:20px;color:{'#fff' if ters else GREEN};opacity:{'.8' if ters else '1'}}}
+.mk:before{{background:{'#fff' if ters else GREEN}}}
+.mt{{top:338px;height:70px;letter-spacing:.01em;color:{'#fff' if ters else GREEN};text-shadow:0 4px 22px rgba(0,0,0,.6)}}
+.ms{{top:428px;font-size:26px;text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.6)}}
+.mk{{text-shadow:0 2px 12px rgba(0,0,0,.9)}}
 """
     tcr = "".join(lg(t, 74) for t in (tk or {}).get("crests", []))
     ms = "".join(lg(x, 56) for x in m.get("logos", []))
