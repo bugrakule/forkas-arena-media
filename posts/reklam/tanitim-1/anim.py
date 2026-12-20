@@ -36,7 +36,7 @@ A = f"""
 @keyframes merkez{{from{{transform:none}}to{{transform:translateY(-640px) scale(1.3)}}}}
 @keyframes karart{{from{{opacity:0}}to{{opacity:1}}}}
 .icerik{{position:absolute;inset:0;transform-origin:50% 45%;animation:cik .8s ease-in 9.6s both}}
-.kar{{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(34,198,107,.18),rgba(6,14,40,.55) 60%);animation:karart 1s ease 9.7s both;z-index:0}}
+.kar{{position:absolute;inset:-600px;background:radial-gradient(ellipse 900px 1100px at 50% 45%,#1d4fa0 0,#0d2a66 45%,#06143a 100%);animation:karart 1s ease 9.7s both;z-index:0}}
 .outro{{position:absolute;left:0;right:0;top:560px;display:flex;flex-direction:column;align-items:center;gap:26px;color:#fff;animation:logo .9s cubic-bezier(.2,.9,.2,1) 10.05s both}}
 .outro img{{width:250px;height:250px;border-radius:50%;box-shadow:0 0 0 8px rgba(34,198,107,.9),0 0 90px rgba(34,198,107,.45)}}
 .outro b{{font-size:78px;font-weight:900;letter-spacing:.14em;margin-top:18px}}.outro small{{font-size:30px;font-weight:800;letter-spacing:.42em;color:{G};margin-top:-12px}}
