@@ -40,3 +40,13 @@ Türkçe konuş. Görevler Buğra ile olan tek sohbette send_later hatırlatmala
 - Yeni kulüp geldiğinde önce HD arma: `python3 pipeline/logo_hd.py <kategori> <slug> <lib adı>` (football-logos.cc/<kategori>/<slug>/). Ülke sayfası yoksa (Sırbistan, Hırvatistan…) lib/ sürümü kalır ve raporda söylenir.
 - Yayından önce her görselde arma, fotoğraf ve doku kalitesini 1:1 kırpıp gözle kontrol et; büyütme > 1.3 olan hiçbir öğe yayına girmez (fotoğrafta foto_orijinal.py, armada logo_hd.py).
 - Basketbol armaları (brand/logos/basket, 104–332 px) hâlâ düşük çözünürlüklü; daha büyük kaynak bulunana kadar küçük boyutta kullan.
+
+## NET BAŞLIK (Buğra, 20 Ara: "galatasaraya geç şok mesela çok anlamsız. ucu açık, anlaşılmaz… galatasaraya son dakika şoku demek daha doğru")
+- Başlık tek başına okunduğunda NE OLDUĞUNU söyler. Okur "ne geç? ne şok?" diye sormamalı.
+- Yasak: ucu açık, eksik tamlamalı başlıklar ("Geç şok", "Büyük gece", "Tarihi an", "Fark attı" tek başına).
+- Doğru kalıp: kim + ne oldu, bilinen spor deyimiyle. Örnekler:
+  - ✗ "Galatasaray'a geç şok" → ✓ "Galatasaray'a son dakika şoku"
+  - ✗ "Liverpool'da Gakpo gecesi" → ✓ "Gakpo Tottenham'ı tek başına yıktı"
+  - ✗ "Samsun'da geç gol" → ✓ "Gaziantep 89'da puanı kurtardı"
+- Gazete dili, kısa (≤ 4-5 kelime), ama anlamı tam. Yayından önce kendine sor: "Maçı bilmeyen biri bu başlıktan ne olduğunu anlar mı?"
+- Manşet, hikâye başlığı, bülten kartı ve caption başlığı için geçerli.
