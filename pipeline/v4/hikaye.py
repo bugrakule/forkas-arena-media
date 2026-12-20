@@ -350,7 +350,7 @@ AKIS_CSS = f"""
 .cols{{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:4px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14)}}
 .sl .sh{{display:flex;align-items:center;gap:12px;margin-bottom:4px}}
 /* FERAH LİSTE (Buğra, 20 Ara: "takımın altında golleri yazıyoruz… takım adıyla biraz daha boşluk… sayfanın altını da kullanabiliriz") */
-.cols{{padding-bottom:14px}}.olay{{margin-top:6px}}.olay .er{{padding:7px 0}}
+.cols{{padding-bottom:14px}}.olay{{margin-top:6px}}.olay .er{{padding:4px 0}}
 .sl .sh img{{background:#fff;border-radius:50%;padding:4px;box-sizing:content-box;object-fit:contain}}
 .sl .sh span{{font-weight:800;font-size:19px;letter-spacing:.16em;color:rgba(255,255,255,.7)}}
 .sr{{display:flex;justify-content:space-between;gap:10px;font-size:26px;line-height:1.28;color:#fff}}
