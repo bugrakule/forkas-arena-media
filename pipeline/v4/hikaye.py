@@ -592,7 +592,7 @@ def transfer(s):
 .oy{{left:64px;top:{770 if ph else 480}px}}
 .oy .ad{{font-family:Anton;font-size:{140 if ph else 170}px;line-height:1;color:#fff;white-space:nowrap;text-shadow:0 10px 40px rgba(0,0,0,.6)}}
 .oy .mt{{margin-top:10px;font-family:'IBM Plex Mono';font-weight:700;font-size:28px;letter-spacing:.08em;color:{ac}}}
-.yol{{left:64px;right:64px;top:{1130 if ph else 760}px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}}
+.yol{{left:64px;right:64px;top:{(1110 if len(s.get('detay', [])) > 2 else 1130) if ph else 760}px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}}
 .kl{{display:flex;flex-direction:column;align-items:center;gap:12px}}
 .kl small{{font-weight:800;font-size:20px;letter-spacing:.24em;color:rgba(255,255,255,.6)}}
 .kl span{{font-family:Anton;font-size:46px;color:#fff;white-space:nowrap}}
@@ -600,13 +600,13 @@ def transfer(s):
 .ok i{{display:block;width:240px;height:8px;background:linear-gradient(90deg,rgba(255,255,255,.25),{ac});clip-path:polygon(0 0,94% 0,100% 50%,94% 100%,0 100%)}}
 .ok b{{font-family:Anton;font-size:64px;color:{ac};white-space:nowrap}}
 .ok em{{font-style:normal;font-weight:800;font-size:18px;letter-spacing:.2em;color:rgba(255,255,255,.65)}}
-.as{{left:64px;right:64px;top:{1455 if ph else 1150}px;display:grid;grid-template-columns:repeat(4,1fr);gap:0}}
+.as{{left:64px;right:64px;top:{(1420 if len(s.get('detay', [])) > 2 else 1455) if ph else 1150}px;display:grid;grid-template-columns:repeat(4,1fr);gap:0}}
 .as div{{position:relative;padding-top:34px;text-align:center;font-weight:800;font-size:20px;letter-spacing:.16em;color:rgba(255,255,255,.4)}}
 .as div::before{{content:'';position:absolute;left:0;right:0;top:11px;height:4px;background:rgba(255,255,255,.18)}}
 .as div::after{{content:'';position:absolute;left:50%;top:2px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#0b1530;border:4px solid rgba(255,255,255,.3)}}
 .as div.on{{color:#fff}}.as div.on::before{{background:{ac}}}.as div.on::after{{background:{ac};border-color:{ac}}}
 .as div.su::after{{box-shadow:0 0 0 8px {_rgba(ac, .25)}}}
-.dt{{left:64px;right:64px;top:{1560 if ph else 1270}px;display:grid;grid-template-columns:repeat({min(max(len(s.get("detay", [])), 1), 2)},1fr);background:rgba(6,14,40,.86);border-top:6px solid {ac}}}
+.dt{{left:64px;right:64px;top:{(1505 if len(s.get('detay', [])) > 2 else 1560) if ph else 1270}px;display:grid;grid-template-columns:repeat({min(max(len(s.get("detay", [])), 1), 2)},1fr);background:rgba(6,14,40,.86);border-top:6px solid {ac}}}
 .dt div{{padding:20px 28px;border-right:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}}
 .dt div:nth-child(2n){{border-right:0}}
 .dt small{{display:block;font-weight:800;font-size:20px;letter-spacing:.22em;color:{ac};margin-bottom:8px}}
@@ -621,7 +621,7 @@ def transfer(s):
     mt = " · ".join(esc(TR(x)) for x in (s.get("mevki"), s.get("yas") and f'{s["yas"]} YAŞ', s.get("ulke")) if x)
     ui = ""   # İDDİA notu kaldırıldı (Buğra, 21 Ara): rozet yeterli
     body = f"""<div class="a bg"></div><div class="a tint"></div>{f'<div class="a ph"></div><div class="a phg"></div>' if ph else ''}
-{FRONT}{head(s)}<div class="a rozet"><b>{"RESMİ" if resmi else "İDDİA"}</b><span>{esc(TR(s.get("kicker", "TRANSFER")))}</span></div>
+{FRONT}{head(s)}{(kick({"kicker": TR(s["kicker"])}, GREEN, 262) if s.get("kicker") else "") if s.get("rozet") is False else f'<div class="a rozet"><b>{"RESMİ" if resmi else "İDDİA"}</b><span>{esc(TR(s.get("kicker", "TRANSFER")))}</span></div>'}
 <div class="a oy"><div class=ad>{esc(TR(s["oyuncu"]))}</div><div class=mt>{mt}</div></div>
 <div class="a ttl one">{esc(s.get("title", ""))}</div>
 <div class="a yol"><div class=kl><small>{"AYRILDIĞI" if resmi else "KULÜBÜ"}</small>{crest(eski, 120, '#fff')}<span>{esc(TR(s.get("eski_ad", eski)))}</span></div>
@@ -631,7 +631,103 @@ def transfer(s):
     return page(body, css, "#081a44")
 
 
-TURLER = {"sonuc": sonuc, "flas": flas, "macOnu": macOnu, "liste": liste, "arsiv": arsiv, "puan": puan, "transfer": transfer}
+# ---------------------------------------------------------------- transferDosya
+# TRANSFER DOSYASI 2. sayfa (Buğra, 21 Ara: "piyasa değeri, takım geçmişi, sakatlık geçmişi gibi grafiksel bilgiler…
+# oynadığı pozisyonların sahada işaretlenmesi"). Yalnız iki kaynakla doğrulanan veri; doğrulanamayan bölüm spec'ten çıkarılır (boş bölüm çizilmez).
+# spec: {"type":"transferDosya","durum","oyuncu","title","kicker",
+#        "mevkiler":[[kod, 1=ana|2=alternatif]] (kod: ST, LW, RW, CAM, CM, CDM, LB, RB, CB, GK, LM, RM),
+#        "mevki_yazi":[ana, alternatif], "bonservis":[[kulüp, yıl, M€]], "kariyer":[[kulüp, yıl]],
+#        "sakatlik":{"bas":"2025-01","son":"2026-12","liste":[[başlangıç "YYYY-AA", bitiş "YYYY-AA", ad, süre]]},
+#        "serit":[[etiket, değer]], "source"}
+_MEVKI = {"ST": (50, 22), "LW": (17, 34), "RW": (83, 34), "CAM": (50, 52), "LM": (14, 66), "RM": (86, 66), "CM": (50, 76),
+          "CDM": (50, 90), "LB": (14, 92), "RB": (86, 92), "CB": (50, 94), "GK": (50, 97)}
+def transferDosya(s):
+    resmi = s.get("durum", "iddia") == "resmi"
+    ac = GREEN if resmi else AMBER
+    css = f"""
+.bg{{inset:0;background:url({sahne_bg(s, 'stad2')}) center top/auto 1920px}}
+.tint{{inset:0;background:linear-gradient(170deg,rgba(8,26,68,.93) 0,rgba(10,22,58,.9) 55%,rgba(30,16,52,.92) 100%)}}
+.ttl{{left:64px;top:312px;font-size:92px;color:#fff}}
+.sb{{font-weight:800;font-size:20px;letter-spacing:.24em;color:{ac};margin-bottom:18px;white-space:nowrap}}
+.sb em{{font-style:normal;color:rgba(255,255,255,.45);margin-left:10px;letter-spacing:.12em}}
+.pt{{left:64px;top:440px;width:400px}}
+.pitch{{position:relative;width:400px;height:360px;background:linear-gradient(180deg,#1f7a46,#14532f);border:3px solid rgba(255,255,255,.7);overflow:hidden;
+  background-image:repeating-linear-gradient(180deg,rgba(255,255,255,.04) 0 48px,transparent 48px 96px),linear-gradient(180deg,#1f7a46,#14532f)}}
+.pitch i{{position:absolute;border:3px solid rgba(255,255,255,.7)}}
+.pitch .pa{{left:18%;right:18%;top:-3px;height:30%}}.pitch .ga{{left:36%;right:36%;top:-3px;height:11%}}
+.pitch .cc{{left:50%;bottom:-70px;width:140px;height:140px;margin-left:-70px;border-radius:50%}}
+.pitch .ml{{left:0;right:0;bottom:-3px;height:0;border-width:3px 0 0}}
+.pitch .dt{{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:17px;letter-spacing:.02em}}
+.pitch .d1{{background:{ac};color:{INK};box-shadow:0 0 0 10px {_rgba(ac, .3)},0 8px 20px rgba(0,0,0,.4);width:72px;height:72px;margin:-36px 0 0 -36px;font-size:20px}}
+.pitch .d2{{background:rgba(255,255,255,.92);color:{INK}}}
+.lej{{margin-top:18px;display:flex;flex-direction:column;gap:8px;font-size:24px;font-weight:700;color:#fff}}
+.lej span{{display:flex;align-items:center;gap:12px;white-space:nowrap}}.lej b{{width:18px;height:18px;border-radius:50%;flex:none}}
+.bs{{left:520px;right:64px;top:440px}}
+.br{{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center;margin-bottom:22px}}
+.br .bw{{position:relative;height:64px}}
+.br .bw i{{position:absolute;left:0;top:10px;height:44px;background:linear-gradient(90deg,{_rgba(ac, .55)},{ac});border-radius:0 6px 6px 0}}
+.br .bw b{{position:absolute;top:4px;font-family:Anton;font-size:46px;color:#fff;white-space:nowrap}}
+.br .bw small{{position:absolute;left:0;top:-14px;font-weight:800;font-size:16px;letter-spacing:.14em;color:rgba(255,255,255,.6);white-space:nowrap}}
+.ky{{left:64px;right:64px;top:990px}}
+.yol{{position:relative;display:flex;justify-content:space-between;padding:0 10px}}
+.yol:before{{content:'';position:absolute;left:60px;right:60px;top:52px;height:4px;background:linear-gradient(90deg,rgba(255,255,255,.2),{ac})}}
+.yol div{{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;width:150px}}
+.yol span{{font-weight:800;font-size:19px;color:#fff;text-align:center;line-height:1.15;white-space:nowrap}}
+.yol em{{font-style:normal;font-family:'IBM Plex Mono';font-weight:700;font-size:22px;color:{ac}}}
+.yol div.son span{{color:{ac}}}
+.sk{{left:64px;right:64px;top:1270px}}
+.tl{{position:relative;height:58px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}}
+.tl i{{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,#e5484d 0 10px,#c2373c 10px 20px)}}
+.tl u{{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.18);text-decoration:none}}
+.tla{{position:relative;height:26px;margin-top:8px;font-family:'IBM Plex Mono';font-weight:700;font-size:18px;color:rgba(255,255,255,.55)}}
+.skl{{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+.skl div{{background:rgba(6,14,40,.8);border-left:6px solid #e5484d;padding:14px 20px}}
+.skl small{{display:block;font-family:'IBM Plex Mono';font-weight:700;font-size:18px;color:rgba(255,255,255,.6)}}
+.skl b{{display:block;font-size:30px;color:#fff;margin-top:4px;white-space:nowrap}}
+.sr{{left:64px;right:64px;top:1590px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:rgba(6,14,40,.86);border-top:6px solid {ac}}}
+.sr div{{padding:18px 26px;border-right:1px solid rgba(255,255,255,.12)}}.sr div:last-child{{border-right:0}}
+.sr small{{display:block;font-weight:800;font-size:18px;letter-spacing:.22em;color:{ac};margin-bottom:6px}}
+.sr b{{display:block;color:#fff;font-size:32px;font-weight:800;white-space:nowrap}}
+"""
+    body = f'<div class="a bg"></div><div class="a tint"></div>{FRONT}{head(s)}{kick({"kicker": TR(s.get("kicker", "TRANSFER DOSYASI"))}, GREEN, 262)}'
+    body += f'<div class="a ttl one">{esc(TR(s.get("title", s["oyuncu"])))}</div>'
+    mv = s.get("mevkiler", [])
+    if mv:
+        dots = "".join(f'<div class="dt d{k}" style="left:{_MEVKI[c][0]}%;top:{_MEVKI[c][1]}%">{esc(c)}</div>' for c, k in mv)
+        my = s.get("mevki_yazi", [])
+        lej = "".join(f'<span><b style="background:{ac if i == 0 else "#fff"}"></b>{esc(t)}</span>' for i, t in enumerate(my))
+        body += (f'<div class="a pt"><div class=sb>SAHADAKİ YERİ</div><div class=pitch><i class=pa></i><i class=ga></i><i class=cc></i><i class=ml></i>{dots}</div>'
+                 f'<div class=lej>{lej}</div></div>')
+    bv = s.get("bonservis", [])
+    if bv:
+        mx = max(x[2] for x in bv)
+        rows = "".join(f'<div class=br>{crest(k, 64, "#fff")}<div class=bw><small>{esc(y)}</small><i style="width:{max(8, v / mx * 100 * .62):.1f}%"></i>'
+                       f'<b style="left:calc({max(8, v / mx * 100 * .62):.1f}% + 16px)">{str(v).replace(".", ",")} M€</b></div></div>' for k, y, v in bv)
+        body += f'<div class="a bs"><div class=sb>BONSERVİS GEÇMİŞİ<em>MİLYON €</em></div>{rows}</div>'
+    kr = s.get("kariyer", [])
+    if kr:
+        it = "".join(f'<div class="{"son" if i == len(kr) - 1 else ""}">{crest(k, 100, "#fff")}<em>{esc(y)}</em><span>{esc(TR(n))}</span></div>'
+                     for i, (k, y, n) in enumerate(kr))
+        body += f'<div class="a ky"><div class=sb>KARİYER YOLU</div><div class=yol>{it}</div></div>'
+    sk = s.get("sakatlik")
+    if sk:
+        def ay(x): y, m = map(int, x.split("-")); return y * 12 + m - 1
+        b0, b1 = ay(sk["bas"]), ay(sk["son"]) + 1; n = b1 - b0
+        seg = "".join(f'<i style="left:{(ay(a) - b0) / n * 100:.2f}%;width:{(ay(z) + 1 - ay(a)) / n * 100:.2f}%"></i>' for a, z, *_ in sk["liste"])
+        yil = "".join(f'<u style="left:{(y * 12 - b0) / n * 100:.2f}%"></u>' for y in range(b0 // 12 + 1, (b1 - 1) // 12 + 1))
+        eks = "".join(f'<span style="position:absolute;left:{max(0, (yy * 12 - b0) / n * 100):.2f}%;padding-left:8px">{yy}</span>' for yy in range(b0 // 12, (b1 - 1) // 12 + 1))
+        kart = "".join(f'<div><small>{esc(r[4] if len(r) > 4 else "")}</small><b>{esc(r[2])} · {esc(r[3])}</b></div>' for r in sk["liste"])
+        body += (f'<div class="a sk"><div class=sb>SAKATLIK GEÇMİŞİ<em>{esc(TR(sk.get("baslik", "")))}</em></div><div class=tl>{yil}{seg}</div>'
+                 f'<div class=tla>{eks}</div><div class=skl>{kart}</div></div>')
+    sr = s.get("serit", [])
+    if sr:
+        body += '<div class="a sr">' + "".join(f'<div><small>{esc(TR(k))}</small><b>{esc(v)}</b></div>' for k, v in sr) + '</div>'
+    body += foot(s)
+    return page(body, css, "#081a44")
+
+
+TURLER = {"sonuc": sonuc, "flas": flas, "macOnu": macOnu, "liste": liste, "arsiv": arsiv, "puan": puan, "transfer": transfer, "transferDosya": transferDosya}
 
 if __name__ == "__main__":
     spec = json.load(open(sys.argv[1])); out = pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)

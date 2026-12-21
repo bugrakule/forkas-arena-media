@@ -52,3 +52,9 @@ Yalnızca HİKÂYE (Buğra, 12 Ara): ızgarada günde tam 3 post var; Gündem po
 - Telefonda mesaj çubuğu görselin altında kalıyor → hikâyelerde alt güvenli boşluk 140px (eskiden 270). Tüm hikâye türleri otomatik ~%9 büyür.
 - Transfer İDDİA hikâyesinde "Bu bir iddiadır…" notu YOK; İDDİA rozeti yeterli.
 - Alt satırda yalnız "Kaynak: …". Transfer hikâyesinde fotoğraf atfı fotoğrafın üstünde küçük satırda (CC BY gereği atıf görselde kalır).
+
+## TRANSFER DOSYASI (Buğra, 21 Ara: "bu paylaşımın adı transfer dosyası olsun… piyasa değeri, takım geçmişi, sakatlık geçmişi gibi grafiksel bilgiler… pozisyonların sahada işaretlenmesi")
+- İki sayfalık hikâye. Başlık bandında "TRANSFER DOSYASI" (`"kose"`), sağ üstte lig logolu etiket: `"tag":"İddia · Süper Lig","comps":["super-lig"]` (resmîde "Resmi · …").
+- Sol üstteki sarı İDDİA rozeti YOK (`"rozet": false`).
+- Sayfa 1 `transfer`: fotoğraf, ad, kulüpler, aşama, 4 bilgi hücresi. Sayfa 2 `transferDosya`: sahadaki yeri (mevkiler sahada), bonservis geçmişi grafiği, kariyer yolu (armalı), sakatlık zaman çizelgesi, alt şerit.
+- Her veri iki kaynakla; doğrulanamayan bölüm (ör. çelişkili piyasa değeri) konmaz. Yayından önce Buğra onayı (ilk dosyalar için).
