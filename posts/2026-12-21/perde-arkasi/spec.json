@@ -1,0 +1,18 @@
+{"pages": [
+ {"type": "master", "kose": "perde", "name": "kapak", "motif": "kupur", "tag": "BASKETBOL TARİHİ",
+  "year": "1891", "event": "İLK BASKETBOL MAÇI",
+  "line": "Kanadalı öğretmen James Naismith'in icat ettiği oyun, 135 yıl önce bugün Springfield'da ilk kez oynandı.",
+  "stamp": ["135 YIL ÖNCE", "1-0", "ŞEFTALİ SEPETİ"],
+  "date": "21 ARALIK 1891 · SPRINGFIELD", "date_right": "YMCA EĞİTİM OKULU",
+  "source": "History.com, YMCA, FIBA",
+  "foto": "ilk-basketbol-sahasi-1891.jpg", "foto_kaynak": "Springfield College, 1891 / Commons, kamu malı",
+  "foto_alt": "İLK BASKETBOL SAHASI · SPRINGFIELD"},
+ {"type": "perde_ic", "name": "dosya", "tag": "BASKETBOL TARİHİ", "kicker": "SPRINGFIELD · 1891", "title": "BASKETBOL BÖYLE DOĞDU",
+  "items": [
+   ["18 ÖĞRENCİ", "Naismith'in sınıfındaki 18 öğrenci, 9'a 9 iki takım hâlinde ilk maçı oynadı."],
+   ["3,05 M", "Potalar, spor salonunun balkonuna asılan iki şeftali sepetiydi; top olarak futbol topu kullanıldı."],
+   ["1-0", "Maçın tek sayısını William R. Chase attı."],
+   ["13 KURAL", "Naismith'in kuralları 15 Ocak 1892'de okulun gazetesi The Triangle'da yayımlandı."]],
+  "source": "History.com, YMCA, Wikipedia, Boston Globe"},
+ {"type": "son", "name": "son", "kose": "perde", "slogan": "Büyük anların bilinmeyen hikâyeleri."}
+]}
