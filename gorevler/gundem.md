@@ -47,3 +47,8 @@ Yalnızca HİKÂYE (Buğra, 12 Ara): ızgarada günde tam 3 post var; Gündem po
 - İki kulübün de arması yoksa paylaşılmaz (logosuz satır yok). Takım renkleri config/takim-renkleri.json'dan otomatik.
 - Detay ızgarası en çok 4 hücre (Sözleşme, Açıklama tarihi, Forma, Önceki kulüp / Teklif, Durum…). Uydurma rakam yok.
 - Resmî transfer, iddia olarak paylaşılmış bir haberi doğrularsa yeni RESMİ hikâye atılır (eskisi silinmez).
+
+## SAYFAYI VERİMLİ KULLAN (Buğra, 21 Ara: "aşağıyı biraz daha kullanalım… tüm hikayelerde sayfayı verimli kullanalım")
+- Telefonda mesaj çubuğu görselin altında kalıyor → hikâyelerde alt güvenli boşluk 140px (eskiden 270). Tüm hikâye türleri otomatik ~%9 büyür.
+- Transfer İDDİA hikâyesinde "Bu bir iddiadır…" notu YOK; İDDİA rozeti yeterli.
+- Alt satırda yalnız "Kaynak: …". Transfer hikâyesinde fotoğraf atfı fotoğrafın üstünde küçük satırda (CC BY gereği atıf görselde kalır).
