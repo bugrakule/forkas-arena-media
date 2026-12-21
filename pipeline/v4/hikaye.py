@@ -732,6 +732,7 @@ def transferDosya(s):
 # Fotoğraf sağda (büyütme yok), ad/başlık solda; kulüpler + aşama; altta saha mevkisi, bonservis grafiği, kariyer yolu, sakatlık çizelgesi.
 # spec: transfer alanları + transferDosya alanları (mevkiler, mevki_yazi, bonservis, kariyer, sakatlik). Boş bölüm çizilmez.
 def transferTek(s):
+    bv = s.get("bonservis", [])
     resmi = s.get("durum", "iddia") == "resmi"
     ac = GREEN if resmi else AMBER
     asama = int(s.get("asama", 3 if resmi else 0))
@@ -784,18 +785,25 @@ def transferTek(s):
 .br .bw i{{position:absolute;left:0;top:12px;height:38px;background:linear-gradient(90deg,{_rgba(ac, .55)},{ac});border-radius:0 6px 6px 0}}
 .br .bw b{{position:absolute;top:6px;font-family:Anton;font-size:40px;color:#fff;white-space:nowrap}}
 .br .bw small{{position:absolute;left:0;top:-12px;font-weight:800;font-size:15px;letter-spacing:.12em;color:rgba(255,255,255,.6);white-space:nowrap}}
-.ky{{left:64px;right:64px;top:1345px}}
+.ky{{left:64px;right:64px;top:{1345 if bv else 1390}px}}
 .yol{{position:relative;display:flex;justify-content:space-between}}
-.yol:before{{content:'';position:absolute;left:60px;right:60px;top:40px;height:4px;background:linear-gradient(90deg,rgba(255,255,255,.2),{ac})}}
+.yol:before{{content:'';position:absolute;left:60px;right:60px;top:46px;height:4px;background:linear-gradient(90deg,rgba(255,255,255,.2),{ac})}}
 .yol div{{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:170px}}
 .yol span{{font-weight:800;font-size:18px;color:#fff;white-space:nowrap}}
 .yol em{{font-style:normal;font-family:'IBM Plex Mono';font-weight:700;font-size:20px;color:{ac}}}
+.yol b{{font-family:Anton;font-size:44px;line-height:1;color:#fff;margin-top:4px;white-space:nowrap}}.yol b.bos{{color:rgba(255,255,255,.25)}}
+.yol small{{font-weight:800;font-size:14px;letter-spacing:.2em;color:rgba(255,255,255,.5)}}
 .yol div.son span{{color:{ac}}}
 .sk{{left:64px;right:64px;top:1575px}}
 .tl{{position:relative;height:44px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}}
 .tl i{{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,#e5484d 0 10px,#c2373c 10px 20px)}}
 .tl u{{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.25)}}
 .tl s{{position:absolute;top:50%;transform:translateY(-50%);text-decoration:none;font-weight:800;font-size:19px;color:#fff;white-space:nowrap;padding-left:12px}}
+.sk.sag{{left:450px;top:900px}}
+.skl{{margin-top:16px;display:flex;flex-direction:column;gap:12px}}
+.skl div{{background:rgba(6,14,40,.8);border-left:6px solid #e5484d;padding:12px 18px}}
+.skl small{{display:block;font-family:'IBM Plex Mono';font-weight:700;font-size:17px;color:rgba(255,255,255,.6)}}
+.skl b{{display:block;font-size:30px;color:#fff;margin-top:2px;white-space:nowrap}}
 .tla{{position:relative;height:24px;margin-top:6px;font-family:'IBM Plex Mono';font-weight:700;font-size:17px;color:rgba(255,255,255,.55)}}
 """
     def lg(t, n): return crest(t, n, "#fff")
@@ -822,7 +830,8 @@ def transferTek(s):
         body += f'<div class="a bs"><div class=sb>BONSERVİS GEÇMİŞİ<em>MİLYON €</em></div>{rows}</div>'
     kr = s.get("kariyer", [])
     if kr:
-        it = "".join(f'<div class="{"son" if i == len(kr) - 1 else ""}">{lg(k, 84)}<em>{esc(y)}</em><span>{esc(TR(n))}</span></div>' for i, (k, y, n) in enumerate(kr))
+        it = "".join(f'<div class="{"son" if i == len(kr) - 1 else ""}">{lg(r[0], 96)}<em>{esc(r[1])}</em><span>{esc(TR(r[2]))}</span>'
+                     f'{f"<b>{esc(r[3])}</b>" if len(r) > 3 and r[3] else ""}</div>' for i, r in enumerate(kr))
         body += f'<div class="a ky"><div class=sb>KARİYER YOLU</div><div class=yol>{it}</div></div>'
     sk = s.get("sakatlik")
     if sk:
@@ -832,7 +841,13 @@ def transferTek(s):
                       f'<s style="left:{(ay(z) + 1 - b0) / n * 100:.2f}%">{esc(r[0])} · {esc(r[1])}</s>' for a, z, *r in sk["liste"])
         yil = "".join(f'<u style="left:{(y * 12 - b0) / n * 100:.2f}%"></u>' for y in range(b0 // 12 + 1, (b1 - 1) // 12 + 1))
         eks = "".join(f'<span style="position:absolute;left:{max(0, (yy * 12 - b0) / n * 100):.2f}%;padding-left:8px">{yy}</span>' for yy in range(b0 // 12, (b1 - 1) // 12 + 1))
-        body += f'<div class="a sk"><div class=sb>SAKATLIK GEÇMİŞİ<em>{esc(TR(sk.get("baslik", "")))}</em></div><div class=tl>{yil}{seg}</div><div class=tla>{eks}</div></div>'
+        if bv:
+            body += f'<div class="a sk"><div class=sb>SAKATLIK GEÇMİŞİ<em>{esc(TR(sk.get("baslik", "")))}</em></div><div class=tl>{yil}{seg}</div><div class=tla>{eks}</div></div>'
+        else:   # sağ sütun: çizelge + kartlar
+            seg2 = "".join(f'<i style="left:{(ay(a) - b0) / n * 100:.2f}%;width:{(ay(z) + 1 - ay(a)) / n * 100:.2f}%"></i>' for a, z, *_ in sk["liste"])
+            kart = "".join(f'<div><small>{esc(TR(r[2] if len(r) > 2 else ""))}</small><b>{esc(r[0])} · {esc(r[1])}</b></div>' for a, z, *r in sk["liste"])
+            body += (f'<div class="a sk sag"><div class=sb>SAKATLIK GEÇMİŞİ<em>{esc(TR(sk.get("baslik", "")))}</em></div><div class=tl>{yil}{seg2}</div>'
+                     f'<div class=tla>{eks}</div><div class=skl>{kart}</div></div>')
     body += foot({k: v for k, v in s.items() if k != "foto_kaynak"})
     return page(body, css, "#081a44")
 
