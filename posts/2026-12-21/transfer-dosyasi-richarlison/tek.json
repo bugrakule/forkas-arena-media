@@ -20,7 +20,7 @@
    "bedel": "",
    "bedel_etiket": "Kulüpler pazarlıkta",
    "title": "Trabzonspor Richarlison ile prensipte anlaştı",
-   "source": "A Spor, Fotomaç, TEAMtalk, Soccerway, AiScore",
+   "source": "A Spor, Fotomaç, TEAMtalk, Soccerway, Wikipedia, MLS",
    "foto": "richarlison-brezilya-2019.jpg",
    "foto_kaynak": "Carolina Antunes/PR / Commons, CC BY 2.0",
    "foto_konum": "center 0",
@@ -43,8 +43,8 @@
     ]
    ],
    "mevki_yazi": [
-    "Ana mevki: Santrfor",
-    "Alternatif: Sol ve sağ kanat"
+    "Ana: Santrfor",
+    "Alternatif: Sol / sağ kanat"
    ],
    "kariyer": [
     [
@@ -85,7 +85,32 @@
      true
     ]
    ],
-   "mt_ek": "Sözleşme 2027"
+   "kunye": [
+    [
+     "Doğum",
+     "10.05.1997"
+    ],
+    [
+     "Doğum yeri",
+     "Nova Venécia"
+    ],
+    [
+     "Uyruk",
+     "Brezilya"
+    ],
+    [
+     "Boy",
+     "1,84 m"
+    ],
+    [
+     "Ayak",
+     "Sağ"
+    ],
+    [
+     "Sözleşme",
+     "Haziran 2027"
+    ]
+   ]
   }
  ]
 }

@@ -807,6 +807,13 @@ def transferTek(s):
 .pt.orta .sb{{margin-bottom:14px}}.pt.orta .pitch{{width:460px;height:290px}}
 .pt.orta .lej{{flex-direction:row;gap:34px;margin-top:16px}}
 .skr{{left:64px;right:64px;top:1622px}}
+.pt.yan{{left:64px;top:950px;width:440px}}.pt.yan .pitch{{width:440px;height:300px}}.pt.yan .lej{{margin-top:14px}}
+.kn{{left:540px;right:64px;top:950px}}
+.kk{{background:rgba(6,14,40,.82);border-top:5px solid {ac}}}
+.kk div{{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 22px;border-bottom:1px solid rgba(255,255,255,.1)}}
+.kk div:last-child{{border-bottom:0}}
+.kk small{{font-weight:800;font-size:16px;letter-spacing:.2em;color:rgba(255,255,255,.55);white-space:nowrap}}
+.kk b{{font-size:28px;font-weight:800;color:#fff;white-space:nowrap}}
 .skg{{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
 .skg div{{background:rgba(6,14,40,.82);border-left:6px solid #e5484d;padding:12px 20px}}
 .skg small{{display:block;font-family:'IBM Plex Mono';font-weight:700;font-size:17px;color:rgba(255,255,255,.6)}}
@@ -835,7 +842,13 @@ def transferTek(s):
         if bv:
             body += f'<div class="a pt"><div class=sb>SAHADAKİ YERİ</div><div class=pitch><i class=pa></i><i class=ga></i><i class=cc></i>{dots}</div><div class=lej>{lej}</div></div>'
         else:
-            body += f'<div class="a pt orta"><div class=sb>MEVKİ</div><div class=pitch><i class=pa></i><i class=ga></i><i class=cc></i>{dots}</div><div class=lej>{lej}</div></div>'
+            kn = s.get("kunye", [])
+            if kn:   # KİŞİSEL BİLGİ KARTI sahanın yanında (Buğra, 21 Ara: "sahanın yanında kişisel bilgi kartı olsun")
+                body += f'<div class="a pt yan"><div class=sb>MEVKİ</div><div class=pitch><i class=pa></i><i class=ga></i><i class=cc></i>{dots}</div><div class=lej>{lej}</div></div>'
+                rows = "".join(f'<div><small>{esc(TR(k))}</small><b>{esc(v)}</b></div>' for k, v in kn)
+                body += f'<div class="a kn"><div class=sb>KİŞİSEL BİLGİLER</div><div class=kk>{rows}</div></div>'
+            else:
+                body += f'<div class="a pt orta"><div class=sb>MEVKİ</div><div class=pitch><i class=pa></i><i class=ga></i><i class=cc></i>{dots}</div><div class=lej>{lej}</div></div>'
     bv = s.get("bonservis", [])
     if bv:
         mx = max(x[2] for x in bv)

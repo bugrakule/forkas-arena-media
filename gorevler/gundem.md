@@ -60,3 +60,4 @@ Yalnızca HİKÂYE (Buğra, 12 Ara): ızgarada günde tam 3 post var; Gündem po
 - Her veri iki kaynakla; doğrulanamayan bölüm (ör. çelişkili piyasa değeri) konmaz. Yayından önce Buğra onayı (ilk dosyalar için).
 - TEK HİKÂYE (Buğra, 21 Ara: "tek hikayeye sığdır"): varsayılan tür `transferTek` — haber + profil tek sayfada (örnek: posts/2026-12-21/transfer-dosyasi-richarlison/tek.json). İki sayfalık `transfer` + `transferDosya` yalnız istenirse.
 - Kariyer yolu (Buğra, 21 Ara): bonservis rakamı iki kulüp arasındaki geçiş çizgisinin üstünde; en sağda gideceği kulüp kesik çizgi + "?" ile. Sakatlık geçmişi konmaz. Mevki bölümü "MEVKİ" başlıklı, ortada.
+- KİŞİSEL BİLGİ KARTI (Buğra, 21 Ara): sahanın (MEVKİ) yanında `"kunye"` kartı — doğum, doğum yeri, uyruk, boy, ayak, sözleşme (iki kaynakla doğrulanan alanlar).
