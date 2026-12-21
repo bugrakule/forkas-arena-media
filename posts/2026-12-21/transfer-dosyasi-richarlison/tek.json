@@ -1,0 +1,115 @@
+{
+ "slides": [
+  {
+   "name": "01-richarlison-dosya-tek",
+   "type": "transferTek",
+   "durum": "iddia",
+   "asama": 1,
+   "kose": "TRANSFER DOSYASI",
+   "tag": "İddia · Süper Lig",
+   "comps": [
+    "super-lig"
+   ],
+   "spor": "futbol",
+   "oyuncu": "Richarlison",
+   "mevki": "Forvet",
+   "yas": 29,
+   "ulke": "Brezilya",
+   "eski": "Tottenham",
+   "yeni": "Trabzonspor",
+   "bedel": "",
+   "bedel_etiket": "Kulüpler pazarlıkta",
+   "title": "Trabzonspor Richarlison ile prensipte anlaştı",
+   "source": "A Spor, Fotomaç, TEAMtalk, Soccerway, Flashscore",
+   "foto": "richarlison-brezilya-2019.jpg",
+   "foto_kaynak": "Carolina Antunes/PR / Commons, CC BY 2.0",
+   "foto_konum": "center 0",
+   "foto_sol_yumusak": [
+    150,
+    330
+   ],
+   "mevkiler": [
+    [
+     "ST",
+     1
+    ],
+    [
+     "LW",
+     2
+    ],
+    [
+     "RW",
+     2
+    ]
+   ],
+   "mevki_yazi": [
+    "Ana mevki: Santrfor",
+    "Alternatif: Sol ve sağ kanat"
+   ],
+   "bonservis": [
+    [
+     "Watford",
+     "Fluminense → Watford · 2017",
+     12.4
+    ],
+    [
+     "Everton",
+     "Watford → Everton · 2018",
+     39.2
+    ],
+    [
+     "Tottenham",
+     "Everton → Tottenham · 2022",
+     58.0
+    ]
+   ],
+   "kariyer": [
+    [
+     "America Mineiro",
+     "2015",
+     "América-MG"
+    ],
+    [
+     "Fluminense",
+     "2016",
+     "Fluminense"
+    ],
+    [
+     "Watford",
+     "2017",
+     "Watford"
+    ],
+    [
+     "Everton",
+     "2018",
+     "Everton"
+    ],
+    [
+     "Tottenham",
+     "2022",
+     "Tottenham"
+    ]
+   ],
+   "sakatlik": {
+    "bas": "2025-01",
+    "son": "2026-12",
+    "baslik": "Son 2 yıl",
+    "liste": [
+     [
+      "2025-02",
+      "2025-04",
+      "Baldır",
+      "~7 hafta"
+     ],
+     [
+      "2026-01",
+      "2026-02",
+      "Arka adale",
+      "~6 hafta"
+     ]
+    ]
+   },
+   "mt_ek": "Sözleşme 2027"
+  }
+ ]
+}

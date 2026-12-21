@@ -727,7 +727,117 @@ def transferDosya(s):
     return page(body, css, "#081a44")
 
 
-TURLER = {"sonuc": sonuc, "flas": flas, "macOnu": macOnu, "liste": liste, "arsiv": arsiv, "puan": puan, "transfer": transfer, "transferDosya": transferDosya}
+# ---------------------------------------------------------------- transferTek
+# TRANSFER DOSYASI — TEK HİKÂYE (Buğra, 21 Ara: "tek hikayeye sığdır"): haber + oyuncu profili tek sayfada.
+# Fotoğraf sağda (büyütme yok), ad/başlık solda; kulüpler + aşama; altta saha mevkisi, bonservis grafiği, kariyer yolu, sakatlık çizelgesi.
+# spec: transfer alanları + transferDosya alanları (mevkiler, mevki_yazi, bonservis, kariyer, sakatlik). Boş bölüm çizilmez.
+def transferTek(s):
+    resmi = s.get("durum", "iddia") == "resmi"
+    ac = GREEN if resmi else AMBER
+    asama = int(s.get("asama", 3 if resmi else 0))
+    eski, yeni = s["eski"], s["yeni"]
+    ph = s.get("foto")
+    u = V.uri(V.R / "brand" / "foto" / ph) if ph else ""
+    fs_ = s.get("foto_sol_yumusak", [0, 260])
+    mk = (f"-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 100%),linear-gradient(90deg,transparent {fs_[0]}px,#000 {fs_[1]}px);"
+          "-webkit-mask-composite:source-in")
+    css = f"""
+.bg{{inset:0;background:url({sahne_bg(s, 'stad2')}) center top/auto 1920px}}
+.tint{{inset:0;background:linear-gradient(170deg,rgba(8,26,68,.9) 0,rgba(10,22,58,.9) 55%,rgba(30,16,52,.92) 100%)}}
+.ph{{right:0;top:0;width:{s.get("foto_gen", 700)}px;height:1000px;background:url({u}) {s.get("foto_konum", "center 0")}/cover;filter:saturate(.95) contrast(1.05);{mk}}}
+.phg{{left:0;top:0;width:1080px;height:1000px;background:linear-gradient(180deg,rgba(8,26,68,.85) 0,rgba(8,26,68,.2) 20%,transparent 40%,rgba(8,26,68,.55) 75%,rgba(8,26,68,0) 100%)}}
+.oy{{left:64px;top:300px}}
+.oy .ad{{font-family:Anton;font-size:132px;line-height:1;color:#fff;white-space:nowrap;text-shadow:0 10px 40px rgba(0,0,0,.6)}}
+.oy .mt{{margin-top:12px;font-family:'IBM Plex Mono';font-weight:700;font-size:26px;letter-spacing:.06em;color:{ac};white-space:nowrap}}
+.ttl{{left:64px;top:500px;font-size:64px;color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.6)}}
+.fk{{left:64px;top:584px;font-size:15px;font-weight:600;color:rgba(255,255,255,.5);white-space:nowrap}}
+.yl{{left:64px;right:64px;top:640px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;background:rgba(6,14,40,.78);padding:18px 26px;border-top:5px solid {ac}}}
+.yl .k{{display:flex;align-items:center;gap:16px}}.yl .k.r{{justify-content:flex-end}}
+.yl .k span{{font-family:Anton;font-size:44px;color:#fff;white-space:nowrap}}
+.yl .k small{{display:block;font-family:Inter,sans-serif;font-weight:800;font-size:15px;letter-spacing:.22em;color:rgba(255,255,255,.55)}}
+.yl .o{{display:flex;flex-direction:column;align-items:center;gap:8px}}
+.yl .o i{{display:block;width:150px;height:7px;background:linear-gradient(90deg,rgba(255,255,255,.25),{ac});clip-path:polygon(0 0,94% 0,100% 50%,94% 100%,0 100%)}}
+.yl .o b{{font-family:Anton;font-size:40px;color:{ac};white-space:nowrap}}
+.yl .o em{{font-style:normal;font-weight:800;font-size:15px;letter-spacing:.16em;color:rgba(255,255,255,.65);white-space:nowrap}}
+.as{{left:64px;right:64px;top:806px;display:grid;grid-template-columns:repeat(4,1fr)}}
+.as div{{position:relative;padding-top:32px;text-align:center;font-weight:800;font-size:19px;letter-spacing:.14em;color:rgba(255,255,255,.4)}}
+.as div::before{{content:'';position:absolute;left:0;right:0;top:10px;height:4px;background:rgba(255,255,255,.18)}}
+.as div::after{{content:'';position:absolute;left:50%;top:1px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#0b1530;border:4px solid rgba(255,255,255,.3)}}
+.as div.on{{color:#fff}}.as div.on::before{{background:{ac}}}.as div.on::after{{background:{ac};border-color:{ac}}}
+.as div.su::after{{box-shadow:0 0 0 8px {_rgba(ac, .25)}}}
+.sb{{font-weight:800;font-size:19px;letter-spacing:.24em;color:{ac};margin-bottom:14px;white-space:nowrap}}
+.sb em{{font-style:normal;color:rgba(255,255,255,.45);margin-left:10px;letter-spacing:.12em}}
+.pt{{left:64px;top:900px;width:330px}}
+.pitch{{position:relative;width:330px;height:270px;border:3px solid rgba(255,255,255,.7);overflow:hidden;
+  background-image:repeating-linear-gradient(180deg,rgba(255,255,255,.04) 0 40px,transparent 40px 80px),linear-gradient(180deg,#1f7a46,#14532f)}}
+.pitch i{{position:absolute;border:3px solid rgba(255,255,255,.7)}}
+.pitch .pa{{left:18%;right:18%;top:-3px;height:30%}}.pitch .ga{{left:36%;right:36%;top:-3px;height:11%}}
+.pitch .cc{{left:50%;bottom:-55px;width:110px;height:110px;margin-left:-55px;border-radius:50%}}
+.pitch .dt{{position:absolute;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}}
+.pitch .d1{{background:{ac};color:{INK};box-shadow:0 0 0 9px {_rgba(ac, .3)};width:62px;height:62px;margin:-31px 0 0 -31px;font-size:18px}}
+.pitch .d2{{background:rgba(255,255,255,.92);color:{INK}}}
+.lej{{margin-top:12px;display:flex;flex-direction:column;gap:6px;font-size:20px;font-weight:700;color:#fff}}
+.lej span{{display:flex;align-items:center;gap:10px;white-space:nowrap}}.lej b{{width:15px;height:15px;border-radius:50%;flex:none}}
+.bs{{left:450px;right:64px;top:900px}}
+.br{{display:grid;grid-template-columns:58px 1fr;gap:14px;align-items:center;margin-bottom:24px}}
+.br .bw{{position:relative;height:58px}}
+.br .bw i{{position:absolute;left:0;top:12px;height:38px;background:linear-gradient(90deg,{_rgba(ac, .55)},{ac});border-radius:0 6px 6px 0}}
+.br .bw b{{position:absolute;top:6px;font-family:Anton;font-size:40px;color:#fff;white-space:nowrap}}
+.br .bw small{{position:absolute;left:0;top:-12px;font-weight:800;font-size:15px;letter-spacing:.12em;color:rgba(255,255,255,.6);white-space:nowrap}}
+.ky{{left:64px;right:64px;top:1345px}}
+.yol{{position:relative;display:flex;justify-content:space-between}}
+.yol:before{{content:'';position:absolute;left:60px;right:60px;top:40px;height:4px;background:linear-gradient(90deg,rgba(255,255,255,.2),{ac})}}
+.yol div{{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:170px}}
+.yol span{{font-weight:800;font-size:18px;color:#fff;white-space:nowrap}}
+.yol em{{font-style:normal;font-family:'IBM Plex Mono';font-weight:700;font-size:20px;color:{ac}}}
+.yol div.son span{{color:{ac}}}
+.sk{{left:64px;right:64px;top:1575px}}
+.tl{{position:relative;height:44px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}}
+.tl i{{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,#e5484d 0 10px,#c2373c 10px 20px)}}
+.tl u{{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.25)}}
+.tl s{{position:absolute;top:50%;transform:translateY(-50%);text-decoration:none;font-weight:800;font-size:19px;color:#fff;white-space:nowrap;padding-left:12px}}
+.tla{{position:relative;height:24px;margin-top:6px;font-family:'IBM Plex Mono';font-weight:700;font-size:17px;color:rgba(255,255,255,.55)}}
+"""
+    def lg(t, n): return crest(t, n, "#fff")
+    adim = ["GÖRÜŞME", "ANLAŞMA", "İMZA", "RESMİ"]
+    asm = "".join(f'<div class="{"on" if i <= asama else ""}{" su" if i == asama else ""}">{a}</div>' for i, a in enumerate(adim))
+    mt = " · ".join(esc(TR(x)) for x in (s.get("mevki"), s.get("yas") and f'{s["yas"]} YAŞ', s.get("ulke"), s.get("mt_ek")) if x)
+    body = f"""<div class="a bg"></div><div class="a tint"></div>{f'<div class="a ph"></div>' if ph else ''}<div class="a phg"></div>
+{FRONT}{head(s)}<div class="a oy"><div class=ad>{esc(TR(s["oyuncu"]))}</div><div class=mt>{mt}</div></div>
+<div class="a ttl one">{esc(s.get("title", ""))}</div>{f'<div class="a fk">Foto: {esc(s["foto_kaynak"])}</div>' if s.get("foto_kaynak") else ''}
+<div class="a yl"><div class=k>{lg(eski, 84)}<span><small>{"AYRILDIĞI" if resmi else "KULÜBÜ"}</small>{esc(TR(s.get("eski_ad", eski)))}</span></div>
+ <div class=o>{f'<b>{esc(s["bedel"])}</b>' if s.get("bedel") else ''}<i></i><em>{esc(TR(s.get("bedel_etiket", "BONSERVİS" if resmi else "TEKLİF")))}</em></div>
+ <div class="k r"><span style="text-align:right"><small>{"YENİ KULÜBÜ" if resmi else "İLGİLENEN"}</small>{esc(TR(s.get("yeni_ad", yeni)))}</span>{lg(yeni, 84)}</div></div>
+<div class="a as">{asm}</div>"""
+    mv = s.get("mevkiler", [])
+    if mv:
+        dots = "".join(f'<div class="dt d{k}" style="left:{_MEVKI[c][0]}%;top:{_MEVKI[c][1]}%">{esc(c)}</div>' for c, k in mv)
+        lej = "".join(f'<span><b style="background:{ac if i == 0 else "#fff"}"></b>{esc(t)}</span>' for i, t in enumerate(s.get("mevki_yazi", [])))
+        body += f'<div class="a pt"><div class=sb>SAHADAKİ YERİ</div><div class=pitch><i class=pa></i><i class=ga></i><i class=cc></i>{dots}</div><div class=lej>{lej}</div></div>'
+    bv = s.get("bonservis", [])
+    if bv:
+        mx = max(x[2] for x in bv)
+        rows = "".join(f'<div class=br>{lg(k, 58)}<div class=bw><small>{esc(y)}</small><i style="width:{max(8, v / mx * 62):.1f}%"></i>'
+                       f'<b style="left:calc({max(8, v / mx * 62):.1f}% + 14px)">{str(v).replace(".", ",")} M€</b></div></div>' for k, y, v in bv)
+        body += f'<div class="a bs"><div class=sb>BONSERVİS GEÇMİŞİ<em>MİLYON €</em></div>{rows}</div>'
+    kr = s.get("kariyer", [])
+    if kr:
+        it = "".join(f'<div class="{"son" if i == len(kr) - 1 else ""}">{lg(k, 84)}<em>{esc(y)}</em><span>{esc(TR(n))}</span></div>' for i, (k, y, n) in enumerate(kr))
+        body += f'<div class="a ky"><div class=sb>KARİYER YOLU</div><div class=yol>{it}</div></div>'
+    sk = s.get("sakatlik")
+    if sk:
+        def ay(x): y, m = map(int, x.split("-")); return y * 12 + m - 1
+        b0, b1 = ay(sk["bas"]), ay(sk["son"]) + 1; n = b1 - b0
+        seg = "".join(f'<i style="left:{(ay(a) - b0) / n * 100:.2f}%;width:{(ay(z) + 1 - ay(a)) / n * 100:.2f}%"></i>'
+                      f'<s style="left:{(ay(z) + 1 - b0) / n * 100:.2f}%">{esc(r[0])} · {esc(r[1])}</s>' for a, z, *r in sk["liste"])
+        yil = "".join(f'<u style="left:{(y * 12 - b0) / n * 100:.2f}%"></u>' for y in range(b0 // 12 + 1, (b1 - 1) // 12 + 1))
+        eks = "".join(f'<span style="position:absolute;left:{max(0, (yy * 12 - b0) / n * 100):.2f}%;padding-left:8px">{yy}</span>' for yy in range(b0 // 12, (b1 - 1) // 12 + 1))
+        body += f'<div class="a sk"><div class=sb>SAKATLIK GEÇMİŞİ<em>{esc(TR(sk.get("baslik", "")))}</em></div><div class=tl>{yil}{seg}</div><div class=tla>{eks}</div></div>'
+    body += foot({k: v for k, v in s.items() if k != "foto_kaynak"})
+    return page(body, css, "#081a44")
+
+
+TURLER = {"sonuc": sonuc, "flas": flas, "macOnu": macOnu, "liste": liste, "arsiv": arsiv, "puan": puan, "transfer": transfer, "transferDosya": transferDosya, "transferTek": transferTek}
 
 if __name__ == "__main__":
     spec = json.load(open(sys.argv[1])); out = pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
