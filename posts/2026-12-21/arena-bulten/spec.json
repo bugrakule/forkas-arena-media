@@ -1,0 +1,22 @@
+{"pages": [
+{"type": "master", "kose": "bulten", "name": "kapak", "hero": "manset", "title": "SPOR GÜNDEMİ", "date": "21 ARALIK 2026 · PAZARTESİ", "tag": "", "comps": [],
+ "ticker": {"time": "20.00", "label": "BU AKŞAM · beIN SPORTS 1", "text": "Trabzonspor – Kocaelispor", "crests": ["Trabzonspor", "Kocaelispor"]},
+ "source": "TFF, NTV, Ajansspor, ESPN, Sky Sports, Football Italia", "no": "9",
+ "foto": "besiktas-stadyum-2016.jpg", "foto_kaynak": "Sakhalinio / Commons, CC BY-SA 4.0", "foto_alt": "BEŞİKTAŞ STADYUMU · İSTANBUL",
+ "manset": {"kicker": "Süper Lig · 16. hafta", "title": "Beşiktaş'tan rahat zafer", "logos": ["Beşiktaş", "Rizespor"], "skor": "3-0", "alt": "Cerny, Olaitan ve Vlahovic attı"},
+ "teasers": [
+  {"logos": ["Arsenal"], "big": "5 gol", "t": "Arsenal, Manchester United'ı 3-2 yendi"},
+  {"logos": ["Real Madrid"], "big": "2 gol", "t": "Mbappé Deportivo'yu tek başına geçti"},
+  {"logos": ["Trabzonspor"], "big": "20.00", "t": "Süper Lig'de hafta bu akşam kapanıyor"}]},
+{"type": "bolum", "ton": "skor", "name": "gundem-raporu", "baslik": "Gündem Raporu", "kicker": "20-21 ARALIK", "icerik": [
+ {"t": "Beşiktaş 3-0 Rizespor", "logo": ["Beşiktaş", "Rizespor"], "label": "Süper Lig · 16. hafta", "d": "Vaclav Cerny 44' · Junior Olaitan 50' · Dusan Vlahovic 74'"},
+ {"t": "Arsenal 3-2 Man. United", "logo": ["Arsenal", "Manchester United"], "label": "Premier Lig", "d": "Tzolis 7', Hincapié 32', Havertz 49' · Bruno Fernandes 45+4' pen., 53'"},
+ {"t": "Deportivo 0-3 Real Madrid", "logo": ["Deportivo La Coruña", "Real Madrid"], "label": "La Liga · 17. hafta", "d": "Kylian Mbappé 20' pen., 65' · Jude Bellingham 78'"},
+ {"t": "Atalanta 2-2 Napoli", "logo": ["Atalanta", "Napoli"], "label": "Serie A · 16. hafta", "d": "Højlund 15', McTominay 45+1' · Kessié 40' pen., Krstović 65'"}],
+ "source": "TFF, Ajansspor, ESPN, Sky Sports, Football Italia, El Ideal Gallego"},
+{"type": "bolum", "ton": "ajanda", "name": "spor-takvimi", "baslik": "Spor Takvimi", "kicker": "FİKSTÜR", "icerik": [
+ {"t": "20.00 · Trabzonspor – Kocaelispor", "logo": ["Trabzonspor", "Kocaelispor"], "label": "Bu akşam · Süper Lig 16. hafta", "d": "beIN SPORTS 1", "onemli": true},
+ {"t": "23.00 · Chelsea – Aston Villa", "logo": ["Chelsea", "Aston Villa"], "label": "Bu akşam · Premier Lig", "d": "beIN SPORTS 3"}],
+ "source": "Cumhuriyet, Türkgün, Mynet, Spor Ekranı"},
+{"type": "son", "name": "son", "kose": "bulten", "slogan": "Spor gündeminin akşam özeti."}
+]}
