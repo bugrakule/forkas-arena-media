@@ -50,3 +50,5 @@ Türkçe konuş. Görevler Buğra ile olan tek sohbette send_later hatırlatmala
   - ✗ "Samsun'da geç gol" → ✓ "Gaziantep 89'da puanı kurtardı"
 - Gazete dili, kısa (≤ 4-5 kelime), ama anlamı tam. Yayından önce kendine sor: "Maçı bilmeyen biri bu başlıktan ne olduğunu anlar mı?"
 - Manşet, hikâye başlığı, bülten kartı ve caption başlığı için geçerli.
+
+**YAZILAR NET OKUNUR (Buğra, 21 Ara):** hiçbir görselde düz renkli kutu/rozet içindeki yazıya gölge (text-shadow) taşınmaz; gölge yalnız fotoğraf üstündeki yazıda okunurluk için kullanılır. Yayından önce skor, saat ve rakamlar yakınlaştırılıp netlik kontrol edilir.

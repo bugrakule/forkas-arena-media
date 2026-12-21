@@ -62,3 +62,4 @@ Spec yapısı değişmedi; aynı alanlar (label, t, d, logo) yeni çizimle bası
 - Kapakta tek dev yazı: "SPOR GÜNDEMİ". Günün manşeti hemen altında, BÜYÜK HARF ama küçük punto (≤58px) ve farklı renkte; skor satırı onun altında.
 - Fotoğrafın ortası boş kalır (stadyum görünür). ONAYLI: A — SPOR GÜNDEMİ beyaz, manşet yeşil (Buğra, 20 Ara). `manset_renk` verilmez; "ters" kullanılmaz.
 - Eski iki dev yazılı düzen yalnız `"manset_stil":"buyuk"` ile. Önizleme: docs/bulten-sade/ (A ve B).
+- NET SKOR (Buğra, 21 Ara: "şu 3-0 bulanık olmuş… yazılar net okunur olsun"): kapaktaki beyaz skor kutusunda gölge YOK (kapak.py `.ms .sk{text-shadow:none}`), skor 34px koyu lacivert; düz zemin üstündeki yazılara bulanıklaştıran gölge/parıltı verilmez.

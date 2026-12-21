@@ -142,6 +142,7 @@ def bulten_manset(c):
 .mt{{top:338px;height:70px;letter-spacing:.01em;color:{'#fff' if ters else GREEN};text-shadow:0 4px 22px rgba(0,0,0,.6)}}
 .ms{{top:428px;font-size:26px;text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.6)}}
 .mk{{text-shadow:0 2px 12px rgba(0,0,0,.9)}}
+.ms .sk{{text-shadow:none;font-size:34px;padding:4px 16px}}  /* Buğra 21 Ara: beyaz kutudaki skor bulanık olmasın — gölge yok, net */
 """
     tcr = "".join(lg(t, 74) for t in (tk or {}).get("crests", []))
     ms = "".join(lg(x, 56) for x in m.get("logos", []))
