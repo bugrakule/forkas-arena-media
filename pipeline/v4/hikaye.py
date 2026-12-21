@@ -785,23 +785,26 @@ def transferTek(s):
 .br .bw i{{position:absolute;left:0;top:12px;height:38px;background:linear-gradient(90deg,{_rgba(ac, .55)},{ac});border-radius:0 6px 6px 0}}
 .br .bw b{{position:absolute;top:6px;font-family:Anton;font-size:40px;color:#fff;white-space:nowrap}}
 .br .bw small{{position:absolute;left:0;top:-12px;font-weight:800;font-size:15px;letter-spacing:.12em;color:rgba(255,255,255,.6);white-space:nowrap}}
-.ky{{left:64px;right:64px;top:{1345 if bv else 1315}px}}
-.yol{{position:relative;display:flex;justify-content:space-between}}
-.yol:before{{content:'';position:absolute;left:60px;right:60px;top:46px;height:4px;background:linear-gradient(90deg,rgba(255,255,255,.2),{ac})}}
-.yol div{{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:170px}}
+.ky{{left:64px;right:64px;top:{1345 if bv else (1315 if s.get("sakatlik") else 1420)}px}}
+.yol{{position:relative;display:grid;padding-top:70px}}
+.yol .cz{{position:absolute;top:112px;height:4px;background:linear-gradient(90deg,rgba(255,255,255,.25),{ac})}}
+.yol .cz.kes{{background:repeating-linear-gradient(90deg,{ac} 0 12px,transparent 12px 22px)}}
+.yol > b{{position:absolute;top:0;transform:translateX(-50%);font-family:Anton;font-size:38px;line-height:1;color:#fff;white-space:nowrap}}
+.yol > b.q{{color:{ac}}}
+.yol > b::after{{content:'';position:absolute;left:50%;top:46px;margin-left:-8px;border:8px solid transparent;border-top:10px solid {ac};opacity:.9}}
+.yol div{{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}}
 .yol span{{font-weight:800;font-size:18px;color:#fff;white-space:nowrap}}
 .yol em{{font-style:normal;font-family:'IBM Plex Mono';font-weight:700;font-size:20px;color:{ac}}}
-.yol b{{font-family:Anton;font-size:44px;line-height:1;color:#fff;margin-top:4px;white-space:nowrap}}.yol b.bos{{color:rgba(255,255,255,.25)}}
-.yol small{{font-weight:800;font-size:14px;letter-spacing:.2em;color:rgba(255,255,255,.5)}}
-.yol div.son span{{color:{ac}}}
+.yol div.son span,.yol div.soru span{{color:{ac}}}
+.yol div.soru img{{outline:4px dashed {ac};outline-offset:6px}}
 .sk{{left:64px;right:64px;top:1575px}}
 .tl{{position:relative;height:44px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}}
 .tl i{{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,#e5484d 0 10px,#c2373c 10px 20px)}}
 .tl u{{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.25)}}
 .tl s{{position:absolute;top:50%;transform:translateY(-50%);text-decoration:none;font-weight:800;font-size:19px;color:#fff;white-space:nowrap;padding-left:12px}}
 .sk.sag{{left:450px;top:900px}}
-.pt.orta{{left:64px;right:64px;width:auto;top:925px;display:flex;flex-direction:column;align-items:center}}
-.pt.orta .sb{{margin-bottom:14px}}.pt.orta .pitch{{width:440px;height:260px}}
+.pt.orta{{left:64px;right:64px;width:auto;top:950px;display:flex;flex-direction:column;align-items:center}}
+.pt.orta .sb{{margin-bottom:14px}}.pt.orta .pitch{{width:460px;height:290px}}
 .pt.orta .lej{{flex-direction:row;gap:34px;margin-top:16px}}
 .skr{{left:64px;right:64px;top:1622px}}
 .skg{{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
@@ -841,9 +844,20 @@ def transferTek(s):
         body += f'<div class="a bs"><div class=sb>BONSERVİS GEÇMİŞİ<em>MİLYON €</em></div>{rows}</div>'
     kr = s.get("kariyer", [])
     if kr:
-        it = "".join(f'<div class="{"son" if i == len(kr) - 1 else ""}">{lg(r[0], 96)}<em>{esc(r[1])}</em><span>{esc(TR(r[2]))}</span>'
-                     f'{f"<b>{esc(r[3])}</b>" if len(r) > 3 and r[3] else ""}</div>' for i, r in enumerate(kr))
-        body += f'<div class="a ky"><div class=sb>KARİYER YOLU</div><div class=yol>{it}</div></div>'
+        # KARİYER YOLU (Buğra, 21 Ara): bonservis rakamı iki kulüp arasındaki geçiş çizgisinin üstünde; en sağda gideceği kulüp "?" ile.
+        # kariyer: [[kulüp, yıl, ad, bu kulübe geçiş bedeli]] — son öğede yıl/bedel "?" verilebilir; "soru": true ise soru işaretli gösterilir
+        n = len(kr)
+        it, fee = "", ""
+        for i, r in enumerate(kr):
+            soru = len(r) > 4 and r[4]
+            it += (f'<div class="{"soru" if soru else ("son" if i == n - 1 else "")}">{lg(r[0], 84)}<em>{esc(r[1])}</em>'
+                   f'<span>{esc(TR(r[2]))}{"?" if soru else ""}</span></div>')
+            if i and len(r) > 3 and r[3]:
+                fee += f'<b class="{"q" if soru else ""}" style="left:{i / n * 100:.3f}%">{esc(r[3])}</b>'
+        sq = n - 1 if len(kr[-1]) > 4 and kr[-1][4] else n
+        body += (f'<div class="a ky"><div class=sb>KARİYER YOLU</div><div class=yol style="grid-template-columns:repeat({n},1fr)">'
+                 f'<i class=cz style="left:{50 / n:.3f}%;right:{(n - sq) / n * 100 + 50 / n:.3f}%"></i>'
+                 f'{f"""<i class="cz kes" style="left:{(sq - .5) / n * 100:.3f}%;right:{50 / n:.3f}%"></i>""" if sq < n else ""}{fee}{it}</div></div>')
     sk = s.get("sakatlik")
     if sk:
         def ay(x): y, m = map(int, x.split("-")); return y * 12 + m - 1

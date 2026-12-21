@@ -20,7 +20,7 @@
    "bedel": "",
    "bedel_etiket": "Kulüpler pazarlıkta",
    "title": "Trabzonspor Richarlison ile prensipte anlaştı",
-   "source": "A Spor, Fotomaç, TEAMtalk, Soccerway, Flashscore",
+   "source": "A Spor, Fotomaç, TEAMtalk, Soccerway, AiScore",
    "foto": "richarlison-brezilya-2019.jpg",
    "foto_kaynak": "Carolina Antunes/PR / Commons, CC BY 2.0",
    "foto_konum": "center 0",
@@ -76,29 +76,15 @@
      "2022",
      "Tottenham",
      "58,0 M€"
+    ],
+    [
+     "Trabzonspor",
+     "2027",
+     "Trabzonspor",
+     "?",
+     true
     ]
    ],
-   "sakatlik": {
-    "bas": "2025-01",
-    "son": "2026-12",
-    "baslik": "Son 2 yıl",
-    "liste": [
-     [
-      "2025-02",
-      "2025-04",
-      "Baldır",
-      "~7 hafta",
-      "Şub–Nis 2025"
-     ],
-     [
-      "2026-01",
-      "2026-02",
-      "Arka adale",
-      "~6 hafta",
-      "Oca–Şub 2026"
-     ]
-    ]
-   },
    "mt_ek": "Sözleşme 2027"
   }
  ]
