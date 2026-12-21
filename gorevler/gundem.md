@@ -36,7 +36,7 @@ Yalnızca HİKÂYE (Buğra, 12 Ara): ızgarada günde tam 3 post var; Gündem po
 **AKIŞ LİSTESİ DAKİKA SIRASIYLA (Buğra, 19 Ara):** "dakika sırasına göre satır sıraları da aşağı doğru gitse… 2 ve 50. dakikalar aynı satırda olmasa" — çizelgenin altındaki liste artık kronolojik: her olay (gol, kart, değişiklik) kendi satırında, yukarıdan aşağı dakika sırasıyla; ev sahibi olayı sol yarıda, deplasman olayı sağ yarıda (sağa yaslı). Aynı oyuncunun iki golü de ayrı satır. 9'dan fazla olayda satırlar sıkışır (`.olay.sik`).
 - FERAH GOL LİSTESİ (Buğra, 20 Ara: "takımın altında golleri yazıyoruz… takım adıyla biraz daha boşluk… sayfanın biraz daha altını da kullanabiliriz"): skor hikâyesinde takım adı/arma satırı ile golcü satırları arasında boşluk var, gol satırları arası hafif (Buğra, 20 Ara: "goller arasını çok az daralt", takım–ilk olay boşluğu korunur); kaynak satırı biraz daha aşağıda (macOnu, events varsa). Panel uzunsa kaynak satırıyla çakışmadığını gözle kontrol et.
 
-## TRANSFER HİKÂYESİ (Buğra, 20 Ara: "sezon arasına giriyoruz… transfer söylentisi veya transfer haberi… bir format")
+## TRANSFER HİKÂYESİ — ONAYLI (Buğra, 21 Ara: "onaylı paylaş"; ilk: Richarlison iddiası) (Buğra, 20 Ara: "sezon arasına giriyoruz… transfer söylentisi veya transfer haberi… bir format")
 - Tür: `hikaye.py` → `"type":"transfer"`. Örnekler ve spec: `docs/transfer-ornek/` (spec.json, 01-resmi.jpg, 02-iddia.jpg).
 - **RESMİ** (`"durum":"resmi"`, yeşil): yalnız kulüp resmî açıklaması veya KAP bildirimi varsa. `asama` 3. Bedel/sözleşme kulüp ya da KAP metninden alınır.
 - **İDDİA** (`"durum":"iddia"`, amber): sıradan söylenti PAYLAŞILMAZ. Yalnız ciddi iddia (büyük 4 / yıldız oyuncu, olağanüstü bedel, resmî görüşme aşaması),
