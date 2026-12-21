@@ -573,10 +573,13 @@ def transfer(s):
     yc = (_renk_bul(s.get("yeni_ad"), yeni) or ["#6E1228"])[0]
     ph = s.get("foto")
     u = V.uri(V.R / "brand" / "foto" / ph) if ph else ""
+    # spec "foto_sol_yumusak":[a,b] → fotoğrafın sol kenarını a→b px arası yumuşakça söndürür (kenardaki istenmeyen kişi/öğe için)
+    fs_ = s.get("foto_sol_yumusak")
+    sol = f"-webkit-mask-image:linear-gradient(90deg,transparent {fs_[0]}px,#000 {fs_[1]}px)" if fs_ else ""
     css = f"""
 .bg{{inset:0;background:url({sahne_bg(s, 'stad2')}) center top/auto 1920px}}
 .tint{{inset:0;background:linear-gradient(160deg,{_rgba(hc, .55)} 0,rgba(8,26,68,.9) 45%,{_rgba(yc, .6)} 100%)}}
-.ph{{left:0;top:0;width:1080px;height:1120px;background:url({u}) {s.get("foto_konum", "center 20%")}/cover;filter:saturate(.95) contrast(1.05)}}
+.ph{{left:0;top:0;width:1080px;height:1120px;background:url({u}) {s.get("foto_konum", "center 20%")}/cover;filter:saturate(.95) contrast(1.05);{sol}}}
 .phg{{left:0;top:0;width:1080px;height:1124px;background:linear-gradient(180deg,rgba(8,26,68,.92) 0,rgba(8,26,68,.35) 26%,transparent 40%,transparent 58%,rgba(8,26,68,.75) 80%,#081a44 100%)}}
 .rozet{{left:64px;top:262px;display:flex;align-items:center;gap:16px}}
 .rozet b{{background:{ac};color:{INK};font-weight:900;font-size:30px;letter-spacing:.2em;padding:10px 20px}}
