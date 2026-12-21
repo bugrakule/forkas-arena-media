@@ -785,7 +785,7 @@ def transferTek(s):
 .br .bw i{{position:absolute;left:0;top:12px;height:38px;background:linear-gradient(90deg,{_rgba(ac, .55)},{ac});border-radius:0 6px 6px 0}}
 .br .bw b{{position:absolute;top:6px;font-family:Anton;font-size:40px;color:#fff;white-space:nowrap}}
 .br .bw small{{position:absolute;left:0;top:-12px;font-weight:800;font-size:15px;letter-spacing:.12em;color:rgba(255,255,255,.6);white-space:nowrap}}
-.ky{{left:64px;right:64px;top:{1345 if bv else 1390}px}}
+.ky{{left:64px;right:64px;top:{1345 if bv else 1315}px}}
 .yol{{position:relative;display:flex;justify-content:space-between}}
 .yol:before{{content:'';position:absolute;left:60px;right:60px;top:46px;height:4px;background:linear-gradient(90deg,rgba(255,255,255,.2),{ac})}}
 .yol div{{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:170px}}
@@ -800,6 +800,14 @@ def transferTek(s):
 .tl u{{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.25)}}
 .tl s{{position:absolute;top:50%;transform:translateY(-50%);text-decoration:none;font-weight:800;font-size:19px;color:#fff;white-space:nowrap;padding-left:12px}}
 .sk.sag{{left:450px;top:900px}}
+.pt.orta{{left:64px;right:64px;width:auto;top:925px;display:flex;flex-direction:column;align-items:center}}
+.pt.orta .sb{{margin-bottom:14px}}.pt.orta .pitch{{width:440px;height:260px}}
+.pt.orta .lej{{flex-direction:row;gap:34px;margin-top:16px}}
+.skr{{left:64px;right:64px;top:1622px}}
+.skg{{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
+.skg div{{background:rgba(6,14,40,.82);border-left:6px solid #e5484d;padding:12px 20px}}
+.skg small{{display:block;font-family:'IBM Plex Mono';font-weight:700;font-size:17px;color:rgba(255,255,255,.6)}}
+.skg b{{display:block;font-size:30px;color:#fff;margin-top:2px;white-space:nowrap}}
 .skl{{margin-top:16px;display:flex;flex-direction:column;gap:12px}}
 .skl div{{background:rgba(6,14,40,.8);border-left:6px solid #e5484d;padding:12px 18px}}
 .skl small{{display:block;font-family:'IBM Plex Mono';font-weight:700;font-size:17px;color:rgba(255,255,255,.6)}}
@@ -821,7 +829,10 @@ def transferTek(s):
     if mv:
         dots = "".join(f'<div class="dt d{k}" style="left:{_MEVKI[c][0]}%;top:{_MEVKI[c][1]}%">{esc(c)}</div>' for c, k in mv)
         lej = "".join(f'<span><b style="background:{ac if i == 0 else "#fff"}"></b>{esc(t)}</span>' for i, t in enumerate(s.get("mevki_yazi", [])))
-        body += f'<div class="a pt"><div class=sb>SAHADAKİ YERİ</div><div class=pitch><i class=pa></i><i class=ga></i><i class=cc></i>{dots}</div><div class=lej>{lej}</div></div>'
+        if bv:
+            body += f'<div class="a pt"><div class=sb>SAHADAKİ YERİ</div><div class=pitch><i class=pa></i><i class=ga></i><i class=cc></i>{dots}</div><div class=lej>{lej}</div></div>'
+        else:
+            body += f'<div class="a pt orta"><div class=sb>MEVKİ</div><div class=pitch><i class=pa></i><i class=ga></i><i class=cc></i>{dots}</div><div class=lej>{lej}</div></div>'
     bv = s.get("bonservis", [])
     if bv:
         mx = max(x[2] for x in bv)
@@ -843,7 +854,10 @@ def transferTek(s):
         eks = "".join(f'<span style="position:absolute;left:{max(0, (yy * 12 - b0) / n * 100):.2f}%;padding-left:8px">{yy}</span>' for yy in range(b0 // 12, (b1 - 1) // 12 + 1))
         if bv:
             body += f'<div class="a sk"><div class=sb>SAKATLIK GEÇMİŞİ<em>{esc(TR(sk.get("baslik", "")))}</em></div><div class=tl>{yil}{seg}</div><div class=tla>{eks}</div></div>'
-        else:   # sağ sütun: çizelge + kartlar
+        else:   # kariyer yolunun altında kartlar
+            kart = "".join(f'<div><small>{esc(TR(r[2] if len(r) > 2 else ""))}</small><b>{esc(r[0])} · {esc(r[1])}</b></div>' for a, z, *r in sk["liste"])
+            body += f'<div class="a skr"><div class=sb>SAKATLIKLAR<em>{esc(TR(sk.get("baslik", "")))}</em></div><div class=skg>{kart}</div></div>'
+        if False:
             seg2 = "".join(f'<i style="left:{(ay(a) - b0) / n * 100:.2f}%;width:{(ay(z) + 1 - ay(a)) / n * 100:.2f}%"></i>' for a, z, *_ in sk["liste"])
             kart = "".join(f'<div><small>{esc(TR(r[2] if len(r) > 2 else ""))}</small><b>{esc(r[0])} · {esc(r[1])}</b></div>' for a, z, *r in sk["liste"])
             body += (f'<div class="a sk sag"><div class=sb>SAKATLIK GEÇMİŞİ<em>{esc(TR(sk.get("baslik", "")))}</em></div><div class=tl>{yil}{seg2}</div>'
