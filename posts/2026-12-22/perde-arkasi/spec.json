@@ -1,0 +1,18 @@
+{"pages": [
+ {"type": "master", "kose": "perde", "name": "kapak", "motif": "kupur", "tag": "FUTBOL TARİHİ",
+  "year": "2000", "event": "MONAKO'DA ALTIN GOL",
+  "line": "Galatasaray, UEFA Kupası'ndan sonra Avrupa şampiyonu Real Madrid'i de uzatmada devirip Süper Kupa'yı kazandı.",
+  "stamp": ["UEFA SÜPER KUPA", "2-1", "ALTIN GOL"],
+  "date": "25 AĞUSTOS 2000 · MONAKO", "date_right": "STADE LOUIS II",
+  "source": "UEFA, RTÉ, Wikipedia",
+  "foto": "stade-louis-ii-2022.jpg", "foto_kaynak": "FromMorningToMidnight, CC BY-SA 4.0 (Commons, 2022)",
+  "foto_alt": "STADE LOUIS II · MONAKO"},
+ {"type": "perde_ic", "name": "dosya", "tag": "FUTBOL TARİHİ", "kicker": "MONAKO · 2000", "title": "MAÇ BÖYLE GEÇTİ",
+  "items": [
+   ["41'", "Mário Jardel penaltıdan attı, Galatasaray 1-0 öne geçti."],
+   ["79'", "Raúl penaltıdan eşitledi, maç uzatmaya gitti."],
+   ["103'", "Jardel uzatmada ikinci golünü attı. Altın gol kuralı gereği maç o anda bitti."],
+   ["İLK", "Lucescu'nun Galatasaray'ı, Süper Kupa'yı kazanan ilk Türk takımı oldu."]],
+  "source": "UEFA, RTÉ, Wikipedia"},
+ {"type": "son", "name": "son", "kose": "perde", "slogan": "Büyük anların bilinmeyen hikâyeleri."}
+]}
