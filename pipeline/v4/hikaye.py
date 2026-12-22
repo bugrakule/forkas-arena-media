@@ -427,9 +427,9 @@ def macOnu(s):
         css += AKIS_CSS + ".vs{top:440px!important;gap:30px!important}.inf{display:none}"
         # 20 Ara (Buğra: "sayfanın biraz daha altını da kullanabiliriz"): ferah liste uzayınca kaynak satırı panelin altına iner
         css += ".ft{bottom:14px!important}"
-        if any(len(e) > 3 and e[3] in ("sari", "kirmizi", "ikisari", "degisiklik") for e in s["events"]) and len(s["events"]) >= 6:   # tam özet (6+ olay): skor bloğu küçülür, panel yukarı; az olayda normal düzen (22 Ara: arma–panel çakışması)
+        if len(s["events"]) >= 6:   # 6+ olay (kartlı ya da bol gollü): skor bloğu küçülür, panel yukarı; az olayda normal düzen (22 Ara: arma–panel ve panel–kaynak çakışması)
             css += (".vs{top:420px!important;gap:14px!important}.vs .tm span{font-size:64px!important}.vs .t{font-size:170px!important}"
-                    ".vs .tm>*:not(span){transform:scale(.7)}.vs .tm{gap:6px!important}.akis{top:960px!important}")
+                    ".vs .tm>*:not(span){transform:scale(.7)}.vs .tm{gap:6px!important}.akis{top:1020px!important}")
         info = ""
     nt = f'<div class="a nt2">{esc(s["note"])}</div>' if s.get("note") else ""
     css += f".nt2{{left:64px;right:64px;top:1748px;color:rgba(255,255,255,.85);font-size:26px;font-weight:700;letter-spacing:.04em}}"
