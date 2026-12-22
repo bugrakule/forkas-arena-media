@@ -1,0 +1,22 @@
+{"pages": [
+{"type": "master", "kose": "bulten", "name": "kapak", "hero": "manset", "title": "SPOR GÜNDEMİ", "date": "22 ARALIK 2026 · SALI", "tag": "", "comps": [],
+ "ticker": {"time": "20.30", "label": "BU AKŞAM · ATV", "text": "Fenerbahçe – 24 Erzincanspor", "crests": ["Fenerbahçe", "Erzincanspor"]},
+ "source": "TFF, NTV, Ajansspor, NBC Sports, EFE, Cumhuriyet", "no": "10",
+ "foto": "trabzon-senol-gunes-mac.jpg", "foto_kaynak": "Myrat / Commons, CC BY-SA 4.0", "foto_alt": "PAPARA PARK · TRABZON",
+ "manset": {"kicker": "Süper Lig · 16. hafta", "title": "Kocaelispor'dan son dakika zaferi", "logos": ["Trabzonspor", "Kocaelispor"], "skor": "0-1", "alt": "Tobias Gulliksen 90+5'te attı"},
+ "teasers": [
+  {"logos": ["Aston Villa"], "big": "2 gol", "t": "Alysson, Chelsea'yi deplasmanda devirdi"},
+  {"logos": ["Konyaspor"], "big": "2-1", "t": "Konyaspor kupada geri dönüp son 16'ya kaldı"},
+  {"logos": ["Fenerbahçe"], "big": "20.30", "t": "Fenerbahçe bu akşam kupada sahneye çıkıyor"}]},
+{"type": "bolum", "ton": "skor", "name": "gundem-raporu", "baslik": "Gündem Raporu", "kicker": "21-22 ARALIK", "icerik": [
+ {"t": "Trabzonspor 0-1 Kocaelispor", "logo": ["Trabzonspor", "Kocaelispor"], "label": "Süper Lig · 16. hafta", "d": "Tobias Gulliksen 90+5'"},
+ {"t": "Chelsea 0-2 Aston Villa", "logo": ["Chelsea", "Aston Villa"], "label": "Premier Lig", "d": "Alysson 9', 37'"},
+ {"t": "Athletic 2-1 Betis", "logo": ["Athletic Bilbao", "Real Betis"], "label": "La Liga · 17. hafta", "d": "Robert Navarro 49', Nico Williams 66' · Nelson Deossa 10'"},
+ {"t": "Konyaspor 2-1 Ümraniyespor", "logo": ["Konyaspor", "Ümraniyespor"], "label": "Türkiye Kupası · 5. eleme turu", "d": "Da Mata 26', Deniz Türüç 71' pen. · Melih Bostan 6'"}],
+ "source": "TFF, Ajansspor, NBC Sports, TNT Sports, EFE, COPE, Cumhuriyet"},
+{"type": "bolum", "ton": "ajanda", "name": "spor-takvimi", "baslik": "Spor Takvimi", "kicker": "FİKSTÜR", "icerik": [
+ {"t": "18.30 · Başakşehir – Bursaspor", "logo": ["Başakşehir", "Bursaspor"], "label": "Oynanıyor · Türkiye Kupası", "d": "A Spor"},
+ {"t": "20.30 · Fenerbahçe – 24 Erzincanspor", "logo": ["Fenerbahçe", "Erzincanspor"], "label": "Bu akşam · Türkiye Kupası", "d": "ATV", "onemli": true}],
+ "source": "Sabah, Spor Ekranı, NTV"},
+{"type": "son", "name": "son", "kose": "bulten", "slogan": "Spor gündeminin akşam özeti."}
+]}
