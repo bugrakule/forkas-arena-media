@@ -54,3 +54,5 @@ Türkçe konuş. Görevler Buğra ile olan tek sohbette send_later hatırlatmala
 **YAZILAR NET OKUNUR (Buğra, 21 Ara):** hiçbir görselde düz renkli kutu/rozet içindeki yazıya gölge (text-shadow) taşınmaz; gölge yalnız fotoğraf üstündeki yazıda okunurluk için kullanılır. Yayından önce skor, saat ve rakamlar yakınlaştırılıp netlik kontrol edilir.
 
 **SORMA (Buğra, 22 Ara):** Rutin işlerde (yayın, düzeltme, yeniden deneme) Buğra'ya soru sorulmaz; kurala göre karar verilir, yapılır, raporlanır. Cevapsız kalan bir soru sonraki raporlarda tekrarlanmaz. Yalnız kurallarda açıkça onay istenen işlerde (ilk transfer dosyaları, Buğra'nın gördüğü bir postu değiştirme) sorulur.
+
+**ETİKET VE YAZI DİLİ (Buğra, 23 Ara — tüm seriler):** Sağ üst etikette yalnız organizasyon adı yazılır ("NFL", "NBA", "SÜPER LİG"; "… TARİHİ" yok), yanında organizasyon logosu transparan arka planla (beyaz kutu yok). Kapak cümleleri kısa (~8 kelime) ve düz (sans, Inter) fonttadır; tırnaklı font kullanılmaz, ayrıntı iç sayfaya gider. Kartlarda başlık, altındaki cümlenin özetidir ve onunla birlikte okunur; kopuk kısaltma ("TD", "İLK") kullanılmaz.
