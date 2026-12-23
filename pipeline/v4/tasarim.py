@@ -442,7 +442,7 @@ def perde_ic(p=None, i=2, n=2):
         fs = 120 if len(big) <= 3 else 86
         cards += (f'<div class="a card" style="left:{x}px;top:{y}px;transform:rotate({r}deg)">'
                   f'<div class="no M">DOSYA 0{k + 1}</div><div class="big A nw one" style="font-size:{fs}px">{big}</div>'
-                  f'<div class="tx S">{txt}</div></div>')
+                  f'<div class="tx">{txt}</div></div>')   # Buğra 23 Ara: kartlarda da düz (sans) font
     css = f"""
 .bg{{inset:0;background:url({T['arsiv']}) center/cover;filter:brightness(.9)}}
 .net{{inset:0;background:url({T['filek']}) center/cover;opacity:.05;mix-blend-mode:screen}}
@@ -456,7 +456,7 @@ def perde_ic(p=None, i=2, n=2):
   box-shadow:0 22px 34px rgba(0,0,0,.45);border-top:10px solid {GREEN}}}
 .card .no{{font-size:15px;letter-spacing:.2em;opacity:.7}}
 .card .big{{line-height:1;margin:10px 0 12px;color:{NAVY}}}
-.card .tx{{font-size:30px;line-height:1.22}}
+.card .tx{{font-family:Inter,sans-serif;font-weight:600;font-size:29px;line-height:1.25;color:#1b2a22}}
 .pin{{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a8a,#a5121b);box-shadow:0 4px 6px rgba(0,0,0,.5)}}
 """
     m = p.get("match")
