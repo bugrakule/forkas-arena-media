@@ -44,7 +44,7 @@ body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:'I
 .hd .tgs{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
 .hd .tg.ch{padding:9px 14px}
 .hd .tg{display:flex;align-items:center;gap:12px;white-space:nowrap;font-weight:800;font-size:20px;letter-spacing:.14em;text-transform:uppercase;padding:9px 16px 9px 10px}
-.hd .tg img{height:34px;width:auto;background:#fff;border-radius:5px;padding:3px 5px}
+.hd .tg img{height:38px;width:auto;background:transparent;padding:0}  /* Buğra 23 Ara: logo arkası beyaz kutu değil, transparan */
 .ft{position:absolute;left:64px;right:64px;bottom:44px;display:flex;justify-content:space-between;align-items:center;font-size:17px;font-weight:600;letter-spacing:.06em;z-index:40}
 .dots{display:flex;gap:7px}.dots i{width:9px;height:9px;border-radius:50%;border:2px solid currentColor;opacity:.55}.dots i.on{background:currentColor;opacity:1}
 """

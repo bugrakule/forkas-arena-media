@@ -5,7 +5,7 @@
    "kose": "perde",
    "name": "kapak",
    "motif": "kupur",
-   "tag": "NFL TARİHİ",
+   "tag": "NFL",
    "year": "1972",
    "event": "IMMACULATE RECEPTION",
    "line": "Steelers, son 22 saniyede Raiders'ı devirdi.",
@@ -27,7 +27,7 @@
   {
    "type": "perde_ic",
    "name": "dosya",
-   "tag": "NFL TARİHİ",
+   "tag": "NFL",
    "kicker": "PITTSBURGH · 1972",
    "title": "O 22 SANİYE",
    "items": [
