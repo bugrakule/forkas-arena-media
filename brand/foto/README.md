@@ -15,3 +15,5 @@ Story ve kapak arka planlarında `"foto": "<dosya>"`, `"foto_kaynak": "Unsplash 
 - Postlar (tasarim.py): her sayfa türü `foto` + `foto_kaynak` alır → `foto_kat(p, ton)` katmanı + kaynak satırında atıf.
 - Hikâyeler (hikaye.py): tüm türler `foto(s, ton)` katmanını destekler; arsiv sepya-yeşil, puan "tablo" tonunda.
 - Kapaklar (kapak.py): `foto_bg` + Perde Arkası için `baski`.
+
+- 429 İPUCU (23 Ara): upload.wikimedia.org 429 verirse `https://commons.wikimedia.org/w/thumb.php?f=<Dosya_adı>&w=3840` aynı görseli verir.
