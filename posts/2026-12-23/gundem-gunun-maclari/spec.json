@@ -1,0 +1,6 @@
+{"slides": [{"name": "01-gunun-maclari", "type": "liste", "kose": "GÜNDEM", "tag": "Futbol", "comps": [], "kicker": "23 ARALIK · ÇARŞAMBA", "title": "GÜNÜN MAÇLARI", "matches": [
+ {"h": "Sivasspor", "a": "Samsunspor", "s": "15.00", "lig": "TÜRKİYE KUPASI", "kanal": "A Spor"},
+ {"h": "Fatih Karagümrük", "a": "Çaykur Rizespor", "h_ad": "Karagümrük", "a_ad": "Rizespor", "s": "17.00", "lig": "TÜRKİYE KUPASI", "kanal": "A Spor"},
+ {"h": "Alanyaspor", "a": "1461 Trabzon", "s": "19.00", "lig": "TÜRKİYE KUPASI", "kanal": "A Spor"},
+ {"h": "Galatasaray", "a": "Muşspor", "s": "20.30", "lig": "TÜRKİYE KUPASI", "kanal": "ATV"}],
+ "source": "Sporx, ATV, Haber Gazetesi, Haberci TV"}]}
