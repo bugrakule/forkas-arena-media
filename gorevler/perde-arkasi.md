@@ -21,3 +21,4 @@ Bilgi / tarih / hikâye ("biliyor muydun?"). Maç sonucuna bağlı DEĞİL. TASA
 - BUĞRA'NIN KONULARI (16 Ara): Buğra'nın verdiği konular kuyrukta `"bugra_istegi": true` ile işaretlenir ve öncelik sırasının en başına geçer ("planlanan" tarihi varsa o gün kullanılır). Fotoğrafı bir gün önceden indirilir.
 - HAZIR ONAYLI POST (16 Ara): çalışma anında posts/<bugün>/perde-arkasi/ONAYLI.txt varsa yeni konu hazırlanmaz; klasördeki görseller ve caption.txt olduğu gibi yayınlanır, kuyrukta konu "kullanildi" işaretlenir.
 - ALT BANT (Buğra, 19 Ara): kapağın alt imza bandında "BİLİYOR MUYDUN?" yazısı OLMAZ; yalnız "@FORKASARENA · PERDE ARKASI".
+- KAPAK SADE (Buğra, 23 Ara): kapaktaki `line` en çok ~8 kelimelik tek kısa cümledir (ör. "Steelers, son 22 saniyede Raiders'ı devirdi."); sans-serif (Inter) yazılır, tırnaklı (serif) font kullanılmaz. Ayrıntılar ikinci sayfaya (perde_ic) gider.

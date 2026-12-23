@@ -366,7 +366,7 @@ def perde(c):
 .yr{{left:40px;top:250px;font-family:Anton;font-size:{400 if len(str(c['year'])) <= 4 else 280}px;line-height:.82;letter-spacing:-.03em;background:linear-gradient(180deg,#F4EBD6,#E2D4B2);
  -webkit-background-clip:text;color:transparent;filter:drop-shadow(10px 14px 0 rgba(6,40,24,.9)) drop-shadow(0 30px 40px rgba(0,0,0,.5))}}
 .ev{{left:64px;top:660px;font-family:Anton;font-size:74px;line-height:1;color:{GREEN_D};background:{CREAM};padding:6px 16px 4px;box-shadow:8px 8px 0 rgba(6,40,24,.85)}}
-.line{{left:64px;top:800px;width:620px;color:{CREAM};font-family:'TeX Gyre Bonum',serif;font-size:44px;line-height:1.14;text-shadow:0 4px 20px rgba(0,0,0,.45)}}
+.line{{left:64px;top:810px;width:600px;color:{CREAM};font-family:Inter,sans-serif;font-weight:700;font-size:40px;line-height:1.2;letter-spacing:-.01em;text-shadow:0 4px 20px rgba(0,0,0,.45)}}  /* Buğra 23 Ara: kapakta tırnaklı font yok, kısa tek cümle */
 .stamp{{left:734px;top:760px;width:270px;height:270px;border-radius:50%;border:5px solid rgba(244,235,214,.85);color:rgba(244,235,214,.9);display:flex;flex-direction:column;
  align-items:center;justify-content:center;transform:rotate(-12deg);text-align:center;box-shadow:inset 0 0 0 15px rgba(244,235,214,.4)}}
 .stamp small{{font-weight:800;font-size:17px;letter-spacing:.3em}}.stamp b{{font-family:Anton;font-size:62px;line-height:1;margin:6px 0}}
