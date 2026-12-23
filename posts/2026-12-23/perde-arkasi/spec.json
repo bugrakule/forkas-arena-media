@@ -1,0 +1,18 @@
+{"pages": [
+ {"type": "master", "kose": "perde", "name": "kapak", "motif": "kupur", "tag": "NFL TARİHİ",
+  "year": "1972", "event": "IMMACULATE RECEPTION",
+  "line": "Sekip geri dönen bir pası yere düşmeden yakalayan Franco Harris, Steelers'a son saniyelerde playoff zaferi getirdi.",
+  "stamp": ["54 YIL ÖNCE", "13-7", "SON SANİYE"],
+  "date": "23 ARALIK 1972 · PITTSBURGH", "date_right": "THREE RIVERS STADIUM",
+  "source": "NFL, Pro Football Hall of Fame, Steelers",
+  "foto": "three-rivers-stadium.jpg", "foto_kaynak": "Steve Tiesdell Legacy Collection, CC BY 2.0 (Commons)",
+  "foto_alt": "THREE RIVERS STADIUM · PITTSBURGH"},
+ {"type": "perde_ic", "name": "dosya", "tag": "NFL TARİHİ", "kicker": "PITTSBURGH · 1972", "title": "O 22 SANİYE",
+  "items": [
+   ["22 SN", "Steelers 7-6 gerideydi; kendi 40 yard çizgisinde 4. deneme ve 10 yarda kalmıştı."],
+   ["SEKTİ", "Terry Bradshaw'ın pası, bir Raiders savunmacısına çarpıp geri sekti."],
+   ["TD", "Franco Harris topu yere düşmeden yakaladı, koşup touchdown yaptı: 13-7."],
+   ["İLK", "Bu, Steelers tarihindeki ilk playoff galibiyetiydi."]],
+  "source": "NFL, Pro Football Hall of Fame, Steelers, History.com"},
+ {"type": "son", "name": "son", "kose": "perde", "slogan": "Büyük anların bilinmeyen hikâyeleri."}
+]}
