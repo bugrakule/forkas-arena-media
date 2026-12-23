@@ -1,0 +1,178 @@
+{
+ "pages": [
+  {
+   "type": "master",
+   "kose": "bulten",
+   "name": "kapak",
+   "hero": "manset",
+   "title": "SPOR GÜNDEMİ",
+   "date": "23 ARALIK 2026 · ÇARŞAMBA",
+   "tag": "",
+   "comps": [],
+   "ticker": {
+    "time": "20.30",
+    "label": "BU AKŞAM · ATV",
+    "text": "Galatasaray – Muşspor",
+    "crests": [
+     "Galatasaray",
+     "Muşspor"
+    ]
+   },
+   "source": "TFF, Ajansspor, A Spor, Sabah, Fanatik, Cumhuriyet",
+   "no": "11",
+   "foto": "kadikoy-stadyum-2017.jpg",
+   "foto_kaynak": "Sakhalinio / Commons, CC BY-SA 3.0",
+   "foto_alt": "FENERBAHÇE STADYUMU · KADIKÖY",
+   "manset": {
+    "kicker": "Türkiye Kupası · 5. eleme turu",
+    "title": "Kadıköy'de gol şov",
+    "logos": [
+     "Fenerbahçe",
+     "Erzincanspor"
+    ],
+    "skor": "6-1",
+    "alt": "Nene 3 gol attı"
+   },
+   "teasers": [
+    {
+     "logos": [
+      "Fenerbahçe"
+     ],
+     "big": "90-71",
+     "t": "Fenerbahçe Beko, EuroLeague derbisinde Beşiktaş'ı yendi"
+    },
+    {
+     "logos": [
+      "Çaykur Rizespor"
+     ],
+     "big": "4-2",
+     "t": "Rizespor 6 gollü maçta son 16'ya kaldı"
+    },
+    {
+     "logos": [
+      "Galatasaray"
+     ],
+     "big": "20.30",
+     "t": "Galatasaray bu akşam kupada Muşspor'u ağırlıyor"
+    }
+   ]
+  },
+  {
+   "type": "bolum",
+   "ton": "skor",
+   "name": "gundem-raporu",
+   "baslik": "Gündem Raporu",
+   "kicker": "22-23 ARALIK",
+   "icerik": [
+    {
+     "t": "Fenerbahçe 6-1 24 Erzincanspor",
+     "logo": [
+      "Fenerbahçe",
+      "Erzincanspor"
+     ],
+     "label": "Türkiye Kupası · 5. eleme turu",
+     "d": "Nene 5', 31', 48', Kerem 40', İrfan Can 58', Lukaku 69' · Atabey Çiçek 25'"
+    },
+    {
+     "t": "Beşiktaş 71-90 Fenerbahçe Beko",
+     "logo": [
+      "Beşiktaş",
+      "Fenerbahçe"
+     ],
+     "label": "EuroLeague · 19. hafta",
+     "d": "Johnny Juzang 16 sayı · Jaylen Nowell 14 sayı"
+    },
+    {
+     "t": "Başakşehir 2-0 Bursaspor",
+     "logo": [
+      "Başakşehir",
+      "Bursaspor"
+     ],
+     "label": "Türkiye Kupası · 5. eleme turu",
+     "d": "Umut Bozok 39', Shomurodov 49' pen."
+    },
+    {
+     "t": "Sivasspor 0-2 Samsunspor",
+     "logo": [
+      "Sivasspor",
+      "Samsunspor"
+     ],
+     "label": "Türkiye Kupası · 5. eleme turu",
+     "d": "Ohlenschlaeger 51', Yalçın Kayan 78'"
+    },
+    {
+     "t": "Fatih Karagümrük 2-4 Çaykur Rizespor",
+     "logo": [
+      "Fatih Karagümrük",
+      "Çaykur Rizespor"
+     ],
+     "label": "Türkiye Kupası · 5. eleme turu",
+     "d": "Kone, Emre Akbaba · Robin Yalçın (k.k.), Sowe, Kutucu, Umut Erdem"
+    }
+   ],
+   "source": "TFF, Ajansspor, A Spor, Sabah, Fanatik, Cumhuriyet, Samsun Gazetesi"
+  },
+  {
+   "type": "bolum",
+   "ton": "ajanda",
+   "name": "spor-takvimi",
+   "baslik": "Spor Takvimi",
+   "kicker": "FİKSTÜR",
+   "icerik": [
+    {
+     "t": "19.00 · Alanyaspor – 1461 Trabzon",
+     "logo": [
+      "Alanyaspor",
+      "1461 Trabzon"
+     ],
+     "label": "Oynanıyor · Türkiye Kupası",
+     "d": "A Spor"
+    },
+    {
+     "t": "20.30 · Galatasaray – Muşspor",
+     "logo": [
+      "Galatasaray",
+      "Muşspor"
+     ],
+     "label": "Bu akşam · Türkiye Kupası",
+     "d": "ATV",
+     "onemli": true
+    },
+    {
+     "t": "13.00 · Gaziantep FK – Balıkesirspor",
+     "logo": [
+      "Gaziantep FK",
+      "Balıkesirspor"
+     ],
+     "label": "Yarın · Türkiye Kupası",
+     "d": "A Spor"
+    },
+    {
+     "t": "17.00 · Göztepe – Arca Çorum FK",
+     "logo": [
+      "Göztepe",
+      "Çorum FK"
+     ],
+     "label": "Yarın · Türkiye Kupası",
+     "d": "A Haber"
+    },
+    {
+     "t": "20.30 · Beşiktaş – Eskişehirspor",
+     "logo": [
+      "Beşiktaş",
+      "Eskişehirspor"
+     ],
+     "label": "Yarın · Türkiye Kupası",
+     "d": "A Haber"
+    }
+   ],
+   "source": "Sabah, Spor Ekranı, NTV, Akşam, Milli Gazete"
+  },
+  {
+   "type": "son",
+   "name": "son",
+   "kose": "bulten",
+   "slogan": "Spor gündeminin akşam özeti."
+  }
+ ]
+}
