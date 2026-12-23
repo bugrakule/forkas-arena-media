@@ -49,3 +49,6 @@ EKSİK (voleybol): VakıfBank SK, Eczacıbaşı SK, UNI Opole, Savino Del Bene S
 |---|---|---|
 | hd/ | 179 futbol kulübü, 700x700 şeffaf PNG (lib/ ile aynı dosya adı; logo_uri önce hd/'ye bakar) | football-logos.cc (assets.football-logos.cc) — `pipeline/logo_hd.py` |
 Eşleşmeler: TABLO (elle doğrulanmış) + `oto` (ek kelimeler atıldıktan sonra birebir aynı ad). 19 Ara'da hepsi eski armayla yan yana gözle kontrol edildi.
+
+## NFL (comp/nfl.svg) — 23 Ara
+github.com/babel/website · website/static/img/users/nfl.svg (resmî NFL kalkanı).
