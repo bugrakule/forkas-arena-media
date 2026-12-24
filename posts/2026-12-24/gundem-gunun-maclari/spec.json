@@ -1,0 +1,6 @@
+{"slides": [{"name": "01-gunun-maclari", "type": "liste", "kose": "GÜNDEM", "tag": "Futbol", "comps": [], "kicker": "24 ARALIK · PERŞEMBE", "title": "GÜNÜN MAÇLARI", "matches": [
+ {"h": "Gaziantep FK", "a": "Balıkesirspor", "h_ad": "Gaziantep FK", "a_ad": "Balıkesirspor", "s": "13.00", "lig": "TÜRKİYE KUPASI", "kanal": "A Spor"},
+ {"h": "Keçiörengücü", "a": "Kocaelispor", "s": "15.00", "lig": "TÜRKİYE KUPASI", "kanal": "A Spor"},
+ {"h": "Göztepe", "a": "Çorum FK", "a_ad": "Arca Çorum FK", "s": "17.00", "lig": "TÜRKİYE KUPASI", "kanal": "A Haber"},
+ {"h": "Beşiktaş", "a": "Eskişehirspor", "s": "20.30", "lig": "TÜRKİYE KUPASI", "kanal": "A Haber"}],
+ "source": "Sabah, Akşam, Milli Gazete, Spor Ekranı, Çağdaş Kocaeli"}]}
