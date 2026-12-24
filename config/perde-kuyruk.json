@@ -19,10 +19,6 @@
    "kullanildi": "2026-12-22"
   },
   {
-   "konu": "Türkiye'nin 2002 Dünya Kupası üçüncülüğü ve Hakan Şükür'ün 11. saniye golü",
-   "spor": "futbol"
-  },
-  {
    "konu": "EURO 2008'de Türkiye'nin geri dönüşleri ve yarı final",
    "spor": "futbol"
   },
@@ -65,6 +61,19 @@
   {
    "konu": "Muhammad Ali–George Foreman, Kinşasa 1974 (Rumble in the Jungle)",
    "spor": "boks"
+  },
+  {
+   "konu": "Nadia Comăneci, Montreal 1976: jimnastikte ilk 10 puan (skorbord 1.00 gösterdi)",
+   "spor": "jimnastik"
+  },
+  {
+   "konu": "Miracle on Ice, Lake Placid 1980: ABD üniversiteli takımı SSCB'yi 4-3 yendi",
+   "spor": "buz hokeyi"
+  },
+  {
+   "konu": "Noel Ateşkesi 1914: cephede futbol",
+   "spor": "futbol",
+   "kullanildi": "2026-12-24"
   }
  ]
 }

@@ -1,0 +1,57 @@
+{
+ "pages": [
+  {
+   "type": "master",
+   "kose": "perde",
+   "name": "kapak",
+   "motif": "kupur",
+   "tag": "FUTBOL",
+   "year": "1914",
+   "event": "NOEL ATEŞKESİ",
+   "line": "Silahlar sustu, top konuştu.",
+   "stamp": [
+    "112 YIL ÖNCE",
+    "NOEL",
+    "BATI CEPHESİ"
+   ],
+   "date": "24 ARALIK 1914 · BATI CEPHESİ",
+   "date_right": "FLANDRE",
+   "source": "FA, National Geographic, Deutschlandmuseum",
+   "foto": "noel-ateskesi-1914.jpg",
+   "foto_kaynak": "Harold Burge Robson / IWM, kamu malı (Commons)",
+   "foto_alt": "İNGİLİZ VE ALMAN ASKERLERİ · ARALIK 1914"
+  },
+  {
+   "type": "perde_ic",
+   "name": "dosya",
+   "tag": "FUTBOL",
+   "kicker": "BATI CEPHESİ · 1914",
+   "title": "SİPERLER ARASINDA",
+   "items": [
+    [
+     "ŞARKILAR",
+     "24 Aralık akşamı iki taraftaki askerler siperlerden Noel şarkıları söyledi."
+    ],
+    [
+     "EL SIKIŞMA",
+     "Ertesi gün askerler iki siper arasındaki boş alanda buluşup el sıkıştı."
+    ],
+    [
+     "TOP SAHADA",
+     "Askerlerin mektuplarına göre bazı yerlerde top çıktı, maç yapıldı."
+    ],
+    [
+     "UEFA ANITI",
+     "2014'te Belçika'nın Ploegsteert köyünde bu maçlar için anıt açıldı."
+    ]
+   ],
+   "source": "FA, National Geographic, Deutschlandmuseum, UEFA"
+  },
+  {
+   "type": "son",
+   "name": "son",
+   "kose": "perde",
+   "slogan": "Büyük anların bilinmeyen hikâyeleri."
+  }
+ ]
+}
