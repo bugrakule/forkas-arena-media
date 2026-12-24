@@ -325,7 +325,7 @@ def akis(s):
         sat = "".join(f'<div class=er><div class="sl s-h">{hucre(e) if e[1] == "h" else ""}</div><div class="sl s-a">{hucre(e) if e[1] == "a" else ""}</div></div>' for e in tum)
         return f'<div class="olay{" sik" if len(tum) > 9 else ""}">{sat}</div>'
     return (f'<div class="a akis"><div class=hd2><span class=lb>{esc(s.get("akis_label", "MAÇIN AKIŞI"))}</span>'
-            f'<span class=ims>İY {ih}-{ia} · MS {hg}-{ag}</span></div>'
+            f'<span class=ims>{esc(s.get("skor_ozet") or f"İY {ih}-{ia} · MS {hg}-{ag}")}</span></div>'  # 24 Ara: uzatma/penaltı için skor_ozet
             f'<div class=trk><div class=ln></div>{ticks}{ht}{marks}</div>'
             f'<div class=cols>{col_("h", h, hn)}{col_("a", a, an)}</div>{sira()}</div>')
 
