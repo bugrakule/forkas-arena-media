@@ -351,7 +351,7 @@ def dev_ekran(p=None, i=1, n=1):
   background:linear-gradient(174deg,transparent 0,transparent {p.get('num_bolum', 80)}%,{NAVY} {p.get('num_bolum', 80)}%,{NAVY2} 100%),url({uri(D / p['doku']) if p.get('doku') else T['cim']}) {p.get('doku_konum', 'center 100%/auto 320%')};-webkit-background-clip:text;color:transparent;
   -webkit-text-stroke:0;filter:drop-shadow(14px 22px 0 rgba(10,20,48,.92)) drop-shadow(0 30px 40px rgba(0,0,0,.35))}}
 .unit{{left:640px;top:236px;color:#fff;font-size:92px;line-height:.92;text-align:left}}
-.unit span{{display:block;white-space:nowrap}}
+.unit span{{display:block;white-space:nowrap;width:max-content}}  /* 24 Ara: satır kendi genişliğiyle ölçülür (uzun 2. satır 1. satırı küçültmesin) */
 .unit .g{{color:{GREEN}}}
 .mins{{left:640px;top:440px;color:rgba(255,255,255,.8);font-weight:700;font-size:21px;letter-spacing:.06em;line-height:1.5}}
 .line{{left:64px;top:820px;width:620px;color:{INK};font-size:42px;line-height:1.18;font-weight:700;letter-spacing:-.01em}}
