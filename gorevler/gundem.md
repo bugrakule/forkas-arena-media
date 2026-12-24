@@ -61,3 +61,8 @@ Yalnızca HİKÂYE (Buğra, 12 Ara): ızgarada günde tam 3 post var; Gündem po
 - TEK HİKÂYE (Buğra, 21 Ara: "tek hikayeye sığdır"): varsayılan tür `transferTek` — haber + profil tek sayfada (örnek: posts/2026-12-21/transfer-dosyasi-richarlison/tek.json). İki sayfalık `transfer` + `transferDosya` yalnız istenirse.
 - Kariyer yolu (Buğra, 21 Ara): bonservis rakamı iki kulüp arasındaki geçiş çizgisinin üstünde; en sağda gideceği kulüp kesik çizgi + "?" ile. Sakatlık geçmişi konmaz. Mevki bölümü "MEVKİ" başlıklı, ortada.
 - KİŞİSEL BİLGİ KARTI (Buğra, 21 Ara): sahanın (MEVKİ) yanında `"kunye"` kartı — doğum, doğum yeri, uyruk, boy, ayak, sözleşme (iki kaynakla doğrulanan alanlar).
+
+## SES GETİREN İDDİALAR (Buğra, 24 Ara: "dedikodulardan da sükse uyandıranları paylaşabiliriz")
+- Sıradan söylenti yine yok; ama gündemi sarsan iddialar (büyük 4 / milli takım yıldızı / dünyaca tanınan isim / rekor bedel) İDDİA hikâyesi olarak paylaşılır.
+- Yine en az İKİ bağımsız güçlü kaynak (büyük gazete + kulübe yakın muhabir veya uluslararası güvenilir muhabir). Tek kaynaklı dedikodu yok, uydurma rakam yok.
+- Tür `transfer`, `"durum":"iddia"`, aşama abartılmaz; fotoğraf telifsiz olmalı, yoksa paylaşılmaz.
