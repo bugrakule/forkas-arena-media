@@ -1,0 +1,115 @@
+{
+ "slides": [
+  {
+   "name": "01-richarlison-resmi",
+   "type": "transferTek",
+   "durum": "resmi",
+   "asama": 3,
+   "kose": "TRANSFER DOSYASI",
+   "tag": "Resmi · Süper Lig",
+   "comps": [
+    "super-lig"
+   ],
+   "spor": "futbol",
+   "oyuncu": "Richarlison",
+   "mevki": "Forvet",
+   "yas": 29,
+   "ulke": "Brezilya",
+   "eski": "Tottenham",
+   "yeni": "Trabzonspor",
+   "bedel": "8 M€",
+   "bedel_etiket": "Fesih bedeli · 12 taksit",
+   "title": "Trabzonspor Richarlison'ı KAP'a bildirdi",
+   "source": "KAP, Ajansspor, Haber7, Haberler.com, Soccerway, MLS",
+   "foto": "richarlison-brezilya-2019.jpg",
+   "foto_kaynak": "Carolina Antunes/PR / Commons, CC BY 2.0",
+   "foto_konum": "center 0",
+   "foto_sol_yumusak": [
+    150,
+    330
+   ],
+   "mevkiler": [
+    [
+     "ST",
+     1
+    ],
+    [
+     "LW",
+     2
+    ],
+    [
+     "RW",
+     2
+    ]
+   ],
+   "mevki_yazi": [
+    "Ana: Santrfor",
+    "Alternatif: Sol / sağ kanat"
+   ],
+   "kariyer": [
+    [
+     "America Mineiro",
+     "2015",
+     "América-MG",
+     ""
+    ],
+    [
+     "Fluminense",
+     "2016",
+     "Fluminense",
+     ""
+    ],
+    [
+     "Watford",
+     "2017",
+     "Watford",
+     "12,4 M€"
+    ],
+    [
+     "Everton",
+     "2018",
+     "Everton",
+     "39,2 M€"
+    ],
+    [
+     "Tottenham",
+     "2022",
+     "Tottenham",
+     "58,0 M€"
+    ],
+    [
+     "Trabzonspor",
+     "2026",
+     "Trabzonspor",
+     "8 M€"
+    ]
+   ],
+   "kunye": [
+    [
+     "Doğum",
+     "10.05.1997"
+    ],
+    [
+     "Doğum yeri",
+     "Nova Venécia"
+    ],
+    [
+     "Uyruk",
+     "Brezilya"
+    ],
+    [
+     "Boy",
+     "1,84 m"
+    ],
+    [
+     "Ayak",
+     "Sağ"
+    ],
+    [
+     "Sözleşme",
+     "2,5+1 yıl"
+    ]
+   ]
+  }
+ ]
+}
