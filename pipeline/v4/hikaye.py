@@ -473,6 +473,8 @@ def liste(s):
 .sc{{flex-direction:column}}.sc>span{{white-space:nowrap}}.sc .kn{{font-family:Inter;font-size:19px;font-weight:700;color:#fff;margin-top:3px;white-space:nowrap}}.sc .lig{{font-family:Inter;font-size:17px;font-weight:800;letter-spacing:.12em;color:rgba(255,255,255,.72);margin-top:4px;white-space:nowrap}}.sc em{{color:{GREEN}}}.sc.tm{{font-size:58px;color:{GREEN}}}
 .gl{{grid-column:1/-1;display:flex;justify-content:space-between;padding:0 22px 16px;font-family:'IBM Plex Mono';font-size:22px;color:rgba(255,255,255,.75)}}
 """
+    if len(s["matches"]) >= 7:   # 24 Ara: 7+ eşleşme (kura listesi) tek hikâyeye sığsın
+        css += ".rows .row{min-height:0;max-height:150px;flex:1 1 0}.row .cb{width:78px;height:78px}.row .sd{font-size:38px}.row .sc{font-size:48px}.row .gl{font-size:15px}"
     if len(s["matches"]) <= 2:   # az maç: şeritler büyür, sayfa boş kalmaz
         css += ".rows .row{max-height:520px}.row .sd{font-size:52px;flex-direction:column;justify-content:center;gap:22px}.row .sd.r{flex-direction:column-reverse}.row .cb{width:180px;height:180px}.row .sc{font-size:120px}.row .gl{font-size:28px;padding-bottom:24px}"
     elif len(s["matches"]) <= 4:   # 3–4 maç (Buğra, 19 Ara: "aşırı boşluk var"): şeritler sayfayı doldurur, arma ismin üstünde
