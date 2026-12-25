@@ -1,0 +1,63 @@
+{
+ "pages": [
+  {
+   "type": "master",
+   "kose": "perde",
+   "name": "kapak",
+   "motif": "kupur",
+   "tag": "NBA",
+   "comps": [
+    "nba"
+   ],
+   "year": "1984",
+   "event": "NOEL'DE 60 SAYI",
+   "line": "Bernard King, Noel günü 60 sayı attı.",
+   "stamp": [
+    "42 YIL ÖNCE",
+    "NOEL",
+    "NEW YORK"
+   ],
+   "date": "25 ARALIK 1984 · MADISON SQUARE GARDEN",
+   "date_right": "NEW YORK",
+   "source": "NBA.com, Sports Illustrated, ESPN",
+   "foto": "knicks-msg-isinma.jpg",
+   "foto_kaynak": "Daniel Torres Bonatto / Commons, CC BY-SA 2.0",
+   "foto_alt": "MADISON SQUARE GARDEN · NEW YORK"
+  },
+  {
+   "type": "perde_ic",
+   "name": "dosya",
+   "tag": "NBA",
+   "comps": [
+    "nba"
+   ],
+   "kicker": "KNICKS – NETS · 1984",
+   "title": "NOEL GECESİ ŞOV",
+   "items": [
+    [
+     "60 SAYI",
+     "Knicks'in yıldızı Bernard King, Noel günü New Jersey Nets'e 60 sayı attı."
+    ],
+    [
+     "YİNE YENİLGİ",
+     "King'in gecesine rağmen Knicks maçı 120-114 kaybetti."
+    ],
+    [
+     "REKOR",
+     "Bu 60 sayı, NBA tarihinde Noel günü atılan en yüksek sayı."
+    ],
+    [
+     "62 SAYI",
+     "Knicks rekoru 2014'te Carmelo Anthony'nin 62 sayısıyla geçildi."
+    ]
+   ],
+   "source": "NBA.com, Sports Illustrated, ESPN"
+  },
+  {
+   "type": "son",
+   "name": "son",
+   "kose": "perde",
+   "slogan": "Büyük anların bilinmeyen hikâyeleri."
+  }
+ ]
+}
