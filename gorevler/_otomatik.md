@@ -58,7 +58,7 @@ Hikâye sayısı: tarama başına genelde 1–2, en çok 3; günde ~6–8 hikây
 - Büyük 4 ya da milli takım maçı varsa Arena Bülten çalışması, başlama + 2 sa 5 dk'ya "Maç sonu" kontrolü planlar
   (send_later, mesaj: "[Forkas Arena · Maç sonu] gorevler/_ortak.md ve gorevler/_otomatik.md › 5 uygula: <maç>").
   Sonuç kesinse skor hikâyesi hemen yayınlanır; tarihi sonuçta post da çıkar.
-- Gündem taramaları (07:07–01:07, 2 saatte bir) kesinleşmiş son dakika gelişmelerini aynı kuralla yayınlar.
+- Gündem taramaları (09:07–01:07, 2 saatte bir; Buğra 25 Ara: sabah 7 gerek yok) kesinleşmiş son dakika gelişmelerini aynı kuralla yayınlar.
 
 ## 6. Tasarım
 PRENSIPLER.md (çekirdek). Ayrıntı gerekiyorsa docs/tasarim-ayrinti.md.

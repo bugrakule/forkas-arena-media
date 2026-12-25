@@ -9,7 +9,7 @@ Yeni oturum (Default ortamı) otomasyonu devralır.
    - Bülten her gün 19:00 (15 Ara itibarıyla) → "[Forkas Arena · Bülten] gorevler/_ortak.md ve gorevler/arena-bulten.md talimatlarını uygula."
    - Dev Ekran her gün 14:00 (15 Ara itibarıyla) → "[Forkas Arena · Dev Ekran] gorevler/_ortak.md ve gorevler/dev-ekran.md talimatlarını uygula."
    - Perde Arkası her gün 10:00 (15 Ara itibarıyla) → "[Forkas Arena · Perde Arkası] gorevler/_ortak.md ve gorevler/perde-arkasi.md talimatlarını uygula."
-   - Gündem taraması 07:07, 09:07, 11:07, 13:07, 15:07, 17:07, 19:07, 21:07, 23:07, 01:07 → "[Forkas Arena · Gündem] gorevler/_ortak.md ve gorevler/gundem.md talimatlarını uygula."
+   - Gündem taraması 09:07, 11:07, 13:07, 15:07, 17:07, 19:07, 21:07, 23:07, 01:07 → "[Forkas Arena · Gündem] gorevler/_ortak.md ve gorevler/gundem.md talimatlarını uygula."
    - Maç sonu kontrolleri (büyük 4 / milli takım) ve 31 Ara yılbaşı hazırlığı: görev dosyalarına göre tek seferlik.
    Her çalışma başında repo klonlanır/çekilir; tekrarlayan kurulumda "sonraki çalışmayı planla" adımı ATLANIR.
 4. Rapor: her çalışmadan sonra kısa liste + bildirim (gorevler/_ortak.md). Dil: Türkçe.
