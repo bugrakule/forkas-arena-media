@@ -177,3 +177,15 @@ Kanca, izleyicinin videoyu kaydırıp geçmesini önleyen ilk cümle ve ilk gör
 2. **İlk video:** Beşiktaş–Benfica ile mi başlayalım?
 3. **Sıklık:** Haftada 3 uygun mu?
 4. **Deneme Reels:** İlk videolar önce takip etmeyenlere gösterilsin mi?
+
+---
+
+## DURUM: RAFTA (25 Aralık 2026)
+
+Buğra: "rafa kaldır". Reels üretimi durduruldu; yeni Reels hazırlanmaz, yayınlanmaz. Buğra tekrar isterse buradan devam edilir.
+
+Denenenler ve dersler (posts/2026-12-25/reels-geri-donus-1/):
+- Grafik + sentez müzik sürümü; Piper (tr_TR-dfki-medium) anlatımlı sürüm; telifsiz temsili tribün görüntülü sürüm (FCUFAN/Commons). Buğra: "çok kötü".
+- Sorunlar: konuyla bağı olmayan temsili görüntü; mekanik açık kaynak ses.
+- Maç yayın görüntüsü (TRT/UEFA, YouTube'dan yeniden yüklenmiş olsa da) KULLANILMAZ.
+- İleride: Buğra'nın kendi çekimleri / kendi sesi ya da görüntü gerektirmeyen formatlar (taktik animasyon, istatistik geri sayım).
