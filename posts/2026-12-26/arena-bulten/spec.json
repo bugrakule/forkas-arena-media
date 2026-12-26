@@ -1,0 +1,14 @@
+{"pages":[
+{"type":"master","kose":"bulten","name":"kapak","hero":"manset","title":"SPOR GÜNDEMİ","date":"26 ARALIK 2026 · CUMARTESİ","tag":"","comps":[],
+ "source":"Galatasaray SK, A Spor, Akşam, Ajansspor, Star","no":"14",
+ "foto":"smailagic-gs-2026.jpg","foto_kaynak":"Zafer / Wikimedia Commons, CC BY-SA 4.0","foto_alt":"SİNAN ERDEM SPOR SALONU · İSTANBUL","foto_konum":"center 8%",
+ "manset":{"kicker":"Basketbol Süper Ligi · 13. hafta","title":"Galatasaray evinde kazandı","logos":["Galatasaray","Türk Telekom"],"skor":"87-75","alt":"KJ Simpson 22, Alen Smailagić 20 sayı attı"},
+ "teasers":[{"logos":["Aston Villa"],"big":"2-0","t":"Aston Villa, Leeds'i 30 dakikada geçti"},
+            {"logos":["Galatasaray","Fenerbahçe"],"big":"18.00","t":"Kadınlar Kupası finali yarın"},
+            {"logos":["Kanada"],"big":"92","t":"Gretzky'nin 44 yıllık rekoru"}]},
+{"type":"bolum","ton":"ajanda","name":"ajanda","baslik":"Bu Akşam ve Yarın","kicker":"MAÇ SAATLERİ · YAYIN KANALLARI","icerik":[
+ {"t":"Hull City – Liverpool","logo":["Hull City","Liverpool"],"label":"BU AKŞAM 20.30 · beIN SPORTS 3","d":""},
+ {"t":"Newcastle – Man. City","logo":["Newcastle","Man. City"],"label":"BU AKŞAM 23.00 · beIN SPORTS 4","d":""},
+ {"t":"Galatasaray – Fenerbahçe","logo":["Galatasaray","Fenerbahçe"],"label":"YARIN 18.00 · KADINLAR KUPASI FİNALİ","d":""}],
+ "source":"A Spor, Sporx, Fotomaç, Habertürk, AA"},
+{"type":"son","name":"son","kose":"bulten","slogan":"Spor gündeminin akşam özeti."}]}
