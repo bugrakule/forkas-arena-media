@@ -311,5 +311,13 @@
  "Hull City": [
   "#F5A12D",
   "#000000"
+ ],
+ "Man. City": [
+  "#6CABDD",
+  "#1C2C5B"
+ ],
+ "Newcastle": [
+  "#241F20",
+  "#FFFFFF"
  ]
 }
