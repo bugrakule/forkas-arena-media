@@ -319,5 +319,17 @@
  "Newcastle": [
   "#241F20",
   "#FFFFFF"
+ ],
+ "Man. United": [
+  "#DA291C",
+  "#111111"
+ ],
+ "Nott. Forest": [
+  "#DD0000",
+  "#FFFFFF"
+ ],
+ "Nottingham Forest": [
+  "#DD0000",
+  "#FFFFFF"
  ]
 }
