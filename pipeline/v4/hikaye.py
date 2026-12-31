@@ -953,6 +953,7 @@ def ozel(s):
 .bar{{left:50%;top:{y_ttl + 250}px;width:160px;height:6px;margin-left:-80px;background:{GREEN}}}
 .line{{left:150px;right:150px;top:{y_ttl + 300}px;text-align:center;color:#fff;font-size:46px;line-height:1.3;font-weight:600}}
 .sig{{left:0;right:0;top:{y_ttl + 560}px;display:flex;justify-content:center;color:rgba(255,255,255,.7);font-weight:800;font-size:24px;letter-spacing:.34em}}
+.hd{{right:auto;height:auto;padding:10px 34px 10px 10px;background:rgba(8,21,47,.82);border-radius:60px;box-shadow:inset 0 0 0 2px {GREEN},0 12px 32px rgba(0,0,0,.5);backdrop-filter:blur(6px)}}
 """
     unit = f'<div class="a unit"><i></i><span class=one>{esc(s["unit"])}</span><i></i></div>' if has_unit else ""
     cr = f'<div class="a cr">Fotoğraflar: {esc(s["foto_kaynak"])}</div>' if s.get("foto_kaynak") else ""
