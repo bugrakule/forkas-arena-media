@@ -910,11 +910,22 @@ def ozel(s):
             sz = rnd.randint(4, 9)
             conf += f'<i class=sp style="left:{x}px;top:{y}px;width:{sz}px;height:{sz}px;background:{c};opacity:{rnd.uniform(.35, .9):.2f};box-shadow:0 0 {sz * 3}px {c}"></i>'
     lights = "".join(f'<i class=lt style="left:{x}%"></i>' for x in (10, 32, 68, 90))
+    # YILIN ÖZETİ KOLAJI (Buğra, 31 Ara): arka planda yılın önemli olaylarından fotoğraflar, yarı saydam, yazıyı rahatsız etmeden.
+    # spec "kolaj": [{"foto": dosya, "konum": "50% 30%"}…] (en çok 6; 2 sütun × 3 satır), atıf "foto_kaynak" ile alt satırda.
+    kol = ""
+    if s.get("kolaj"):
+        n = len(s["kolaj"]); rows = (n + 1) // 2; ch = H / rows
+        for k, it in enumerate(s["kolaj"]):
+            u = V.uri(V.R / "brand" / "foto" / it["foto"])
+            x = 0 if k % 2 == 0 else W / 2; y = (k // 2) * ch
+            kol += (f'<div class=a style="left:{x + 4:.0f}px;top:{y + 4:.0f}px;width:{W / 2 - 8:.0f}px;height:{ch - 8:.0f}px;'
+                    f'background:url({u}) {it.get("konum", "center")}/cover;filter:grayscale(.35) contrast(1.05) brightness(.9);opacity:.5"></div>')
     has_unit = bool(s.get("unit"))
     y_ttl = 1060 if has_unit else 960
     css = f"""
 .bg{{inset:0;background:url({T['stad']}) center/cover;filter:brightness(.5) saturate(.75)}}
-.tint{{inset:0;background:linear-gradient(180deg,rgba(6,14,40,.94) 0,rgba(11,31,77,.5) 36%,rgba(11,31,77,.6) 62%,rgba(6,14,40,.97) 90%)}}
+.tint{{inset:0;background:radial-gradient(ellipse 62% 38% at 50% 50%,rgba(8,22,60,.9) 0,rgba(8,22,60,.66) 55%,rgba(8,22,60,.3) 100%),linear-gradient(180deg,rgba(6,14,40,.7) 0,rgba(11,31,77,.15) 25%,rgba(11,31,77,.2) 75%,rgba(6,14,40,.85) 100%);mix-blend-mode:normal}}
+.cr{{left:60px;right:60px;bottom:70px;text-align:center;color:rgba(255,255,255,.55);font-size:17px;line-height:1.4;font-weight:500}}
 .lt{{position:absolute;top:-140px;width:280px;height:980px;margin-left:-140px;background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.32),transparent 70%);filter:blur(10px)}}
 .sp{{position:absolute;display:block;border-radius:50%}}
 .ghost{{left:0;right:0;top:300px;text-align:center;font-family:Anton;font-size:520px;line-height:.8;color:rgba(255,255,255,.045);letter-spacing:-.02em}}
@@ -931,8 +942,9 @@ def ozel(s):
 .sig{{left:0;right:0;top:{y_ttl + 560}px;display:flex;justify-content:center;color:rgba(255,255,255,.7);font-weight:800;font-size:24px;letter-spacing:.34em}}
 """
     unit = f'<div class="a unit"><i></i><span class=one>{esc(s["unit"])}</span><i></i></div>' if has_unit else ""
-    body = (f'<div class="a bg"></div><div class="a tint"></div>{lights}{conf}<div class="a ghost nw">{esc(s.get("ghost", ""))}</div>{FRONT}{head(s)}'
-            f'<div class="a kk nw"><b></b>{esc(s.get("kicker", ""))}<b></b></div>'
+    cr = f'<div class="a cr">Fotoğraflar: {esc(s["foto_kaynak"])}</div>' if s.get("foto_kaynak") else ""
+    kk = f'<div class="a kk nw"><b></b>{esc(s["kicker"])}<b></b></div>' if s.get("kicker") else ""
+    body = (f'<div class="a bg"></div>{kol}<div class="a tint"></div>{"" if kol else lights}{conf}{cr}<div class="a ghost nw">{esc(s.get("ghost", ""))}</div>{FRONT}{head(s)}{kk}'
             f'<div class="a num nw">{esc(s["number"])}</div>{unit}'
             f'<div class="a ot">{esc(s["title"])}</div><div class="a bar"></div>'
             f'<div class="a line">{esc(s.get("line", ""))}</div>'
