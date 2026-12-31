@@ -903,40 +903,41 @@ def ozel(s):
     tema = s.get("tema", "yilbasi")
     acc2 = "#E5203A" if tema == "milli" else "#F2C230"
     conf = ""
-    if tema == "yilbasi":   # konfeti yalnız kenar şeritlerinde, yazının üstüne binmez
-        for _ in range(46):
-            x = rnd.choice([rnd.randint(-10, 95), rnd.randint(W - 95, W + 10)]); y = rnd.randint(120, H - 120)
-            c = rnd.choice([GREEN, "#fff", acc2, "#5B8DEF"])
-            conf += (f'<i class=cf style="left:{x}px;top:{y}px;width:{rnd.randint(10, 20)}px;height:{rnd.randint(26, 46)}px;'
-                     f'background:{c};opacity:{rnd.uniform(.35, .8):.2f};transform:rotate({rnd.randint(-60, 60)}deg)"></i>')
-    lights = "".join(f'<i class=lt style="left:{x}%"></i>' for x in (8, 30, 70, 92))
+    if tema == "yilbasi":   # ince, seyrek ışık parçacıkları yalnız kenarlarda; yazıya binmez
+        for _ in range(38):
+            x = rnd.choice([rnd.randint(10, 100), rnd.randint(W - 100, W - 10)]); y = rnd.randint(140, H - 160)
+            c = rnd.choice([GREEN, "#fff", acc2])
+            sz = rnd.randint(4, 9)
+            conf += f'<i class=sp style="left:{x}px;top:{y}px;width:{sz}px;height:{sz}px;background:{c};opacity:{rnd.uniform(.35, .9):.2f};box-shadow:0 0 {sz * 3}px {c}"></i>'
+    lights = "".join(f'<i class=lt style="left:{x}%"></i>' for x in (10, 32, 68, 90))
+    has_unit = bool(s.get("unit"))
+    y_ttl = 1060 if has_unit else 960
     css = f"""
-.bg{{inset:0;background:url({T['stad']}) center/cover;filter:brightness(.55) saturate(.8)}}
-.tint{{inset:0;background:linear-gradient(180deg,rgba(6,14,40,.92) 0,rgba(11,31,77,.55) 38%,rgba(11,31,77,.6) 60%,rgba(6,14,40,.96) 88%)}}
-.lt{{position:absolute;top:-120px;width:260px;height:900px;margin-left:-130px;background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.35),transparent 70%);filter:blur(8px)}}
-.cf{{position:absolute;display:block;border-radius:2px}}
-.ghost{{left:0;right:0;top:330px;text-align:center;font-family:Anton;font-size:520px;line-height:.8;color:rgba(255,255,255,.05);letter-spacing:-.02em}}
-.kk{{left:0;right:0;top:300px;display:flex;justify-content:center;align-items:center;gap:16px;color:{GREEN};font-weight:800;font-size:26px;letter-spacing:.28em}}
-.kk b{{width:56px;height:4px;background:{GREEN}}}
-.num{{left:0;right:0;top:420px;text-align:center;font-family:Anton;font-size:470px;line-height:.86;letter-spacing:-.02em;
+.bg{{inset:0;background:url({T['stad']}) center/cover;filter:brightness(.5) saturate(.75)}}
+.tint{{inset:0;background:linear-gradient(180deg,rgba(6,14,40,.94) 0,rgba(11,31,77,.5) 36%,rgba(11,31,77,.6) 62%,rgba(6,14,40,.97) 90%)}}
+.lt{{position:absolute;top:-140px;width:280px;height:980px;margin-left:-140px;background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.32),transparent 70%);filter:blur(10px)}}
+.sp{{position:absolute;display:block;border-radius:50%}}
+.ghost{{left:0;right:0;top:300px;text-align:center;font-family:Anton;font-size:520px;line-height:.8;color:rgba(255,255,255,.045);letter-spacing:-.02em}}
+.kk{{left:0;right:0;top:330px;display:flex;justify-content:center;align-items:center;gap:18px;color:{GREEN};font-weight:800;font-size:28px;letter-spacing:.3em}}
+.kk b{{width:64px;height:4px;background:{GREEN}}}
+.num{{left:0;right:0;top:420px;text-align:center;font-family:Anton;font-size:480px;line-height:.86;letter-spacing:-.02em;
  background:linear-gradient(176deg,#fff 0,#e6ecf8 40%,#8ea2c8 54%,#fff 66%,#c7d1e6 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(12px 18px 0 rgba(5,12,34,.9))}}
-.unit{{left:0;right:0;top:860px;display:flex;justify-content:center;align-items:center;gap:22px}}
+.unit{{left:0;right:0;top:880px;display:flex;justify-content:center;align-items:center;gap:22px}}
 .unit span{{font-family:Anton;font-size:84px;line-height:1;color:{GREEN};white-space:nowrap}}
 .unit i{{flex:none;width:90px;height:8px;background:{GREEN}}}
-.ot{{left:0;right:0;top:1040px;text-align:center;font-family:Anton,Impact,sans-serif;font-size:200px;line-height:1;color:#fff;white-space:nowrap;text-shadow:0 12px 40px rgba(0,0,0,.55)}}
-.line{{left:140px;right:140px;top:1330px;text-align:center;color:#fff;font-size:46px;line-height:1.25;font-weight:700}}
-.bar{{left:50%;top:1285px;width:140px;height:6px;margin-left:-70px;background:{GREEN}}}
-.sig{{left:0;right:0;top:1580px;display:flex;justify-content:center;gap:18px;color:rgba(255,255,255,.75);font-weight:800;font-size:24px;letter-spacing:.3em}}
+.ot{{left:0;right:0;top:{y_ttl}px;text-align:center;font-family:Anton,Impact,sans-serif;font-size:210px;line-height:1;color:#fff;white-space:nowrap;text-shadow:0 12px 40px rgba(0,0,0,.55)}}
+.bar{{left:50%;top:{y_ttl + 250}px;width:160px;height:6px;margin-left:-80px;background:{GREEN}}}
+.line{{left:150px;right:150px;top:{y_ttl + 300}px;text-align:center;color:#fff;font-size:46px;line-height:1.3;font-weight:600}}
+.sig{{left:0;right:0;top:{y_ttl + 560}px;display:flex;justify-content:center;color:rgba(255,255,255,.7);font-weight:800;font-size:24px;letter-spacing:.34em}}
 """
+    unit = f'<div class="a unit"><i></i><span class=one>{esc(s["unit"])}</span><i></i></div>' if has_unit else ""
     body = (f'<div class="a bg"></div><div class="a tint"></div>{lights}{conf}<div class="a ghost nw">{esc(s.get("ghost", ""))}</div>{FRONT}{head(s)}'
             f'<div class="a kk nw"><b></b>{esc(s.get("kicker", ""))}<b></b></div>'
-            f'<div class="a num nw">{esc(s["number"])}</div>'
-            f'<div class="a unit"><i></i><span class=one>{esc(s.get("unit", ""))}</span><i></i></div>'
+            f'<div class="a num nw">{esc(s["number"])}</div>{unit}'
             f'<div class="a ot">{esc(s["title"])}</div><div class="a bar"></div>'
             f'<div class="a line">{esc(s.get("line", ""))}</div>'
             f'<div class="a sig nw">@FORKASARENA</div>')
     return page(body, css, "#081a44")
-
 
 TURLER = {"sonuc": sonuc, "flas": flas, "macOnu": macOnu, "liste": liste, "arsiv": arsiv, "puan": puan, "transfer": transfer, "transferDosya": transferDosya, "transferTek": transferTek, "ozel": ozel}
 
