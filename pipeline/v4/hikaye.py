@@ -914,12 +914,17 @@ def ozel(s):
     # spec "kolaj": [{"foto": dosya, "konum": "50% 30%"}…] (en çok 6; 2 sütun × 3 satır), atıf "foto_kaynak" ile alt satırda.
     kol = ""
     if s.get("kolaj"):
-        n = len(s["kolaj"]); rows = (n + 1) // 2; ch = H / rows
-        for k, it in enumerate(s["kolaj"]):
+        # GİRİFT KOLAJ (Buğra, 31 Ara: "çok köşeli değil, birbirine girift"): fotoğraflar farklı boy ve açılarla üst üste biner,
+        # kenarları yumuşak maskeyle eriyip birbirine karışır; köşeli ızgara yok.
+        yer = [(-120, 40, 700, 760, -6), (470, -40, 720, 820, 5), (-160, 640, 640, 700, 4), (560, 600, 640, 720, -5),
+               (-80, 1180, 720, 760, -4), (480, 1160, 720, 800, 6), (180, 380, 720, 640, 2), (160, 960, 760, 600, -3)]
+        for k, it in enumerate(s["kolaj"][:len(yer)]):
+            x, y, w, h, r = yer[k]
             u = V.uri(V.R / "brand" / "foto" / it["foto"])
-            x = 0 if k % 2 == 0 else W / 2; y = (k // 2) * ch
-            kol += (f'<div class=a style="left:{x + 4:.0f}px;top:{y + 4:.0f}px;width:{W / 2 - 8:.0f}px;height:{ch - 8:.0f}px;'
-                    f'background:url({u}) {it.get("konum", "center")}/cover;filter:grayscale(.35) contrast(1.05) brightness(.9);opacity:.5"></div>')
+            m = "radial-gradient(ellipse 50% 50% at 50% 50%,#000 38%,rgba(0,0,0,.55) 60%,transparent 78%)"
+            kol += (f'<div class=a style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;transform:rotate({r}deg);'
+                    f'background:url({u}) {it.get("konum", "center")}/cover;filter:grayscale(.35) contrast(1.05) brightness(.95);opacity:{it.get("op", .55)};'
+                    f'-webkit-mask-image:{m};mask-image:{m};mix-blend-mode:screen"></div>')
     has_unit = bool(s.get("unit"))
     y_ttl = 1060 if has_unit else 960
     css = f"""
