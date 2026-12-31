@@ -993,7 +993,7 @@ def almanak(s):
 .tx{{flex:1;min-width:0}}
 .tx b{{display:block;font-weight:800;font-size:{min(44, rh * .27):.0f}px;color:#fff;line-height:1.1;white-space:nowrap}}
 .tx span{{display:block;font-size:{min(30, rh * .2):.0f}px;color:rgba(255,255,255,.72);margin-top:6px;white-space:nowrap}}
-.tg{{flex:none;background:{GREEN};color:{INK};font-weight:800;font-size:20px;letter-spacing:.14em;padding:8px 14px;border-radius:10px}}
+.tg{{position:absolute;right:16px;bottom:14px;background:{GREEN};color:{INK};font-weight:800;font-size:16px;letter-spacing:.14em;padding:5px 10px;border-radius:8px}}
 .rz{{left:50%;bottom:150px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:10px 34px 10px 10px;background:rgba(8,21,47,.82);border-radius:60px;box-shadow:inset 0 0 0 2px {GREEN},0 12px 32px rgba(0,0,0,.5);color:#fff;font-weight:800;font-size:25px;letter-spacing:.15em;white-space:nowrap}}
 .rz img{{width:60px;height:60px;border-radius:50%}}
 .src{{left:60px;right:60px;bottom:96px;text-align:center;color:rgba(255,255,255,.5);font-size:20px}}
