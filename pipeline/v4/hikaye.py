@@ -912,7 +912,7 @@ def ozel(s):
     lights = "".join(f'<i class=lt style="left:{x}%"></i>' for x in (10, 32, 68, 90))
     # YILIN ÖZETİ KOLAJI (Buğra, 31 Ara): arka planda yılın önemli olaylarından fotoğraflar, yarı saydam, yazıyı rahatsız etmeden.
     # spec "kolaj": [{"foto": dosya, "konum": "50% 30%"}…] (en çok 6; 2 sütun × 3 satır), atıf "foto_kaynak" ile alt satırda.
-    kol = ""
+    kol = ""; kol_ust = ""
     if s.get("kolaj"):
         # İÇ İÇE KOLAJ (Buğra, 31 Ara: "boşluk olmasın, birbirine geçmiş olsun, arka taraf full görsellerle kapalı"):
         # 3 sütunlu ızgara; her kare hücresinden ~%45 büyük, hafif eğik, kenarları yumuşak silinir; komşular üst üste biner.
@@ -931,8 +931,13 @@ def ozel(s):
             x = c * cw + cw / 2 - tw / 2 + rnd.uniform(-25, 25); y = r * ch + ch / 2 - th / 2 + rnd.uniform(-25, 25)
             u = V.uri(V.R / "brand" / "foto" / it["foto"])
             kol += (f'<div class=a style="left:{x:.0f}px;top:{y:.0f}px;width:{tw:.0f}px;height:{th:.0f}px;transform:rotate({rnd.uniform(-4, 4):.1f}deg);'
-                    f'background:url({u}) {it.get("konum", "center")}/cover;filter:saturate(.8) contrast(1.05);'
+                    f'background:url({u}) {it.get("konum", "center")}/cover;filter:{"grayscale(1) contrast(1.2) brightness(1.05)" if it.get("gri") else "saturate(.8) contrast(1.05)"};'
                     f'-webkit-mask-image:{mh},{mv};-webkit-mask-composite:source-in;mask-image:{mh},{mv};mask-composite:intersect"></div>')
+            if it.get("arma"):  # kulüp armasi rozeti (Buğra, 31 Ara: Vlahović Beşiktaşlı görünsün)
+                ax, ay = it.get("arma_xy", (x + tw - 260, y + th - 330))
+                kol_ust += (f'<div class=a style="left:{ax:.0f}px;top:{ay:.0f}px;width:118px;height:118px;border-radius:50%;background:#fff;'
+                            f'box-shadow:0 0 0 4px rgba(255,255,255,.25),0 10px 26px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center">'
+                            f'<img src="{V.uri(V.R / "brand" / "logos" / "hd" / (it["arma"] + ".png"))}" style="width:88px;height:88px;object-fit:contain"></div>')
     has_unit = bool(s.get("unit"))
     y_ttl = 1060 if has_unit else 960
     css = f"""
@@ -958,7 +963,7 @@ def ozel(s):
     unit = f'<div class="a unit"><i></i><span class=one>{esc(s["unit"])}</span><i></i></div>' if has_unit else ""
     cr = f'<div class="a cr">Fotoğraflar: {esc(s["foto_kaynak"])}</div>' if s.get("foto_kaynak") else ""
     kk = f'<div class="a kk nw"><b></b>{esc(s["kicker"])}<b></b></div>' if s.get("kicker") else ""
-    body = (f'<div class="a bg"></div>{kol}<div class="a tint"></div>{"" if kol else lights}{conf}{cr}<div class="a ghost nw">{esc(s.get("ghost", ""))}</div>{FRONT}{head(s)}{kk}'
+    body = (f'<div class="a bg"></div>{kol}<div class="a tint"></div>{kol_ust}{"" if kol else lights}{conf}{cr}<div class="a ghost nw">{esc(s.get("ghost", ""))}</div>{FRONT}{head(s)}{kk}'
             f'<div class="a num nw">{esc(s["number"])}</div>{unit}'
             f'<div class="a ot">{esc(s["title"])}</div><div class="a bar"></div>'
             f'<div class="a line">{esc(s.get("line", ""))}</div>'
