@@ -39,7 +39,8 @@
   },
   {
    "konu": "Anadolu Efes'in 2021 EuroLeague şampiyonluğu (Köln)",
-   "spor": "basketbol"
+   "spor": "basketbol",
+   "kullanildi": "2026-12-31"
   },
   {
    "konu": "VakıfBank'ın kadın voleybolunda Avrupa ve dünya kulüp şampiyonlukları",
@@ -109,6 +110,10 @@
   {
    "konu": "Scott Skiles'ın NBA rekoru 30 asisti (30 Aralık 1990, Magic 155-116 Nuggets) — yalnız büyük boy serbest fotoğraf bulunursa",
    "spor": "basketbol"
+  },
+  {
+   "konu": "Fenerbahçe–Galatasaray: ilk derbi ve tarihî skorlar",
+   "spor": "futbol"
   }
  ]
 }
