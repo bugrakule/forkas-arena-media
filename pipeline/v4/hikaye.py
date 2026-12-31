@@ -1003,7 +1003,8 @@ def almanak(s):
             f'<div class="a sb">{esc(s.get("sub", ""))}</div>')
     for k, r in enumerate(rows):
         y = top + k * rh
-        body += (f'<div class="a rw{" tr" if r.get("tr") else ""}" style="top:{y:.0f}px"><div class="dt{" ar" if r.get("aralik") else ""}"><b>{esc(r["gun"])}</b><small>{esc(r["ay"])}</small></div>'
+        gz = s.get("goster", n)  # video kareleri için: ilk "goster" satır görünür (Buğra, 1 Oca: almanak video)
+        body += (f'<div class="a rw{" tr" if r.get("tr") else ""}" style="top:{y:.0f}px{";opacity:0" if k >= gz else ""}"><div class="dt{" ar" if r.get("aralik") else ""}"><b>{esc(r["gun"])}</b><small>{esc(r["ay"])}</small></div>'
                  f'<div class=tx><b>{esc(r["ad"])}</b><span>{esc(r["yer"])}</span></div>'
                  + ('<div class=tg>TÜRKİYE</div>' if r.get("tr") else "") + '</div>')
     body += f'<div class="a rz"><img src="{V.LOGO}"><span>FORKAS ARENA</span></div>'
