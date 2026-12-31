@@ -1,5 +1,7 @@
 # Özel gün postu (resmi tatiller, bayramlar, önemli anma günleri)
 
+GÜNCELLEME (Buğra, 31 Ara 2026 — kesin): özel gün paylaşımı OTOMATİK YAYINLANMAZ; hazırlanır, önizleme Buğra'ya gönderilir, onayından sonra yayınlanır (B aşaması onayla çalışır, send_later ile otomatik yayın kurulmaz). Tasarım eski render.py `ozel` DEĞİL, v4: `python3 pipeline/v4/hikaye.py spec.json out/` ve `{"type":"ozel","tema":"yilbasi|bayram|milli","kose","tag","kicker","ghost","number","unit","title","line"}` (örnek: posts/2027-01-01/ozel-gun/spec.json).
+
 Kullanıcı kararı (10 Aralık 2026): Resmi tatil, bayram ve gerçekten önemli günlerde günün ilk dakikalarında o güne özel post çıkılır. **Onay SORULMAZ.** Önemsiz "dünya … günü" türü günlerde çıkılmaz. Liste: config/ozel-gunler.json ("post": true olanlar).
 
 İki aşama, iki zamanlanmış çalışma:

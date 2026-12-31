@@ -895,7 +895,50 @@ def transferTek(s):
     return page(body, css, "#081a44")
 
 
-TURLER = {"sonuc": sonuc, "flas": flas, "macOnu": macOnu, "liste": liste, "arsiv": arsiv, "puan": puan, "transfer": transfer, "transferDosya": transferDosya, "transferTek": transferTek}
+# ---------------------------------------------------------------- ozel (özel gün: yılbaşı/bayram/milli; v4 yayın dili, Buğra 31 Ara: "tasarımı güncelleştir bu eski")
+# spec: {"type":"ozel","tema":"yilbasi"|"bayram"|"milli","kicker","ghost" (soluk arka rakam),"number" (dev rakam),"unit","title","line","source"(isteğe bağlı)}
+def ozel(s):
+    import random
+    rnd = random.Random(s.get("seed", 2027))
+    tema = s.get("tema", "yilbasi")
+    acc2 = "#E5203A" if tema == "milli" else "#F2C230"
+    conf = ""
+    if tema == "yilbasi":   # konfeti yalnız kenar şeritlerinde, yazının üstüne binmez
+        for _ in range(46):
+            x = rnd.choice([rnd.randint(-10, 95), rnd.randint(W - 95, W + 10)]); y = rnd.randint(120, H - 120)
+            c = rnd.choice([GREEN, "#fff", acc2, "#5B8DEF"])
+            conf += (f'<i class=cf style="left:{x}px;top:{y}px;width:{rnd.randint(10, 20)}px;height:{rnd.randint(26, 46)}px;'
+                     f'background:{c};opacity:{rnd.uniform(.35, .8):.2f};transform:rotate({rnd.randint(-60, 60)}deg)"></i>')
+    lights = "".join(f'<i class=lt style="left:{x}%"></i>' for x in (8, 30, 70, 92))
+    css = f"""
+.bg{{inset:0;background:url({T['stad']}) center/cover;filter:brightness(.55) saturate(.8)}}
+.tint{{inset:0;background:linear-gradient(180deg,rgba(6,14,40,.92) 0,rgba(11,31,77,.55) 38%,rgba(11,31,77,.6) 60%,rgba(6,14,40,.96) 88%)}}
+.lt{{position:absolute;top:-120px;width:260px;height:900px;margin-left:-130px;background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.35),transparent 70%);filter:blur(8px)}}
+.cf{{position:absolute;display:block;border-radius:2px}}
+.ghost{{left:0;right:0;top:330px;text-align:center;font-family:Anton;font-size:520px;line-height:.8;color:rgba(255,255,255,.05);letter-spacing:-.02em}}
+.kk{{left:0;right:0;top:300px;display:flex;justify-content:center;align-items:center;gap:16px;color:{GREEN};font-weight:800;font-size:26px;letter-spacing:.28em}}
+.kk b{{width:56px;height:4px;background:{GREEN}}}
+.num{{left:0;right:0;top:420px;text-align:center;font-family:Anton;font-size:470px;line-height:.86;letter-spacing:-.02em;
+ background:linear-gradient(176deg,#fff 0,#e6ecf8 40%,#8ea2c8 54%,#fff 66%,#c7d1e6 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(12px 18px 0 rgba(5,12,34,.9))}}
+.unit{{left:0;right:0;top:860px;display:flex;justify-content:center;align-items:center;gap:22px}}
+.unit span{{font-family:Anton;font-size:84px;line-height:1;color:{GREEN};white-space:nowrap}}
+.unit i{{flex:none;width:90px;height:8px;background:{GREEN}}}
+.ot{{left:0;right:0;top:1040px;text-align:center;font-family:Anton,Impact,sans-serif;font-size:200px;line-height:1;color:#fff;white-space:nowrap;text-shadow:0 12px 40px rgba(0,0,0,.55)}}
+.line{{left:140px;right:140px;top:1330px;text-align:center;color:#fff;font-size:46px;line-height:1.25;font-weight:700}}
+.bar{{left:50%;top:1285px;width:140px;height:6px;margin-left:-70px;background:{GREEN}}}
+.sig{{left:0;right:0;top:1580px;display:flex;justify-content:center;gap:18px;color:rgba(255,255,255,.75);font-weight:800;font-size:24px;letter-spacing:.3em}}
+"""
+    body = (f'<div class="a bg"></div><div class="a tint"></div>{lights}{conf}<div class="a ghost nw">{esc(s.get("ghost", ""))}</div>{FRONT}{head(s)}'
+            f'<div class="a kk nw"><b></b>{esc(s.get("kicker", ""))}<b></b></div>'
+            f'<div class="a num nw">{esc(s["number"])}</div>'
+            f'<div class="a unit"><i></i><span class=one>{esc(s.get("unit", ""))}</span><i></i></div>'
+            f'<div class="a ot">{esc(s["title"])}</div><div class="a bar"></div>'
+            f'<div class="a line">{esc(s.get("line", ""))}</div>'
+            f'<div class="a sig nw">@FORKASARENA</div>')
+    return page(body, css, "#081a44")
+
+
+TURLER = {"sonuc": sonuc, "flas": flas, "macOnu": macOnu, "liste": liste, "arsiv": arsiv, "puan": puan, "transfer": transfer, "transferDosya": transferDosya, "transferTek": transferTek, "ozel": ozel}
 
 if __name__ == "__main__":
     spec = json.load(open(sys.argv[1])); out = pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
