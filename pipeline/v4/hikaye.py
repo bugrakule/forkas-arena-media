@@ -914,22 +914,30 @@ def ozel(s):
     # spec "kolaj": [{"foto": dosya, "konum": "50% 30%"}…] (en çok 6; 2 sütun × 3 satır), atıf "foto_kaynak" ile alt satırda.
     kol = ""
     if s.get("kolaj"):
-        # GİRİFT KOLAJ (Buğra, 31 Ara: "çok köşeli değil, birbirine girift"): fotoğraflar farklı boy ve açılarla üst üste biner,
-        # kenarları yumuşak maskeyle eriyip birbirine karışır; köşeli ızgara yok.
-        yer = [(-120, 40, 700, 760, -6), (470, -40, 720, 820, 5), (-160, 640, 640, 700, 4), (560, 600, 640, 720, -5),
-               (-80, 1180, 720, 760, -4), (480, 1160, 720, 800, 6), (180, 380, 720, 640, 2), (160, 960, 760, 600, -3)]
-        for k, it in enumerate(s["kolaj"][:len(yer)]):
-            x, y, w, h, r = yer[k]
+        # İÇ İÇE KOLAJ (Buğra, 31 Ara: "boşluk olmasın, birbirine geçmiş olsun, arka taraf full görsellerle kapalı"):
+        # 3 sütunlu ızgara; her kare hücresinden ~%45 büyük, hafif eğik, kenarları yumuşak silinir; komşular üst üste biner.
+        # Altta bulanık tam ekran fotoğraf boşluk bırakmaz. spec "kolaj": [{"foto","konum"}…]
+        import random
+        rnd = random.Random(2027)
+        ks = s["kolaj"]; cols = 3; rows = (len(ks) + cols - 1) // cols
+        cw, ch = W / cols, H / rows; tw, th = cw * 1.5, ch * 1.38
+        u0 = V.uri(V.R / "brand" / "foto" / ks[0]["foto"])
+        kol = f'<div class=a style="inset:-60px;background:url({u0}) center/cover;filter:blur(30px) brightness(.8)"></div>'
+        mh = "linear-gradient(90deg,transparent 0,#000 17%,#000 83%,transparent 100%)"
+        mv = "linear-gradient(180deg,transparent 0,#000 15%,#000 85%,transparent 100%)"
+        sira = sorted(range(len(ks)), key=lambda k: rnd.random())
+        for k in sira:
+            it = ks[k]; c, r = k % cols, k // cols
+            x = c * cw + cw / 2 - tw / 2 + rnd.uniform(-25, 25); y = r * ch + ch / 2 - th / 2 + rnd.uniform(-25, 25)
             u = V.uri(V.R / "brand" / "foto" / it["foto"])
-            m = "radial-gradient(ellipse 50% 50% at 50% 50%,#000 38%,rgba(0,0,0,.55) 60%,transparent 78%)"
-            kol += (f'<div class=a style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;transform:rotate({r}deg);'
-                    f'background:url({u}) {it.get("konum", "center")}/cover;filter:grayscale(.35) contrast(1.05) brightness(.95);opacity:{it.get("op", .55)};'
-                    f'-webkit-mask-image:{m};mask-image:{m};mix-blend-mode:screen"></div>')
+            kol += (f'<div class=a style="left:{x:.0f}px;top:{y:.0f}px;width:{tw:.0f}px;height:{th:.0f}px;transform:rotate({rnd.uniform(-4, 4):.1f}deg);'
+                    f'background:url({u}) {it.get("konum", "center")}/cover;filter:saturate(.8) contrast(1.05);'
+                    f'-webkit-mask-image:{mh},{mv};-webkit-mask-composite:source-in;mask-image:{mh},{mv};mask-composite:intersect"></div>')
     has_unit = bool(s.get("unit"))
     y_ttl = 1060 if has_unit else 960
     css = f"""
 .bg{{inset:0;background:url({T['stad']}) center/cover;filter:brightness(.5) saturate(.75)}}
-.tint{{inset:0;background:radial-gradient(ellipse 62% 38% at 50% 50%,rgba(8,22,60,.9) 0,rgba(8,22,60,.66) 55%,rgba(8,22,60,.3) 100%),linear-gradient(180deg,rgba(6,14,40,.7) 0,rgba(11,31,77,.15) 25%,rgba(11,31,77,.2) 75%,rgba(6,14,40,.85) 100%);mix-blend-mode:normal}}
+.tint{{inset:0;background:radial-gradient(ellipse 75% 40% at 50% 50%,rgba(8,22,60,.88) 0,rgba(8,22,60,.72) 55%,rgba(8,22,60,.5) 100%),linear-gradient(180deg,rgba(6,14,40,.55) 0,rgba(11,31,77,0) 22%,rgba(11,31,77,0) 82%,rgba(6,14,40,.92) 100%)}}
 .cr{{left:60px;right:60px;bottom:70px;text-align:center;color:rgba(255,255,255,.55);font-size:17px;line-height:1.4;font-weight:500}}
 .lt{{position:absolute;top:-140px;width:280px;height:980px;margin-left:-140px;background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.32),transparent 70%);filter:blur(10px)}}
 .sp{{position:absolute;display:block;border-radius:50%}}
