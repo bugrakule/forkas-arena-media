@@ -973,7 +973,45 @@ def ozel(s):
             + (f'<div class="a rz"><img src="{V.LOGO}"><span>FORKAS ARENA</span></div>' if s.get("alt_rozet") else '<div class="a sig nw">@FORKASARENA</div>'))
     return page(body, css, "#081a44")
 
-TURLER = {"sonuc": sonuc, "flas": flas, "macOnu": macOnu, "liste": liste, "arsiv": arsiv, "puan": puan, "transfer": transfer, "transferDosya": transferDosya, "transferTek": transferTek, "ozel": ozel}
+def almanak(s):
+    """YIL ALMANAĞI (Buğra, 1 Oca 2027): yılın büyük spor etkinlikleri tarih sırasıyla; Türkiye'deki etkinlikler yeşil vurgulu.
+    spec: title, sub, rows [{gun:"2", ay:"HAZ", ad:"Konferans Ligi finali", yer:"İstanbul · Beşiktaş Park", tr:true}], kaynak."""
+    rows = s["rows"]; n = len(rows)
+    top = 380; bot = H - 290; rh = (bot - top) / n
+    css = f"""
+.bg{{inset:0;background:url({T['stad']}) center/cover;filter:saturate(.7)}}
+.tint{{inset:0;background:linear-gradient(180deg,rgba(6,14,40,.9) 0,rgba(8,22,60,.82) 30%,rgba(8,22,60,.9) 70%,rgba(6,14,40,.97) 100%)}}
+.kk{{left:0;right:0;top:70px;text-align:center;color:{GREEN};font-weight:800;font-size:30px;letter-spacing:.4em}}
+.tt{{left:0;right:0;top:118px;text-align:center;font-family:Anton;font-size:150px;line-height:1;color:#fff;letter-spacing:.01em;text-shadow:0 12px 40px rgba(0,0,0,.6)}}
+.sb{{left:0;right:0;top:290px;text-align:center;color:rgba(255,255,255,.78);font-size:34px;font-weight:600}}
+.rw{{left:60px;right:60px;height:{rh - 14:.0f}px;display:flex;align-items:center;gap:30px;padding:0 30px 0 0;border-radius:22px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 2px rgba(255,255,255,.08)}}
+.rw.tr{{background:linear-gradient(90deg,rgba(34,198,107,.28),rgba(34,198,107,.08));box-shadow:inset 0 0 0 2px rgba(34,198,107,.7)}}
+.dt{{width:190px;height:100%;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:2px solid rgba(255,255,255,.12)}}
+.dt.ar b{{font-size:46px!important}}
+.dt b{{font-family:Anton;font-size:{min(76, rh * .46):.0f}px;line-height:1;color:#fff;white-space:nowrap}}
+.dt small{{font-weight:800;font-size:24px;letter-spacing:.2em;color:{GREEN};margin-top:4px}}
+.tx{{flex:1;min-width:0}}
+.tx b{{display:block;font-weight:800;font-size:{min(44, rh * .27):.0f}px;color:#fff;line-height:1.1;white-space:nowrap}}
+.tx span{{display:block;font-size:{min(30, rh * .2):.0f}px;color:rgba(255,255,255,.72);margin-top:6px;white-space:nowrap}}
+.tg{{flex:none;background:{GREEN};color:{INK};font-weight:800;font-size:20px;letter-spacing:.14em;padding:8px 14px;border-radius:10px}}
+.rz{{left:50%;bottom:150px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:10px 34px 10px 10px;background:rgba(8,21,47,.82);border-radius:60px;box-shadow:inset 0 0 0 2px {GREEN},0 12px 32px rgba(0,0,0,.5);color:#fff;font-weight:800;font-size:25px;letter-spacing:.15em;white-space:nowrap}}
+.rz img{{width:60px;height:60px;border-radius:50%}}
+.src{{left:60px;right:60px;bottom:96px;text-align:center;color:rgba(255,255,255,.5);font-size:20px}}
+"""
+    body = (f'<div class="a bg"></div><div class="a tint"></div>{FRONT}'
+            f'<div class="a kk">{esc(s.get("kicker", "FORKAS ARENA"))}</div><div class="a tt">{esc(s["title"])}</div>'
+            f'<div class="a sb">{esc(s.get("sub", ""))}</div>')
+    for k, r in enumerate(rows):
+        y = top + k * rh
+        body += (f'<div class="a rw{" tr" if r.get("tr") else ""}" style="top:{y:.0f}px"><div class="dt{" ar" if r.get("aralik") else ""}"><b>{esc(r["gun"])}</b><small>{esc(r["ay"])}</small></div>'
+                 f'<div class=tx><b>{esc(r["ad"])}</b><span>{esc(r["yer"])}</span></div>'
+                 + ('<div class=tg>TÜRKİYE</div>' if r.get("tr") else "") + '</div>')
+    body += f'<div class="a rz"><img src="{V.LOGO}"><span>FORKAS ARENA</span></div>'
+    if s.get("kaynak"): body += f'<div class="a src">Kaynak: {esc(s["kaynak"])}</div>'
+    return page(body, css, "#081a44")
+
+
+TURLER = {"sonuc": sonuc, "flas": flas, "macOnu": macOnu, "liste": liste, "arsiv": arsiv, "puan": puan, "transfer": transfer, "transferDosya": transferDosya, "transferTek": transferTek, "ozel": ozel, "almanak": almanak}
 
 if __name__ == "__main__":
     spec = json.load(open(sys.argv[1])); out = pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
