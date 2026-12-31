@@ -960,15 +960,17 @@ def ozel(s):
 .sig{{left:0;right:0;top:{y_ttl + 560}px;display:flex;justify-content:center;color:rgba(255,255,255,.7);font-weight:800;font-size:24px;letter-spacing:.34em}}
 .hd{{right:auto;height:auto;padding:10px 34px 10px 10px;background:rgba(8,21,47,.82);border-radius:60px;box-shadow:inset 0 0 0 2px {GREEN},0 12px 32px rgba(0,0,0,.5);backdrop-filter:blur(6px)}}
 .hd .bb small:empty{{display:none}}
+.rz{{left:50%;top:{y_ttl + 530}px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:10px 34px 10px 10px;background:rgba(8,21,47,.82);border-radius:60px;box-shadow:inset 0 0 0 2px {GREEN},0 12px 32px rgba(0,0,0,.5);color:#fff;font-weight:800;font-size:25px;letter-spacing:.15em;white-space:nowrap}}
+.rz img{{width:60px;height:60px;border-radius:50%}}
 """
     unit = f'<div class="a unit"><i></i><span class=one>{esc(s["unit"])}</span><i></i></div>' if has_unit else ""
     cr = f'<div class="a cr">Fotoğraflar: {esc(s["foto_kaynak"])}</div>' if s.get("foto_kaynak") else ""
     kk = f'<div class="a kk nw"><b></b>{esc(s["kicker"])}<b></b></div>' if s.get("kicker") else ""
-    body = (f'<div class="a bg"></div>{kol}<div class="a tint"></div>{kol_ust}{"" if kol else lights}{conf}{cr}<div class="a ghost nw">{esc(s.get("ghost", ""))}</div>{FRONT}{head(s)}{kk}'
+    body = (f'<div class="a bg"></div>{kol}<div class="a tint"></div>{kol_ust}{"" if kol else lights}{conf}{cr}<div class="a ghost nw">{esc(s.get("ghost", ""))}</div>{FRONT}{"" if s.get("alt_rozet") else head(s)}{kk}'
             f'<div class="a num nw">{esc(s["number"])}</div>{unit}'
             f'<div class="a ot">{esc(s["title"])}</div><div class="a bar"></div>'
             f'<div class="a line">{esc(s.get("line", ""))}</div>'
-            f'<div class="a sig nw">@FORKASARENA</div>')
+            + (f'<div class="a rz"><img src="{V.LOGO}"><span>FORKAS ARENA</span></div>' if s.get("alt_rozet") else '<div class="a sig nw">@FORKASARENA</div>'))
     return page(body, css, "#081a44")
 
 TURLER = {"sonuc": sonuc, "flas": flas, "macOnu": macOnu, "liste": liste, "arsiv": arsiv, "puan": puan, "transfer": transfer, "transferDosya": transferDosya, "transferTek": transferTek, "ozel": ozel}
