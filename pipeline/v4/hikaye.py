@@ -943,7 +943,7 @@ def ozel(s):
     css = f"""
 .bg{{inset:0;background:url({T['stad']}) center/cover;filter:brightness(.5) saturate(.75)}}
 .tint{{inset:0;background:radial-gradient(ellipse 75% 40% at 50% 50%,rgba(8,22,60,.88) 0,rgba(8,22,60,.72) 55%,rgba(8,22,60,.5) 100%),linear-gradient(180deg,rgba(6,14,40,.55) 0,rgba(11,31,77,0) 22%,rgba(11,31,77,0) 82%,rgba(6,14,40,.92) 100%)}}
-.cr{{left:60px;right:60px;bottom:70px;text-align:center;color:rgba(255,255,255,.55);font-size:17px;line-height:1.4;font-weight:500}}
+.cr{{left:40px;right:40px;bottom:26px;text-align:center;color:rgba(255,255,255,.38);font-size:12px;line-height:1.35;font-weight:500;white-space:nowrap}}
 .lt{{position:absolute;top:-140px;width:280px;height:980px;margin-left:-140px;background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.32),transparent 70%);filter:blur(10px)}}
 .sp{{position:absolute;display:block;border-radius:50%}}
 .ghost{{left:0;right:0;top:300px;text-align:center;font-family:Anton;font-size:520px;line-height:.8;color:rgba(255,255,255,.045);letter-spacing:-.02em}}
@@ -964,7 +964,7 @@ def ozel(s):
 .rz img{{width:60px;height:60px;border-radius:50%}}
 """
     unit = f'<div class="a unit"><i></i><span class=one>{esc(s["unit"])}</span><i></i></div>' if has_unit else ""
-    cr = f'<div class="a cr">Fotoğraflar: {esc(s["foto_kaynak"])}</div>' if s.get("foto_kaynak") else ""
+    cr = f'<div class="a cr">Foto: {esc(s["foto_kaynak"])}</div>' if s.get("foto_kaynak") else ""
     kk = f'<div class="a kk nw"><b></b>{esc(s["kicker"])}<b></b></div>' if s.get("kicker") else ""
     body = (f'<div class="a bg"></div>{kol}<div class="a tint"></div>{kol_ust}{"" if kol else lights}{conf}{cr}<div class="a ghost nw">{esc(s.get("ghost", ""))}</div>{FRONT}{"" if s.get("alt_rozet") else head(s)}{kk}'
             f'<div class="a num nw">{esc(s["number"])}</div>{unit}'
