@@ -26,3 +26,4 @@ Bilgi / tarih / hikâye ("biliyor muydun?"). Maç sonucuna bağlı DEĞİL. TASA
 - ETİKET (Buğra, 23 Ara): sağ üst etiket yalnız organizasyon adıdır ("NFL", "NBA", "SÜPER LİG"…), "… TARİHİ" yazılmaz; organizasyon logosu yanında, arkası transparan (beyaz kutu yok).
 
 - HAZIR STOK (Buğra, 1 Oca 2027: "10 perde arkası, 10 dev ekran… önceden hazırla, planla, dursun"): tarihe bağlı hazır postlar posts/<tarih>/perde-arkasi/ altında ONAYLI.txt ile bekler (yukarıdaki HAZIR ONAYLI POST kuralı uygulanır). Plan: docs/hazir-stok.md. Stok bitmeden 3 gün kala Buğra'ya yeni stok hazırlanıp hazırlanmayacağını bildir.
+- FUTBOL AĞIRLIKLI (Buğra, 1 Oca 2027: "bir 10'ar daha üret, futbol daha ağırlıklı olsun"): Perde Arkası konularının yaklaşık %70'i futbol. Art arda iki futbol günü olabilir, ama organizasyon farklı olmalı (ör. Süper Lig → Dünya Kupası → Şampiyonlar Ligi); aynı lig/turnuva art arda gelmez. Diğer günler başka sporlar.

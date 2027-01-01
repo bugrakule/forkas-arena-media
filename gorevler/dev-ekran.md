@@ -25,3 +25,4 @@ Tek dev rakam + altında tek cümle. TASARIM v4 (Buğra onayı 13 Ara 16:55 — 
 - LOGOLAR (Buğra, 17 Ara): künyeli Dev Ekran'da takım logoları 84 px, künye kartlarının 3. sütunuyla aynı hizada (yeşil çizgi kart çizgisiyle hizalı).
 
 - HAZIR ONAYLI POST (Buğra, 1 Oca 2027: "önceden hazırlayabiliriz… hazırla, planla, dursun. Zamanı geldiğinde sadece atarız"): çalışma anında posts/<bugün>/dev-ekran/ONAYLI.txt varsa yeni konu hazırlanmaz; klasördeki 01-ekran.jpg + 02-son.jpg ve caption.txt olduğu gibi create_carousel_post ile yayınlanır, log'a spec'teki "no" ile yazılır. Stok planı: docs/hazir-stok.md.
+- FUTBOL AĞIRLIKLI (Buğra, 1 Oca 2027: "bir 10'ar daha üret, futbol daha ağırlıklı olsun"): Dev Ekran konularının yaklaşık %70'i futbol. Art arda iki futbol günü olabilir, ama organizasyon farklı olmalı (ör. Süper Lig → Dünya Kupası → Şampiyonlar Ligi); aynı lig/turnuva art arda gelmez. Diğer günler başka sporlar.
