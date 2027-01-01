@@ -20,7 +20,9 @@
   },
   {
    "konu": "EURO 2008'de Türkiye'nin geri dönüşleri ve yarı final",
-   "spor": "futbol"
+   "spor": "futbol",
+   "kullanildi": "2027-01-19",
+   "not_stok": "Hazır stok 2 (Buğra, 1 Oca 2027): posts/2027-01-19/perde-arkasi"
   },
   {
    "konu": "Naim Süleymanoğlu'nun 1988 Seul altını",
@@ -129,15 +131,21 @@
   },
   {
    "konu": "Filenin Sultanları, 2023 Avrupa Şampiyonası: Brüksel finalinde Sırbistan'ı yenerek ilk Avrupa şampiyonluğu",
-   "spor": "voleybol"
+   "spor": "voleybol",
+   "kullanildi": "2027-01-15",
+   "not_stok": "Hazır stok 2 (Buğra, 1 Oca 2027): posts/2027-01-15/perde-arkasi"
   },
   {
    "konu": "2002 Dünya Kupası: İlhan Mansız'ın Senegal'e attığı altın gol (22 Haziran 2002, Osaka) ve Türkiye'nin üçüncülüğü",
-   "spor": "futbol"
+   "spor": "futbol",
+   "kullanildi": "2027-01-21",
+   "not_stok": "Hazır stok 2 (Buğra, 1 Oca 2027): posts/2027-01-21/perde-arkasi"
   },
   {
    "konu": "Yasemin Adar, 2017 Paris: Türkiye'nin ilk kadın güreş dünya şampiyonu",
-   "spor": "güreş"
+   "spor": "güreş",
+   "kullanildi": "2027-01-18",
+   "not_stok": "Hazır stok 2 (Buğra, 1 Oca 2027): posts/2027-01-18/perde-arkasi"
   },
   {
    "konu": "Jesse Owens'ın izinde: Carl Lewis, Los Angeles 1984'te dört altın",
@@ -152,6 +160,28 @@
   },
   {
    "konu": "Galatasaray'ın 1988-89 Şampiyon Kulüpler Kupası yarı finali (Steaua Bükreş)",
+   "spor": "futbol",
+   "kullanildi": "2027-01-16",
+   "not_stok": "Hazır stok 2 (Buğra, 1 Oca 2027): posts/2027-01-16/perde-arkasi"
+  },
+  {
+   "konu": "Fenerbahçe, 1959-60 Şampiyon Kulüpler Kupası'nda Csepel'i eleyerek Avrupa kupalarında tur atlayan ilk Türk takımı oldu",
+   "spor": "futbol"
+  },
+  {
+   "konu": "Pickles: 1966'da Londra'da çalınan Jules Rimet Kupası'nı bulan köpek",
+   "spor": "futbol"
+  },
+  {
+   "konu": "Panenka penaltısı: EURO 1976 finali, Çekoslovakya–Batı Almanya (Belgrad)",
+   "spor": "futbol"
+  },
+  {
+   "konu": "Yunanistan'ın EURO 2004 şampiyonluğu (Otto Rehhagel, Lizbon finali)",
+   "spor": "futbol"
+  },
+  {
+   "konu": "Lefter Küçükandonyadis: Fenerbahçe'nin 'Ordinaryüs'ü ve milli takım golleri",
    "spor": "futbol"
   }
  ]
