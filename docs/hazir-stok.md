@@ -1,7 +1,7 @@
 # Hazır stok (Buğra, 1 Oca 2027: "10 perde arkası, 10 dev ekran… önceden hazırla, planla, dursun")
 
 ## Perde Arkası stoku (2–11 Ocak 2027)
-Her klasör: posts/<tarih>/perde-arkasi/ — spec.json, 01-kapak.jpg, 02-dosya.jpg, 03-son.jpg, caption.txt, ONAYLI.txt. Yayın saati geldiğinde HAZIR ONAYLI POST kuralıyla olduğu gibi yayınlanır; kuyruktaki konular config/perde-kuyruk.json'da "kullanildi" işaretli. Stok 11 Ocak'ta biter: 8 Ocak'ta Buğra'ya yeni stok sorulur.
+Her klasör: posts/<tarih>/perde-arkasi/ — spec.json, 01-kapak.jpg, 02-dosya.jpg, 03-son.jpg, caption.txt, ONAYLI.txt. Yayın saati geldiğinde HAZIR ONAYLI POST kuralıyla olduğu gibi yayınlanır; kuyruktaki konular config/perde-kuyruk.json'da "kullanildi" işaretli. Stok 21 Ocak'ta biter: 18 Ocak'ta Buğra'ya yeni stok sorulur.
 
 | tarih | konu | spor | foto dosyası + lisans | kaynaklar |
 |---|---|---|---|---|
