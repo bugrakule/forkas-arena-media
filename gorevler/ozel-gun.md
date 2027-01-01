@@ -23,7 +23,9 @@ Kullanıcı kararı (10 Aralık 2026): Resmi tatil, bayram ve gerçekten önemli
 3. log/paylasilanlar.json'a ekle, commit + push. Buğra'ya tek satır bilgi.
 4. Sıradaki "post": true günü bul; onun bir önceki akşamı 21:47 için hazırlık (A) çalışmasını send_later ile kur. Mesaj: "[Forkas Arena · Özel gün HAZIRLIK] gorevler/ozel-gun.md A bölümünü uygula: <sıradaki tarih>". Liste biterse yeni yılın resmi tatillerini (Diyanet takvimi) araştırıp config'e ekle, sonra kur.
 
-## YIL ALMANAĞI (Buğra, 1 Oca 2027)
+## YIL ALMANAĞI — DURDURULDU (Buğra, 1 Oca 2027 akşam: "Almanak işini tamamen durduruyorum"). Almanak hikâyesi/videosu/Reels'i hazırlanmaz, önerilmez, paylaşılmaz. Aşağıdaki eski not yalnız arşiv içindir.
+
+### (arşiv) YIL ALMANAĞI (Buğra, 1 Oca 2027)
 - Yılbaşında yılın büyük spor etkinlikleri HİKÂYE olarak (post değil): `hikaye.py` → `"type":"almanak"` (örnek: posts/2027-01-01/almanak/spec.json).
 - Türkiye'de yapılan etkinlikler `"tr": true` ile yeşil vurgulu. Her tarih iki kaynakla; kesinleşmeyen tarih yazılmaz.
 - ONAYSIZ ATILMAZ: önizleme Buğra'ya, onay gelince paylaşılır.

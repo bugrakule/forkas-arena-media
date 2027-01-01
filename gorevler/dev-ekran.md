@@ -23,3 +23,5 @@ Tek dev rakam + altında tek cümle. TASARIM v4 (Buğra onayı 13 Ara 16:55 — 
 - BUĞRA'NIN KONULARI (16 Ara): Buğra'nın verdiği konular kuyrukta `"bugra_istegi": true` ile işaretlenir ve öncelik sırasının en başına geçer ("planlanan" tarihi varsa o gün kullanılır). Fotoğrafı bir gün önceden indirilir.
 - RAKAM KONTRASTI (Buğra, 17 Ara): dev rakamın lacivert blok üstündeki kısmı açık dokulu (parke/çim, turuncu-yeşil), beyaz zemine düşen alt kısmı lacivert olur; rakam hiçbir yerde zeminiyle aynı tonda kaybolmaz (tasarim.py: doku üstte, `num_bolum` % ile alt lacivert; varsayılan 80). Her Dev Ekran'da rakamın iki zeminde de okunduğunu gözle kontrol et.
 - LOGOLAR (Buğra, 17 Ara): künyeli Dev Ekran'da takım logoları 84 px, künye kartlarının 3. sütunuyla aynı hizada (yeşil çizgi kart çizgisiyle hizalı).
+
+- HAZIR ONAYLI POST (Buğra, 1 Oca 2027: "önceden hazırlayabiliriz… hazırla, planla, dursun. Zamanı geldiğinde sadece atarız"): çalışma anında posts/<bugün>/dev-ekran/ONAYLI.txt varsa yeni konu hazırlanmaz; klasördeki 01-ekran.jpg + 02-son.jpg ve caption.txt olduğu gibi create_carousel_post ile yayınlanır, log'a spec'teki "no" ile yazılır. Stok planı: docs/hazir-stok.md.

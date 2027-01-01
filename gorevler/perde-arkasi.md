@@ -24,3 +24,5 @@ Bilgi / tarih / hikâye ("biliyor muydun?"). Maç sonucuna bağlı DEĞİL. TASA
 - KAPAK SADE (Buğra, 23 Ara): kapaktaki `line` en çok ~8 kelimelik tek kısa cümledir (ör. "Steelers, son 22 saniyede Raiders'ı devirdi."); sans-serif (Inter) yazılır, tırnaklı (serif) font kullanılmaz. Ayrıntılar ikinci sayfaya (perde_ic) gider.
 - KART BÜTÜNLÜĞÜ (Buğra, 23 Ara): perde_ic kart başlığı cümlenin konusunu özetler ve cümleyle birlikte okunur (ör. "SEKEN PAS" → "Bradshaw'ın pası … geri döndü."); kopuk tek kelime/kısaltma ("TD", "İLK") kullanılmaz. Kart metni de sans (Inter) yazılır.
 - ETİKET (Buğra, 23 Ara): sağ üst etiket yalnız organizasyon adıdır ("NFL", "NBA", "SÜPER LİG"…), "… TARİHİ" yazılmaz; organizasyon logosu yanında, arkası transparan (beyaz kutu yok).
+
+- HAZIR STOK (Buğra, 1 Oca 2027: "10 perde arkası, 10 dev ekran… önceden hazırla, planla, dursun"): tarihe bağlı hazır postlar posts/<tarih>/perde-arkasi/ altında ONAYLI.txt ile bekler (yukarıdaki HAZIR ONAYLI POST kuralı uygulanır). Plan: docs/hazir-stok.md. Stok bitmeden 3 gün kala Buğra'ya yeni stok hazırlanıp hazırlanmayacağını bildir.
