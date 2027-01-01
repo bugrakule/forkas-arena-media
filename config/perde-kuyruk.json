@@ -54,11 +54,14 @@
   },
   {
    "konu": "Türkiye'nin 1954 Dünya Kupası'na katılımı ve İspanya'yla kura",
-   "spor": "futbol"
+   "spor": "futbol",
+   "kullanildi": "2027-01-11",
+   "not_stok": "Hazır stok (Buğra, 1 Oca 2027): posts/2027-01-11/perde-arkasi"
   },
   {
    "konu": "Süleyman Kaya / Hamza Yerlikaya'nın güreşte olimpiyat altınları (1996, 2000)",
-   "spor": "güreş"
+   "spor": "güreş",
+   "not": "Hamza Yerlikaya sonradan siyasete girdi; fotoğrafında siyasi kimlik riski var, yalnız mekân/salon fotoğrafıyla işlenir."
   },
   {
    "konu": "Muhammad Ali–George Foreman, Kinşasa 1974 (Rumble in the Jungle)",
@@ -73,7 +76,9 @@
   },
   {
    "konu": "Miracle on Ice, Lake Placid 1980: ABD üniversiteli takımı SSCB'yi 4-3 yendi",
-   "spor": "buz hokeyi"
+   "spor": "buz hokeyi",
+   "kullanildi": "2027-01-06",
+   "not_stok": "Hazır stok (Buğra, 1 Oca 2027): posts/2027-01-06/perde-arkasi"
   },
   {
    "konu": "Noel Ateşkesi 1914: cephede futbol",
@@ -92,15 +97,20 @@
   },
   {
    "konu": "Busenaz Sürmeneli, 2019 ve 2023 dünya şampiyonlukları / Paris 2024 madalyası",
-   "spor": "boks"
+   "spor": "boks",
+   "kullanildi": "2027-01-02",
+   "not_stok": "Hazır stok (Buğra, 1 Oca 2027): posts/2027-01-02/perde-arkasi"
   },
   {
    "konu": "Jesse Owens, Berlin 1936: atletizmde dört altın madalya",
-   "spor": "atletizm"
+   "spor": "atletizm",
+   "not": "Dev Ekran stokunda 9 Oca 2027'de işlendi; 90 gün Perde Arkası'nda kullanılmaz."
   },
   {
    "konu": "Abebe Bikila, Roma 1960: çıplak ayakla maraton altını",
-   "spor": "atletizm"
+   "spor": "atletizm",
+   "kullanildi": "2027-01-08",
+   "not_stok": "Hazır stok (Buğra, 1 Oca 2027): posts/2027-01-08/perde-arkasi"
   },
   {
    "konu": "Bern Mucizesi, 1954 Dünya Kupası finali: Batı Almanya 3-2 Macaristan",
@@ -113,6 +123,35 @@
   },
   {
    "konu": "Fenerbahçe–Galatasaray: ilk derbi ve tarihî skorlar",
+   "spor": "futbol",
+   "kullanildi": "2027-01-04",
+   "not_stok": "Hazır stok (Buğra, 1 Oca 2027): posts/2027-01-04/perde-arkasi"
+  },
+  {
+   "konu": "Filenin Sultanları, 2023 Avrupa Şampiyonası: Brüksel finalinde Sırbistan'ı yenerek ilk Avrupa şampiyonluğu",
+   "spor": "voleybol"
+  },
+  {
+   "konu": "2002 Dünya Kupası: İlhan Mansız'ın Senegal'e attığı altın gol (22 Haziran 2002, Osaka) ve Türkiye'nin üçüncülüğü",
+   "spor": "futbol"
+  },
+  {
+   "konu": "Yasemin Adar, 2017 Paris: Türkiye'nin ilk kadın güreş dünya şampiyonu",
+   "spor": "güreş"
+  },
+  {
+   "konu": "Jesse Owens'ın izinde: Carl Lewis, Los Angeles 1984'te dört altın",
+   "spor": "atletizm",
+   "not": "Dev Ekran stokunda 9 Oca 2027'de işlendi; 90 gün Perde Arkası'nda kullanılmaz."
+  },
+  {
+   "konu": "Bob Beamon, Mexico City 1968: uzun atlamada 8,90 ile rekoru 55 cm geliştirdi",
+   "spor": "atletizm",
+   "kullanildi": "2027-01-05",
+   "not_stok": "Hazır stok (Buğra, 1 Oca 2027): posts/2027-01-05/perde-arkasi"
+  },
+  {
+   "konu": "Galatasaray'ın 1988-89 Şampiyon Kulüpler Kupası yarı finali (Steaua Bükreş)",
    "spor": "futbol"
   }
  ]
