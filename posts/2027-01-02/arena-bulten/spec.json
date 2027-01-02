@@ -1,0 +1,15 @@
+{"pages": [
+{"type": "master", "kose": "bulten", "name": "kapak", "hero": "manset", "title": "SPOR GÜNDEMİ", "date": "2 OCAK 2027 · CUMARTESİ", "tag": "", "comps": [], "source": "Star, Türkgün, Mynet, Sabah, Cumhuriyet, NBC Sports, A Spor", "no": "20",
+ "foto": "ulker-arena-2026.jpg", "foto_kaynak": "Prætor / Commons, CC BY-SA 4.0", "foto_alt": "ÜLKER SPOR VE ETKİNLİK SALONU · ARŞİV 2026", "foto_konum": "50% 45%",
+ "manset": {"kicker": "Basketbol Süper Ligi · 14. hafta", "title": "Derbi Fenerbahçe'nin", "logos": ["Fenerbahçe", "Galatasaray"], "skor": "93-80", "alt": "Yılın ilk derbisinde Horton-Tucker 34 sayı attı"},
+ "teasers": [{"logos": ["Fenerbahçe"], "big": "9", "t": "Galatasaray'a üst üste 9. galibiyet"}, {"logos": ["Brighton", "Man. United"], "big": "6 GOL", "t": "Brighton, United'ı 4-2 yendi"}, {"logos": ["Leeds", "Everton"], "big": "3-0", "t": "Leeds işi ilk yarıda bitirdi"}]},
+{"type": "bolum", "ton": "skor", "name": "gundem-raporu", "baslik": "Gündem Raporu", "kicker": "1-2 OCAK", "icerik": [
+ {"t": "Fenerbahçe 93-80 Galatasaray", "logo": ["Fenerbahçe", "Galatasaray"], "label": "Basketbol Süper Ligi · 14. hafta", "d": "Horton-Tucker 34 sayı · devre 44-39"},
+ {"t": "Brighton 4-2 Man. United", "logo": ["Brighton", "Man. United"], "label": "Premier Lig", "d": "Amex'te altı gollü maç"},
+ {"t": "Leeds 3-1 Everton", "logo": ["Leeds", "Everton"], "label": "Premier Lig · 19. hafta", "d": "Devre 3-0 · Everton'ın golü 80. dakikada"}],
+ "source": "Star, Türkgün, Mynet, NBC Sports, Football.com, Sabah, Cumhuriyet"},
+{"type": "bolum", "ton": "ajanda", "name": "takvim", "baslik": "Spor Takvimi", "kicker": "FİKSTÜR", "icerik": [
+ {"t": "23.00 · Espanyol – Barcelona", "logo": ["Espanyol", "Barcelona"], "label": "Bu akşam · La Liga", "d": "S Sport Plus", "onemli": true, "tur": "DERBİ"}],
+ "source": "A Spor, Spor Ekranı, CNN Türk"},
+{"type": "son", "name": "son", "kose": "bulten", "slogan": "Spor gündeminin akşam özeti."}
+]}
